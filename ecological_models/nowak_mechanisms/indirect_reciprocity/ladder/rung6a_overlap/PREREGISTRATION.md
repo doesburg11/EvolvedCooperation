@@ -1,5 +1,7 @@
 # Rung 6a: overlapping generations, pre-registration (2026-11-28)
 
+**Outcome (2026-11-28): MET (narrowly), 82/100 test against 0/100 shuffled (attempt 2, after amendment A1). See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-28, before the model copy or any run.** First ecological rung, after rung 5c (C2, p = 0.75, met 92/100). The user asked for
 small steps, especially at the beginning. If agreed, an explicit, dated exception to the earlier stops for this one
 step; all earlier results stand.
