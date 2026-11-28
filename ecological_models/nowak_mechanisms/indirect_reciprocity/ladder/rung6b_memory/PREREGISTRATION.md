@@ -1,5 +1,7 @@
 # Rung 6b: survivor memory, pre-registration (2026-11-28)
 
+**Outcome (2026-11-28): MET, 82/100 test against 0/100 shuffled (rung 6a without memory: 82/100). See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-28, before the model copy or any run.** Second small ecological step, after rung 6a (overlapping generations, met narrowly,
 82/100). If agreed, an explicit, dated exception to the earlier stops for this one step; all earlier results stand.
 

@@ -451,3 +451,7 @@ Rung 5b′ with each observation empathetic with probability p. C1 (p 0.5): **no
 ## Rung 6a: overlapping generations (2026-11-28)
 
 Rung 5c C2 with half the population replaced each generation, horizon scaled to equal births. **Met, narrowly**: 82/100 test runs against 0/100 shuffled (rung 5c C2: 92/100). Details: `rung6a_overlap/RESULTS.md`.
+
+## Rung 6b: survivor memory (2026-11-28)
+
+Rung 6a with survivors keeping their views of other survivors. **Met**: 82/100 test runs against 0/100 shuffled, the same count as rung 6a without memory. Carried views about defectors were good 44% of the time (cooperators about 90%). Details: `rung6b_memory/RESULTS.md`.
