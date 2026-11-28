@@ -1,0 +1,5 @@
+check: m = 0 start reproduces rung 5c's mixed records (p 0.75)
+| Survivor memory (0 off, 1 on) | Cooperators gen 1,000 / gens 3,001-4,000 (mu 0.001) | Final ALLC / DISC / ALLD | Shuffled | End-of-generation good views ALLC / DISC / ALLD | Same at mu 0.004: cooperators late; final ALLC / DISC / ALLD | mu 0.004 over 8,000 generations |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.00 | 0.986 / 0.986 | 0.095 / 0.891 / 0.014 | 0.014 | 0.897 / 0.878 / 0.145 | 0.058; 0.023 / 0.036 / 0.942 | 0.058; 0.023 / 0.036 / 0.942 |
+| 1.00 | 0.988 / 0.988 | 0.095 / 0.893 / 0.012 | 0.014 | 0.896 / 0.878 / 0.144 | 0.897; 0.179 / 0.717 / 0.103 | 0.897; 0.179 / 0.717 / 0.103 |
