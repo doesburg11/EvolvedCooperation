@@ -1,6 +1,6 @@
-# Rung 6b: survivor memory, pre-registration DRAFT (2026-11-28)
+# Rung 6b: survivor memory, pre-registration (2026-11-28)
 
-**Status: draft, not agreed.** Second small ecological step, after rung 6a (overlapping generations, met narrowly,
+**Status: agreed with the user 2026-11-28, before the model copy or any run.** Second small ecological step, after rung 6a (overlapping generations, met narrowly,
 82/100). If agreed, an explicit, dated exception to the earlier stops for this one step; all earlier results stand.
 
 ## Change from rung 6a: one ingredient
