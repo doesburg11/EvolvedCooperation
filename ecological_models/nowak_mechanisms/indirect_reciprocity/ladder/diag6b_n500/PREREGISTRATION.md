@@ -1,5 +1,7 @@
 # Diagnostic D6: does chance drive the late erosion? (rung 6b at N = 500), pre-registration (2026-11-28)
 
+**Outcome (2026-11-29): lower pass rate at N = 500 (60/100 against 82/100, one-sided Fisher p = 0.0005; shuffled 0/100). See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-28, before the adapter or any run.** A diagnostic, **not a ladder rung**: its result does not move the ladder. The user chose
 (2026-11-28) to test the drift hypothesis from rung 6b's post-hoc diagnosis before the next ecological step.
 

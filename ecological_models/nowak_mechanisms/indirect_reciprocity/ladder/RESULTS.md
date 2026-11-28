@@ -455,3 +455,7 @@ Rung 5c C2 with half the population replaced each generation, horizon scaled to 
 ## Rung 6b: survivor memory (2026-11-28)
 
 Rung 6a with survivors keeping their views of other survivors. **Met**: 82/100 test runs against 0/100 shuffled, the same count as rung 6a without memory. Carried views about defectors were good 44% of the time (cooperators about 90%). Details: `rung6b_memory/RESULTS.md`.
+
+## Diagnostic D6: rung 6b at N = 500 (2026-11-29)
+
+Not a rung. Rung 6b at half the population size: 60/100 test runs met both endpoints against 82/100 at N = 1,000 (one-sided Fisher p = 0.0005); shuffled 0/100. Consistent with chance fluctuations driving the late erosion, not isolating drift. Details: `diag6b_n500/RESULTS.md`.

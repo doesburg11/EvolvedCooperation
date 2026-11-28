@@ -1,0 +1,9 @@
+{
+ "diagnostic_verdict": "LOWER PASS RATE AT N = 500 (consistent with increased demographic or reputation noise)",
+ "fisher_p_one_sided": 0.0004865818675249476,
+ "test_joint": 60,
+ "reference_pass": 82,
+ "shuffled_g500": 0,
+ "shuffled_window": 0,
+ "legacy_runner_verdict": "NOT MET"
+}
