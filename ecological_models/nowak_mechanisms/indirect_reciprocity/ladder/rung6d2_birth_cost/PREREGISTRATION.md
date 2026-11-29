@@ -1,6 +1,6 @@
-# Rung 6d2: births that need energy, pre-registration DRAFT (2026-11-29)
+# Rung 6d2: births that need energy, pre-registration (2026-11-29)
 
-**Status: draft, not agreed.** Second step of option 1 (user's choice, 2026-11-29), after rung 6d1 (parents drawn
+**Status: agreed with the user 2026-11-29, before the model copy or any run.** Second step of option 1 (user's choice, 2026-11-29), after rung 6d1 (parents drawn
 individually, met 20/20). If agreed, an explicit, dated exception to the earlier stops for this one step; all earlier
 results stand.
 
