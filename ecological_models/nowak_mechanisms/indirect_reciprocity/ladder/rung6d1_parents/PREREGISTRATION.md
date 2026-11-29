@@ -1,6 +1,6 @@
-# Rung 6d1: parents drawn individually, pre-registration DRAFT (2026-11-29)
+# Rung 6d1: parents drawn individually, pre-registration (2026-11-29)
 
-**Status: draft, not agreed.** First of two steps towards births that cost energy (user's choice, 2026-11-29, after
+**Status: agreed with the user 2026-11-29, before the model copy or any run.** First of two steps towards births that cost energy (user's choice, 2026-11-29, after
 the rung 6d theory screen `../rung6d_birth_cost/THEORY_SCREEN_BIRTH_COST.md`). If agreed, an explicit, dated
 exception to the earlier stops for this one step; all earlier results stand.
 
