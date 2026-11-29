@@ -1,0 +1,6 @@
+cooperators at the end of each probe run: [np.float64(0.986), np.float64(1.0), np.float64(0.948), np.float64(0.99)]
+| Strategy | n | mean energy | 10th / 50th / 90th percentile | share below kappa = 0.5 / 1.0 / 1.5 / 2.0 |
+| --- | --- | --- | --- | --- |
+| ALLC | 1976 | 2.12 | 0.80 / 2.00 / 3.55 | 0.04 / 0.14 / 0.28 / 0.47 |
+| DISC | 37624 | 2.19 | 0.80 / 2.10 / 3.65 | 0.04 / 0.13 / 0.27 / 0.44 |
+| ALLD | 400 | 1.47 | 0.60 / 1.49 / 2.40 | 0.06 / 0.28 / 0.50 / 0.76 |
