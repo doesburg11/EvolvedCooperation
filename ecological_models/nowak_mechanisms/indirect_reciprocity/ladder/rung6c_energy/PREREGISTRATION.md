@@ -1,6 +1,6 @@
-# Rung 6c: an energy store, pre-registration DRAFT (2026-11-29)
+# Rung 6c: an energy store, pre-registration (2026-11-29)
 
-**Status: draft, not agreed.** Third small ecological step, on rung 6b at N = 2,000 (met 98/100; the user chose to
+**Status: agreed with the user 2026-11-29, before the model copy or any run.** Third small ecological step, on rung 6b at N = 2,000 (met 98/100; the user chose to
 stay at N = 2,000). If agreed, an explicit, dated exception to the earlier stops for this one step; all earlier
 results stand.
 
