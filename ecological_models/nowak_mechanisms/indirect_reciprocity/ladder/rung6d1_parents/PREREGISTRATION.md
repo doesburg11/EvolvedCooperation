@@ -33,7 +33,8 @@ maximum, validated (integer, non-negative, histograms summing to the strategy's 
 the offspring columns where determinable); summaries over individual-generations including zeros, with
 per-strategy denominators and undefined for absent strategies. **Reported:** the distribution of births per individual per
 generation (mean, share with 0, 1, 2 and 3 or more births, maximum), per strategy, and the mean births per individual
-per strategy. A copy of rung 6c's runner with seeds 4300-4399 and its own data folder; CPU limits 200 / 320.
+per strategy. A copy of rung 6c's runner with seeds 4300-4319 and its own data folder; CPU limits 40 / 64 (a fifth of rung 6c's,
+for a fifth of the runs).
 
 **Tests before the run.** The aggregated draw is statistically equivalent to rung 6c's (frozen sampling test, seed
 31, 20,000 draws of 1,000 offspring from 30 individuals with heterogeneous weights within strategies (frozen list in
@@ -47,9 +48,10 @@ energy, remap and memory behaviour unchanged (rung 6c's tests retargeted, apart 
 
 ## Test and criteria
 
-Test and shuffled arms, 100 runs each, **seeds 4300-4399** (fresh). **Met** if at least 80/100 test runs meet both
-endpoints and the shuffled arm meets each endpoint in at most 20/100. Rung 5a's validity rules and in-model checks,
-rung 6c's energy, accounting and remap checks; launch gate 200, watcher 320 CPU-hours.
+**Size (user's choice, 2026-11-29): a small regression check**, test and shuffled arms, **20 runs each, seeds
+4300-4319** (fresh). **Met** if at least 16/20 test runs meet both endpoints and the shuffled arm meets each endpoint
+in at most 4/20 (the ladder's 80% / 20% proportions). Rung 5a's validity rules and in-model checks,
+rung 6c's energy, accounting and remap checks; launch gate 40, watcher 64 CPU-hours (about 1.5 hours).
 
 **Interpretation.** The ladder rule is used here as a **maintenance regression criterion**: it checks that the new
 sampling still meets the rule at this setting; it cannot establish sampling equivalence (the tests do that) and a
@@ -57,10 +59,10 @@ failure alone would not show that individual parenthood changes cooperation.
 
 ## Hard stop
 
-This one step. A valid **not met** ends option 1. A pass allows the second step, 6d2 (a parent pays κ per offspring,
+This one step. A valid **not met** ends option 1. With 20 runs per arm this is a coarse check; a pass allows the second step, 6d2 (a parent pays κ per offspring,
 with a rule that a parent must hold enough energy), which needs its own theory screen, pre-registration and the user's
 agreement.
 
 ## Forecast (mine, before any data)
 
-Met: 95%.
+Met: 95% (rung 6c: 100/100).
