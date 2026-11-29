@@ -459,3 +459,7 @@ Rung 6a with survivors keeping their views of other survivors. **Met**: 82/100 t
 ## Diagnostic D6: rung 6b at N = 500 (2026-11-29)
 
 Not a rung. Rung 6b at half the population size: 60/100 test runs met both endpoints against 82/100 at N = 1,000 (one-sided Fisher p = 0.0005); shuffled 0/100. Consistent with chance fluctuations driving the late erosion, not isolating drift. Details: `diag6b_n500/RESULTS.md`.
+
+## Rung 6b at N = 2,000 (2026-11-29)
+
+Rung 6b with population 2,000: **met**, 98/100 test runs against 0/100 shuffled; higher than N = 1,000 (82/100; one-sided Fisher p = 0.0001). Pass rates across sizes 500 / 1,000 / 2,000: 60 / 82 / 98. Details: `rung6b_n2000/RESULTS.md`.

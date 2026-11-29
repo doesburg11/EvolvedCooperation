@@ -1,5 +1,7 @@
 # Rung 6b at N = 2,000: does a larger population restore the margin? Pre-registration (2026-11-29)
 
+**Outcome (2026-11-29): Q1 met (98/100, shuffled 0/100); Q2 higher pass rate than N = 1,000 (98 against 82, one-sided p = 0.0001). See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-29, before the adapter or any run.** The user chose (2026-11-29) to test a larger population before the next ecological
 step, after diagnostic D6 (N = 500: 60/100 against 82/100 at N = 1,000; one-sided p = 0.0005). If agreed, an
 explicit, dated exception to the earlier stops for this one run; all earlier results stand.

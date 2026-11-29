@@ -1,0 +1,10 @@
+{
+ "q1_ladder_criterion": "MET",
+ "q2_comparison": "HIGHER PASS RATE AT N = 2,000",
+ "fisher_p_one_sided_greater": 0.00010260332308766003,
+ "test_joint": 98,
+ "reference_pass": 82,
+ "shuffled_g500": 0,
+ "shuffled_window": 0,
+ "runner_verdict": "MET"
+}
