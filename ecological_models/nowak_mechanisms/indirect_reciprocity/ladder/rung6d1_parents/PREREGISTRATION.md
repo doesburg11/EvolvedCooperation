@@ -1,5 +1,7 @@
 # Rung 6d1: parents drawn individually, pre-registration (2026-11-29)
 
+**Outcome (2026-11-29): MET (regression check), 20/20 test against 0/20 shuffled. See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-29, before the model copy or any run.** First of two steps towards births that cost energy (user's choice, 2026-11-29, after
 the rung 6d theory screen `../rung6d_birth_cost/THEORY_SCREEN_BIRTH_COST.md`). If agreed, an explicit, dated
 exception to the earlier stops for this one step; all earlier results stand.

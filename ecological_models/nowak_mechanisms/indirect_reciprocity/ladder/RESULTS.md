@@ -467,3 +467,7 @@ Rung 6b with population 2,000: **met**, 98/100 test runs against 0/100 shuffled;
 ## Rung 6c: an energy store (2026-11-29)
 
 Rung 6b at N = 2,000 with energy = payoff + 0.5 × carried energy, reproduction by energy. **Met**: 100/100 test runs against 0/100 shuffled (rung 6b at N = 2,000: 98/100). Details: `rung6c_energy/RESULTS.md`.
+
+## Rung 6d1: parents drawn individually (2026-11-29)
+
+Sampling refactor before birth costs; small regression check (20 + 20 runs). **Met**: 20/20 test runs against 0/20 shuffled. Births per individual per generation: about 61% none, 30% one, 9% two or more (max 8). Details: `rung6d1_parents/RESULTS.md`.
