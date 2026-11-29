@@ -12,7 +12,7 @@ are 1 + s × energy instead of 1 + s × payoff. Survival stays random. `theory.p
 | 0.5 | 0.991 | 0.936 | 0.090 | 0.011 |
 | 1 | 0.994 | 0.962 | 0.830 | 0.007 |
 
-**Reading.** Carrying energy strengthens selection on long-run payoffs. In this closure it adds margin at μ = 0.001
+**Reading.** In this closure, carrying energy strengthens selection on long-run payoffs. In this closure it adds margin at μ = 0.001
 and 0.004 (more so with λ = 1); at μ = 0.008, λ = 0.5 is slightly worse than none (0.090 against 0.120) while λ = 1
 holds. **Positivity:** with λ = 1, a long-lived survivor with persistent negative payoffs could reach arbitrarily low
 energy, so 1 + s × energy has no uniform lower bound and could become non-positive in a simulation. With λ = 0.5,
@@ -23,4 +23,4 @@ The screen's minimum weight is over type means and says nothing about individual
 screen has not predicted simulated pass rates.
 
 **Proposed rung 6c (not agreed):** rung 6b at N = 2,000, plus the energy store with λ = 0.5; fresh seeds; same
-horizon, endpoints and pass rule; compute as the N = 2,000 run (about 8 hours); hard stop one step.
+horizon, endpoints and pass rule; compute as the N = 2,000 run (previous run: 7.9 wall-hours; new runtime subject to the benchmark); hard stop one step.
