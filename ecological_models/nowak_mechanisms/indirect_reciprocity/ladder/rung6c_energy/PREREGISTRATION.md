@@ -1,5 +1,7 @@
 # Rung 6c: an energy store, pre-registration (2026-11-29)
 
+**Outcome (2026-11-29): MET, 100/100 test against 0/100 shuffled. See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-29, before the model copy or any run.** Third small ecological step, on rung 6b at N = 2,000 (met 98/100; the user chose to
 stay at N = 2,000). If agreed, an explicit, dated exception to the earlier stops for this one step; all earlier
 results stand.

@@ -463,3 +463,7 @@ Not a rung. Rung 6b at half the population size: 60/100 test runs met both endpo
 ## Rung 6b at N = 2,000 (2026-11-29)
 
 Rung 6b with population 2,000: **met**, 98/100 test runs against 0/100 shuffled; higher than N = 1,000 (82/100; one-sided Fisher p = 0.0001). Pass rates across sizes 500 / 1,000 / 2,000: 60 / 82 / 98. Details: `rung6b_n2000/RESULTS.md`.
+
+## Rung 6c: an energy store (2026-11-29)
+
+Rung 6b at N = 2,000 with energy = payoff + 0.5 × carried energy, reproduction by energy. **Met**: 100/100 test runs against 0/100 shuffled (rung 6b at N = 2,000: 98/100). Details: `rung6c_energy/RESULTS.md`.
