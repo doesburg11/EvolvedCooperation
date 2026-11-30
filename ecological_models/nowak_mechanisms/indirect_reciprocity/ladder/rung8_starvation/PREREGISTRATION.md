@@ -37,7 +37,7 @@ rung 7's `run` exactly on the same seed (counts, audit, counters, energies, food
 afterwards). **In-model checks** every generation: starved ⇔ E < θ; no survivor is starved; survivor counts per
 strategy ≤ non-starved counts and sum to min(N / 2, U); births sum to N − S; with θ ≤ κ every starved individual has
 budget 0; unfunded births only after all budgets are used (rung 7's rule); rung 7's food, energy, budget, births, transfer and remap checks with the variable birth count; any failure
-→ **invalid**. **Reported** (three appended audit columns, 46 in all): starved individuals per strategy per
+→ **invalid**. **Reported** (four appended audit columns, 47 in all): starved individuals per strategy and unfunded births with a starved parent, per
 generation; the validator checks starved ≤ the strategy's count, survivors ≤ its non-starved count, and offspring +
 survivors = N. Reported summaries: starved share per strategy, generations with U ≤ N / 2, rung 7's summaries.
 A copy of rung 7's runner with θ = 1, seeds 4600-4699, its own data folder and attempt marker; launch gate 200,
