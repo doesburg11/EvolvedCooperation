@@ -475,3 +475,7 @@ Sampling refactor before birth costs; small regression check (20 + 20 runs). **M
 ## Rung 6d2: births that need energy (2026-11-30)
 
 Rung 6d1 with a birth budget floor(E / 1) and a cost of 1 per birth. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.001; defectors barred from breeding 36% of the time against 14% for discriminators; no unfunded births in the test arm. Details: `rung6d2_birth_cost/RESULTS.md`.
+
+## Rung 7: food from the environment (2026-11-30)
+
+Rung 6d2 with 2,000 food units per generation (f = 1) handed one at a time to random individuals and added to their energy. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.004; defectors barred from breeding 10% of the time, discriminators 5% (descriptively, rung 6d2 on other seeds: 0.001 and 36%). Details: `rung7_food/RESULTS.md`.

@@ -1,5 +1,7 @@
 # Rung 7: food from the environment, pre-registration (2026-11-30)
 
+**Outcome (2026-11-30): MET, 100/100 test against 0/100 shuffled. See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-30 (f = 1, food units to random individuals), before the model copy or any
 run.** First step after the energy rungs (6d2, births that need energy, met 100/100). An explicit, dated exception to
 the earlier stops for this one step; all earlier results stand.
