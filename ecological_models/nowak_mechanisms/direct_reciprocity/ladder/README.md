@@ -1,8 +1,10 @@
 # Direct Reciprocity Ladder: From the Moran Model to a PredPreyGrass Implementation (plan, 2026-11-30)
 
 **Status: plan only (2026-11-30), drafted at the user's request and revised the same day after a Codex review
-(gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed 2026-11-30; result in
-`RESULTS.md` once run. Rung 1 is a draft.** It is built
+(gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed and **met** 2026-11-30
+(100/100, identical to the recorded runs; `RESULTS.md`). Rung 1's theory screen is done
+(`rung1_shuffled/THEORY_SCREEN_RUNG1.md`: test maintained, shuffled control collapses); its pre-registration is
+a draft, not agreed.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -174,13 +176,13 @@ new is the control.
   *not* "no re-encounter": a pair still plays 3 rounds within a step, a former partner can be drawn again
   (about 1/199 per step at N = 200), and records of former partners are kept. The arm reports within-step
   repetition and returns to remembered partners.
-- **Theory screen (to do before code):** a deterministic recursion over strategy composition and the joint
-  distribution of memory states (default versus played records, action-payoff pairs for WSLS), with the summed
-  three-round payoffs passed through the softmax. Expected direction: under shuffling, most records are C, so
-  TFT and GTFT help ALLD almost as ALLC would, and ALLD gains. But WSLS cooperates after CC and DD records and
-  defects after CD and DC, so its behaviour does not follow from the share of C records alone, and the record
-  distribution changes as ALLD grows. Collapse of the control is the hypothesis to test in the screen, not an
-  assumption.
+- **Theory screen (done 2026-11-30, `rung1_shuffled/THEORY_SCREEN_RUNG1.md`, revised after Codex review):**
+  deterministic recursion, no drift. At step 5,000: test arm ALLD 0.000, cooperation 1.000 (endpoints met);
+  shuffled control ALLD 0.936, cooperation 0.003 (not met; cooperation below 0.60 by about step 50); p0 arm
+  ALLD 0.000 (met). Under shuffling, defection spreads through the records: a D record makes TFT defect toward a
+  random other individual. The p0 arm is predicted to maintain cooperation because the 3 rounds within a step
+  and the kept records of former partners (about a third of meetings) already act as repeated play; if former
+  partners were forgotten, ALLD would be close to neutral. The screen gives directions, not pass rates.
 - **Test:** rung-0 settings, seeds 100-199, paired across arms. **Met if** the test arm meets all endpoints in
   ≥ 80/100 runs and the shuffled control in ≤ 20/100.
 
