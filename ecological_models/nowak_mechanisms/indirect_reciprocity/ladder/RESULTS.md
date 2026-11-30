@@ -471,3 +471,7 @@ Rung 6b at N = 2,000 with energy = payoff + 0.5 × carried energy, reproduction 
 ## Rung 6d1: parents drawn individually (2026-11-29)
 
 Sampling refactor before birth costs; small regression check (20 + 20 runs). **Met**: 20/20 test runs against 0/20 shuffled. Births per individual per generation: about 61% none, 30% one, 9% two or more (max 8). Details: `rung6d1_parents/RESULTS.md`.
+
+## Rung 6d2: births that need energy (2026-11-30)
+
+Rung 6d1 with a birth budget floor(E / 1) and a cost of 1 per birth. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.001; defectors barred from breeding 36% of the time against 14% for discriminators; no unfunded births in the test arm. Details: `rung6d2_birth_cost/RESULTS.md`.
