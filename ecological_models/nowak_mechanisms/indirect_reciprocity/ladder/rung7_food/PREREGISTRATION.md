@@ -66,3 +66,13 @@ starvation). Not recovery, spread from rare or indefinite stability.
 ## Forecast (mine, before any data)
 
 Met: 85%. Barred ALLD share lower than rung 6d2's 0.36: 90%.
+
+## Amendment A1 (2026-11-30, before any run): sampling-test statistic
+
+The frozen sampling test failed on its "Pearson correlation between individual index and mean food below 0.05"
+criterion (observed 0.26) while every other criterion passed (maximum mean deviation 0.018, variance 3.5%, block
+means within 0.004). The criterion is miscalibrated: the per-individual means have no true spread, so their
+correlation with the index is noise with a standard deviation of about 1 / sqrt(50) ≈ 0.14 however many generations
+are drawn. It is replaced by the **least-squares slope of mean food on index, |slope| < 5 × 10⁻⁴ per index** (about 7
+standard errors; observed about 1.3 × 10⁻⁴). The other criteria, the seed and the model are unchanged. Test
+specification only; no simulation of the registered design had been run.
