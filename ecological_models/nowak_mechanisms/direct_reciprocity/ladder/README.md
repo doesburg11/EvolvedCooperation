@@ -1,0 +1,244 @@
+# Direct Reciprocity Ladder: From the Moran Model to a PredPreyGrass Implementation (plan, 2026-11-30)
+
+**Status: plan only (2026-11-30), drafted at the user's request and revised the same day after a Codex review
+(gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed 2026-11-30; result in
+`RESULTS.md` once run. Rung 1 is a draft.** It is built
+like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
+(`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
+per rung. Each rung is tested against a control before the next is added.
+
+## Why this ladder
+
+Direct reciprocity means: help the individual who helped you. The help comes back from the **same partner** in
+later encounters (Trivers 1971; Axelrod & Hamilton 1981; Nowak 2006). In this repo it is the clearest
+**maintenance** mechanism and the weakest **origin** mechanism:
+
+- The async well-mixed Moran model (`moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/`) keeps a
+  reciprocal majority against ALLD in 100/100 seeds (`coop_majority_no_allc`). A single TFT mutant spreads in only
+  15/100.
+- The threshold model (`threshold_models/direct_reciprocity_tft/`) reproduces Nowak's `w > c/b` for maintenance.
+  A rare TFT declined in every cell it tested.
+- The ecological model (`../direct_reciprocity_model.py`) jumps straight to energy, ages, sexual reproduction and
+  partnerships in one step. Its invasion signal is weak (high-helper share +0.04, 5 seeds). It has no
+  pre-registered control, so it does not show which ingredient carries or blocks reciprocity.
+
+This ladder fills the gap between the Moran result and an ecological one. It ends in a PredPreyGrass-style world:
+predators that catch prey alone, then choose whether to give part of a catch to a partner they remember.
+Food sharing among unrelated partners is a setting where reciprocal relationships have been argued in animals, for
+example blood sharing in vampire bats (Wilkinson 1984; Carter & Wilkinson 2013, who caution that this need not be
+short-term turn-taking), and in human foragers (Gurven 2004). These studies motivate the setting; they do not
+validate the last-act rules used here.
+
+## Definition used on this ladder
+
+A result counts as **direct reciprocity** here only if all three conditions hold:
+
+1. **A real cost.** Each act of help costs the donor something it does not get back in that act. In the
+   ecological rungs, the cost is energy the donor could have used itself. If a gift is free (for example
+   surplus above an energy cap, or food that would spoil anyway), it is a by-product, not reciprocity. From
+   rung 7a on, each rung reports the donor's energy given and its effect on the donor's survival and births, and
+   runs a reported **unconditional-sharing arm** (everyone shares without memory) to see whether the ecology
+   maintains sharing without any return.
+2. **Return through the same partner's own experience.** A donor helps or refuses according to what this
+   recipient previously did **to this donor**. It must not depend on third-party information (that would be
+   indirect reciprocity), on relatedness or local births (kin selection), or on clustering in space (network
+   reciprocity). If a rung adds structure that opens one of those routes, its control must close that route.
+   Otherwise the result is reported as *consistent with* direct reciprocity.
+3. **Against a control that removes the personal history.** The main control is **shuffled memory**. Wherever a
+   reciprocal strategy would read its record of the current partner, it reads instead its own record of a random
+   other partner it has met (exact rules in the rung-1 draft). The actor's own experience is kept; only the
+   link between a record and the partner in front of it is cut. Everything else is unchanged. This is a broad
+   ablation of personal dyadic state, not a clean intervention on partner identity alone (it also breaks the
+   persistence of a record over time).
+
+**Main criterion: maintenance.** The question is whether reciprocators keep cooperation against ALLD from a
+common start (about 95% reciprocal). This follows Nowak's rule, which is a stability condition, and the Moran
+results. Maintenance over a finite horizon shows only that, not general resistance to invasion. **Spread from
+rare** is a side rung, tested only after a rung's maintenance result is met.
+
+**Endpoints.** Each pre-registration fixes its own, starting from the Moran proof's thresholds: action cooperation
+rate ≥ 0.60, reciprocal-strategy share ≥ 0.50, and ALLD share ≤ 0.25, all taken from the final history entry (in
+the Moran code that entry is recorded before the last replacement).
+
+**Pass rule** (as on the indirect-reciprocity ladder): the test arm meets all endpoints in ≥ 80/100 runs, and
+the shuffled-memory control in ≤ 20/100 runs. A run that is missing or invalid means no verdict. Arms are paired
+by seed, which matches the starting population only: once behaviour differs, the arms consume random numbers
+differently (for example GTFT draws only after a D record), so later draws are not matched. Extra draws in one arm
+(the shuffle) use a separate stream so that the test arm stays identical to the previous rung's model.
+
+**Horizon.** From rung 6 on, the horizon is stated in population turnovers (one turnover = N replacements), not
+steps: 5,000 one-birth/one-death steps are 25 turnovers at N = 200 but 2.5 at N = 2,000.
+
+**The goal.** A PredPreyGrass-style world with grass, prey and predators on a grid. It has energy, births that
+need energy, starvation and movement, and population size follows food. Predators hunt alone and share catches
+with remembered partners. Joint hunting is deliberately left out, because a shared hunt is a mutual benefit
+(the existing `cooperative_hunting` module) and would mix a second mechanism into the test.
+
+## Rules carried over from the other ladders
+
+- One ingredient per rung. Each rung has a **theory screen** before any code: a closed form or a deterministic
+  recursion, no simulation.
+- Each rung is pre-registered (test, control, endpoints, seeds, arm pairing, what counts as no verdict, kill
+  rule) and reviewed by Codex before any code is written.
+- **At most two attempts per rung.** After a failure, take a smaller step towards the same ingredient; never
+  patch the lower rungs. A second attempt gets its own pre-registration. After two failed attempts the rung gets
+  a hard stop and the user decides.
+- Fresh seeds per rung. Each rung lives in its own folder (`rungN_<name>/`) with a copy of the previous rung's
+  model plus the one change.
+- The three conditions of the definition are checked on every rung, not only at the end.
+- Results go into `RESULTS.md` from the first result on, naming the code commit and full configuration. The site
+  gets a "Definition and Progress" page like the other two ladders once rung 1 has a result.
+
+## Lessons taken from the other two ladders
+
+- **Do not let a replacement lottery fix the population size.** The kin ladder stalled at "births need free
+  space": on a full lattice, every death was refilled at once, so sites stayed occupied. The indirect-reciprocity
+  ladder kept a fixed population with random survival up to rung 7. Direct reciprocity needs no space for the
+  mechanism to work, so this ladder moves to a **well-mixed pool whose size follows food** (rung 10) *before*
+  adding space. Free space is then a question about food, not about lattice sites.
+- **Population size affects reliability.** Once survivors kept memory, the indirect-reciprocity ladder got
+  60/100 at N = 500, 82/100 at N = 1,000 and 98/100 at N = 2,000. This ladder registers a population-size step
+  (rung 6a) instead of meeting the effect by accident.
+- **Energy stores, births that need energy, and food from the environment were each passed in one step** on the
+  indirect-reciprocity ladder (rungs 6c-7). The same order is used here.
+
+## The rungs (planned; each needs its own agreement)
+
+| Rung | Population | Ingredient added | Why this order |
+| --- | --- | --- | --- |
+| 0 | Fixed (async Moran, N = 200) | **Base:** reproduce `coop_majority_no_allc` from the existing code (100/100, seeds 0-99). No new code. | Working start |
+| 1 | Fixed | **The control only:** shuffled memory, plus a reported arm with zero imposed pair persistence. The test arm is the rung-0 model unchanged. | The Moran result has never been compared with a control that removes the personal history. Without one it is not yet direct reciprocity by the definition. |
+| 2 | Fixed | **Donation-game payoffs:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5 (TFT benchmark w > c/b = 1/3). R and S stay at 1 and −0.5, so only T changes (1.7 → 1.5) and selection strength barely moves. | Food sharing is a donation. Links the ladder to the threshold model's `w > c/b`, which is a TFT benchmark here, not an exact condition for the five-strategy, finite model. |
+| 3 | Fixed | **One-way, alternating acts:** within a pair, the two take turns as donor. Memory is "the partner's last act as donor toward me". The pre-registration must define who acts first, how many turns a step has, and what WSLS evaluates (candidate: the payoff of a full donor-recipient cycle, since a single donor act always pays −c or 0, below the aspiration). | Sharing a catch is one-way and happens at different times for the two partners. The alternating game is a distinct strategic problem (Nowak & Sigmund 1994), so WSLS's robustness does not carry over automatically. |
+| 4 | Fixed | **Failed help:** an intended help fails with probability e = 0.05 (C → D only; memory records the executed act). The existing code flips C ↔ D, so this is a change, not a reuse. | Ecology is noisy, and TFT is fragile under errors. |
+| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
+| S1 (side) | Fixed | Spread from rare (5% reciprocal foothold) on the current stack | Reported; not part of the main line |
+| 6a | Fixed | **Larger population** (N = 2,000), same horizon in turnovers | See "Lessons" |
+| 6b | Fixed | **Bounded memory:** each individual keeps records of at most M partners (M and the eviction rule set in the theory screen). Records are cleared when either individual is replaced; strangers get the optimistic default, as now. | Memory of everyone is unrealistic, and an N × N matrix does not scale. |
+| 7a | Fixed | **Energy store:** each individual has a store, refilled by a fixed baseline income; a gift removes c from the donor's store and adds b to the recipient's (b > c is still an explicit conversion here). Reproduction weight comes from the store. | Start of the ecological block (as IR rung 6c). The conversion is made explicit so it can be removed later (rung 9b). |
+| 7b | Fixed | **Births need energy** (parents drawn individually; a birth costs the parent energy) | As IR rungs 6d1-6d2 |
+| 8a | Fixed | **Food from the environment:** a fixed total inflow to random individuals replaces the baseline income; gifts come out of the store | As IR rung 7 |
+| 8b | Fixed | **Lumpy food:** the same mean inflow arrives as rare large packets ("catches") | What makes sharing worth having in PPG |
+| 9a | Fixed | **Starvation:** death when the store falls below a threshold; each starvation death is refilled by the usual birth draw, so N stays fixed | Pairs now end by death, not only by the persistence draw |
+| 9b | Fixed | **Conserved transfer:** a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
+| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). |
+| 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. |
+| 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. |
+| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
+| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting |
+| 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
+| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
+
+Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
+one plus the change. Rung 13 is the step most likely to need a ported or rebuilt base (as the kin ladder's
+step 5 did). A candidate is the grid, grass and prey dynamics of `../../../cooperative_hunting/`, with joint
+hunting switched off.
+
+## Rung 0: reproduce the Moran base (pre-registration)
+
+**Status: agreed with the user 2026-11-30, before the rung-0 runner was written or run.**
+
+**What it is:** a check that the current code still gives the result the ladder starts from. No code changes.
+
+- **Code:** `moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/`, scenario `coop_majority_no_allc` of
+  `utils/proof_stability_vs_invasion.py`. `RESULTS.md` will name the commit and the full configuration.
+- **Settings (as in that script and its inherited async config):** N = 200; async one-birth/one-death Moran;
+  global softmax parent choice with temperature 1.0; `partner_persistence_probability` 0.9; 3 rounds per pair
+  per step, payoffs summed (not normalized); PD payoffs T/R/P/S = 1.7/1.0/0.0/−0.5; memory on; memory reset on
+  replacement; mutation 0; 5,000 steps. Start: each individual's strategy drawn independently with
+  probabilities ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27 (so starting counts vary by seed). Seeds 0-99.
+- **Endpoints:** from the final history entry (recorded before the last replacement): action cooperation ≥ 0.60,
+  reciprocal share ≥ 0.50, ALLD ≤ 0.25.
+- **Met if** ≥ 95/100 runs meet all three. The recorded value is 100/100 in
+  `moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/data/direct_reciprocity_stability_vs_invasion_20260502_202922_summary.csv`
+  (Codex re-audited all 500 replicate rows of that file and replayed seed 0 exactly with the current code).
+
+## Rung 1: the shuffled-memory control (draft for discussion, not agreed)
+
+**What it is:** the first rung that can meet the ladder's definition. The test arm is rung 0 unchanged. What is
+new is the control.
+
+- **Control (shuffled memory, actor-centred):**
+  - The model gets a boolean matrix `met[i, j]`: true once i and j have played at least one round. It is
+    cleared in row and column when an individual is replaced, like the existing memory.
+  - When a reciprocal actor i reads its record of partner j, and i has met at least one individual other than
+    j, the read is redirected to a partner x drawn uniformly from those others. TFT and GTFT read
+    `last_action[x, i]` (what x last did to i). WSLS reads `last_action[i, x]` and `last_payoff[i, x]` together,
+    from the same interaction record.
+  - If i has met no one other than j, it uses the optimistic default (C, aspiration payoff), as the test arm
+    does for strangers.
+  - Reads use the memory snapshot of the start of the round, as in the test arm. Updates are unchanged; only
+    reads are redirected. Shuffle draws use their own random stream (this keeps the test arm unchanged; it
+    does not keep later draws matched across arms, see "Pass rule").
+- **Reported arm (zero imposed pair persistence):** `partner_persistence_probability` = 0, memory intact. This is
+  *not* "no re-encounter": a pair still plays 3 rounds within a step, a former partner can be drawn again
+  (about 1/199 per step at N = 200), and records of former partners are kept. The arm reports within-step
+  repetition and returns to remembered partners.
+- **Theory screen (to do before code):** a deterministic recursion over strategy composition and the joint
+  distribution of memory states (default versus played records, action-payoff pairs for WSLS), with the summed
+  three-round payoffs passed through the softmax. Expected direction: under shuffling, most records are C, so
+  TFT and GTFT help ALLD almost as ALLC would, and ALLD gains. But WSLS cooperates after CC and DD records and
+  defects after CD and DC, so its behaviour does not follow from the share of C records alone, and the record
+  distribution changes as ALLD grows. Collapse of the control is the hypothesis to test in the screen, not an
+  assumption.
+- **Test:** rung-0 settings, seeds 100-199, paired across arms. **Met if** the test arm meets all endpoints in
+  ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+
+Rungs 2 onward are written as pre-registrations one at a time, after the previous rung's result.
+
+## What the ladder would show if it reaches the goal
+
+That direct reciprocity maintains costly food sharing in a world with energy, starvation, population size set by
+food, movement and predator-prey dynamics, against a control that removes the personal history. This would hold
+from a cooperative start and at the settings tested. It would not show the origin of reciprocity (side rung S1
+and later), sexual reproduction, or partner choice. Partner choice (leaving a partner who defects; "out for tat",
+Izquierdo et al. 2010) is a separate ingredient and could be a side line after rung 9b. The ecological model
+`../direct_reciprocity_model.py` includes conditional leaving, but its ablations (`memory_off`, random partners)
+do not isolate leaving from conditional helping.
+
+## Codex review of this plan (2026-11-30, gpt-6.1-sol, medium)
+
+Codex re-audited the Moran data (all five scenarios match the summary, seeds 0-99) and replayed seed 0 exactly.
+Its points and what changed:
+
+- Starting frequencies are sampling probabilities, and endpoints come from the pre-replacement history entry:
+  both now stated in rung 0.
+- The population-size lesson overstated the N = 2,000 need (N = 1,000 already gave 82/100): corrected.
+- Partner choice was not isolated as load-bearing in the ecological model: wording corrected.
+- `partner_persistence_probability` = 0 is not "no re-encounter": arm renamed and its limits stated.
+- The rung-1 control lacked rules for eligibility, strangers, replacement, WSLS records and random streams:
+  now specified, and changed from "random other pair's record" to the actor's own record of a random other
+  partner (keeps the actor's own experience). The collapse prediction is now a hypothesis for the theory screen;
+  the incorrect TFT example was removed.
+- Rung 2 changed selection strength with b = 3, c = 1: now b = 1.5, c = 0.5, which keeps R and S.
+- Rung 3 left WSLS undefined under alternation; rung 4 conflated failed help with action flips: both now flagged
+  or specified.
+- Rung 6 added two ingredients: split into 6a (N) and 6b (bounded memory); horizon now in turnovers.
+- The energy block mixed an explicit b > c with energy transfers: 7a states the conversion, and a new rung 9b
+  makes transfers conserved so that the dilemma must come from the ecology.
+- Rungs 9-10 left vacancies and carrying capacity open: now specified (refilled at 9a, not at 10; fixed total
+  inflow with a maintenance cost).
+- Global births do not close network reciprocity: 11a states this; 11b is now a 2 × 2 (memory × births).
+- Rung 13 bundled prey capture and prey dynamics: split into 13a and 13b.
+- Gurven (2004) page range now the target article (543-560); Carter & Wilkinson's caveat added. The other
+  references were confirmed.
+- Targeted re-review of these changes: one further finding. A separate shuffle stream does not keep later random
+  draws matched across arms, because GTFT's draw depends on the record it reads (checked deterministically).
+  The pairing claim is now limited to the starting population. No other material defects.
+
+## References
+
+- Axelrod, R. & Hamilton, W. D. (1981). The evolution of cooperation. *Science* 211, 1390-1396.
+- Carter, G. G. & Wilkinson, G. S. (2013). Food sharing in vampire bats: reciprocal help predicts donations more
+  than relatedness or harassment. *Proc. R. Soc. B* 280, 20122573.
+- Dugatkin, L. A. & Wilson, D. S. (1991). Rover: a strategy for exploiting cooperators in a patchy environment.
+  *Am. Nat.* 138, 687-701.
+- Enquist, M. & Leimar, O. (1993). The evolution of cooperation in mobile organisms. *Anim. Behav.* 45, 747-757.
+- Gurven, M. (2004). To give and to give not: the behavioral ecology of human food transfers. *Behav. Brain Sci.*
+  27, 543-560.
+- Izquierdo, S. S., Izquierdo, L. R. & Vega-Redondo, F. (2010). The option to leave: conditional dissociation in
+  the evolution of cooperation. *J. Theor. Biol.* 267, 76-84.
+- Nowak, M. A. (2006). Five rules for the evolution of cooperation. *Science* 314, 1560-1563.
+- Nowak, M. A. & Sigmund, K. (1994). The alternating prisoner's dilemma. *J. Theor. Biol.* 168, 219-226.
+- Trivers, R. L. (1971). The evolution of reciprocal altruism. *Q. Rev. Biol.* 46, 35-57.
+- Wilkinson, G. S. (1984). Reciprocal food sharing in the vampire bat. *Nature* 308, 181-184.
