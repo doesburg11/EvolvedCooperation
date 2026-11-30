@@ -78,3 +78,14 @@ from rare or indefinite stability.
 ## Forecast (mine, before any data)
 
 Met: 85%.
+
+## Amendment A1 and technical repair (2026-11-30, before any result)
+
+Attempt 1 was launched at 17:54 CET (commit a00d787). Its benchmark projected 194.8 CPU-hours, just under the 200-hour
+launch gate, but the machine was then running another, unrelated 28-process job (load average about 34 on 32
+cores); rung 7 had used 1.68 times its projection on an idle machine, which predicted about 325 CPU-hours, above the
+320-hour watcher limit, so the stage would probably have stopped with no verdict. I stopped attempt 1 seven seconds
+after launch; **0 of 200 runs had finished and no outcome was read**. Its files are kept in `data/attempt1_aborted/`.
+
+**Repair:** attempt 2 reruns the frozen design exactly (same seeds, settings, endpoints, criteria and CPU limits)
+once the other job has finished and the machine is idle. This is the step's one documented technical repair.
