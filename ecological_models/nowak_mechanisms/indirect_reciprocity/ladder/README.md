@@ -83,6 +83,9 @@ with others according to reputation.
 
 Spread from rare is tested as a side rung once a rung's maintenance result is met, not as part of the main line.
 
+The line was reopened from 2026-11-27 with explicit, dated exceptions per step; the rungs actually built after 5a
+differ from this plan (see **Reopened ladder** at the end of this file).
+
 ## Rung 1: sampled, sequential encounters, oracle-label baseline (pre-registration)
 
 **Status: agreed with the user 2026-11-26 (about 16:45 CET), before any rung-1 model code.** The theory script
@@ -794,5 +797,33 @@ separate registered study built directly on rung 5a's private-view implementatio
 has now completed. It was **not met**: target-specific gossip reached both endpoints in 44/100 runs (80 required)
 and did not beat its paired no-gossip control by the registered margin (23 wins, 16 losses; p = 0.168). It did beat
 the wrong-target sham, which supports target specificity but cannot change the main verdict. The original ladder's
-last met rung remains 4b. See [`rung5b/PREREGISTRATION_DRAFT.md`](rung5b/PREREGISTRATION_DRAFT.md) and
+last met rung remained 4b until the reopening below. See [`rung5b/PREREGISTRATION_DRAFT.md`](rung5b/PREREGISTRATION_DRAFT.md) and
 [`RESULTS.md`](RESULTS.md).
+
+## Reopened ladder (2026-11-27 to 2026-11-30): summary
+
+After the gossip check (`../kawakatsu2024_gossip/`), the user reopened the ladder one agreed step at a time, each with
+its own pre-registration, fresh seeds and hard stop; every earlier result stands. Pass rule unchanged (test ≥ 80/100
+runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in each folder's `RESULTS.md` and in
+[`RESULTS.md`](RESULTS.md).
+
+| Step | Ingredient added (one per step) | Result |
+| --- | --- | --- |
+| B1, B2 (`bridge5a/`) | Back to rung 5a at b/c 5 (B2 also e 0.02, q 1) | 59/100, 60/100: not met (hard stop) |
+| 5a′ (`rung5a_nomut/`) | Rung 5a without mutation | 94/100: met |
+| 5b′ (`rung5b_empathy/`) | Empathetic judging (observer uses the donor's view), with mutation | 95/100: met |
+| 5c (`rung5c_partial_empathy/`) | Empathy with probability p per observation | p 0.5: 71/100 not met; p 0.75: 92/100 met |
+| 6a (`rung6a_overlap/`) | Overlapping generations (half survive at random) | 82/100: met |
+| 6b (`rung6b_memory/`) | Survivors keep their views | 82/100: met |
+| D6 (`diag6b_n500/`) | Diagnostic: 6b at N = 500 | 60/100 (not a rung) |
+| 6b′ (`rung6b_n2000/`) | 6b at N = 2,000 (kept from here on) | 98/100: met |
+| 6c (`rung6c_energy/`) | Energy store (payoff + 0.5 × carried energy) drives reproduction | 100/100: met |
+| 6d1 (`rung6d1_parents/`) | Parents drawn individually (small check, 20 + 20) | 20/20: met |
+| 6d2 (`rung6d2_birth_cost/`) | Births need energy (budget floor(E), cost 1 per birth) | 100/100: met |
+| 7 (`rung7_food/`) | Food from the environment (2,000 units per generation to random individuals) | 100/100: met |
+
+Shuffled controls: 0/100 in every step. Current stack (rung 7): private views, mutation 0.001, empathy 0.75,
+overlapping generations with survivor memory, N = 2,000, energy store, births that need energy, environmental food.
+Still a fixed population size with random survival. Next planned ingredients: starvation (energy-dependent
+survival), births into free space, movement; each needs a proposal and the user's agreement. All results are
+maintenance from a cooperative start at the settings tested.
