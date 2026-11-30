@@ -5,7 +5,8 @@ Rung 8 would make survival depend on energy for the first time.
 
 **Design (proposal).** An individual whose energy at reproduction E is below a threshold θ **starves**: it cannot
 survive into the next generation. With **θ = κ = 1**, "too poor to survive" is exactly rung 6d2's "too poor to breed"
-(budget floor(E) = 0), so starving individuals neither breed nor survive. The N / 2 survivors are drawn at random
+(budget floor(E) = 0), so starving individuals cannot fund a birth or survive (rung 7's fallback of unfunded births,
+drawn from everyone when no budget is left, is kept unchanged). The N / 2 survivors are drawn at random
 among the non-starved (counts per strategy, then identities, as in rung 6b but over non-starved individuals only).
 If fewer than N / 2 are non-starved, all of them survive and births fill the remaining places (the population size
 stays fixed until the free-space rung; the number of births then varies by generation). Decided on the pre-cost
