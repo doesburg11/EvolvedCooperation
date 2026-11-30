@@ -1,0 +1,15 @@
+cooperators at the end of each probe run: [np.float64(1.0), np.float64(1.0), np.float64(0.998), np.float64(0.98)]
+
+Erep (pre-cost)
+| Strategy | n | mean | 10th / 50th / 90th percentile | share below theta = 0.0 / 0.5 / 1.0 / 1.5 |
+| --- | --- | --- | --- | --- |
+| ALLC | 1889 | 3.28 | 1.30 / 3.19 / 5.50 | 0.003 / 0.014 / 0.055 / 0.127 |
+| DISC | 37900 | 3.37 | 1.40 / 3.23 / 5.50 | 0.003 / 0.015 / 0.048 / 0.108 |
+| ALLD | 211 | 2.87 | 1.25 / 2.60 / 4.80 | 0.000 / 0.014 / 0.071 / 0.152 |
+
+Epost (after paying for births)
+| Strategy | n | mean | 10th / 50th / 90th percentile | share below theta = 0.0 / 0.5 / 1.0 / 1.5 |
+| --- | --- | --- | --- | --- |
+| ALLC | 1889 | 2.80 | 0.80 / 2.68 / 5.00 | 0.003 / 0.050 / 0.138 / 0.233 |
+| DISC | 37900 | 2.86 | 0.80 / 2.70 / 5.07 | 0.003 / 0.049 / 0.131 / 0.215 |
+| ALLD | 211 | 2.48 | 0.80 / 2.30 / 4.62 | 0.000 / 0.038 / 0.171 / 0.280 |
