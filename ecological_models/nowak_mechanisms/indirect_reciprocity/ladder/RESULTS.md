@@ -491,3 +491,7 @@ Rung 8 with a variable population: capacity 2,000, half of the population surviv
 ## Rung 10: movement in space (2026-12-01)
 
 Rung 9 on a 50 × 40 wrap-around grid: recipients are drawn among the 8 neighbouring cells, offspring are placed next to the parent, everyone takes a random step each generation; observation stays global. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test population about 1,100; ALLC higher than in rung 9 (0.14 against 0.02, other seeds), DISC 0.86, ALLD 0.003; 0.8% of donor turns found no neighbour. The full spatial setting did not maintain cooperation in the shuffled arm. Details: `rung10_movement/RESULTS.md`.
+
+## Rung 11: local observation (2026-12-01)
+
+Rung 10 with observation limited to the donor's 8 neighbouring cells (each occupant other than the recipient observes with probability 0.5; about 1.9 observers per encounter instead of about 546 with global observation in the screen). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test population about 1,100; ALLC rose further (0.20 against 0.14 in rung 10, other seeds), DISC 0.80 (below 0.8 in 47 runs), ALLD 0.004; nearly all views carried by survivors were good, including views about ALLD. Details: `rung11_local_observation/RESULTS.md`.

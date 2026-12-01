@@ -101,3 +101,7 @@ their interaction with reputations. ALLC counts as cooperative, so a pass need n
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 5%. Test-arm late-window mean DISC below 0.9:
 55%.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.
