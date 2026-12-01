@@ -1,0 +1,560 @@
+# Direct Reciprocity Ladder: From the Moran Model to a PredPreyGrass Implementation (plan, 2026-11-30)
+
+**Status: plan only (2026-11-30), drafted at the user's request and revised the same day after a Codex review
+(gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed and **met** 2026-11-30
+(100/100, identical to the recorded runs; `RESULTS.md`). Rung 1 (shuffled-memory control) agreed and
+**met** 2026-12-01: test 100/100, shuffled control 0/100, p0 arm 100/100 (reported). Rung 2 (donation-game payoffs, b = 1.5, c = 0.5)
+agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 3 (one-way, alternating acts) agreed
+and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed help, e = 0.05) agreed and
+**met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89). Rung 5 (mutation,
+μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100.** It is built
+like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
+(`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
+per rung. Each rung is tested against a control before the next is added.
+
+## Why this ladder
+
+Direct reciprocity means: help the individual who helped you. The help comes back from the **same partner** in
+later encounters (Trivers 1971; Axelrod & Hamilton 1981; Nowak 2006). In this repo it is the clearest
+**maintenance** mechanism and the weakest **origin** mechanism:
+
+- The async well-mixed Moran model (`moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/`) keeps a
+  reciprocal majority against ALLD in 100/100 seeds (`coop_majority_no_allc`). A single TFT mutant spreads in only
+  15/100.
+- The threshold model (`threshold_models/direct_reciprocity_tft/`) reproduces Nowak's `w > c/b` for maintenance.
+  A rare TFT declined in every cell it tested.
+- The ecological model (`../direct_reciprocity_model.py`) jumps straight to energy, ages, sexual reproduction and
+  partnerships in one step. Its invasion signal is weak (high-helper share +0.04, 5 seeds). It has no
+  pre-registered control, so it does not show which ingredient carries or blocks reciprocity.
+
+This ladder fills the gap between the Moran result and an ecological one. It ends in a PredPreyGrass-style world:
+predators that catch prey alone, then choose whether to give part of a catch to a partner they remember.
+Food sharing among unrelated partners is a setting where reciprocal relationships have been argued in animals, for
+example blood sharing in vampire bats (Wilkinson 1984; Carter & Wilkinson 2013, who caution that this need not be
+short-term turn-taking), and in human foragers (Gurven 2004). These studies motivate the setting; they do not
+validate the last-act rules used here.
+
+## Definition used on this ladder
+
+A result counts as **direct reciprocity** here only if all three conditions hold:
+
+1. **A real cost.** Each act of help costs the donor something it does not get back in that act. In the
+   ecological rungs, the cost is energy the donor could have used itself. If a gift is free (for example
+   surplus above an energy cap, or food that would spoil anyway), it is a by-product, not reciprocity. From
+   rung 7a on, each rung reports the donor's energy given and its effect on the donor's survival and births, and
+   runs a reported **unconditional-sharing arm** (everyone shares without memory) to see whether the ecology
+   maintains sharing without any return.
+2. **Return through the same partner's own experience.** A donor helps or refuses according to what this
+   recipient previously did **to this donor**. It must not depend on third-party information (that would be
+   indirect reciprocity), on relatedness or local births (kin selection), or on clustering in space (network
+   reciprocity). If a rung adds structure that opens one of those routes, its control must close that route.
+   Otherwise the result is reported as *consistent with* direct reciprocity.
+3. **Against a control that removes the personal history.** The main control is **shuffled memory**. Wherever a
+   reciprocal strategy would read its record of the current partner, it reads instead its own record of a random
+   other partner it has met (exact rules in the rung-1 draft). The actor's own experience is kept; only the
+   link between a record and the partner in front of it is cut. Everything else is unchanged. This is a broad
+   ablation of personal dyadic state, not a clean intervention on partner identity alone (it also breaks the
+   persistence of a record over time).
+
+**Main criterion: maintenance.** The question is whether reciprocators keep cooperation against ALLD from a
+common start (about 95% reciprocal). This follows Nowak's rule, which is a stability condition, and the Moran
+results. Maintenance over a finite horizon shows only that, not general resistance to invasion. **Spread from
+rare** is a side rung, tested only after a rung's maintenance result is met.
+
+**Endpoints.** Each pre-registration fixes its own, starting from the Moran proof's thresholds: action cooperation
+rate ≥ 0.60, reciprocal-strategy share ≥ 0.50, and ALLD share ≤ 0.25, all taken from the final history entry (in
+the Moran code that entry is recorded before the last replacement).
+
+**Pass rule** (as on the indirect-reciprocity ladder): the test arm meets all endpoints in ≥ 80/100 runs, and
+the shuffled-memory control in ≤ 20/100 runs. A run that is missing or invalid means no verdict. Arms are paired
+by seed, which matches the starting population only: once behaviour differs, the arms consume random numbers
+differently (for example GTFT draws only after a D record), so later draws are not matched. Extra draws in one arm
+(the shuffle) use a separate stream so that the test arm stays identical to the previous rung's model.
+
+**Horizon.** From rung 6 on, the horizon is stated in population turnovers (one turnover = N replacements), not
+steps: 5,000 one-birth/one-death steps are 25 turnovers at N = 200 but 2.5 at N = 2,000.
+
+**The goal.** A PredPreyGrass-style world with grass, prey and predators on a grid. It has energy, births that
+need energy, starvation and movement, and population size follows food. Predators hunt alone and share catches
+with remembered partners. Joint hunting is deliberately left out, because a shared hunt is a mutual benefit
+(the existing `cooperative_hunting` module) and would mix a second mechanism into the test.
+
+## Rules carried over from the other ladders
+
+- One ingredient per rung. Each rung has a **theory screen** before any code: a closed form or a deterministic
+  recursion, no simulation.
+- Each rung is pre-registered (test, control, endpoints, seeds, arm pairing, what counts as no verdict, kill
+  rule) and reviewed by Codex before any code is written.
+- **At most two attempts per rung.** After a failure, take a smaller step towards the same ingredient; never
+  patch the lower rungs. A second attempt gets its own pre-registration. After two failed attempts the rung gets
+  a hard stop and the user decides.
+- Fresh seeds per rung. Each rung lives in its own folder (`rungN_<name>/`) with a copy of the previous rung's
+  model plus the one change.
+- The three conditions of the definition are checked on every rung, not only at the end.
+- Results go into `RESULTS.md` from the first result on, naming the code commit and full configuration. The site
+  gets a "Definition and Progress" page like the other two ladders once rung 1 has a result.
+
+## Lessons taken from the other two ladders
+
+- **Do not let a replacement lottery fix the population size.** The kin ladder stalled at "births need free
+  space": on a full lattice, every death was refilled at once, so sites stayed occupied. The indirect-reciprocity
+  ladder kept a fixed population with random survival up to rung 7. Direct reciprocity needs no space for the
+  mechanism to work, so this ladder moves to a **well-mixed pool whose size follows food** (rung 10) *before*
+  adding space. Free space is then a question about food, not about lattice sites.
+- **Population size affects reliability.** Once survivors kept memory, the indirect-reciprocity ladder got
+  60/100 at N = 500, 82/100 at N = 1,000 and 98/100 at N = 2,000. This ladder registers a population-size step
+  (rung 6a) instead of meeting the effect by accident.
+- **Energy stores, births that need energy, and food from the environment were each passed in one step** on the
+  indirect-reciprocity ladder (rungs 6c-7). The same order is used here.
+
+## The rungs (planned; each needs its own agreement)
+
+| Rung | Population | Ingredient added | Why this order |
+| --- | --- | --- | --- |
+| 0 | Fixed (async Moran, N = 200) | **Base:** reproduce `coop_majority_no_allc` from the existing code (100/100, seeds 0-99). No new code. | Working start |
+| 1 | Fixed | **The control only:** shuffled memory, plus a reported arm with zero imposed pair persistence. The test arm is the rung-0 model unchanged. | The Moran result has never been compared with a control that removes the personal history. Without one it is not yet direct reciprocity by the definition. |
+| 2 | Fixed | **Donation-game payoffs:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5 (TFT benchmark w > c/b = 1/3). R and S stay at 1 and −0.5, so only T changes (1.7 → 1.5) and selection strength barely moves. | Food sharing is a donation. Links the ladder to the threshold model's `w > c/b`, which is a TFT benchmark here, not an exact condition for the five-strategy, finite model. |
+| 3 | Fixed | **One-way, alternating acts:** within a pair, the two take turns as donor. Memory is "the partner's last act as donor toward me". The pre-registration must define who acts first, how many turns a step has, and what WSLS evaluates (candidate: the payoff of a full donor-recipient cycle, since a single donor act always pays −c or 0, below the aspiration). | Sharing a catch is one-way and happens at different times for the two partners. The alternating game is a distinct strategic problem (Nowak & Sigmund 1994), so WSLS's robustness does not carry over automatically. |
+| 4 | Fixed | **Failed help:** an intended help fails with probability e = 0.05 (C → D only; memory records the executed act). The existing code flips C ↔ D, so this is a change, not a reuse. | Ecology is noisy, and TFT is fragile under errors. |
+| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001; amended to 0.01 in the rung-5 pre-registration), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
+| S1 (side) | Fixed | Spread from rare (5% reciprocal foothold) on the current stack | Reported; not part of the main line |
+| 6a | Fixed | **Larger population** (N = 2,000), same horizon in turnovers | See "Lessons" |
+| 6b | Fixed | **Bounded memory:** each individual keeps records of at most M partners (M and the eviction rule set in the theory screen). Records are cleared when either individual is replaced; strangers get the optimistic default, as now. | Memory of everyone is unrealistic, and an N × N matrix does not scale. |
+| 7a | Fixed | **Energy store:** each individual has a store, refilled by a fixed baseline income; a gift removes c from the donor's store and adds b to the recipient's (b > c is still an explicit conversion here). Reproduction weight comes from the store. | Start of the ecological block (as IR rung 6c). The conversion is made explicit so it can be removed later (rung 9b). |
+| 7b | Fixed | **Births need energy** (parents drawn individually; a birth costs the parent energy) | As IR rungs 6d1-6d2 |
+| 8a | Fixed | **Food from the environment:** a fixed total inflow to random individuals replaces the baseline income; gifts come out of the store | As IR rung 7 |
+| 8b | Fixed | **Lumpy food:** the same mean inflow arrives as rare large packets ("catches") | What makes sharing worth having in PPG |
+| 9a | Fixed | **Starvation:** death when the store falls below a threshold; each starvation death is refilled by the usual birth draw, so N stays fixed | Pairs now end by death, not only by the persistence draw |
+| 9b | Fixed | **Conserved transfer:** a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
+| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). |
+| 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. |
+| 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. |
+| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
+| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting |
+| 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
+| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
+
+Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
+one plus the change. Rung 13 is the step most likely to need a ported or rebuilt base (as the kin ladder's
+step 5 did). A candidate is the grid, grass and prey dynamics of `../../../cooperative_hunting/`, with joint
+hunting switched off.
+
+## Rung 0: reproduce the Moran base (pre-registration)
+
+**Status: agreed with the user 2026-11-30, before the rung-0 runner was written or run.**
+
+**What it is:** a check that the current code still gives the result the ladder starts from. No code changes.
+
+- **Code:** `moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/`, scenario `coop_majority_no_allc` of
+  `utils/proof_stability_vs_invasion.py`. `RESULTS.md` will name the commit and the full configuration.
+- **Settings (as in that script and its inherited async config):** N = 200; async one-birth/one-death Moran;
+  global softmax parent choice with temperature 1.0; `partner_persistence_probability` 0.9; 3 rounds per pair
+  per step, payoffs summed (not normalized); PD payoffs T/R/P/S = 1.7/1.0/0.0/−0.5; memory on; memory reset on
+  replacement; mutation 0; 5,000 steps. Start: each individual's strategy drawn independently with
+  probabilities ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27 (so starting counts vary by seed). Seeds 0-99.
+- **Endpoints:** from the final history entry (recorded before the last replacement): action cooperation ≥ 0.60,
+  reciprocal share ≥ 0.50, ALLD ≤ 0.25.
+- **Met if** ≥ 95/100 runs meet all three. The recorded value is 100/100 in
+  `moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/data/direct_reciprocity_stability_vs_invasion_20260502_202922_summary.csv`
+  (Codex re-audited all 500 replicate rows of that file and replayed seed 0 exactly with the current code).
+
+## Rung 1: the shuffled-memory control (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-1 model code was written.** The implementation details
+in the last bullet were added at agreement, also before code.
+
+**What it is:** the first rung that can meet the ladder's definition. The test arm is rung 0 unchanged. What is
+new is the control.
+
+- **Control (shuffled memory, actor-centred):**
+  - The model gets a boolean matrix `met[i, j]`: true once i and j have played at least one round. It is
+    cleared in row and column when an individual is replaced, like the existing memory.
+  - When a reciprocal actor i reads its record of partner j, and i has met at least one individual other than
+    j, the read is redirected to a partner x drawn uniformly from those others. TFT and GTFT read
+    `last_action[x, i]` (what x last did to i). WSLS reads `last_action[i, x]` and `last_payoff[i, x]` together,
+    from the same interaction record.
+  - If i has met no one other than j, it uses the optimistic default (C, aspiration payoff), as the test arm
+    does for strangers.
+  - Reads use the memory snapshot of the start of the round, as in the test arm. Updates are unchanged; only
+    reads are redirected. Shuffle draws use their own random stream (this keeps the test arm unchanged; it
+    does not keep later draws matched across arms, see "Pass rule").
+- **Reported arm (zero imposed pair persistence):** `partner_persistence_probability` = 0, memory intact. This is
+  *not* "no re-encounter": a pair still plays 3 rounds within a step, a former partner can be drawn again
+  (about 1/199 per step at N = 200), and records of former partners are kept. The arm reports within-step
+  repetition and returns to remembered partners.
+- **Theory screen (done 2026-11-30, `rung1_shuffled/THEORY_SCREEN_RUNG1.md`, revised after Codex review):**
+  deterministic recursion, no drift. At step 5,000: test arm ALLD 0.000, cooperation 1.000 (endpoints met);
+  shuffled control ALLD 0.936, cooperation 0.003 (not met; cooperation below 0.60 by about step 50); p0 arm
+  ALLD 0.000 (met). Under shuffling, defection spreads through the records: a D record makes TFT defect toward a
+  random other individual. The p0 arm is predicted to maintain cooperation because the 3 rounds within a step
+  and the kept records of former partners (about a third of meetings) already act as repeated play; if former
+  partners were forgotten, ALLD would be close to neutral. The screen gives directions, not pass rates.
+- **Test:** rung-0 settings, seeds 100-199, paired across arms. **Met if** the test arm meets all endpoints in
+  ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Endpoints:** as rung 0 (final history entry: cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). The p0
+  arm is reported against the same endpoints; it has no bar.
+- **Implementation details (fixed at agreement):**
+  - The test and p0 arms run the existing class `DirectReciprocityWellMixedAsyncModel` unchanged (p0 only sets
+    `partner_persistence_probability` = 0). The control is a subclass that changes only the reads, adds `met`,
+    and clears it.
+  - Every read is a fresh draw: each reciprocal actor, in each round, draws its own x.
+  - `met[i, j]` is set for both members when a pair plays a round and, like memory updates, becomes visible from
+    the next round on. It is cleared exactly when the existing code resets memory (a replacement that changes the
+    individual at the death site).
+  - Shuffle stream: `numpy.random.default_rng([seed, 1])`; the main stream is the model's own, seeded as in
+    rung 0.
+  - A check before the run: with the redirect set to read the true partner, the subclass reproduces the base class
+    step for step.
+
+## Rung 2: donation-game payoffs (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-2 runner code was written.** **Met** (`RESULTS.md`).
+
+**What it is:** the payoffs become a donation game. Everything else is rung 1, including the control.
+
+- **Change:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5, so T/R/P/S = 1.5/1.0/0.0/−0.5. Only
+  `temptation_payoff` changes (1.7 → 1.5). WSLS's aspiration stays at 1.0, so WSLS still stays after R and T and
+  shifts after P and S.
+- **Arms:** all three use the donation payoffs.
+  - Test: `DirectReciprocityWellMixedAsyncModel` unchanged, rung-0 settings plus `temptation_payoff` = 1.5.
+  - Shuffled-memory control: rung 1's `ShuffledMemoryAsyncModel`, unchanged, with the same configuration.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Theory screen (done 2026-12-01, `rung2_donation/THEORY_SCREEN_RUNG2.md`):** rung 1's recursion with the new
+  payoffs. Test arm met (ALLD 0.000), p0 met in both variants, shuffled not met (ALLD 0.916 at step 5,000,
+  against 0.936 in rung 1). Lower T weakens ALLD in every arm, so the control collapses a little more slowly.
+  Cooperation still falls below 0.60 by about step 50.
+- **Test:** seeds 200-299 (fresh), paired across arms; 5,000 steps; endpoints as rung 0 (final history entry:
+  cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). **Met if** the test arm meets all endpoints in
+  ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Implementation:**
+  - A runner `rung2_donation/run.py` owns its scenarios, dispatch, seeds (200-299) and output
+    (`rung2_donation/data/rung2_replicates.csv`). It builds the donation configuration for all three arms,
+    including the shuffled control: the rung-0 scenario updates plus `temptation_payoff` = 1.5 (p0 also sets
+    persistence 0).
+  - The test and p0 arms go through the existing `_run_one`. The control uses rung 1's `ShuffledMemoryAsyncModel`
+    unchanged. Rung 1's model and runner are not modified, and no rung-1 module global is changed at run time.
+  - A test checks that, for each arm and the same seed, the model configuration differs from rung 1's
+    corresponding arm only in `temptation_payoff`. The check that blocks a run with uncommitted changes is as
+    in rung 1.
+  - The screen's r = 0 variant is a theory sensitivity calculation, not a fourth simulation arm.
+
+## Rung 3: one-way, alternating acts (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-3 model code was written.** **Met** (`RESULTS.md`).
+
+**What it is:** each pair interaction becomes a sequence of one-way donor acts, taken in turn. Payoffs stay as
+in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
+
+- **Change (the turn structure):**
+  - Each step, a pair plays 6 turns. The first donor is drawn per pair per step by a fair coin (main random
+    stream). The two then alternate, so each is donor 3 times, as many acts as in rungs 0-2.
+  - The donor gives (it pays c, the recipient gets b) or not; the recipient does nothing.
+  - All pairs play turn 1, then turn 2, and so on. An act is visible to the partner from the next turn on.
+  - Alternation holds within a step, not across steps. A kept pair draws a new coin each step, so the last donor
+    of one step donates first in the next step with probability 1/2. At a step boundary, a donor reads the
+    partner's most recent act, from the previous step or, for a former partner, from earlier.
+- **Records and rules:**
+  - Memory is `last_action[i, j]` = i's last act as donor toward j (default C). Records of former partners are
+    kept until replacement and reset on replacement, as in rungs 0-2.
+  - TFT gives if the partner's last act toward it was C. GTFT gives in that case, and otherwise with probability
+    0.25.
+  - WSLS judges its latest donor-recipient cycle with this partner: b × [partner's last act toward me was C] −
+    c × [my last act toward the partner was C], against the aspiration b − c = 1.0. It repeats its last act
+    after (C, C) and (D, C), and switches after (C, D) and (D, D). `last_payoff` is no longer read.
+    The "cycle" is computed from the two latest records only. It need not be a newly completed cycle, so the
+    same receipt can enter successive WSLS decisions. No cycle-completion bookkeeping is added.
+  - ALLC and ALLD as before. No action errors (rung 4).
+- **Payoff and selection:** an individual's step payoff is the sum over its turns as donor (−c per give) and as
+  recipient (+b per receipt). Parent choice, replacement and memory reset are the rung-0 async Moran rules.
+- **Endpoint measure:** cooperation = share of donor acts in the step that give.
+- **Arms:**
+  - Test: the alternating model, rung-2 settings otherwise (N = 200, persistence 0.9, temperature 1.0,
+    5,000 steps, start ALLD 0.05, TFT 0.32, GTFT 0.36, WSLS 0.27).
+  - Shuffled-memory control: rung 1's redirect, applied to the alternating model. When a reciprocal donor i reads
+    its record of partner j and has met someone other than j, it reads a random other met partner x: TFT/GTFT
+    read `last_action[x, i]`, WSLS reads `last_action[i, x]` and `last_action[x, i]`. Otherwise it uses the
+    default (C, C). `met` is set when a pair plays a turn and is visible from the next turn. It is cleared when
+    memory is reset. Every read is a fresh draw from the stream `default_rng([seed, 1])`.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Theory screen (done 2026-12-01, `rung3_alternating/THEORY_SCREEN_RUNG3.md`):**
+  - Test arm met (ALLD 0.000), and p0 met in both variants.
+  - Alternation weakens ALLD further: against a fresh TFT it earns 0.75 per step instead of 1.5, because TFT
+    sees the defection at once whenever ALLD moves first.
+  - The shuffled arm is computed as in rung 2 (ALLD 0.916, not met). The screen does not capture what
+    alternation changes in the control.
+- **Test:** seeds 300-399 (fresh), paired across arms; endpoints as rung 0 (final history entry: cooperation
+  ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). **Met if** the test arm meets all endpoints in ≥ 80/100 runs and the
+  shuffled control in ≤ 20/100.
+- **Implementation:**
+  - A new class `AlternatingAsyncModel` subclasses `DirectReciprocityWellMixedAsyncModel`. It overrides only
+    the pair game (turns) and the action rule (WSLS cycle). Pairing, replacement and memory reset are inherited
+    unchanged.
+  - The control `ShuffledAlternatingAsyncModel` subclasses it and adds `met`, the redirect and the shuffle
+    stream, as in rung 1.
+  - The runner owns its scenarios, seeds and output, validates every row as rung 2 does, and blocks a run with
+    uncommitted changes.
+  - Tests before the run (all on unregistered seeds):
+    - the fresh-pair step payoffs of the theory table with the coin forced either way, and the full enumerated
+      distributions (end records, payoffs, gives) for all four start records, including WSLS's four
+      stay/switch cases;
+    - GTFT's forgiveness branch with controlled draws (end records, cooperation counts, payoffs);
+    - accounting: 3 donor turns per individual, 6 acts per pair, costs and receipts both added, and a
+      cooperation denominator equal to the number of donor acts;
+    - from the default records and without errors, a population of reciprocators only earns 3.0 per step;
+    - turn timing (only the donor's record changes; an act is visible from the next turn), and records carried
+      across two steps with the first donor kept and reversed;
+    - leaving a partner, meeting another, and returning recovers the former partner's records;
+    - the coin is drawn once per pair per step, kept pairs included, from the main stream;
+    - control: fallback to the default, exclusion of the current partner, a fresh source draw per decision,
+      both WSLS cells from the same source, shuffle draws leaving the main stream untouched, and `met` across the
+      three replacement branches;
+    - setting the redirect to the true partner reproduces the test model step for step;
+    - runner: missing or duplicate rows, invalid values or flags, and the pass-rule boundaries.
+
+## Rung 4: failed help (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-4 model code was written.** **Met** (`RESULTS.md`).
+
+**What it is:** an intended give sometimes fails. Everything else is rung 3, including the control.
+
+- **Change:** when a donor intends to give (C), the give fails with probability e = 0.05 and is executed as D.
+  The donor pays nothing and the recipient gets nothing. An intended D is never turned into a give (C → D only).
+  This applies to every donor that intends C (ALLC, and reciprocators following their rule or the default).
+- **Records:** `last_action` stores the executed act. Partners, and the donor's own WSLS record, cannot tell a
+  failed give from a defection.
+- **Draws:** a failure draw is made from the main stream only when e > 0 and the intended act is C, once per
+  intended give, right after the decision. So at e = 0.05 there is exactly one draw per intended give, and at
+  e = 0 the main stream is used as in rung 3. The existing `action_error_probability` (C ↔ D flips) must be 0;
+  the model refuses to start otherwise.
+- **Endpoint measure:** cooperation = share of donor acts in the step that execute a give. Its expected value
+  is at most 0.95, but a single step can be higher, up to 1.0. It is read from the final history entry as
+  before. Endpoints and thresholds are unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50,
+  ALLD ≤ 0.25).
+- **Arms:**
+  - Test: rung 3's alternating model with failures.
+  - Shuffled-memory control: rung 3's control with failures. The redirect decides the intended act, and the
+    failure applies to it as in the test arm.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Also reported:** final strategy shares (TFT, GTFT, WSLS) per arm, from the same final history entry as the
+  endpoints, because the screen predicts a shift toward GTFT. The runner checks that they add up to the
+  reciprocal share.
+- **Theory screen (done 2026-12-01, `rung4_failed_help/THEORY_SCREEN_RUNG4.md`):**
+  - Test arm met (ALLD 0.000, cooperation 0.83 at step 5,000), p0 met, shuffled not met (ALLD 0.897).
+  - Failures lock TFT-TFT pairs into mutual defection and push WSLS-WSLS pairs into a defection-heavy cycle,
+    while GTFT forgives. GTFT is predicted to rise from 0.36 to 0.85.
+  - With stationary pair ages imposed from step 0, the screen's test-arm cooperation starts at 0.68, near the
+    endpoint. From fresh default records, the expected first-step cooperation is 0.81. The predicted final
+    margin (0.83) grows as GTFT spreads. The screen does not show whether that spread is needed to pass.
+- **Test:** seeds 400-499 (fresh), paired across arms, 5,000 steps. **Met if** the test arm meets all endpoints
+  in ≥ 80/100 runs and the shuffled control in ≤ 20/100. If the test arm fails, the attempt rule applies (at
+  most 2 attempts per rung, each with its own pre-registration).
+- **Implementation:**
+  - A mixin applies the failure to the action returned by the existing `_choose_action`. It comes first in the
+    inheritance order, calls `super()._choose_action` once and applies the failure once to its return value.
+    So it wraps the redirect, the default, WSLS and the unconditional strategies alike. It is combined with
+    rung 3's `AlternatingAsyncModel` (test, p0) and `ShuffledAlternatingAsyncModel` (control). Neither rung-3
+    class is modified; rung 3's turn loop records and pays the executed act.
+  - The runner is as rung 3's, with its own seeds, output and validation, plus the strategy shares.
+  - Tests (unregistered seeds):
+    - with e = 0 the rung-4 classes reproduce the rung-3 classes step for step, random streams included;
+    - with e = 1 no give is ever executed;
+    - a failure draw happens only after an intended C, once per intended give, and ALLD uses no failure draws;
+    - a failure makes the payoffs and the record those of a D;
+    - the failure rate over many intended gives is close to e;
+    - a TFT-TFT pair stays in DD after a failure; WSLS after its own failed give (record (D, C)) stays at D;
+    - the control applies the failure once per decision on both the redirected and the default path;
+    - with scripted failure draws, the full probability-weighted pair distributions (end records, payoffs,
+      gives) match the screen's enumeration;
+    - the runner: validation as in rung 3, and strategy shares from the final history entry that add up to the
+      reciprocal share.
+
+## Rung 5: mutation (pre-registration)
+
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with the user 2026-12-01, before any rung-5 runner code was written.** **Met** (`RESULTS.md`).
+
+**What it is:** offspring sometimes mutate to another strategy, so ALLC (and ALLD) keep arriving. Everything
+else is rung 4, including the control.
+
+- **Change:** `mutation_rate` = **0.01** (rungs 0-4: 0). This uses the base model's existing rule: with
+  probability μ the offspring takes a uniformly random strategy other than its parent's (offset 1-4 on the
+  strategy index). A mutated offspring counts as a new individual, so its memory is reset (and, in the control,
+  its `met` row and column cleared), even when parent and death site coincide.
+- **Amendment of the plan table:** the plan named μ = 0.001. The screen shows that this gives about 5 mutants in a
+  5,000-step run and changes the predicted end state by at most 0.02 from rung 4, so it gives limited mutation
+  exposure over this horizon. μ = 0.01 (the base config's default) gives about 50 mutants, about 12 of them ALLC
+  and 12 ALLD. The value was chosen after seeing the screen.
+- **Draws:** the base model draws the mutation coin from the main stream at every replacement, also at μ = 0, and
+  one extra integer only after a mutation. So with μ = 0 the rung-5 runner reproduces rung 4 exactly.
+- **Start:** as in rungs 0-4 (ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27). ALLC enters only by mutation.
+- **Arms:**
+  - Test: rung 4's `FailedHelpAsyncModel` with μ = 0.01.
+  - Shuffled-memory control: rung 4's `ShuffledFailedHelpAsyncModel` with μ = 0.01.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from the final
+  history entry). ALLC counts toward neither the reciprocal nor the ALLD share; its gives count toward
+  cooperation.
+- **Also reported (no bar, exploratory):**
+  - final ALLC, TFT, GTFT and WSLS shares, from the same final history entry;
+  - the maximum ALLC and ALLD shares over the run, taken over all 5,000 history entries (one per step, recorded
+    before that step's replacement) **plus** the population after the last replacement;
+  - per arm, the number of runs in which ALLC ever reached 0.15. This is a fixed reporting threshold near the
+    screen's "door" (0.14 at one mix), not a prediction;
+  - for those runs, the first step at which ALLC reached 0.15 and the maximum ALLD share from then on.
+- **Validation (otherwise no verdict):** as in rung 4 (every registered arm and seed once, integer seeds, finite
+  endpoints and shares in [0, 1], success flags consistent with the endpoints), plus:
+  - each row records its `mutation_rate`, `failed_help_probability`, `partner_persistence_probability` and step
+    count, and they must equal the registered values for its arm;
+  - the history has exactly 5,000 entries;
+  - ALLC + ALLD + the reciprocal share = 1, and TFT + GTFT + WSLS = the reciprocal share;
+  - the maxima are finite, in [0, 1] and at least the final shares; the crossing flag agrees with the ALLC
+    maximum; a first-crossing step is present exactly when the flag is set.
+- **Theory screen (done 2026-12-01, `rung5_mutation/THEORY_SCREEN_RUNG5.md`):**
+  - Test arm met at step 5,000 (ALLC 0.042, ALLD 0.007, GTFT 0.69, cooperation 0.82), p0 met, shuffled not met
+    (ALLD 0.87).
+  - At the probe mix, ALLC is weakly favoured over GTFT under failed help (E[exp] 16.35 against 16.15), because
+    it never answers a failure with D. This is a local result.
+  - At the test arm's end mix, a single ALLD out-earns the population mean once ALLC exceeds about 0.14. In the
+    recursion, ALLC settles at 0.03-0.05, also over 100,000 steps.
+  - The screen has no drift, so it cannot say how often ALLC drifts past 0.15 in a run of N = 200, or what
+    follows. The simulation reports this but does not settle it: one crossing count and maximum per run are
+    descriptive only.
+- **Test:** seeds 500-599 (fresh), paired across arms, 5,000 steps. **Met if** the test arm meets all endpoints
+  in ≥ 80/100 runs and the shuffled control in ≤ 20/100. If the test arm fails, the attempt rule applies (at most
+  2 attempts per rung, each with its own pre-registration).
+- **Implementation:** no new model class. The runner uses rung 4's classes with `mutation_rate` set in its arm
+  configuration, its own seeds, output and validation, and the extra reported fields. Realized mutations are not
+  counted in the registered run; the rule is checked by the tests.
+  - Tests (unregistered seeds):
+    - with μ = 0 the rung-5 runner reproduces rung 4's rows for the same seed and arm;
+    - with μ = 0.01 the realized mutation rate over many replacements is close to μ, and **for each parent
+      strategy** the four other strategies are equally likely targets and the parent's own never is;
+    - a mutant offspring placed on its parent's own site gets reset memory (and cleared `met` in the control);
+    - the maxima include the population after the last replacement (a crossing caused only by the last
+      replacement is counted);
+    - the first-crossing step and the later ALLD maximum are computed correctly on a scripted history;
+    - the validator rejects a wrong `mutation_rate`, a wrong step count, a short history, shares that do not add
+      up, a maximum below the final share and a crossing flag that contradicts the maximum.
+
+## Rung 6a: larger population (pre-registration)
+
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with
+the user 2026-12-01, before any rung-6a runner code was written.**
+
+**What it is:** the rung-5 model with ten times as many individuals, run for the same number of population
+turnovers. Everything else is rung 5, including the control.
+
+- **Change:** `n_sites` = **2,000** (rungs 0-5: 200) and **50,000 steps** (rungs 0-5: 5,000). Both are 25
+  turnovers (one turnover = N one-birth/one-death steps), as the plan's horizon rule requires from rung 6 on.
+- **Unchanged:** all rung-5 settings, including μ = 0.01 per birth (500 expected mutants per run, 20 per
+  turnover), failed help e = 0.05, partner persistence 0.9 (p0 arm: 0), selection temperature 1, and the
+  starting probabilities (ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27).
+- **Arms:**
+  - Test: rung 4's `FailedHelpAsyncModel` with the rung-5 configuration and the two changes above.
+  - Shuffled-memory control: rung 4's `ShuffledFailedHelpAsyncModel`, likewise.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from the final
+  history entry, here entry 50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled
+  control in ≤ 20/100.
+- **Also reported (no bar, exploratory):** as in rung 5. Final ALLC, TFT, GTFT and WSLS shares; maximum ALLC and
+  ALLD shares over all 50,000 history entries plus the population after the last replacement; the number of runs
+  in which ALLC ever reached 0.15 (300 individuals), and in those runs the first step it did and the maximum ALLD
+  share from then on.
+- **Frozen configuration:** the runner holds the full scientific configuration of each arm as a literal: rung 5's
+  effective configuration at `2da56e1` (payoffs, turns, failure and mutation rates, persistence, selection
+  temperature, starting probabilities, memory settings and the rest of the model keys) with only `n_sites` and
+  the step count changed. Only `random_seed` and the logging keys are left out. Before any run, each arm's
+  effective configuration must equal its literal, and the arm's model class must be the registered one;
+  otherwise the runner stops without a verdict.
+- **Validation (otherwise no verdict):** as in rung 5, plus: each row records `n_sites` (integer), the step count,
+  the model class name and a fingerprint of its effective configuration, and they must equal the registered
+  values for its arm; the history must have exactly 50,000 entries.
+- **Theory screen (done 2026-12-01, `rung6a_large_population/THEORY_SCREEN_RUNG6A.md`):**
+  - Test arm met after 25 turnovers, practically unchanged from N = 200 (ALLC 0.043, ALLD 0.007, GTFT 0.70,
+    cooperation 0.82). p0 met. Shuffled not met (cooperation 0.012).
+  - The control collapses more slowly in turnovers than at N = 200 (ALLD 0.73 against 0.87) and keeps more
+    TFT (0.26), but misses the cooperation endpoint by as much.
+  - What N should change is drift (smaller share fluctuations, fewer ALLC crossings of 0.15), which the
+    screen cannot show. A larger N also gives each individual ten times as many interaction steps per lifetime,
+    so the rung tests population scaling under the existing update schedule, not drift alone.
+- **Test:** seeds 600-699 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
+  attempts per rung, each with its own pre-registration).
+- **Cost:** measured at N = 2,000 (2026-12-01, 100 steps from the start): about 6.5 ms per step in the test and
+  p0 arms and 24 ms in the control, so about 5 and 20 minutes per run and about 3 hours for the 300 runs on 16
+  processes. The run goes in the background. The N × N records take about 36 MB per process (44 MB in the
+  control), plus the 50,000-entry history.
+- **Implementation:** no new model class. The runner is a copy of rung 5's runner with its own constants (N,
+  steps, seeds, output), the frozen configuration and the extended validation. It does not call rung 5's runner
+  functions, whose step defaults and globals are rung 5's.
+  - Tests (unregistered seeds):
+    - the frozen literal equals rung 5's effective configuration at `2da56e1` (read from git at that commit) in
+      every key except `n_sites` and the step count;
+    - the production path, with an instrumented stand-in model: every (arm, seed 600-699) task goes through the
+      worker function to the right class with N = 2,000, exactly 50,000 steps and integer metadata, and its rows
+      pass validation and reach a verdict;
+    - with `n_sites` = 200 and rung 5's step count the rung-6a runner reproduces rung 5's rows for the same seed
+      and arm (on shortened runs);
+    - a short run at N = 2,000 in each arm runs, is deterministic, and has the expected history length and
+      share sums;
+    - the validator rejects a wrong `n_sites` (also as a float), a wrong step count, a short history, a wrong model
+      class, a wrong configuration fingerprint (for example selection temperature 100), and the rung-5
+      rejection cases at the new values;
+    - the pre-run check stops on an effective configuration that differs from the literal.
+
+Rungs 6b onward are written as pre-registrations one at a time, after the previous rung's result.
+
+## What the ladder would show if it reaches the goal
+
+That direct reciprocity maintains costly food sharing in a world with energy, starvation, population size set by
+food, movement and predator-prey dynamics, against a control that removes the personal history. This would hold
+from a cooperative start and at the settings tested. It would not show the origin of reciprocity (side rung S1
+and later), sexual reproduction, or partner choice. Partner choice (leaving a partner who defects; "out for tat",
+Izquierdo et al. 2010) is a separate ingredient and could be a side line after rung 9b. The ecological model
+`../direct_reciprocity_model.py` includes conditional leaving, but its ablations (`memory_off`, random partners)
+do not isolate leaving from conditional helping.
+
+## Codex review of this plan (2026-11-30, gpt-6.1-sol, medium)
+
+Codex re-audited the Moran data (all five scenarios match the summary, seeds 0-99) and replayed seed 0 exactly.
+Its points and what changed:
+
+- Starting frequencies are sampling probabilities, and endpoints come from the pre-replacement history entry:
+  both now stated in rung 0.
+- The population-size lesson overstated the N = 2,000 need (N = 1,000 already gave 82/100): corrected.
+- Partner choice was not isolated as load-bearing in the ecological model: wording corrected.
+- `partner_persistence_probability` = 0 is not "no re-encounter": arm renamed and its limits stated.
+- The rung-1 control lacked rules for eligibility, strangers, replacement, WSLS records and random streams:
+  now specified, and changed from "random other pair's record" to the actor's own record of a random other
+  partner (keeps the actor's own experience). The collapse prediction is now a hypothesis for the theory screen;
+  the incorrect TFT example was removed.
+- Rung 2 changed selection strength with b = 3, c = 1: now b = 1.5, c = 0.5, which keeps R and S.
+- Rung 3 left WSLS undefined under alternation; rung 4 conflated failed help with action flips: both now flagged
+  or specified.
+- Rung 6 added two ingredients: split into 6a (N) and 6b (bounded memory); horizon now in turnovers.
+- The energy block mixed an explicit b > c with energy transfers: 7a states the conversion, and a new rung 9b
+  makes transfers conserved so that the dilemma must come from the ecology.
+- Rungs 9-10 left vacancies and carrying capacity open: now specified (refilled at 9a, not at 10; fixed total
+  inflow with a maintenance cost).
+- Global births do not close network reciprocity: 11a states this; 11b is now a 2 × 2 (memory × births).
+- Rung 13 bundled prey capture and prey dynamics: split into 13a and 13b.
+- Gurven (2004) page range now the target article (543-560); Carter & Wilkinson's caveat added. The other
+  references were confirmed.
+- Targeted re-review of these changes: one further finding. A separate shuffle stream does not keep later random
+  draws matched across arms, because GTFT's draw depends on the record it reads (checked deterministically).
+  The pairing claim is now limited to the starting population. No other material defects.
+
+## References
+
+- Axelrod, R. & Hamilton, W. D. (1981). The evolution of cooperation. *Science* 211, 1390-1396.
+- Carter, G. G. & Wilkinson, G. S. (2013). Food sharing in vampire bats: reciprocal help predicts donations more
+  than relatedness or harassment. *Proc. R. Soc. B* 280, 20122573.
+- Dugatkin, L. A. & Wilson, D. S. (1991). Rover: a strategy for exploiting cooperators in a patchy environment.
+  *Am. Nat.* 138, 687-701.
+- Enquist, M. & Leimar, O. (1993). The evolution of cooperation in mobile organisms. *Anim. Behav.* 45, 747-757.
+- Gurven, M. (2004). To give and to give not: the behavioral ecology of human food transfers. *Behav. Brain Sci.*
+  27, 543-560.
+- Izquierdo, S. S., Izquierdo, L. R. & Vega-Redondo, F. (2010). The option to leave: conditional dissociation in
+  the evolution of cooperation. *J. Theor. Biol.* 267, 76-84.
+- Nowak, M. A. (2006). Five rules for the evolution of cooperation. *Science* 314, 1560-1563.
+- Nowak, M. A. & Sigmund, K. (1994). The alternating prisoner's dilemma. *J. Theor. Biol.* 168, 219-226.
+- Trivers, R. L. (1971). The evolution of reciprocal altruism. *Q. Rev. Biol.* 46, 35-57.
+- Wilkinson, G. S. (1984). Reciprocal food sharing in the vampire bat. *Nature* 308, 181-184.
