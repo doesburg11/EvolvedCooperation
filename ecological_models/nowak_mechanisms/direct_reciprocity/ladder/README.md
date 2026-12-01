@@ -235,7 +235,78 @@ new is the control.
     in rung 1.
   - The screen's r = 0 variant is a theory sensitivity calculation, not a fourth simulation arm.
 
-Rungs 3 onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 3: one-way, alternating acts (draft for discussion, not agreed)
+
+**What it is:** each pair interaction becomes a sequence of one-way donor acts, taken in turn. Payoffs stay as
+in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
+
+- **Change (the turn structure):**
+  - Each step, a pair plays 6 turns. The first donor is drawn per pair per step by a fair coin (main random
+    stream). The two then alternate, so each is donor 3 times, as many acts as in rungs 0-2.
+  - The donor gives (it pays c, the recipient gets b) or not; the recipient does nothing.
+  - All pairs play turn 1, then turn 2, and so on. An act is visible to the partner from the next turn on.
+  - Alternation holds within a step, not across steps. A kept pair draws a new coin each step, so the last donor
+    of one step donates first in the next step with probability 1/2. At a step boundary, a donor reads the
+    partner's most recent act, from the previous step or, for a former partner, from earlier.
+- **Records and rules:**
+  - Memory is `last_action[i, j]` = i's last act as donor toward j (default C). Records of former partners are
+    kept until replacement and reset on replacement, as in rungs 0-2.
+  - TFT gives if the partner's last act toward it was C. GTFT gives in that case, and otherwise with probability
+    0.25.
+  - WSLS judges its latest donor-recipient cycle with this partner: b × [partner's last act toward me was C] −
+    c × [my last act toward the partner was C], against the aspiration b − c = 1.0. It repeats its last act
+    after (C, C) and (D, C), and switches after (C, D) and (D, D). `last_payoff` is no longer read.
+    The "cycle" is computed from the two latest records only. It need not be a newly completed cycle, so the
+    same receipt can enter successive WSLS decisions. No cycle-completion bookkeeping is added.
+  - ALLC and ALLD as before. No action errors (rung 4).
+- **Payoff and selection:** an individual's step payoff is the sum over its turns as donor (−c per give) and as
+  recipient (+b per receipt). Parent choice, replacement and memory reset are the rung-0 async Moran rules.
+- **Endpoint measure:** cooperation = share of donor acts in the step that give.
+- **Arms:**
+  - Test: the alternating model, rung-2 settings otherwise (N = 200, persistence 0.9, temperature 1.0,
+    5,000 steps, start ALLD 0.05, TFT 0.32, GTFT 0.36, WSLS 0.27).
+  - Shuffled-memory control: rung 1's redirect, applied to the alternating model. When a reciprocal donor i reads
+    its record of partner j and has met someone other than j, it reads a random other met partner x: TFT/GTFT
+    read `last_action[x, i]`, WSLS reads `last_action[i, x]` and `last_action[x, i]`. Otherwise it uses the
+    default (C, C). `met` is set when a pair plays a turn and is visible from the next turn. It is cleared when
+    memory is reset. Every read is a fresh draw from the stream `default_rng([seed, 1])`.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Theory screen (done 2026-12-01, `rung3_alternating/THEORY_SCREEN_RUNG3.md`):**
+  - Test arm met (ALLD 0.000), and p0 met in both variants.
+  - Alternation weakens ALLD further: against a fresh TFT it earns 0.75 per step instead of 1.5, because TFT
+    sees the defection at once whenever ALLD moves first.
+  - The shuffled arm is computed as in rung 2 (ALLD 0.916, not met). The screen does not capture what
+    alternation changes in the control.
+- **Test:** seeds 300-399 (fresh), paired across arms; endpoints as rung 0 (final history entry: cooperation
+  ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). **Met if** the test arm meets all endpoints in ≥ 80/100 runs and the
+  shuffled control in ≤ 20/100.
+- **Implementation:**
+  - A new class `AlternatingAsyncModel` subclasses `DirectReciprocityWellMixedAsyncModel`. It overrides only
+    the pair game (turns) and the action rule (WSLS cycle). Pairing, replacement and memory reset are inherited
+    unchanged.
+  - The control `ShuffledAlternatingAsyncModel` subclasses it and adds `met`, the redirect and the shuffle
+    stream, as in rung 1.
+  - The runner owns its scenarios, seeds and output, validates every row as rung 2 does, and blocks a run with
+    uncommitted changes.
+  - Tests before the run (all on unregistered seeds):
+    - the fresh-pair step payoffs of the theory table with the coin forced either way, and the full enumerated
+      distributions (end records, payoffs, gives) for all four start records, including WSLS's four
+      stay/switch cases;
+    - GTFT's forgiveness branch with controlled draws (end records, cooperation counts, payoffs);
+    - accounting: 3 donor turns per individual, 6 acts per pair, costs and receipts both added, and a
+      cooperation denominator equal to the number of donor acts;
+    - from the default records and without errors, a population of reciprocators only earns 3.0 per step;
+    - turn timing (only the donor's record changes; an act is visible from the next turn), and records carried
+      across two steps with the first donor kept and reversed;
+    - leaving a partner, meeting another, and returning recovers the former partner's records;
+    - the coin is drawn once per pair per step, kept pairs included, from the main stream;
+    - control: fallback to the default, exclusion of the current partner, a fresh source draw per decision,
+      both WSLS cells from the same source, shuffle draws leaving the main stream untouched, and `met` across the
+      three replacement branches;
+    - setting the redirect to the true partner reproduces the test model step for step;
+    - runner: missing or duplicate rows, invalid values or flags, and the pass-rule boundaries.
+
+Rungs 4 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
