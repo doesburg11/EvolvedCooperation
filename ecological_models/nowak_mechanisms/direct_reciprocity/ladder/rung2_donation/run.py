@@ -125,7 +125,9 @@ ENDPOINT_FIELDS = ("final_mean_cooperation_rate", "final_reciprocal_strategy_fre
 
 def validate(rows: list[dict[str, Any]]) -> None:
     """Every registered (arm, seed) once, with finite endpoints in [0, 1]; otherwise no verdict."""
-    keys = sorted((r["arm"], int(r["seed"])) for r in rows)
+    if any(type(r["seed"]) is not int for r in rows):
+        raise RuntimeError("non-integer seed: no verdict")
+    keys = sorted((r["arm"], r["seed"]) for r in rows)
     if keys != sorted((arm, seed) for arm in ARMS for seed in SEEDS):
         raise RuntimeError("runs missing or duplicated: no verdict")
     for r in rows:
@@ -133,7 +135,7 @@ def validate(rows: list[dict[str, Any]]) -> None:
             v = float(r[field])
             if not (math.isfinite(v) and 0.0 <= v <= 1.0):
                 raise RuntimeError(f"invalid endpoint {field}={v} in {r['arm']} seed {r['seed']}: no verdict")
-        if int(r["final_threshold_success"]) not in (0, 1):
+        if type(r["final_threshold_success"]) is not int or r["final_threshold_success"] not in (0, 1):
             raise RuntimeError(f"invalid success flag in {r['arm']} seed {r['seed']}: no verdict")
 
 

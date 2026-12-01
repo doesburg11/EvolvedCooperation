@@ -97,6 +97,8 @@ def test_invalid_rows_give_no_verdict():
         lambda r: r[150].update(final_ALLD_frequency=math.nan),
         lambda r: r[3].update(final_mean_cooperation_rate=1.2),
         lambda r: r[7].update(final_threshold_success=2),
+        lambda r: r[7].update(final_threshold_success=1.9),
+        lambda r: r[7].update(seed=200.9),
         lambda r: r.pop(),
         lambda r: r.append(dict(r[0])),
     ):
