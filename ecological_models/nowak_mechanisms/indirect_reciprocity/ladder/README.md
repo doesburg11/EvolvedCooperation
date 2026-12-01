@@ -829,12 +829,13 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | 13 (`rung13_food_sharing/`) | Help paid from stored food (eat first; a help moves 0.1 from the donor's store to the recipient as 0.3; no store, no help; inability looks like refusal) | 100/100: met |
 | side (`side13_spread_from_rare/`) | Spread from rare on rung 13's setting (screen only, not registered) | 1%, 5%, 20% DISC: 0/4 each; 50%: 3/4 (threshold between 20% and 50%) |
 | 14 (`rung14_foraging/`) | Foraging movement (step to the empty neighbouring cell with the most food, ties at random) | 100/100: met |
+| 15 (`rung15_energy_death/`) | Death by starvation or a 10% background risk per step (no survivor target floor(n / 2)) | 100/100: met |
 
-Shuffled controls: 0/100 in every step. Current stack (rung 14): private views, mutation 0.001, empathy 0.75,
+Shuffled controls: 0/100 in every step. Current stack (rung 15): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,
 starvation, variable population size up to a capacity of 2,000 (test arm settled near 1,100), a 50 × 40 grid with encounters
 between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe) food lying on cells (stock capped at 4) and help paid from
-stored food (eat first; no store, no help), and foraging movement. Not yet in the stack: death when energy runs out,
-hunting/prey, learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging done; next energy death,
-prey catches, learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
+stored food (eat first; no store, no help), foraging movement, and death by starvation or a 10% background
+risk (no survivor target). Not yet in the stack: hunting/prey, learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging and energy death done; next prey
+catches, learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.

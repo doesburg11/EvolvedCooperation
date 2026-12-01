@@ -511,3 +511,7 @@ Simplified probe, 4 seeds per cell, 1,500 generations, discriminators placed at 
 ## Rung 14: foraging movement (2026-12-01)
 
 Rung 13 with each individual stepping to the empty neighbouring cell with the most food (ties at random). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs, populations larger than in rung 13 (test about 1,003, shuffled about 577, other seeds) and far less food lost to full cells (test 4.9%, shuffled 13.5%); ALLC 0.033, DISC 0.96, ALLD 0.004; cooperators' neighbours still 99.7% cooperators. Details: `rung14_foraging/RESULTS.md`.
+
+## Rung 15: death by starvation or background risk (2026-12-01)
+
+Rung 14 without the survivor target floor(n / 2): each non-starved individual survives a step with probability 0.9. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs the test arm's late-window mean population was at full capacity (2,000; smallest 1,593) with mostly background deaths, turnover about 0.12 births per individual per step (rung 14: about 0.5); shuffled about 1,078 with starvation the main cause of death; ALLC 0.079, DISC 0.92, ALLD 0.001. Details: `rung15_energy_death/RESULTS.md`.

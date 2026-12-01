@@ -108,3 +108,7 @@ recovery, spread from rare or indefinite stability.
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 3%. Test-arm late-window mean population at least
 1,990: 85%. Test-arm births per individual per step between 0.08 and 0.16: 75%.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.
