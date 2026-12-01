@@ -2,9 +2,8 @@
 
 **Status: plan only (2026-11-30), drafted at the user's request and revised the same day after a Codex review
 (gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed and **met** 2026-11-30
-(100/100, identical to the recorded runs; `RESULTS.md`). Rung 1's theory screen is done
-(`rung1_shuffled/THEORY_SCREEN_RUNG1.md`: test maintained, shuffled control collapses); its pre-registration was
-agreed 2026-12-01.** It is built
+(100/100, identical to the recorded runs; `RESULTS.md`). Rung 1 (shuffled-memory control) agreed and
+**met** 2026-12-01: test 100/100, shuffled control 0/100, p0 arm 100/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.

@@ -4,8 +4,9 @@ This package holds the ecological direct-reciprocity counterpart to
 `moran_models/nowak_mechanisms/direct_reciprocity/`.
 
 **Ladder (plan, 2026-11-30):** a stepwise rebuild from the Moran model to a PredPreyGrass implementation, one
-ingredient per rung against a shuffled-memory control, is planned in [`ladder/README.md`](ladder/README.md). No
-rung is agreed or run yet.
+ingredient per rung against a shuffled-memory control, is planned in [`ladder/README.md`](ladder/README.md). Rung 0
+(Moran base reproduced, 100/100) and rung 1 (shuffled-memory control: test 100/100, control 0/100) are met;
+results in [`ladder/RESULTS.md`](ladder/RESULTS.md).
 
 The mechanism is Nowak's direct reciprocity: cooperation evolves because the
 same two individuals meet repeatedly over time. Memory of past interactions lets
