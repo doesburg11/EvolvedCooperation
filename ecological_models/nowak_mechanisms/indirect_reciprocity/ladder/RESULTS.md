@@ -483,3 +483,7 @@ Rung 6d2 with 2,000 food units per generation (f = 1) handed one at a time to ra
 ## Rung 8: starvation (2026-12-01)
 
 Rung 7 with starvation: individuals with energy below θ = 1 at reproduction cannot survive; the half that survives is drawn at random among the rest. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.002; defectors starved 11% of the time, discriminators 5%; starvation never removed more than half the population. Details: `rung8_starvation/RESULTS.md`.
+
+## Rung 9: births into free space (2026-12-01)
+
+Rung 8 with a variable population: capacity 2,000, half of the population survives (among the non-starved), and births fill free slots only as far as energy budgets allow (cost 4 per birth; no unfunded births). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; the test arm settled near 1,080 individuals and the all-defector shuffled arm near 610; budgets, not space, limited births in every generation; late ALLD 0.001. κ changed too, so differences from rung 8 are not attributable to free space alone. Details: `rung9_free_space/RESULTS.md`.

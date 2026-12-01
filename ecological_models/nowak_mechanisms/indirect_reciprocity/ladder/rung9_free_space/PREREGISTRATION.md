@@ -108,3 +108,7 @@ rebuilt at each remap, instead of arrays of size K with sentinel-filled dead slo
 to read: the sentinel checks and the "food to an empty slot" and "sentinel read" corruption tests are replaced by
 checks that the views and energies have size n(g) (oracle tests) and that food goes to the n(g) living individuals
 only (food is drawn over 0..n(g) − 1). The design and the random draws are unchanged.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.

@@ -822,9 +822,10 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | 6d2 (`rung6d2_birth_cost/`) | Births need energy (budget floor(E), cost 1 per birth) | 100/100: met |
 | 7 (`rung7_food/`) | Food from the environment (2,000 units per generation to random individuals) | 100/100: met |
 | 8 (`rung8_starvation/`) | Starvation (energy below 1 at reproduction: cannot survive) | 100/100: met |
+| 9 (`rung9_free_space/`) | Births into free space (capacity 2,000, births paid by energy at cost 4, no unfunded births) | 100/100: met |
 
-Shuffled controls: 0/100 in every step. Current stack (rung 8): private views, mutation 0.001, empathy 0.75,
-overlapping generations with survivor memory, N = 2,000, energy store, births that need energy, environmental food,
-starvation. Still a fixed population size; survival is random among the non-starved. Next planned ingredients:
-births into free space, movement; each needs a proposal and the user's agreement. All results are
+Shuffled controls: 0/100 in every step. Current stack (rung 9): private views, mutation 0.001, empathy 0.75,
+overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,
+starvation, variable population size up to a capacity of 2,000 (test arm settled near 1,080). Space has no structure.
+Next planned ingredient: movement; each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.
