@@ -98,3 +98,7 @@ spread from rare (a screen after rung 13 found no spread from 20% or less) or in
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 3%. Test-arm late-window mean population above
 rung 13's 884: 90%. Test-arm late-window cooperator share among neighbours of defectors above rung 13's 0.89: 60%.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.

@@ -507,3 +507,7 @@ Rung 12 with eating before play and help as a transfer from the donor's store (0
 ## Side check: spread from rare on rung 13's setting (2026-12-01, screen only)
 
 Simplified probe, 4 seeds per cell, 1,500 generations, discriminators placed at random among defectors: from 1%, 5% or 20% discriminators no run became cooperative; from 50%, 3 of 4 did (shuffled arm: none). Consistent with bistability with a threshold between 20% and 50%. No registered test was run (user's choice: predictable). Details: `side13_spread_from_rare/RESULTS.md`.
+
+## Rung 14: foraging movement (2026-12-01)
+
+Rung 13 with each individual stepping to the empty neighbouring cell with the most food (ties at random). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs, populations larger than in rung 13 (test about 1,003, shuffled about 577, other seeds) and far less food lost to full cells (test 4.9%, shuffled 13.5%); ALLC 0.033, DISC 0.96, ALLD 0.004; cooperators' neighbours still 99.7% cooperators. Details: `rung14_foraging/RESULTS.md`.
