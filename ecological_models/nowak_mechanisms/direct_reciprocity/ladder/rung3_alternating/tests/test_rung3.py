@@ -375,8 +375,12 @@ def test_run_arm_reads_the_final_history_entry(monkeypatch):
             self.history = []
 
         def step(self):
-            self.history.append({"mean_cooperation_rate": 0.60, "reciprocal_strategy_frequency": 0.50,
-                                 "ALLD_frequency": 0.25})
+            if len(self.history) < 2:  # earlier entries fail every endpoint
+                self.history.append({"mean_cooperation_rate": 0.0, "reciprocal_strategy_frequency": 0.0,
+                                     "ALLD_frequency": 1.0})
+            else:
+                self.history.append({"mean_cooperation_rate": 0.60, "reciprocal_strategy_frequency": 0.50,
+                                     "ALLD_frequency": 0.25})
             self.strategy = None  # post-replacement state is not read
 
     monkeypatch.setitem(rung3.ARM_SETUP, "test", (Stub, rung3.ARM_SETUP["test"][1]))
@@ -429,3 +433,23 @@ def test_wsls_redirect_draws_one_source_for_both_cells():
     assert len(calls) == 1
     assert m._choose_action(a, j, act, m.last_payoff) == C  # next decision: fresh draw, source 3
     assert len(calls) == 2
+
+
+def test_records_do_not_change_while_a_turn_is_being_decided():
+    for cls in (AlternatingAsyncModel, ShuffledAlternatingAsyncModel):
+        m = cls(rung3.model_config("shuffled" if cls is ShuffledAlternatingAsyncModel else "test", 9395, steps=10))
+        for _ in range(20):
+            m.step()
+        turn_start = {}
+        real_before, real_choose = m._before_turn, m._choose_action
+
+        def before():
+            real_before()
+            turn_start["a"] = m.last_action.copy()
+
+        def choose(actor, partner, last_action, last_payoff):
+            assert np.array_equal(m.last_action, turn_start["a"])  # no write before all donors decided
+            return real_choose(actor, partner, last_action, last_payoff)
+
+        m._before_turn, m._choose_action = before, choose
+        m.step()
