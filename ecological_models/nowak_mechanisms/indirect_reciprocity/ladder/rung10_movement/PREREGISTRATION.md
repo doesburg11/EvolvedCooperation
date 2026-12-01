@@ -118,3 +118,10 @@ or indefinite stability.
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 5%. Test-arm late-window mean DISC below 0.9:
 30%.
+
+## Implementation note (2026-12-01, before any registered run)
+
+Wherever the frozen order says a `randint(0, m)` is drawn "even when m = 1", the call is made, but numba's
+`randint(0, 1)` returns 0 without consuming a random number (shown by `test_isolated_donor_is_skipped_without_draws`).
+A one-candidate choice therefore uses no random number; the model and the independent oracle behave the same way. The
+design and all other draws are unchanged.
