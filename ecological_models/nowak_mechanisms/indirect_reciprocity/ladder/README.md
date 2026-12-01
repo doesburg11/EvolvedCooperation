@@ -827,6 +827,7 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | 11 (`rung11_local_observation/`) | Local observation (only the donor's neighbours can observe, about 1.9 observers per encounter) | 100/100: met |
 | 12 (`rung12_located_food/`) | Food located on cells (units fall on random cells, stock capped at 4, the occupant eats its cell's stock) | 100/100: met |
 | 13 (`rung13_food_sharing/`) | Help paid from stored food (eat first; a help moves 0.1 from the donor's store to the recipient as 0.3; no store, no help; inability looks like refusal) | 100/100: met |
+| side (`side13_spread_from_rare/`) | Spread from rare on rung 13's setting (screen only, not registered) | 1%, 5%, 20% DISC: 0/4 each; 50%: 3/4 (threshold between 20% and 50%) |
 
 Shuffled controls: 0/100 in every step. Current stack (rung 13): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,

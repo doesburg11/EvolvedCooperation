@@ -503,3 +503,7 @@ Rung 11 with food falling on random cells (stock per cell capped at 4, units abo
 ## Rung 13: help paid from stored food (2026-12-01)
 
 Rung 12 with eating before play and help as a transfer from the donor's store (0.1 given, 0.3 received); a donor below 0.1 cannot help and observers judge that as a refusal. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; 2.4% of intended helps in the test arm were unable; test population about 884 (rung 12: 949, other seeds), shuffled about 390; ALLC 0.045, DISC 0.95, ALLD 0.004. Details: `rung13_food_sharing/RESULTS.md`.
+
+## Side check: spread from rare on rung 13's setting (2026-12-01, screen only)
+
+Simplified probe, 4 seeds per cell, 1,500 generations, discriminators placed at random among defectors: from 1%, 5% or 20% discriminators no run became cooperative; from 50%, 3 of 4 did (shuffled arm: none). Consistent with bistability with a threshold between 20% and 50%. No registered test was run (user's choice: predictable). Details: `side13_spread_from_rare/RESULTS.md`.
