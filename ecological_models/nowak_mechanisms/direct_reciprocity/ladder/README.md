@@ -435,10 +435,10 @@ else is rung 4, including the control.
     - the validator rejects a wrong `mutation_rate`, a wrong step count, a short history, shares that do not add
       up, a maximum below the final share and a crossing flag that contradicts the maximum.
 
-## Rung 6a: larger population (pre-registration, draft)
+## Rung 6a: larger population (pre-registration)
 
-**Status: draft 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium); not yet agreed.**
-No rung-6a code has been written beyond the theory screen.
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with
+the user 2026-12-01, before any rung-6a runner code was written.**
 
 **What it is:** the rung-5 model with ten times as many individuals, run for the same number of population
 turnovers. Everything else is rung 5, including the control.
