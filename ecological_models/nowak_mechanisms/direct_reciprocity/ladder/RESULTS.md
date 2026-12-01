@@ -94,3 +94,38 @@ all findings fixed.
   truncated rather than rejected; fixed. A short determinism test had run 100 steps of registered seed 201 (no
   endpoint read); it now uses seed 9201. Rung 1's runner lacked the same validation. All its 300 rows were checked
   after the run (finite, in [0, 1], integer flags), so its verdict stands.
+
+## Rung 3: one-way, alternating acts (2026-12-01)
+
+- **Pre-registration:** `README.md`, section "Rung 3", drafted with its theory screen in `a1a9efe` (revised per
+  Codex review), agreed 2026-12-01 and committed in `2160205` before any model code. Model, control, runner and
+  tests in `4718854`. After the Codex review, success flags that contradict their endpoints are rejected and
+  tests were added (`f6758d2`). After the targeted re-review, two tests were made discriminating (`517dec5`; the
+  deferred-write test was checked against a deliberately broken model). The run was made at `517dec5`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung3_alternating.run`
+  from the repo root (156 s on 16 processes). Seeds 300-399, three arms, donation game b = 1.5, c = 0.5,
+  6 alternating turns per pair per step.
+- **Raw output:** `rung3_alternating/data/rung3_replicates.csv` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean reciprocal share | Mean ALLD share |
+| --- | --- | --- | --- | --- |
+| Test (alternating model) | **100/100** (bar ≥ 80) | 1.000 | 1.000 | 0.000 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.002 | 0.037 | 0.963 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 1.000 | 1.000 | 0.000 |
+
+- **Details:**
+  - Test and p0: ALLD was lost in all 100 runs of each arm.
+  - Shuffled: ALLD reached fixation in 54 runs and was at least 0.615 in every run. Cooperation averaged 0.015
+    after the burn-in, and 5.3% of reciprocal reads used the default.
+- **Against the theory screen:** test and p0 maintained, control collapsed, as predicted. The screen's control
+  calculation was the rung-2 one, and the simulation's control looks like rung 2's (ALLD fixed in 54 runs, mean
+  ALLD 0.963 against 0.970).
+- **What it shows:** with one-way acts taken in turn, as when a catch is shared, the result still depends on each
+  individual's own history with its partner. This holds for this schedule (a coin each step, 3 acts each),
+  without errors. Whether WSLS and TFT survive errors under alternation is rung 4's question.
+- **Codex review of the code (2026-12-01, gpt-6.1-sol, medium), before the run:** the model and control
+  implement the registered design; no simulation defect. One validation weakness (flags that contradict the
+  endpoints were accepted) and several test gaps (endpoint extraction, the return to a former partner,
+  same-turn timing, one WSLS source per decision) were fixed. The targeted re-review found two of the new tests
+  could not detect the fault they targeted; both were rewritten. 56 tests pass on the ladder.
