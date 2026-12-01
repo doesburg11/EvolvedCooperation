@@ -100,3 +100,11 @@ rung 8 cannot be attributed to free space alone. Not recovery, spread from rare 
 
 Met: 70%. Test-arm population below 2,000 on average over the late window: 85%. Shuffled arm extinct in most runs:
 40%.
+
+## Implementation note (2026-12-01, before any run)
+
+The free-space path keeps every per-individual array (views, energies, food, budgets, flags) sized exactly n(g),
+rebuilt at each remap, instead of arrays of size K with sentinel-filled dead slots. There are then no non-living slots
+to read: the sentinel checks and the "food to an empty slot" and "sentinel read" corruption tests are replaced by
+checks that the views and energies have size n(g) (oracle tests) and that food goes to the n(g) living individuals
+only (food is drawn over 0..n(g) − 1). The design and the random draws are unchanged.

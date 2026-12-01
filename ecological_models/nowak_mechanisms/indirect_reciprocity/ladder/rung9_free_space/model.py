@@ -1,0 +1,1278 @@
+"""Rung 9 (rung9_free_space/PREREGISTRATION.md): rung 8's model with BIRTHS INTO FREE SPACE.
+
+Copy of rung8_starvation/model.py; every rung-8 function is unchanged, so run(..., free_space=False) is rung 8's run.
+With free_space=True, run_fs is used: K = n slots (capacity), the living population n(g) varies. One transition per
+Python step (generation_fs, then remap_fs), with every per-individual array sized exactly n(g): there are no dead
+slots, so no sentinel is needed. Transition: play -> food (F units to random living individuals) -> energy ->
+starvation flags -> survivors (target T = n // 2, drawn among the non-starved as rung 8, all non-starved if U <= T)
+-> budgets max(0, floor(E / kappa)) -> births n_rep = min(K - S, sum B) by the budgeted parent draw (never unfunded)
+-> mutation -> remap into n(g + 1) = S + n_rep slots. If n(g + 1) < 3 the run is extinct at state g + 1: counts from
+then on 0, no further transitions (no draws), later audit rows 0.
+counts (gens + 1, 3): ALLD, ALLC, n per state. fshist (gens x 10): n(g), T, S, V, sum B, births, pre-cleanup next
+ALLD, ALLC, n, empty slots after the transition (K - stored n(g + 1)). run_fs returns (counts, audit, stats, stats_g1,
+esum, bhist, fhist, fdhist, svhist, fshist, extinct_at) with extinct_at = -1 if never extinct. Rung 8's docstring
+follows.
+
+Rung 8 (rung8_starvation/PREREGISTRATION.md): rung 7's model with STARVATION.
+
+Copy of rung7_food/model.py. With starve on, after the energy update individual i is starved if Erep_i < theta;
+starved individuals cannot survive. Survivor counts are drawn by draw_survivors over the non-starved counts (if more
+than n - n_rep are non-starved; otherwise all non-starved survive, no draw); births this generation = n - survivors.
+remap picks survivor identities among each block's non-starved indices (with starve off the mask is all false and the
+path is rung 7's). Reproduction is rung 7's (unfunded births may come from starved parents). svhist (gens x 4):
+starved ALLC, DISC, ALLD, and unfunded births with a starved parent. run returns (counts, audit, stats, stats_g1,
+esum, bhist, fhist, fdhist, svhist). Rung 7's docstring follows.
+
+Rung 7 (rung7_food/PREREGISTRATION.md): rung 6d2's model with FOOD FROM THE ENVIRONMENT.
+
+Copy of rung6d2_birth_cost/model.py. With food = F > 0, after play each generation F units are drawn one at a time,
+unit to individual np.random.randint(0, n) (draw_food); reproduction energy Erep = net / k + food_i + lam * Ecar.
+check_food: non-negative counts summing to F; check_energy_food: the energy update with food. With food = 0 no draws
+are made and rung 6d2's expression and check are used unchanged. fdhist (gens x 3): food units received per strategy
+(ALLC, DISC, ALLD). run returns (counts, audit, stats, stats_g1, esum, bhist, fhist, fdhist). Rung 6d2's docstring
+follows.
+
+Rung 6d2 (rung6d2_birth_cost/PREREGISTRATION.md): rung 6d1's model with BIRTHS THAT NEED ENERGY.
+
+Copy of rung6d1_parents/model.py. With kappa > 0 the parent draw is draw_parents_budget: budgets
+B_i = max(0, floor(Erep_i / kappa)); only individuals with remaining budget are eligible (weights 1 + s * Erep, zero
+for the others); after each funded birth the parent's remaining budget drops and, at 0, its weight is set to 0 and
+the cumulative sums are rebuilt; once no one is eligible, the remaining offspring are unfunded births drawn with the
+original weights of all individuals. Post-cost energy Epost = Erep - kappa * funded is what survivors carry. With
+kappa = 0 rung 6d1's draw is called unchanged and Epost = Erep. fhist (gens x 3 x 3): rows funded, unfunded, barred
+(budget 0); columns ALLC, DISC, ALLD. run returns (counts, audit, stats, stats_g1, esum, bhist, fhist). Rung 6d1's
+docstring follows.
+
+Rung 6d1 (rung6d1_parents/PREREGISTRATION.md): rung 6c's model with parents drawn INDIVIDUALLY.
+
+Copy of rung6c_energy/model.py. The only change: the n_rep offspring are drawn parent by parent with replacement
+(draw_parents: frozen weights, cumulative sums over the current indices in block order, one uniform per offspring,
+first index with cumulative weight strictly greater than u * total, the last index if rounding leaves none), after the
+survivor counts and before mutation. Offspring counts per strategy are the births of that strategy's individuals. A
+per-generation births histogram per strategy (0, 1, 2, 3, 4+ births, and the maximum) is returned as `bhist`
+(gens x 3 x 6, strategies ALLC, DISC, ALLD); run returns (counts, audit, stats, stats_g1, esum, bhist). Rung 6c's
+docstring follows.
+
+Rung 6c (rung6c_energy/PREREGISTRATION.md): rung 6b's model with an ENERGY STORE.
+
+Copy of rung6b_memory/model.py. Each individual carries energy: at reproduction Erep_i = net_i / k + lam * Ecar_i
+(Ecar: energy carried from the previous reproduction, 0 for newborns and in generation 1); with lam > 0 reproduction
+weights are 1 + s * Erep (with lam = 0 the original expression 1 + s * net / k is kept, so the arithmetic is rung
+6b's). remap moves energy with the same survivor mapping as the views (newborns 0). Checks: energy update, transfer,
+finiteness and the bound Erep >= -c / (1 - lam). Signed energy sums per strategy go to a separate array esum
+(ALLC, DISC, ALLD). run returns (counts, audit, stats, stats_g1, esum). Rung 6b's docstring follows.
+
+Rung 6b (rung6b_memory/PREREGISTRATION.md): rung 6a's model with SURVIVOR MEMORY.
+
+Copy of rung6a_overlap/model.py. With memory on, after each generation's reproduction the surviving individuals are
+chosen within each old strategy block (select_survivors: partial Fisher-Yates, blocks ALLD, ALLC, DISC, draws only if
+0 < S < B), and remap() builds the next generation's view matrix: views between two survivors are carried, all others
+start good (new layout: per block, survivors first, then offspring). remap checks the mapping and the carried views
+and counts carried pairs and carried good views per target strategy (counters 29-35). With memory off nothing of this
+runs and play resets the views as before, so the path equals rung 6a's. play's running good-view totals (gtype) are
+initialised from the actual views. Rung 6a's docstring follows.
+
+Rung 6a (rung6a_overlap/PREREGISTRATION.md): rung 5c's model with OVERLAPPING generations.
+
+Copy of rung5c_partial_empathy/model.py. The only change is `generation`: after play, n_rep = round(r * n) slots are
+replaced. Survivors (n - n_rep, uniform, strategy-blind) are drawn first as sequential hypergeometrics (ALLD, then ALLC
+among the rest; no draw when a category is empty or full); offspring (n_rep) are drawn from all n parents by rung 5a's
+fitness-weighted sequential binomials, then mutated (rung 4b's mutate_detail, offspring only). With r = 1 the survivor
+step makes no draws, so the path is identical to rung 5c's. The audit row keeps its ten columns (offspring counts
+before mutation, mutants, transfers, encounters) and appends survivor counts ALLC, DISC, ALLD (columns 10-12). Rung 5c's
+docstring follows.
+
+Rung 5c (rung5c_partial_empathy/PREREGISTRATION.md): rung 5b′'s model with PARTIAL empathy.
+
+Copy of rung5b_empathy/model.py. The only change: each observation is empathetic independently with probability pe
+(mask drawn in draw_masks after the flip loop, observers in ascending order, same stream; non-observers false). An
+empathetic observer judges by the donor's pre-act view of the recipient (rec[d]), the others by their own (rec[w]).
+pe is threaded through every function as an argument. Counter 28 counts empathetic observations. Rung 5b′'s docstring
+follows.
+
+Rung 5b (rung5b_empathy/PREREGISTRATION.md): rung 5a's model with EMPATHETIC judging, otherwise unchanged.
+
+Copy of rung5a/model.py. The only rule change: an observer judges an unhelped act by simple standing using the
+DONOR's pre-act view of the recipient, VT[r, d], instead of its own VT[r, w] (Radzvilavicius, Stewart and Plotkin
+2019). apply_act reads VT[r, d]; check_act reads rec_before[d]; the sanity rule uses the donor's view. Diagnostics
+(intent_refusal_obs_recgood, shuffled_refusal_obs_recgood) still use the observer's own pre-act view, so they measure
+residual disagreement. Rung 5a's docstring follows.
+
+Rung 5a of the indirect-reciprocity ladder (README.md, "Rung 5a"): rung 4b with private views.
+
+There is no public record. VT[t, w] is observer w's view of target t (1 = good); the whole matrix is reset to good at
+the start of every generation. In each encounter (donor d, recipient r):
+  * a DISC consults with probability q its own view VT[r, d] (shuffled arm: VT[z, d] of a uniformly random z other
+    than d and r) and intends to help if that view is good; a DISC that does not consult intends to help; ALLC always
+    intends to help, ALLD never; an intended help fails with probability e;
+  * every individual other than d and r observes independently with probability o and sets its view of the donor:
+    standing: good if the donor helped, otherwise good iff its own view of the recipient (read before this act) is
+    bad; image scoring: good iff the donor helped; the assigned view is flipped with probability a per observer
+    (drawn exactly as independent Bernoulli trials via geometric gaps).
+The model checks every act against the stored views (`check_act`): observers' views of the donor equal the rule,
+everyone else's views of the donor and all views of the recipient are unchanged. Reproduction and mutation are
+rung 4b's (shared code). Encounters, order of play and payoffs follow rung 4a.
+"""
+
+import numpy as np
+from numba import njit
+
+from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung4b.model import mutate_detail
+
+N, B, C, S, K = 1000, 3.0, 1.0, 0.1, 10
+TEST, SHUFFLED, IMAGE = 0, 1, 2
+NST = 36
+STATS = ("check_mismatch", "sanity_violations", "encounters", "helps", "consult_disc", "consult_good",
+         "allc_intends", "observations", "flips", "intent_refusal_obs", "intent_refusal_obs_recgood",
+         "shuffled_refusal_obs", "shuffled_refusal_obs_recgood", "exec_fail", "disc_turns",
+         "consult_alld", "consult_alld_good", "consult_disc_rec", "consult_disc_rec_good", "consult_allc",
+         "consult_allc_good", "intent_refusals", "goodview_allc", "views_allc", "goodview_disc", "views_disc",
+         "goodview_alld", "views_alld", "empathetic_obs", "carried_pairs", "carried_good_allc", "carried_good_disc",
+         "carried_good_alld", "carried_pairs_allc", "carried_pairs_disc", "carried_pairs_alld")
+AUDIT = ("pre_allc", "pre_disc", "pre_alld", "m_allc", "m_disc", "m_alld", "allc_to_disc", "disc_to_allc",
+         "alld_to_allc", "encounters")
+
+
+@njit(cache=True)
+def _seed(seed):
+    np.random.seed(seed)
+
+
+@njit(cache=True)
+def _other(n, excl1, excl2):
+    lo, hi = min(excl1, excl2), max(excl1, excl2)
+    x = np.random.randint(0, n - 2)
+    if x >= lo:
+        x += 1
+    if x >= hi:
+        x += 1
+    return x
+
+
+@njit(cache=True)
+def _geom(a):
+    """Number of Bernoulli(a) failures before the next success."""
+    u = np.random.random()
+    while u == 0.0:
+        u = np.random.random()
+    return int(np.floor(np.log(u) / np.log(1.0 - a)))
+
+
+@njit(cache=True)
+def apply_act(VT, d, r, helped, observed, flip, image, emp):
+    """Assessment of one act given the observation and flip masks (scripted-testable). Returns observations."""
+    n = VT.shape[0]
+    rec = VT[r]
+    don = VT[d]
+    cnt = 0
+    for w in range(n):
+        if observed[w]:
+            cnt += 1
+            if image:
+                g = helped
+            else:
+                g = helped or ((rec[d] if emp[w] else rec[w]) == 0)   # empathetic: donor's view; else own
+            if flip[w]:
+                g = not g
+            don[w] = 1 if g else 0
+    return cnt
+
+
+@njit(cache=True)
+def check_act(VT, d, r, helped, observed, flip, image, don_before, rec_before, emp):
+    """Number of stored views that differ from the rule (0 if the act was applied correctly)."""
+    n = VT.shape[0]
+    bad = 0
+    for w in range(n):
+        if VT[r, w] != rec_before[w]:
+            bad += 1
+        if observed[w]:
+            if w == d or w == r:
+                bad += 1
+            g = helped if image else (helped or ((rec_before[d] if emp[w] else rec_before[w]) == 0))
+            if flip[w]:
+                g = not g
+            if VT[d, w] != (1 if g else 0):
+                bad += 1
+        elif VT[d, w] != don_before[w] or emp[w]:       # non-observers are never empathetic
+            bad += 1
+    return bad
+
+
+@njit(cache=True)
+def encounter(VT, i, j, is_disc, is_allc, consult_u, fail_u, z, observed, flip, q, e, arm, stats, don_before,
+              rec_before, emp):
+    """One encounter given its random draws (consult_u, fail_u uniform; z the shuffled target; observation and flip
+    masks): decision, assessment, stored-view check and diagnostics. Returns (helped, delta of good views of i)."""
+    n = VT.shape[0]
+    image = arm == IMAGE
+    stats[2] += 1.0
+    intends = False
+    consulted = False
+    view_bad = False
+    if is_disc[i]:
+        stats[14] += 1.0
+        if consult_u < q:
+            consulted = True
+            stats[4] += 1.0
+            v = VT[z, i] if arm == SHUFFLED else VT[j, i]
+            intends = v == 1
+            view_bad = not intends
+            if intends:
+                stats[5] += 1.0
+            if not is_disc[j] and not is_allc[j]:
+                stats[15] += 1.0
+                if VT[j, i] == 1:
+                    stats[16] += 1.0
+            elif is_disc[j]:
+                stats[17] += 1.0
+                if VT[j, i] == 1:
+                    stats[18] += 1.0
+            else:
+                stats[19] += 1.0
+                if VT[j, i] == 1:
+                    stats[20] += 1.0
+        else:
+            intends = True
+    elif is_allc[i]:
+        intends = True
+        stats[6] += 1.0
+    failed = intends and fail_u < e
+    helped = intends and not failed
+    if failed:
+        stats[13] += 1.0
+    if consulted and view_bad:
+        stats[21] += 1.0
+    if helped:
+        stats[3] += 1.0
+    g_before = 0
+    for w in range(n):
+        don_before[w] = VT[i, w]
+        rec_before[w] = VT[j, w]
+        g_before += VT[i, w]
+    cnt = apply_act(VT, i, j, helped, observed, flip, image, emp)
+    stats[7] += cnt
+    mism = check_act(VT, i, j, helped, observed, flip, image, don_before, rec_before, emp)
+    stats[0] += mism
+    if mism > 0:
+        raise ValueError("stored-view check failed")
+    coop = is_disc[i] or is_allc[i]
+    g_after = 0
+    for w in range(n):
+        g_after += VT[i, w]
+        if not observed[w]:
+            continue
+        if flip[w]:
+            stats[8] += 1.0
+        if emp[w]:
+            stats[28] += 1.0
+        rec_good = rec_before[w] == 1
+        if consulted and view_bad:
+            if arm == SHUFFLED:
+                stats[11] += 1.0
+                if rec_good:
+                    stats[12] += 1.0
+            else:
+                stats[9] += 1.0
+                if rec_good:
+                    stats[10] += 1.0
+        if arm == TEST and coop:
+            violation = is_allc[i] and not intends
+            view_good = (rec_before[i] == 1) if emp[w] else (rec_before[w] == 1)
+            refused = consulted and view_bad
+            cause = (failed or refused) and view_good
+            if (VT[i, w] == 0) != (cause != flip[w]):
+                violation = True
+            if violation:
+                stats[1] += 1.0
+                raise ValueError("private-standing sanity rule violated")
+    return helped, g_after - g_before
+
+
+@njit(cache=True)
+def draw_masks(n, i, j, o, a, until_flip, observed, flip, pe, emp):
+    """Observation mask (each w other than i and j with probability o; exact fair bits for o = 0.5) and flip mask
+    (independent Bernoulli(a) per observation via geometric gaps carried across acts). Returns the new gap."""
+    for w in range(n):
+        observed[w] = False
+        flip[w] = False
+        emp[w] = False
+    if o >= 1.0:
+        for w in range(n):
+            observed[w] = True
+    elif o == 0.5:
+        w = 0
+        while w < n:
+            bits = np.random.randint(0, 1 << 62)
+            for t in range(62):
+                if w >= n:
+                    break
+                observed[w] = (bits >> t) & 1 == 1
+                w += 1
+    else:
+        for w in range(n):
+            observed[w] = np.random.random() < o
+    observed[i] = False
+    observed[j] = False
+    if a > 0.0:
+        for w in range(n):
+            if observed[w]:
+                if until_flip == 0:
+                    flip[w] = True
+                    until_flip = _geom(a)
+                else:
+                    until_flip -= 1
+    for w in range(n):                    # empathy mask: after the flip loop, observers in ascending order
+        if observed[w]:
+            emp[w] = np.random.random() < pe
+    return until_flip
+
+
+@njit(cache=True)
+def play(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, reset):
+    """One generation's encounters with private views; net payoff per individual (not yet divided by k).
+    With gen1, stats[22..27] accumulate after every encounter the good views held about each strategy and the
+    number of views (an encounter-time average over generation 1)."""
+    n = is_disc.shape[0]
+    net = np.zeros(n)
+    if reset:
+        VT[:, :] = 1
+        for t in range(n):
+            VT[t, t] = 0                  # no self-views (never consulted)
+    order = np.arange(n)
+    observed = np.zeros(n, dtype=np.bool_)
+    flip = np.zeros(n, dtype=np.bool_)
+    emp = np.zeros(n, dtype=np.bool_)
+    don_before = np.empty(n, np.uint8)
+    rec_before = np.empty(n, np.uint8)
+    n_allc = 0
+    n_disc = 0
+    for t in range(n):
+        if is_disc[t]:
+            n_disc += 1
+        elif is_allc[t]:
+            n_allc += 1
+    n_alld = n - n_allc - n_disc
+    gtype = np.zeros(3)                   # good views held about each strategy, from the actual views
+    for t in range(n):
+        ti = 1 if is_disc[t] else (0 if is_allc[t] else 2)
+        rs = 0
+        for w in range(n):
+            if w != t:
+                rs += VT[t, w]
+        gtype[ti] += rs
+    until_flip = _geom(a) if a > 0.0 else -1
+    for _ in range(k):
+        for x in range(n - 1, 0, -1):
+            y = np.random.randint(0, x + 1)
+            tmp = order[x]
+            order[x] = order[y]
+            order[y] = tmp
+        for idx in range(n):
+            i = order[idx]
+            j = np.random.randint(0, n - 1)
+            if j >= i:
+                j += 1
+            consult_u = np.random.random() if is_disc[i] else 1.0
+            z = _other(n, i, j) if (arm == SHUFFLED and is_disc[i] and consult_u < q) else -1
+            fail_u = np.random.random() if e > 0.0 else 1.0
+            until_flip = draw_masks(n, i, j, o, a, until_flip, observed, flip, pe, emp)
+            helped, dg = encounter(VT, i, j, is_disc, is_allc, consult_u, fail_u, z, observed, flip, q, e, arm,
+                                   stats, don_before, rec_before, emp)
+            if helped:
+                net[i] -= c
+                net[j] += b
+            ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+            gtype[ti] += dg
+            if gen1:
+                stats[22] += gtype[0]
+                stats[23] += (n - 1) * n_allc
+                stats[24] += gtype[1]
+                stats[25] += (n - 1) * n_disc
+                stats[26] += gtype[2]
+                stats[27] += (n - 1) * n_alld
+    return net
+
+
+@njit(cache=True)
+def draw_survivors(n_alld, n_allc, n, n_surv):
+    """Survivor counts (ALLD, ALLC, DISC) of n_surv drawn uniformly without replacement: sequential hypergeometrics,
+    ALLD first, then ALLC among the rest; no draw when n_surv is 0 or a category is empty or the whole remainder."""
+    sa, sc = 0, 0
+    if n_surv > 0:
+        if n_alld == n:
+            sa = n_surv
+        elif n_alld > 0:
+            sa = np.random.hypergeometric(n_alld, n - n_alld, n_surv)
+        rest, left = n - n_alld, n_surv - sa
+        if left > 0 and n_allc > 0:
+            if n_allc == rest:
+                sc = left
+            else:
+                sc = np.random.hypergeometric(n_allc, rest - n_allc, left)
+    return sa, sc, n_surv - sa - sc
+
+
+@njit(cache=True)
+def check_energy(net, k, lam, Ecar_before, Erep, c):
+    """Mismatches of an energy update: each Erep equals net / k + lam * carried energy (tolerance 1e-12), is finite and
+    is at least -c / (1 - lam) - 1e-9."""
+    bad = 0
+    bound = -c / (1.0 - lam) - 1e-9
+    for i in range(Erep.shape[0]):
+        if not np.isfinite(Erep[i]) or abs(Erep[i] - (net[i] / k + lam * Ecar_before[i])) > 1e-12 or Erep[i] < bound:
+            bad += 1
+    return bad
+
+
+@njit(cache=True)
+def draw_food(n, F, food):
+    """F units, one at a time, each to individual randint(0, n); food[i] = units received."""
+    for i in range(n):
+        food[i] = 0
+    for u in range(F):
+        food[np.random.randint(0, n)] += 1
+
+
+@njit(cache=True)
+def check_food(food, F):
+    """Mismatches: negative counts, or a total other than F."""
+    bad = 0
+    tot = 0
+    for i in range(food.shape[0]):
+        if food[i] < 0:
+            bad += 1
+        tot += food[i]
+    if tot != F:
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def check_energy_food(net, k, lam, Ecar_before, food, Erep, c):
+    """As check_energy, with Erep = net / k + food + lam * carried energy (tolerance 1e-12)."""
+    bad = 0
+    bound = -c / (1.0 - lam) - 1e-9
+    for i in range(Erep.shape[0]):
+        if not np.isfinite(Erep[i]) or abs(Erep[i] - (net[i] / k + food[i] + lam * Ecar_before[i])) > 1e-12 \
+                or Erep[i] < bound:
+            bad += 1
+    return bad
+
+
+@njit(cache=True)
+def check_energy_transfer(Erep_old, Ecar_new, surv_old, surv_new):
+    """Mismatches of the energy remap: each survivor's carried energy equals its old reproduction energy exactly; every
+    other position (a newborn) carries 0."""
+    n = Ecar_new.shape[0]
+    bad = 0
+    is_surv = np.zeros(n, np.bool_)
+    for u in range(surv_old.shape[0]):
+        is_surv[surv_new[u]] = True
+        if Ecar_new[surv_new[u]] != Erep_old[surv_old[u]]:
+            bad += 1
+    for t in range(n):
+        if not is_surv[t] and Ecar_new[t] != 0.0:
+            bad += 1
+    return bad
+
+
+@njit(cache=True)
+def draw_parents(f, n_rep, births):
+    """births[i] = number of the n_rep offspring whose parent is i: inverse-cdf, one uniform per offspring."""
+    n = f.shape[0]
+    cum = np.empty(n)
+    acc = 0.0
+    for i in range(n):
+        acc += f[i]
+        cum[i] = acc
+    tot = cum[n - 1]
+    for i in range(n):
+        births[i] = 0
+    for _ in range(n_rep):
+        x = np.random.random() * tot
+        idx = np.searchsorted(cum, x, side="right")    # first index with cum > x
+        if idx >= n:
+            idx = n - 1
+        births[idx] += 1
+
+
+@njit(cache=True)
+def _cum(w, cum):
+    acc = 0.0
+    for i in range(w.shape[0]):
+        acc += w[i]
+        cum[i] = acc
+    return acc
+
+
+@njit(cache=True)
+def draw_parents_budget(f, n_rep, budget, births, funded):
+    """Budgeted parent draw (see the module docstring). Returns the number of unfunded births."""
+    n = f.shape[0]
+    w = np.empty(n)
+    rem = budget.copy()
+    for i in range(n):
+        births[i] = 0
+        funded[i] = 0
+        w[i] = f[i] if rem[i] > 0 else 0.0
+    cum = np.empty(n)
+    tot = _cum(w, cum)
+    cum_all = np.empty(n)
+    tot_all = _cum(f, cum_all)
+    unfunded = 0
+    for _ in range(n_rep):
+        u = np.random.random()
+        if tot > 0.0:
+            idx = np.searchsorted(cum, u * tot, side="right")
+            if idx >= n or w[idx] == 0.0:            # rounding fallback: the last eligible index
+                idx = n - 1
+                while w[idx] == 0.0:
+                    idx -= 1
+            births[idx] += 1
+            funded[idx] += 1
+            rem[idx] -= 1
+            if rem[idx] == 0:
+                w[idx] = 0.0
+                tot = _cum(w, cum)
+        else:                                        # shortfall: original weights of all, no cost
+            idx = np.searchsorted(cum_all, u * tot_all, side="right")
+            if idx >= n:
+                idx = n - 1
+            births[idx] += 1
+            unfunded += 1
+    return unfunded
+
+
+@njit(cache=True)
+def check_budget(budget, funded, n_rep, unfunded, Erep, Epost, kappa):
+    """Mismatches: funded <= budget; sum funded = min(n_rep, sum budget); unfunded = max(0, n_rep - sum budget);
+    Epost = Erep - kappa * funded (tolerance 1e-12)."""
+    bad = 0
+    sb, sf = 0, 0
+    for i in range(budget.shape[0]):
+        if funded[i] < 0 or funded[i] > budget[i] or budget[i] < 0:
+            bad += 1
+        sb += budget[i]
+        sf += funded[i]
+        if abs(Epost[i] - (Erep[i] - kappa * funded[i])) > 1e-12:
+            bad += 1
+    if sf != min(n_rep, sb) or unfunded != max(0, n_rep - sb):
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def check_starve(Erep, starved, theta, ua, uc, ud, n_alld, n_allc, sa, sc, sd, n_surv):
+    """Mismatches: starved <=> Erep < theta; non-starved counts per block; survivors per block <= non-starved and
+    summing to min(n_surv, U)."""
+    bad = 0
+    ca, cc, cd = 0, 0, 0
+    for i in range(Erep.shape[0]):
+        if starved[i] != (Erep[i] < theta):
+            bad += 1
+        if not starved[i]:
+            if i < n_alld:
+                ca += 1
+            elif i < n_alld + n_allc:
+                cc += 1
+            else:
+                cd += 1
+    if (ca, cc, cd) != (ua, uc, ud):
+        bad += 1
+    if sa < 0 or sc < 0 or sd < 0 or sa > ua or sc > uc or sd > ud or sa + sc + sd != min(n_surv, ua + uc + ud):
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def check_births(births, n_alld, n_allc, n_rep, na, nc, nd):
+    """Mismatches: births non-negative, summing to n_rep, and per-strategy sums equal to the offspring counts."""
+    bad = 0
+    tot, sa_, sc_, sd_ = 0, 0, 0, 0
+    for i in range(births.shape[0]):
+        if births[i] < 0:
+            bad += 1
+        tot += births[i]
+        if i < n_alld:
+            sa_ += births[i]
+        elif i < n_alld + n_allc:
+            sc_ += births[i]
+        else:
+            sd_ += births[i]
+    if tot != n_rep or sa_ != na or sc_ != nc or sd_ != nd:
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def generation(n_alld, n_allc, n, k, b, c, q, o, e, a, s, mu, arm, stats, audit_row, VT, gen1, pe, n_rep, reset,
+               lam, Ecar, Erep, esum, births, bh_row, kappa, cost):
+    """Returns (n_alld, n_allc) of the next generation; reproduction and mutation exactly as rung 4b."""
+    Epost, budget, funded, fh_row, food, F, fd_row, starved, theta, starve, sv_row = cost   # packed: Python passes > 30 arguments as **kwargs
+    is_disc = np.ones(n, dtype=np.bool_)
+    is_disc[:n_alld + n_allc] = False
+    is_allc = np.zeros(n, dtype=np.bool_)
+    is_allc[n_alld:n_alld + n_allc] = True
+    enc0 = stats[2]
+    net = play(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, reset)
+    audit_row[9] = stats[2] - enc0
+    if F == 0:                                     # rung 6d2's energy update, unchanged (no draws)
+        for i in range(n):
+            Erep[i] = net[i] / k + lam * Ecar[i]
+        if check_energy(net, k, lam, Ecar, Erep, c) > 0:
+            raise ValueError("energy check failed")
+    else:
+        draw_food(n, F, food)
+        if check_food(food, F) > 0:
+            raise ValueError("food check failed")
+        for i in range(n):
+            Erep[i] = net[i] / k + food[i] + lam * Ecar[i]
+            ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+            fd_row[ti] += food[i]
+        if check_energy_food(net, k, lam, Ecar, food, Erep, c) > 0:
+            raise ValueError("energy check failed")
+    for i in range(n):
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        esum[ti] += Erep[i]
+    if lam == 0.0 and F == 0:
+        f = 1.0 + s * net / k                     # rung 6b's expression, bit-identical (only without food)
+    else:
+        f = 1.0 + s * Erep
+    for i in range(n):
+        if not np.isfinite(f[i]) or f[i] <= 0.0:
+            raise ValueError("energy check failed")
+    if not starve:
+        sa, sc, sd = draw_survivors(n_alld, n_allc, n, n - n_rep)     # survivors first: uniform, strategy-blind
+    else:
+        ua, uc, ud = 0, 0, 0
+        for i in range(n):
+            starved[i] = Erep[i] < theta
+            if not starved[i]:
+                if i < n_alld:
+                    ua += 1
+                elif i < n_alld + n_allc:
+                    uc += 1
+                else:
+                    ud += 1
+            else:
+                ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+                sv_row[ti] += 1
+        U = ua + uc + ud
+        if U > n - n_rep:                        # uniform among the non-starved
+            sa, sc, sd = draw_survivors(ua, uc, U, n - n_rep)
+        else:                                    # every non-starved individual survives, no draw
+            sa, sc, sd = ua, uc, ud
+        if check_starve(Erep, starved, theta, ua, uc, ud, n_alld, n_allc, sa, sc, sd, n - n_rep) > 0:
+            raise ValueError("starvation check failed")
+        n_rep = n - (sa + sc + sd)               # births this generation
+    if kappa == 0.0:                               # rung 6d1's draw, unchanged
+        draw_parents(f, n_rep, births)
+        for i in range(n):
+            Epost[i] = Erep[i]
+            funded[i] = births[i]
+            budget[i] = 0
+        unfunded = 0
+    else:
+        for i in range(n):
+            budget[i] = max(0, int(np.floor(Erep[i] / kappa)))
+        unfunded = draw_parents_budget(f, n_rep, budget, births, funded)
+        for i in range(n):
+            Epost[i] = Erep[i] - kappa * funded[i]
+        if check_budget(budget, funded, n_rep, unfunded, Erep, Epost, kappa) > 0:
+            raise ValueError("birth budget check failed")
+        if starve:
+            for i in range(n):
+                if starved[i]:
+                    if theta <= kappa and budget[i] != 0:
+                        raise ValueError("starvation check failed")
+                    sv_row[3] += births[i] - funded[i]
+    for i in range(n):                             # funded / unfunded / barred per strategy (ALLC, DISC, ALLD)
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        fh_row[0, ti] += funded[i]
+        fh_row[1, ti] += births[i] - funded[i]
+        if kappa > 0.0 and budget[i] == 0:
+            fh_row[2, ti] += 1
+    na, nc = 0, 0
+    for i in range(n):
+        if i < n_alld:
+            na += births[i]
+        elif i < n_alld + n_allc:
+            nc += births[i]
+    nd = n_rep - na - nc
+    if check_births(births, n_alld, n_allc, n_rep, na, nc, nd) > 0:
+        raise ValueError("births check failed")
+    for i in range(n):                             # histogram per strategy: ALLC 0, DISC 1, ALLD 2; bins 0..4+, max
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        bi = births[i] if births[i] < 4 else 4
+        bh_row[ti, bi] += 1
+        if births[i] > bh_row[ti, 5]:
+            bh_row[ti, 5] = births[i]
+    audit_row[0] = nc
+    audit_row[1] = nd
+    audit_row[2] = na
+    nc, nd, na, m_c, m_d, m_a, c_to_d, d_to_c, a_to_c = mutate_detail(nc, nd, na, mu)
+    audit_row[3] = m_c
+    audit_row[4] = m_d
+    audit_row[5] = m_a
+    audit_row[6] = c_to_d
+    audit_row[7] = d_to_c
+    audit_row[8] = a_to_c
+    audit_row[10] = sc
+    audit_row[11] = sd
+    audit_row[12] = sa
+    return na + sa, nc + sc
+
+
+@njit(cache=True)
+def select_survivors(idx, s_cnt):
+    """Partial Fisher-Yates on a block's ascending indices: if 0 < S < B, for i < S swap idx[i] with
+    idx[i + randint(0, B - i)]; survivors are idx[:S]. No draw if S = 0 or S = B."""
+    b_sz = idx.shape[0]
+    if 0 < s_cnt < b_sz:
+        for i in range(s_cnt):
+            j = i + np.random.randint(0, b_sz - i)
+            tmp = idx[i]
+            idx[i] = idx[j]
+            idx[j] = tmp
+    return idx[:s_cnt].copy()
+
+
+@njit(cache=True)
+def check_remap(VT, VT_new, surv_old, surv_new, surv_type, old_lo, new_lo, cnts):
+    """Mismatches of a remap: survivor indices unique, in range and in their old block; per-type survivor counts equal
+    to cnts and not above block sizes; new positions in range, unique and exactly the first cnts[blk] slots of the new
+    block (survivors first); carried cells equal to the old pair; all other off-diagonal cells good; diagonal zero;
+    S(S - 1) carried cells. new_lo = [0, new_na, new_na + new_nc, n]."""
+    n = VT.shape[0]
+    S = surv_old.shape[0]
+    bad = 0
+    for u in range(S):                            # ranges first: never index with an invalid value
+        if surv_old[u] < 0 or surv_old[u] >= n or surv_new[u] < 0 or surv_new[u] >= n or \
+                surv_type[u] < 0 or surv_type[u] > 2:
+            bad += 1
+    if bad > 0:
+        return bad
+    per = np.zeros(3, np.int64)
+    for u in range(S):
+        blk = surv_type[u]
+        if blk < 0 or blk > 2:
+            bad += 1
+            continue
+        per[blk] += 1
+        p = surv_new[u]
+        if p < 0 or p >= n or p < new_lo[blk] or p >= new_lo[blk] + cnts[blk] or new_lo[blk] + cnts[blk] > new_lo[blk + 1]:
+            bad += 1
+    for blk in range(3):
+        if per[blk] != cnts[blk]:
+            bad += 1
+    for t in range(n):
+        if VT_new[t, t] != 0:
+            bad += 1
+    seen = np.zeros(n, np.bool_)
+    for u in range(S):
+        t = surv_old[u]
+        blk = surv_type[u]
+        if t < old_lo[blk] or t >= old_lo[blk + 1] or seen[t]:
+            bad += 1
+        else:
+            seen[t] = True
+    for blk in range(3):
+        if cnts[blk] > old_lo[blk + 1] - old_lo[blk]:
+            bad += 1
+    seen_new = np.zeros(n, np.bool_)
+    for u in range(S):
+        if seen_new[surv_new[u]]:
+            bad += 1
+        seen_new[surv_new[u]] = True
+    carried = np.zeros((n, n), np.bool_)
+    for u in range(S):
+        for v in range(S):
+            if u != v:
+                carried[surv_new[u], surv_new[v]] = True
+                if VT_new[surv_new[u], surv_new[v]] != VT[surv_old[u], surv_old[v]]:
+                    bad += 1
+    n_car = 0
+    for t in range(n):
+        for w in range(n):
+            if t == w:
+                continue
+            if carried[t, w]:
+                n_car += 1
+            elif VT_new[t, w] != 1:
+                bad += 1
+    if n_car != S * (S - 1):
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def remap(VT, VT_new, old_na, old_nc, new_na, new_nc, sa, sc, sd, stats, Erep, Ecar, starved):
+    """Choose surviving individuals per old block, build the new view matrix (carried survivor-survivor views, all
+    others good, diagonal 0), check it (check_remap), count carried pairs, copy it into VT. Returns mismatches."""
+    n = VT.shape[0]
+    old_lo = np.array([0, old_na, old_na + old_nc, n])
+    new_lo = np.array([0, new_na, new_na + new_nc, n])
+    cnts = np.array([sa, sc, sd])                 # block order ALLD, ALLC, DISC
+    S = sa + sc + sd
+    surv_old = np.empty(S, np.int64)
+    surv_new = np.empty(S, np.int64)
+    surv_type = np.empty(S, np.int64)             # 0 ALLD, 1 ALLC, 2 DISC
+    pos = 0
+    for blk in range(3):
+        m = 0                                     # the block's non-starved indices, ascending
+        for t in range(old_lo[blk], old_lo[blk + 1]):
+            if not starved[t]:
+                m += 1
+        idx = np.empty(m, np.int64)
+        m = 0
+        for t in range(old_lo[blk], old_lo[blk + 1]):
+            if not starved[t]:
+                idx[m] = t
+                m += 1
+        if cnts[blk] > m:
+            return 1
+        chosen = select_survivors(idx, cnts[blk])
+        for u in range(chosen.shape[0]):
+            surv_old[pos] = chosen[u]
+            surv_new[pos] = new_lo[blk] + u
+            surv_type[pos] = blk
+            pos += 1
+    VT_new[:, :] = 1
+    for t in range(n):
+        VT_new[t, t] = 0
+    for u in range(S):
+        for v in range(S):
+            if u != v:
+                VT_new[surv_new[u], surv_new[v]] = VT[surv_old[u], surv_old[v]]
+    bad = check_remap(VT, VT_new, surv_old, surv_new, surv_type, old_lo, new_lo, cnts)
+    for u in range(S):                            # no starved survivor
+        if starved[surv_old[u]]:
+            bad += 1
+    stats[29] += S * (S - 1)
+    for u in range(S):                            # per target strategy: carried good views and carried pairs
+        g_sum = 0
+        for v in range(S):
+            if u != v:
+                g_sum += VT_new[surv_new[u], surv_new[v]]
+        if surv_type[u] == 1:
+            stats[30] += g_sum
+            stats[33] += S - 1
+        elif surv_type[u] == 2:
+            stats[31] += g_sum
+            stats[34] += S - 1
+        else:
+            stats[32] += g_sum
+            stats[35] += S - 1
+    VT[:, :] = VT_new
+    for t in range(n):                            # energy: survivors keep their reproduction energy, newborns 0
+        Ecar[t] = 0.0
+    for u in range(S):
+        Ecar[surv_new[u]] = Erep[surv_old[u]]
+    bad += check_energy_transfer(Erep, Ecar, surv_old, surv_new)
+    if bad > 0:
+        stats[0] += bad
+    return bad
+
+
+@njit(cache=True)
+def chunk(na, nc, g0, g1, counts, audit, n, k, b, c, q, o, e, a, s, mu, arm, stats, stats_g1, VT, pe, n_rep,
+          memory, VT_new, lam, Ecar, Erep, esum, births, bhist, kappa, cost):
+    """Generations g0..g1-1 (0-based); writes counts[g + 1] and audit[g]. With memory, the views for generation g + 1
+    are built by remap after generation g (counters into stats, the run total beyond generation 1)."""
+    Epost, budget, funded, fhist, food, F, fdhist, starved, theta, starve, svhist = cost
+    for g in range(g0, g1):
+        st = stats_g1 if g == 0 else stats
+        old_na, old_nc = na, nc
+        na, nc = generation(na, nc, n, k, b, c, q, o, e, a, s, mu, arm, st, audit[g], VT, g == 0, pe, n_rep,
+                            (g == 0) or (not memory), lam, Ecar, Erep, esum, births, bhist[g],
+                            kappa, (Epost, budget, funded, fhist[g], food, F, fdhist[g], starved, theta, starve, svhist[g]))
+        if memory:
+            sc, sd, sa = audit[g, 10], audit[g, 11], audit[g, 12]
+            if remap(VT, VT_new, old_na, old_nc, na, nc, sa, sc, sd, stats, Epost, Ecar, starved) > 0:
+                raise ValueError("survivor-memory check failed")
+        counts[g + 1, 0] = na
+        counts[g + 1, 1] = nc
+    return na, nc
+
+
+def run(q, o, e, a, mu, start, arm, seed, gens=2000, n=N, k=K, b=B, c=C, s=S, heartbeat=None, every=100, pe=1.0, r=1.0, memory=False, lam=0.0, kappa=0.0, food=0, starve=False, theta=1.0, free_space=False):
+    """start = (ALLC, DISC, ALLD). Returns (counts [ALLD, ALLC] per generation, audit, stats gens 2.., stats gen 1).
+    heartbeat(g) is called every `every` generations (from Python; the random stream continues across chunks)."""
+    if free_space:
+        return run_fs(q, o, e, a, mu, start, arm, seed, gens=gens, n=n, k=k, b=b, c=c, s=s, heartbeat=heartbeat,
+                      every=every, pe=pe, r=r, memory=memory, lam=lam, kappa=kappa, food=food, starve=starve,
+                      theta=theta)
+    if not (np.isfinite(lam) and 0.0 <= lam < 1.0) or s * c / (1.0 - lam) >= 1.0:
+        raise ValueError("fitness could become non-positive")
+    if not (np.isfinite(kappa) and kappa >= 0.0) or (kappa > 0.0 and not memory):
+        raise ValueError("bad birth cost")
+    if not np.isfinite(theta) or (starve and not memory):
+        raise ValueError("starvation needs a finite theta and survivor identities (memory on)")
+    if int(food) != food or food < 0:
+        raise ValueError("food must be a non-negative integer number of units")
+    if lam > 0.0 and not memory:
+        raise ValueError("an energy store needs survivor identities (memory on)")
+    if not (0.0 < r <= 1.0 and 0.0 <= pe <= 1.0 and 0.0 < o <= 1.0 and 0.0 <= e < 1.0 and 0.0 <= a < 0.5 and 0.0 <= mu < 1.0):
+        raise ValueError("bad parameters")
+    xc, xd, xa = start
+    if abs(xc + xd + xa - 1.0) > 1e-9:
+        raise ValueError("start shares must sum to 1")
+    _seed(seed)
+    stats, stats_g1 = np.zeros(NST), np.zeros(NST)
+    counts = np.empty((gens + 1, 2), np.int64)
+    audit = np.zeros((gens, 13), np.int64)
+    n_rep = int(round(r * n))
+    na, nc = int(round(xa * n)), int(round(xc * n))
+    counts[0, 0], counts[0, 1] = na, nc
+    VT = np.ones((n, n), np.uint8)
+    VT_new = np.ones((n, n), np.uint8)
+    Ecar = np.zeros(n)
+    Erep = np.zeros(n)
+    esum = np.zeros(3)
+    births = np.zeros(n, np.int64)
+    bhist = np.zeros((gens, 3, 6), np.int64)
+    Epost = np.zeros(n)
+    budget = np.zeros(n, np.int64)
+    funded = np.zeros(n, np.int64)
+    fhist = np.zeros((gens, 3, 3), np.int64)
+    food_arr = np.zeros(n, np.int64)
+    fdhist = np.zeros((gens, 3), np.int64)
+    starved = np.zeros(n, np.bool_)
+    svhist = np.zeros((gens, 4), np.int64)
+    for g0 in range(0, gens, every):
+        g1 = min(gens, g0 + every)
+        na, nc = chunk(na, nc, g0, g1, counts, audit, n, k, b, c, q, o, e, a, s, float(mu), arm, stats, stats_g1, VT,
+                       float(pe), n_rep, bool(memory), VT_new, float(lam), Ecar, Erep, esum, births, bhist, float(kappa), (Epost, budget, funded, fhist, food_arr, int(food), fdhist, starved, float(theta), bool(starve), svhist))
+        if heartbeat is not None:
+            heartbeat(g1)
+    return counts, audit, stats, stats_g1, esum, bhist, fhist, fdhist, svhist
+
+
+# ---------------------------------------------------------------- rung 9: births into free space
+
+NFS = 10   # fshist columns: n, T, S, V, sumB, births, post ALLD, post ALLC, post n, empty slots
+
+
+@njit(cache=True)
+def budgets(Erep, kappa, budget):
+    """B_i = max(0, floor(E_i / kappa)); returns the sum."""
+    sb = 0
+    for i in range(Erep.shape[0]):
+        budget[i] = max(0, int(np.floor(Erep[i] / kappa)))
+        sb += budget[i]
+    return sb
+
+
+@njit(cache=True)
+def generation_fs(n_alld, n_allc, cap, k, b, c, q, o, e, a, s, mu, arm, stats, audit_row, VT, gen1, pe, reset,
+                  lam, Ecar, Erep, esum, births, bh_row, kappa, cost):
+    """One free-space transition on the n = VT.shape[0] living individuals. Returns (ALLD, ALLC, n) of the next state
+    before any extinction cleanup. All per-individual arrays have length n."""
+    Epost, budget, funded, fh_row, food, F, fd_row, starved, theta, sv_row, fs_row = cost
+    n = VT.shape[0]
+    is_disc = np.ones(n, dtype=np.bool_)
+    is_disc[:n_alld + n_allc] = False
+    is_allc = np.zeros(n, dtype=np.bool_)
+    is_allc[n_alld:n_alld + n_allc] = True
+    enc0 = stats[2]
+    net = play(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, reset)
+    audit_row[9] = stats[2] - enc0
+    draw_food(n, F, food)
+    if check_food(food, F) > 0:
+        raise ValueError("food check failed")
+    for i in range(n):
+        Erep[i] = net[i] / k + food[i] + lam * Ecar[i]
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        fd_row[ti] += food[i]
+    if check_energy_food(net, k, lam, Ecar, food, Erep, c) > 0:
+        raise ValueError("energy check failed")
+    for i in range(n):
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        esum[ti] += Erep[i]
+    f = 1.0 + s * Erep
+    for i in range(n):
+        if not np.isfinite(f[i]) or f[i] <= 0.0:
+            raise ValueError("energy check failed")
+    ua, uc, ud = 0, 0, 0
+    for i in range(n):
+        starved[i] = Erep[i] < theta
+        if not starved[i]:
+            if i < n_alld:
+                ua += 1
+            elif i < n_alld + n_allc:
+                uc += 1
+            else:
+                ud += 1
+        else:
+            ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+            sv_row[ti] += 1
+    U = ua + uc + ud
+    T = n // 2
+    if U > T:                                     # uniform among the non-starved
+        sa, sc, sd = draw_survivors(ua, uc, U, T)
+    else:                                         # every non-starved individual survives, no draw
+        sa, sc, sd = ua, uc, ud
+    if check_starve(Erep, starved, theta, ua, uc, ud, n_alld, n_allc, sa, sc, sd, T) > 0:
+        raise ValueError("starvation check failed")
+    S = sa + sc + sd
+    V = cap - S
+    sb = budgets(Erep, kappa, budget)
+    n_rep = min(V, sb)                            # births only into free space, only if paid for
+    unfunded = draw_parents_budget(f, n_rep, budget, births, funded)
+    for i in range(n):
+        Epost[i] = Erep[i] - kappa * funded[i]
+    if unfunded != 0 or check_budget(budget, funded, n_rep, unfunded, Erep, Epost, kappa) > 0:
+        raise ValueError("birth budget check failed")
+    for i in range(n):
+        if births[i] != funded[i] or (funded[i] > 0 and Epost[i] < 0.0):
+            raise ValueError("birth budget check failed")
+        if starved[i]:
+            if theta <= kappa and budget[i] != 0:
+                raise ValueError("starvation check failed")
+            sv_row[3] += births[i] - funded[i]
+    for i in range(n):                             # funded / unfunded / barred per strategy (ALLC, DISC, ALLD)
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        fh_row[0, ti] += funded[i]
+        fh_row[1, ti] += births[i] - funded[i]
+        if budget[i] == 0:
+            fh_row[2, ti] += 1
+    na, nc = 0, 0
+    for i in range(n):
+        if i < n_alld:
+            na += births[i]
+        elif i < n_alld + n_allc:
+            nc += births[i]
+    nd = n_rep - na - nc
+    if check_births(births, n_alld, n_allc, n_rep, na, nc, nd) > 0:
+        raise ValueError("births check failed")
+    for i in range(n):
+        ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
+        bi = births[i] if births[i] < 4 else 4
+        bh_row[ti, bi] += 1
+        if births[i] > bh_row[ti, 5]:
+            bh_row[ti, 5] = births[i]
+    audit_row[0] = nc
+    audit_row[1] = nd
+    audit_row[2] = na
+    nc, nd, na, m_c, m_d, m_a, c_to_d, d_to_c, a_to_c = mutate_detail(nc, nd, na, mu)
+    audit_row[3] = m_c
+    audit_row[4] = m_d
+    audit_row[5] = m_a
+    audit_row[6] = c_to_d
+    audit_row[7] = d_to_c
+    audit_row[8] = a_to_c
+    audit_row[10] = sc
+    audit_row[11] = sd
+    audit_row[12] = sa
+    n_next = S + n_rep
+    if n_next < 0 or n_next > cap or na + sa + nc + sc > n_next:
+        raise ValueError("free-space check failed")
+    fs_row[0] = n
+    fs_row[1] = T
+    fs_row[2] = S
+    fs_row[3] = V
+    fs_row[4] = sb
+    fs_row[5] = n_rep
+    fs_row[6] = na + sa
+    fs_row[7] = nc + sc
+    fs_row[8] = n_next
+    return na + sa, nc + sc, n_next
+
+
+@njit(cache=True)
+def check_remap_fs(VT, VT_new, surv_old, surv_new, surv_type, old_lo, new_lo, cnts):
+    """check_remap with different old and new sizes (n_old = VT.shape[0], n_new = VT_new.shape[0])."""
+    n_old = VT.shape[0]
+    n_new = VT_new.shape[0]
+    S = surv_old.shape[0]
+    bad = 0
+    for u in range(S):
+        if surv_old[u] < 0 or surv_old[u] >= n_old or surv_new[u] < 0 or surv_new[u] >= n_new or \
+                surv_type[u] < 0 or surv_type[u] > 2:
+            bad += 1
+    if bad > 0:
+        return bad
+    per = np.zeros(3, np.int64)
+    for u in range(S):
+        blk = surv_type[u]
+        per[blk] += 1
+        p = surv_new[u]
+        if p < new_lo[blk] or p >= new_lo[blk] + cnts[blk] or new_lo[blk] + cnts[blk] > new_lo[blk + 1]:
+            bad += 1
+    for blk in range(3):
+        if per[blk] != cnts[blk]:
+            bad += 1
+    for t in range(n_new):
+        if VT_new[t, t] != 0:
+            bad += 1
+    seen = np.zeros(n_old, np.bool_)
+    for u in range(S):
+        t = surv_old[u]
+        blk = surv_type[u]
+        if t < old_lo[blk] or t >= old_lo[blk + 1] or seen[t]:
+            bad += 1
+        else:
+            seen[t] = True
+    for blk in range(3):
+        if cnts[blk] > old_lo[blk + 1] - old_lo[blk]:
+            bad += 1
+    seen_new = np.zeros(n_new, np.bool_)
+    for u in range(S):
+        if seen_new[surv_new[u]]:
+            bad += 1
+        seen_new[surv_new[u]] = True
+    carried = np.zeros((n_new, n_new), np.bool_)
+    for u in range(S):
+        for v in range(S):
+            if u != v:
+                carried[surv_new[u], surv_new[v]] = True
+                if VT_new[surv_new[u], surv_new[v]] != VT[surv_old[u], surv_old[v]]:
+                    bad += 1
+    n_car = 0
+    for t in range(n_new):
+        for w in range(n_new):
+            if t == w:
+                continue
+            if carried[t, w]:
+                n_car += 1
+            elif VT_new[t, w] != 1:
+                bad += 1
+    if n_car != S * (S - 1):
+        bad += 1
+    return bad
+
+
+@njit(cache=True)
+def remap_fs(VT, VT_new, old_na, old_nc, new_na, new_nc, sa, sc, sd, stats, Epost, Ecar_new, starved):
+    """rung 8's remap from n_old = VT.shape[0] into n_new = VT_new.shape[0] slots: same survivor identity draws
+    (partial Fisher-Yates over each block's non-starved indices, blocks ALLD, ALLC, DISC); VT_new and Ecar_new are
+    filled (survivors keep views of each other and their post-cost energy; newborns all good, energy 0)."""
+    n_old = VT.shape[0]
+    n_new = VT_new.shape[0]
+    old_lo = np.array([0, old_na, old_na + old_nc, n_old])
+    new_lo = np.array([0, new_na, new_na + new_nc, n_new])
+    cnts = np.array([sa, sc, sd])
+    S = sa + sc + sd
+    surv_old = np.empty(S, np.int64)
+    surv_new = np.empty(S, np.int64)
+    surv_type = np.empty(S, np.int64)
+    pos = 0
+    for blk in range(3):
+        m = 0
+        for t in range(old_lo[blk], old_lo[blk + 1]):
+            if not starved[t]:
+                m += 1
+        idx = np.empty(m, np.int64)
+        m = 0
+        for t in range(old_lo[blk], old_lo[blk + 1]):
+            if not starved[t]:
+                idx[m] = t
+                m += 1
+        if cnts[blk] > m:
+            return 1
+        chosen = select_survivors(idx, cnts[blk])
+        for u in range(chosen.shape[0]):
+            surv_old[pos] = chosen[u]
+            surv_new[pos] = new_lo[blk] + u
+            surv_type[pos] = blk
+            pos += 1
+    VT_new[:, :] = 1
+    for t in range(n_new):
+        VT_new[t, t] = 0
+    for u in range(S):
+        for v in range(S):
+            if u != v:
+                VT_new[surv_new[u], surv_new[v]] = VT[surv_old[u], surv_old[v]]
+    bad = check_remap_fs(VT, VT_new, surv_old, surv_new, surv_type, old_lo, new_lo, cnts)
+    for u in range(S):
+        if starved[surv_old[u]]:
+            bad += 1
+    stats[29] += S * (S - 1)
+    for u in range(S):
+        g_sum = 0
+        for v in range(S):
+            if u != v:
+                g_sum += VT_new[surv_new[u], surv_new[v]]
+        if surv_type[u] == 1:
+            stats[30] += g_sum
+            stats[33] += S - 1
+        elif surv_type[u] == 2:
+            stats[31] += g_sum
+            stats[34] += S - 1
+        else:
+            stats[32] += g_sum
+            stats[35] += S - 1
+    for t in range(n_new):
+        Ecar_new[t] = 0.0
+    for u in range(S):
+        Ecar_new[surv_new[u]] = Epost[surv_old[u]]
+    bad += check_energy_transfer(Epost, Ecar_new, surv_old, surv_new)
+    if bad > 0:
+        stats[0] += bad
+    return bad
+
+
+def run_fs(q, o, e, a, mu, start, arm, seed, gens=2000, n=N, k=K, b=B, c=C, s=S, heartbeat=None, every=100, pe=1.0,
+           r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False):
+    """Free-space run (see the module docstring); n is the capacity K and the starting size. return_state (tests):
+    also return the final views and carried energies."""
+    if not (np.isfinite(lam) and 0.0 <= lam < 1.0) or s * c / (1.0 - lam) >= 1.0:
+        raise ValueError("fitness could become non-positive")
+    if not (memory and starve and np.isfinite(kappa) and kappa > 0.0 and np.isfinite(theta) and theta <= kappa):
+        raise ValueError("free space needs memory, starvation, a finite birth cost kappa > 0 and theta <= kappa")
+    if int(food) != food or food <= 0:
+        raise ValueError("free space needs food (a positive integer number of units)")
+    if r != 0.5:
+        raise ValueError("free space keeps half the population (r = 0.5)")
+    if not (0.0 <= pe <= 1.0 and 0.0 < o <= 1.0 and 0.0 <= e < 1.0 and 0.0 <= a < 0.5 and 0.0 <= mu < 1.0) or n < 3:
+        raise ValueError("bad parameters")
+    xc, xd, xa = start
+    if abs(xc + xd + xa - 1.0) > 1e-9:
+        raise ValueError("start shares must sum to 1")
+    cap = int(n)
+    _seed(seed)
+    stats, stats_g1 = np.zeros(NST), np.zeros(NST)
+    counts = np.zeros((gens + 1, 3), np.int64)
+    audit = np.zeros((gens, 13), np.int64)
+    na, nc = int(round(xa * cap)), int(round(xc * cap))
+    nn = cap
+    counts[0] = na, nc, nn
+    VT = np.ones((nn, nn), np.uint8)
+    Ecar = np.zeros(nn)
+    esum = np.zeros(3)
+    bhist = np.zeros((gens, 3, 6), np.int64)
+    fhist = np.zeros((gens, 3, 3), np.int64)
+    fdhist = np.zeros((gens, 3), np.int64)
+    svhist = np.zeros((gens, 4), np.int64)
+    fshist = np.zeros((gens, NFS), np.int64)
+    extinct_at = -1
+    for g in range(gens):
+        if extinct_at < 0:
+            st = stats_g1 if g == 0 else stats
+            Erep = np.zeros(nn)
+            births = np.zeros(nn, np.int64)
+            cost = (np.zeros(nn), np.zeros(nn, np.int64), np.zeros(nn, np.int64), fhist[g], np.zeros(nn, np.int64),
+                    int(food), fdhist[g], np.zeros(nn, np.bool_), float(theta), svhist[g], fshist[g])
+            new_na, new_nc, new_n = generation_fs(na, nc, cap, k, b, c, q, o, e, a, s, float(mu), arm, st, audit[g],
+                                                  VT, g == 0, float(pe), g == 0, float(lam), Ecar, Erep, esum,
+                                                  births, bhist[g], float(kappa), cost)
+            if new_n < 3:                          # extinct at state g + 1: no remap, no further draws
+                extinct_at = g + 1
+                na, nc, nn = 0, 0, 0
+            else:
+                sc_, sd_, sa_ = audit[g, 10], audit[g, 11], audit[g, 12]
+                VT_new = np.ones((new_n, new_n), np.uint8)
+                Ecar_new = np.zeros(new_n)
+                if remap_fs(VT, VT_new, na, nc, new_na, new_nc, sa_, sc_, sd_, stats, cost[0], Ecar_new,
+                            cost[7]) > 0:
+                    raise ValueError("survivor-memory check failed")
+                VT, Ecar = VT_new, Ecar_new
+                na, nc, nn = new_na, new_nc, new_n
+            fshist[g, 9] = cap - nn
+        counts[g + 1] = na, nc, nn
+        if heartbeat is not None and ((g + 1) % every == 0 or g + 1 == gens):
+            heartbeat(g + 1)
+    if return_state:
+        return counts, audit, stats, stats_g1, esum, bhist, fhist, fdhist, svhist, fshist, extinct_at, VT, Ecar
+    return counts, audit, stats, stats_g1, esum, bhist, fhist, fdhist, svhist, fshist, extinct_at
