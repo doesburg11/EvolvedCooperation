@@ -573,9 +573,11 @@ control.
     partners).
 - **Test:** seeds 700-799 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
   attempts per rung, each with its own pre-registration).
-- **Cost:** to be measured after the code is written (100 steps at N = 2,000) and added here before the run. The
-  per-individual records add two N × N small-integer matrices and an N × N last-met matrix (about 24 MB per
-  process). Expected: about as long as rung 6a (about 4 hours on 16 processes).
+- **Cost:** measured 2026-12-01 after the code was written (100 steps at N = 2,000 from the start, while the
+  machine was also running other jobs, load about 29): about 13 ms per step in the test arm, 21 ms in the control
+  and 16 ms in p0, so about 11, 17 and 13 minutes per run and about 4 hours for the 300 runs on 16 processes. The
+  per-individual records add two N × N small-integer matrices and an N × N last-met matrix (about 40 MB per
+  process). The run goes in the background.
 - **Implementation tests** (unregistered seeds, before the run):
   - with M = N − 1 (no removal possible) the new classes reproduce rung 6a's scientific output exactly for the
     same seed and arm: the full history, the final strategies and records, and the states of both random streams
