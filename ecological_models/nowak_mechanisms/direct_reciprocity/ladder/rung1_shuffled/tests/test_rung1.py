@@ -132,3 +132,72 @@ def test_short_control_run_is_deterministic():
     b = run_shuffled(123, steps=200)
     assert a == b
     assert 0.0 <= a["default_read_fraction"] <= 1.0
+
+
+def test_round_timing_in_the_real_loop():
+    # Records the snapshot each reciprocal read sees, inside the real game loop.
+    class Probe(ShuffledMemoryAsyncModel):
+        def _record_source(self, actor, partner):
+            self.seen.append((self._round_index(), actor, partner, self._met_snapshot.copy()))
+            return super()._record_source(actor, partner)
+
+        def _round_index(self):
+            return len(self.seen) // (2 * len(self.current_pairs))
+
+    cfg = _cfg(21, initial_strategy_frequencies={"ALLD": 0, "ALLC": 0, "TFT": 1, "GTFT": 0, "WSLS": 0})
+    model = Probe(cfg)
+    model.seen = []
+    model.step()
+    pairs = model.current_pairs
+    for rnd, actor, partner, snap in model.seen:
+        if rnd == 0:
+            assert not snap.any()  # nobody has met anybody before the first round
+        else:
+            assert snap[actor, partner]  # the pair's own first round is visible from round 2 on
+            assert snap.sum() == 2 * len(pairs)  # only this step's pairs
+
+
+def _force_replacement(model, parent, death, mutate):
+    class Rng:
+        def __init__(self, real):
+            self.real = real
+
+        def choice(self, n, p=None):
+            return parent
+
+        def integers(self, lo, hi=None):
+            return death if hi == model.n_sites else 1
+
+        def random(self):
+            return 0.0 if mutate else 1.0
+
+    real = model.rng
+    model.cfg["mutation_rate"] = 0.5
+    model.rng = Rng(real)
+    model._apply_moran_replacement(np.zeros(model.n_sites))
+    model.rng = real
+
+
+def test_met_follows_the_three_replacement_branches():
+    for parent, death, mutate, cleared in ((5, 5, False, False), (5, 5, True, True), (6, 5, False, True)):
+        model = ShuffledMemoryAsyncModel(_cfg(22))
+        for _ in range(30):
+            model.step()
+        model.met[5, 7] = model.met[7, 5] = True
+        _force_replacement(model, parent, death, mutate)
+        assert (not model.met[5].any() and not model.met[:, 5].any()) == cleared
+        if not cleared:
+            assert model.met[5, 7] and model.met[7, 5]
+
+
+def test_real_shuffle_draws_do_not_touch_the_main_stream():
+    # GTFT never forgives here and there are no errors, so the main stream is used only by pairing and
+    # replacement. With all-TFT, the shuffled and base models then make the same main-stream draws while every
+    # reciprocal read is redirected; all-TFT with all-C records keeps the histories equal too.
+    cfg = _cfg(23, initial_strategy_frequencies={"ALLD": 0, "ALLC": 0, "TFT": 1, "GTFT": 0, "WSLS": 0})
+    base = DirectReciprocityWellMixedAsyncModel(cfg)
+    sub = ShuffledMemoryAsyncModel(cfg)
+    for _ in range(200):
+        assert base.step() == sub.step()
+    assert sub.redirected_reads > 0
+    assert repr(base.rng.bit_generator.state) == repr(sub.rng.bit_generator.state)

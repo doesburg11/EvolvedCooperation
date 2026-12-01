@@ -110,10 +110,12 @@ def _run(task: tuple[str, int]) -> dict[str, Any]:
 
 def main() -> None:
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", str(Path(__file__).parent)],
+    inputs = [str(Path(__file__).resolve().parent.parent),  # the ladder: registration and this rung
+              "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed"]  # base models, config, proof script
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *inputs],
                            capture_output=True, text=True, check=True).stdout.strip()
     if dirty:
-        raise RuntimeError("rung1_shuffled has uncommitted changes: commit before the registered run")
+        raise RuntimeError(f"uncommitted changes in the run's inputs: commit before the registered run\n{dirty}")
 
     tasks = [(arm, seed) for arm in ARMS for seed in SEEDS]
     with Pool(PROCESSES) as pool:
