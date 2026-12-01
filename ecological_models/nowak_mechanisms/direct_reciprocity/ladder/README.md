@@ -235,7 +235,9 @@ new is the control.
     in rung 1.
   - The screen's r = 0 variant is a theory sensitivity calculation, not a fourth simulation arm.
 
-## Rung 3: one-way, alternating acts (draft for discussion, not agreed)
+## Rung 3: one-way, alternating acts (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-3 model code was written.**
 
 **What it is:** each pair interaction becomes a sequence of one-way donor acts, taken in turn. Payoffs stay as
 in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
