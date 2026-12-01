@@ -115,7 +115,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 2 | Fixed | **Donation-game payoffs:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5 (TFT benchmark w > c/b = 1/3). R and S stay at 1 and −0.5, so only T changes (1.7 → 1.5) and selection strength barely moves. | Food sharing is a donation. Links the ladder to the threshold model's `w > c/b`, which is a TFT benchmark here, not an exact condition for the five-strategy, finite model. |
 | 3 | Fixed | **One-way, alternating acts:** within a pair, the two take turns as donor. Memory is "the partner's last act as donor toward me". The pre-registration must define who acts first, how many turns a step has, and what WSLS evaluates (candidate: the payoff of a full donor-recipient cycle, since a single donor act always pays −c or 0, below the aspiration). | Sharing a catch is one-way and happens at different times for the two partners. The alternating game is a distinct strategic problem (Nowak & Sigmund 1994), so WSLS's robustness does not carry over automatically. |
 | 4 | Fixed | **Failed help:** an intended help fails with probability e = 0.05 (C → D only; memory records the executed act). The existing code flips C ↔ D, so this is a change, not a reuse. | Ecology is noisy, and TFT is fragile under errors. |
-| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
+| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001; amended to 0.01 in the rung-5 draft), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
 | S1 (side) | Fixed | Spread from rare (5% reciprocal foothold) on the current stack | Reported; not part of the main line |
 | 6a | Fixed | **Larger population** (N = 2,000), same horizon in turnovers | See "Lessons" |
 | 6b | Fixed | **Bounded memory:** each individual keeps records of at most M partners (M and the eviction rule set in the theory screen). Records are cleared when either individual is replaced; strangers get the optimistic default, as now. | Memory of everyone is unrealistic, and an N × N matrix does not scale. |
@@ -367,7 +367,75 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
     - the runner: validation as in rung 3, and strategy shares from the final history entry that add up to the
       reciprocal share.
 
-Rungs 5 onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 5: mutation (pre-registration, draft)
+
+**Status: draft 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium); not yet agreed.**
+No rung-5 code has been written beyond the theory screen.
+
+**What it is:** offspring sometimes mutate to another strategy, so ALLC (and ALLD) keep arriving. Everything
+else is rung 4, including the control.
+
+- **Change:** `mutation_rate` = **0.01** (rungs 0-4: 0). This uses the base model's existing rule: with
+  probability μ the offspring takes a uniformly random strategy other than its parent's (offset 1-4 on the
+  strategy index). A mutated offspring counts as a new individual, so its memory is reset (and, in the control,
+  its `met` row and column cleared), even when parent and death site coincide.
+- **Amendment of the plan table:** the plan named μ = 0.001. The screen shows that this gives about 5 mutants in a
+  5,000-step run and changes the predicted end state by at most 0.02 from rung 4, so it gives limited mutation
+  exposure over this horizon. μ = 0.01 (the base config's default) gives about 50 mutants, about 12 of them ALLC
+  and 12 ALLD. The value was chosen after seeing the screen.
+- **Draws:** the base model draws the mutation coin from the main stream at every replacement, also at μ = 0, and
+  one extra integer only after a mutation. So with μ = 0 the rung-5 runner reproduces rung 4 exactly.
+- **Start:** as in rungs 0-4 (ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27). ALLC enters only by mutation.
+- **Arms:**
+  - Test: rung 4's `FailedHelpAsyncModel` with μ = 0.01.
+  - Shuffled-memory control: rung 4's `ShuffledFailedHelpAsyncModel` with μ = 0.01.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from the final
+  history entry). ALLC counts toward neither the reciprocal nor the ALLD share; its gives count toward
+  cooperation.
+- **Also reported (no bar, exploratory):**
+  - final ALLC, TFT, GTFT and WSLS shares, from the same final history entry;
+  - the maximum ALLC and ALLD shares over the run, taken over all 5,000 history entries (one per step, recorded
+    before that step's replacement) **plus** the population after the last replacement;
+  - per arm, the number of runs in which ALLC ever reached 0.15. This is a fixed reporting threshold near the
+    screen's "door" (0.14 at one mix), not a prediction;
+  - for those runs, the first step at which ALLC reached 0.15 and the maximum ALLD share from then on.
+- **Validation (otherwise no verdict):** as in rung 4 (every registered arm and seed once, integer seeds, finite
+  endpoints and shares in [0, 1], success flags consistent with the endpoints), plus:
+  - each row records its `mutation_rate`, `failed_help_probability`, `partner_persistence_probability` and step
+    count, and they must equal the registered values for its arm;
+  - the history has exactly 5,000 entries;
+  - ALLC + ALLD + the reciprocal share = 1, and TFT + GTFT + WSLS = the reciprocal share;
+  - the maxima are finite, in [0, 1] and at least the final shares; the crossing flag agrees with the ALLC
+    maximum; a first-crossing step is present exactly when the flag is set.
+- **Theory screen (done 2026-12-01, `rung5_mutation/THEORY_SCREEN_RUNG5.md`):**
+  - Test arm met at step 5,000 (ALLC 0.042, ALLD 0.007, GTFT 0.69, cooperation 0.82), p0 met, shuffled not met
+    (ALLD 0.87).
+  - At the probe mix, ALLC is weakly favoured over GTFT under failed help (E[exp] 16.35 against 16.15), because
+    it never answers a failure with D. This is a local result.
+  - At the test arm's end mix, a single ALLD out-earns the population mean once ALLC exceeds about 0.14. In the
+    recursion, ALLC settles at 0.03-0.05, also over 100,000 steps.
+  - The screen has no drift, so it cannot say how often ALLC drifts past 0.15 in a run of N = 200, or what
+    follows. The simulation reports this but does not settle it: one crossing count and maximum per run are
+    descriptive only.
+- **Test:** seeds 500-599 (fresh), paired across arms, 5,000 steps. **Met if** the test arm meets all endpoints
+  in ≥ 80/100 runs and the shuffled control in ≤ 20/100. If the test arm fails, the attempt rule applies (at most
+  2 attempts per rung, each with its own pre-registration).
+- **Implementation:** no new model class. The runner uses rung 4's classes with `mutation_rate` set in its arm
+  configuration, its own seeds, output and validation, and the extra reported fields. Realized mutations are not
+  counted in the registered run; the rule is checked by the tests.
+  - Tests (unregistered seeds):
+    - with μ = 0 the rung-5 runner reproduces rung 4's rows for the same seed and arm;
+    - with μ = 0.01 the realized mutation rate over many replacements is close to μ, and **for each parent
+      strategy** the four other strategies are equally likely targets and the parent's own never is;
+    - a mutant offspring placed on its parent's own site gets reset memory (and cleared `met` in the control);
+    - the maxima include the population after the last replacement (a crossing caused only by the last
+      replacement is counted);
+    - the first-crossing step and the later ALLD maximum are computed correctly on a scripted history;
+    - the validator rejects a wrong `mutation_rate`, a wrong step count, a short history, shares that do not add
+      up, a maximum below the final share and a crossing flag that contradicts the maximum.
+
+Rungs 6 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
