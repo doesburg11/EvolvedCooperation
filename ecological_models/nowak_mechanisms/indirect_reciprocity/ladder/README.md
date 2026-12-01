@@ -800,7 +800,7 @@ the wrong-target sham, which supports target specificity but cannot change the m
 last met rung remained 4b until the reopening below. See [`rung5b/PREREGISTRATION_DRAFT.md`](rung5b/PREREGISTRATION_DRAFT.md) and
 [`RESULTS.md`](RESULTS.md).
 
-## Reopened ladder (2026-11-27 to 2026-11-30): summary
+## Reopened ladder (2026-11-27 to 2026-12-02): summary
 
 After the gossip check (`../kawakatsu2024_gossip/`), the user reopened the ladder one agreed step at a time, each with
 its own pre-registration, fresh seeds and hard stop; every earlier result stands. Pass rule unchanged (test ≥ 80/100
@@ -830,12 +830,13 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | side (`side13_spread_from_rare/`) | Spread from rare on rung 13's setting (screen only, not registered) | 1%, 5%, 20% DISC: 0/4 each; 50%: 3/4 (threshold between 20% and 50%) |
 | 14 (`rung14_foraging/`) | Foraging movement (step to the empty neighbouring cell with the most food, ties at random) | 100/100: met |
 | 15 (`rung15_energy_death/`) | Death by starvation or a 10% background risk per step (no survivor target floor(n / 2)) | 100/100: met |
+| 16a (`rung16_prey_catches/`) | Food as large catches (250 catches of 8 units per step on random cells; a catch on a cell still holding food is lost) | 100/100: met (ALLC 0.30) |
 
-Shuffled controls: 0/100 in every step. Current stack (rung 15): private views, mutation 0.001, empathy 0.75,
+Shuffled controls: 0/100 in every step. Current stack (rung 16a): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,
-starvation, variable population size up to a capacity of 2,000 (test arm settled near 1,100), a 50 × 40 grid with encounters
-between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe) food lying on cells (stock capped at 4) and help paid from
+starvation, variable population size up to a capacity of 2,000 (test arm at full capacity since rung 15), a 50 × 40 grid with encounters
+between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe), food lying on cells (at most one catch of 8 per cell) and help paid from
 stored food (eat first; no store, no help), foraging movement, and death by starvation or a 10% background
-risk (no survivor target). Not yet in the stack: hunting/prey, learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging and energy death done; next prey
-catches, learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
+risk (no survivor target), with food arriving as catches of 8. Not yet in the stack: help without a multiplier, hunting (catches are not yet chosen or worked for), learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging, energy death and catches done; next help as a 1:1 transfer (16b),
+learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.

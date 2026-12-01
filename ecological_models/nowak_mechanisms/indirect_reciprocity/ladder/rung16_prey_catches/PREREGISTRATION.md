@@ -98,3 +98,7 @@ of helping and reputation effects are not separated. ALLC counts as cooperative.
 
 Met: 80%. Shuffled arm meeting either endpoint in more than 20 runs: 8%. Shuffled late-window mean cooperator share
 above 0.01: 60%. Test-arm starving share per step between 4% and 8%: 75%.
+
+## Outcome (2026-12-02)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.

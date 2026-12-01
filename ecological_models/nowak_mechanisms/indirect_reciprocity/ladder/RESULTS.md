@@ -515,3 +515,7 @@ Rung 13 with each individual stepping to the empty neighbouring cell with the mo
 ## Rung 15: death by starvation or background risk (2026-12-01)
 
 Rung 14 without the survivor target floor(n / 2): each non-starved individual survives a step with probability 0.9. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs the test arm's late-window mean population was at full capacity (2,000; smallest 1,593) with mostly background deaths, turnover about 0.12 births per individual per step (rung 14: about 0.5); shuffled about 1,078 with starvation the main cause of death; ALLC 0.079, DISC 0.92, ALLD 0.001. Details: `rung15_energy_death/RESULTS.md`.
+
+## Rung 16a: food as large catches (2026-12-02)
+
+Rung 15 with each step's food arriving as 250 catches of 8 units on random cells (a catch on a cell still holding food is lost). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs the test arm again filled the grid (smallest 756), with more starvation than rung 15 (0.044 against 0.017 deaths per individual-step); shuffled about 616 with starvation deaths about 0.63 per individual-step; ALLC 0.30, DISC 0.70, ALLD 0.002 (DISC below 0.8 in 99/100 test runs). Details: `rung16_prey_catches/RESULTS.md`.
