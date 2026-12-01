@@ -495,3 +495,7 @@ Rung 9 on a 50 × 40 wrap-around grid: recipients are drawn among the 8 neighbou
 ## Rung 11: local observation (2026-12-01)
 
 Rung 10 with observation limited to the donor's 8 neighbouring cells (each occupant other than the recipient observes with probability 0.5; about 1.9 observers per encounter instead of about 546 with global observation in the screen). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test population about 1,100; ALLC rose further (0.20 against 0.14 in rung 10, other seeds), DISC 0.80 (below 0.8 in 47 runs), ALLD 0.004; nearly all views carried by survivors were good, including views about ALLD. Details: `rung11_local_observation/RESULTS.md`.
+
+## Rung 12: food located on cells (2026-12-01)
+
+Rung 11 with food falling on random cells (stock per cell capped at 4, units above lost, stocks persist; each individual eats its own cell's stock). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; populations smaller than in rung 11 (test about 950, shuffled about 390; the shuffled arm lost 47% of the food to full cells, the test arm 14%); ALLC 0.03, DISC 0.97, ALLD 0.003 (the ALLC rise of rungs 10-11 did not appear, cause not shown). Details: `rung12_located_food/RESULTS.md`.

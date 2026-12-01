@@ -112,3 +112,7 @@ need not mean DISC dominance. Not recovery, spread from rare or indefinite stabi
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 3%. Any test-arm extinction: 5%. Test-arm
 late-window mean population below 1,000: 80%.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.
