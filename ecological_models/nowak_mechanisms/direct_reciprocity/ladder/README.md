@@ -5,7 +5,8 @@
 (100/100, identical to the recorded runs; `RESULTS.md`). Rung 1 (shuffled-memory control) agreed and
 **met** 2026-12-01: test 100/100, shuffled control 0/100, p0 arm 100/100 (reported). Rung 2 (donation-game payoffs, b = 1.5, c = 0.5)
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 3 (one-way, alternating acts) agreed
-and **met** 2026-12-01: test 100/100, shuffled control 0/100.** It is built
+and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed help, e = 0.05) agreed and
+**met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -311,7 +312,7 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
 
 ## Rung 4: failed help (pre-registration)
 
-**Status: agreed with the user 2026-12-01, before any rung-4 model code was written.**
+**Status: agreed with the user 2026-12-01, before any rung-4 model code was written.** **Met** (`RESULTS.md`).
 
 **What it is:** an intended give sometimes fails. Everything else is rung 3, including the control.
 

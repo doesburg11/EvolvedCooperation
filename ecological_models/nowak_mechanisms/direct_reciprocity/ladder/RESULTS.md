@@ -129,3 +129,48 @@ all findings fixed.
   endpoints were accepted) and several test gaps (endpoint extraction, the return to a former partner,
   same-turn timing, one WSLS source per decision) were fixed. The targeted re-review found two of the new tests
   could not detect the fault they targeted; both were rewritten. 56 tests pass on the ladder.
+
+## Rung 4: failed help (2026-12-01)
+
+- **Pre-registration:** `README.md`, section "Rung 4", drafted with its theory screen in `2308f81` (revised per
+  Codex review), agreed 2026-12-01 and committed in `0747ac5` before any model code. Failure mixin, runner and
+  tests in `ad3fa07`; a GTFT draw-order test added after the Codex review in `869eb85`. The run was made at
+  `869eb85`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung4_failed_help.run`
+  from the repo root (212 s on 16 processes). Seeds 400-499, three arms, alternating donation game (b = 1.5,
+  c = 0.5) with failed help e = 0.05 (C → D only). The realized failure rate was 0.050 in every arm.
+- **Raw output:** `rung4_failed_help/data/rung4_replicates.csv` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.830 | 0.000 | 0.038 | 0.887 | 0.074 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.002 | 0.953 | 0.047 | 0.000 | 0.000 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.845 | 0.000 | 0.300 | 0.481 | 0.219 |
+
+- **Details:**
+  - Test: ALLD was lost in all 100 runs, and GTFT ended above 0.5 in all 100. The lowest final cooperation was
+    0.74 (endpoint 0.60), and cooperation averaged 0.81 after the burn-in.
+  - Shuffled: ALLD reached fixation in 38 runs and was at least 0.635 in every run. GTFT was lost in 99 runs;
+    the surviving reciprocators were TFT.
+  - p0: ALLD lost in all 100 runs; the lowest final cooperation was 0.715.
+- **Against the theory screen:** the strategy shift was predicted closely. Screen at step 5,000 against the
+  simulation mean:
+
+  | Arm | Source | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- |
+  | Test | Screen | 0.053 | 0.850 | 0.097 | 0.83 |
+  | Test | Simulation | 0.038 | 0.887 | 0.074 | 0.83 |
+  | p0 | Screen | 0.287 | 0.483 | 0.231 | 0.85 |
+  | p0 | Simulation | 0.300 | 0.481 | 0.219 | 0.85 |
+
+  The control collapsed as predicted (screen ALLD 0.897, simulation 0.953).
+- **What it shows:** with failed help, the result still depends on each individual's own history with its
+  partner. The test arm keeps cooperation by shifting toward the forgiving strategy: TFT-TFT pairs lock into
+  mutual defection after a failure, and WSLS-WSLS pairs fall into a defection-heavy pattern under alternation.
+  Without forgiveness (GTFT absent), the screen's pair values suggest a much weaker result. That was not tested
+  here.
+- **Codex review of the code (2026-12-01, gpt-6.1-sol, medium), before the run:** no correctness defect. The
+  mixin order, the single failure per intended give, the executed act in records and payoffs, the runner, the
+  validation and the pass rule match the registration. One non-blocking gap: no test of GTFT's forgiveness draw
+  followed by the failure draw. Added for both arms. 91 tests pass on the ladder.

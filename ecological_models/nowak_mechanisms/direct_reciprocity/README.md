@@ -6,7 +6,8 @@ This package holds the ecological direct-reciprocity counterpart to
 **Ladder (plan, 2026-11-30):** a stepwise rebuild from the Moran model to a PredPreyGrass implementation, one
 ingredient per rung against a shuffled-memory control, is planned in [`ladder/README.md`](ladder/README.md). Rung 0
 (Moran base reproduced, 100/100), rung 1 (shuffled-memory control: test 100/100, control 0/100), rung 2 (donation-game payoffs: 100/100
-against 0/100) and rung 3 (alternating one-way acts: 100/100 against 0/100) are met;
+against 0/100) rung 3 (alternating one-way acts: 100/100 against 0/100) and rung 4
+(failed help: 100/100 against 0/100, GTFT takes over) are met;
 results in [`ladder/RESULTS.md`](ladder/RESULTS.md).
 
 The mechanism is Nowak's direct reciprocity: cooperation evolves because the
