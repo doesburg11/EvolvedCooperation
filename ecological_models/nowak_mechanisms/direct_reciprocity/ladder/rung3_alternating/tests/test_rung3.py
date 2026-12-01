@@ -148,6 +148,13 @@ def test_return_to_former_partner_recovers_records():
     record = m.last_action[[0, 1], [1, 0]].copy()
     m._play_pair_games()  # 0 meets 2 instead
     assert np.array_equal(m.last_action[[0, 1], [1, 0]], record)
+    assert record[1] == D or record[0] == D
+    acts = []
+    m._draw_first_donor = lambda n: np.array([True] * n)  # 0 donates first at the reunion
+    m._after_turn = lambda a: acts.append(list(a))
+    m._play_pair_games()  # 0 meets 1 again
+    first = next(act for donor, recipient, act in acts[0] if (donor, recipient) == (0, 1))
+    assert first == (C if record[1] == C else D)  # TFT reads 1's retained last act toward 0
 
 
 def test_reciprocators_from_default_records_earn_three():
@@ -323,9 +330,11 @@ def _rows(test_ok, shuffled_ok):
     rows = []
     for arm, ok in (("test", test_ok), ("shuffled", shuffled_ok), ("p0", 100)):
         for k, seed in enumerate(rung3.SEEDS):
-            rows.append({"arm": arm, "seed": seed, "final_mean_cooperation_rate": 0.5,
-                         "final_reciprocal_strategy_frequency": 0.5, "final_ALLD_frequency": 0.5,
-                         "final_threshold_success": int(k < ok)})
+            good = k < ok
+            rows.append({"arm": arm, "seed": seed, "final_mean_cooperation_rate": 0.9 if good else 0.1,
+                         "final_reciprocal_strategy_frequency": 0.9 if good else 0.1,
+                         "final_ALLD_frequency": 0.0 if good else 0.9,
+                         "final_threshold_success": int(good)})
     return rows
 
 
@@ -340,6 +349,8 @@ def test_invalid_rows_give_no_verdict():
         lambda r: r[150].update(final_ALLD_frequency=math.nan),
         lambda r: r[3].update(final_mean_cooperation_rate=1.2),
         lambda r: r[7].update(final_threshold_success=2),
+        lambda r: r[7].update(final_threshold_success=0),  # contradicts its endpoints
+        lambda r: r[150].update(final_threshold_success=1),
         lambda r: r[7].update(final_threshold_success=1.9),
         lambda r: r[7].update(seed=300.9),
         lambda r: r.pop(),
@@ -349,3 +360,72 @@ def test_invalid_rows_give_no_verdict():
         mutate(rows)
         with pytest.raises(RuntimeError):
             rung3.verdict(rows)
+
+
+def test_endpoint_boundaries_are_inclusive():
+    assert rung3.meets_endpoints(0.60, 0.50, 0.25)
+    assert not rung3.meets_endpoints(0.5999, 0.50, 0.25)
+    assert not rung3.meets_endpoints(0.60, 0.4999, 0.25)
+    assert not rung3.meets_endpoints(0.60, 0.50, 0.2501)
+
+
+def test_run_arm_reads_the_final_history_entry(monkeypatch):
+    class Stub:
+        def __init__(self, cfg):
+            self.history = []
+
+        def step(self):
+            self.history.append({"mean_cooperation_rate": 0.60, "reciprocal_strategy_frequency": 0.50,
+                                 "ALLD_frequency": 0.25})
+            self.strategy = None  # post-replacement state is not read
+
+    monkeypatch.setitem(rung3.ARM_SETUP, "test", (Stub, rung3.ARM_SETUP["test"][1]))
+    row = rung3.run_arm("test", 9370, steps=3)
+    assert row["final_threshold_success"] == 1
+    assert (row["final_mean_cooperation_rate"], row["final_reciprocal_strategy_frequency"],
+            row["final_ALLD_frequency"]) == (0.60, 0.50, 0.25)
+
+
+def test_control_same_turn_writes_do_not_leak_between_pairs():
+    # Two pairs; 0 has met 2 before. In turn 1, 2 donates D to 3 and 0 donates to 1 reading its record of 2.
+    # 0 must read 2's act toward 0 (from the earlier meeting), and no same-turn write of 2 can enter it.
+    class Two(ShuffledAlternatingAsyncModel):
+        def _sample_interaction_pairs(self):
+            self.current_pairs = [(0, 1), (2, 3)]
+            return self.current_pairs
+
+        def _draw_first_donor(self, n):
+            return np.array([True, True])
+
+    cfg = rung3.model_config("shuffled", 9380, steps=10) | {"n_sites": 4}
+    m = Two(cfg)
+    m.strategy[:] = [STRATEGY_IDS["TFT"], STRATEGY_IDS["ALLC"], STRATEGY_IDS["ALLD"], STRATEGY_IDS["ALLC"]]
+    m.met[0, 2] = m.met[2, 0] = True
+    m.last_action[2, 0] = C  # 2 gave to 0 last time
+    acts = []
+    m._after_turn_orig = m._after_turn
+    m._after_turn = lambda a: (acts.append(list(a)), m._after_turn_orig(a))
+    m._play_pair_games()
+    assert acts[0][0] == (0, 1, C)  # read last_action[2, 0] = C, not anything 2 did this turn
+    assert acts[0][1] == (2, 3, D)
+    # From turn 3 on, 0 may also read its record of 1 (met in turn 1); 1 always gave, 2's record toward 0 is C.
+    assert all(a[0][2] == C for a in acts[2::2])
+
+
+def test_wsls_redirect_draws_one_source_for_both_cells():
+    m = _shuffled(9390)
+    a, j = 0, 1
+    m._met_snapshot = np.zeros_like(m.met)
+    m._met_snapshot[a, [j, 2, 3]] = True
+    calls = []
+    sources = iter([2, 3])
+    m._record_source = lambda actor, partner: calls.append(1) or next(sources)
+    act = np.full_like(m.last_action, C)
+    m.strategy[a] = STRATEGY_IDS["WSLS"]
+    act[a, 2], act[2, a] = D, C  # source 2: (D, C) -> stay at D
+    act[a, 3], act[3, a] = C, D  # source 3: (C, D) -> switch to D
+    act[a, 3], act[3, a] = C, C  # make source 3 give C, so mixing 2 and 3 would be visible
+    assert m._choose_action(a, j, act, m.last_payoff) == D  # from source 2 alone
+    assert len(calls) == 1
+    assert m._choose_action(a, j, act, m.last_payoff) == C  # next decision: fresh draw, source 3
+    assert len(calls) == 2

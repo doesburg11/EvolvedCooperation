@@ -59,6 +59,14 @@ def model_config(arm: str, seed: int, steps: int = SIMULATION_STEPS) -> dict[str
     return cfg
 
 
+def meets_endpoints(coop: float, recip: float, alld: float) -> bool:
+    return (
+        coop >= FINAL_COOPERATION_SUCCESS_THRESHOLD
+        and recip >= FINAL_RECIPROCAL_SUCCESS_THRESHOLD
+        and alld <= FINAL_ALLD_SUCCESS_THRESHOLD
+    )
+
+
 def run_arm(arm: str, seed: int, steps: int = SIMULATION_STEPS) -> dict[str, Any]:
     cfg = model_config(arm, seed, steps)
     model = ARM_SETUP[arm][0](cfg)
@@ -69,11 +77,7 @@ def run_arm(arm: str, seed: int, steps: int = SIMULATION_STEPS) -> dict[str, Any
     coop = float(final["mean_cooperation_rate"])
     recip = float(final["reciprocal_strategy_frequency"])
     alld = float(final["ALLD_frequency"])
-    success = (
-        coop >= FINAL_COOPERATION_SUCCESS_THRESHOLD
-        and recip >= FINAL_RECIPROCAL_SUCCESS_THRESHOLD
-        and alld <= FINAL_ALLD_SUCCESS_THRESHOLD
-    )
+    success = meets_endpoints(coop, recip, alld)
     row = {
         "arm": arm,
         "seed": seed,
@@ -111,6 +115,9 @@ def validate(rows: list[dict[str, Any]]) -> None:
                 raise RuntimeError(f"invalid endpoint {field}={v} in {r['arm']} seed {r['seed']}: no verdict")
         if type(r["final_threshold_success"]) is not int or r["final_threshold_success"] not in (0, 1):
             raise RuntimeError(f"invalid success flag in {r['arm']} seed {r['seed']}: no verdict")
+        expected = meets_endpoints(*(float(r[f]) for f in ENDPOINT_FIELDS))
+        if r["final_threshold_success"] != int(expected):
+            raise RuntimeError(f"success flag contradicts endpoints in {r['arm']} seed {r['seed']}: no verdict")
 
 
 def verdict(rows: list[dict[str, Any]]) -> tuple[bool, dict[str, int]]:
