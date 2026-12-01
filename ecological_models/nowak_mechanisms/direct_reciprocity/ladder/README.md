@@ -435,7 +435,72 @@ else is rung 4, including the control.
     - the validator rejects a wrong `mutation_rate`, a wrong step count, a short history, shares that do not add
       up, a maximum below the final share and a crossing flag that contradicts the maximum.
 
-Rungs 6 onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 6a: larger population (pre-registration, draft)
+
+**Status: draft 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium); not yet agreed.**
+No rung-6a code has been written beyond the theory screen.
+
+**What it is:** the rung-5 model with ten times as many individuals, run for the same number of population
+turnovers. Everything else is rung 5, including the control.
+
+- **Change:** `n_sites` = **2,000** (rungs 0-5: 200) and **50,000 steps** (rungs 0-5: 5,000). Both are 25
+  turnovers (one turnover = N one-birth/one-death steps), as the plan's horizon rule requires from rung 6 on.
+- **Unchanged:** all rung-5 settings, including μ = 0.01 per birth (500 expected mutants per run, 20 per
+  turnover), failed help e = 0.05, partner persistence 0.9 (p0 arm: 0), selection temperature 1, and the
+  starting probabilities (ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27).
+- **Arms:**
+  - Test: rung 4's `FailedHelpAsyncModel` with the rung-5 configuration and the two changes above.
+  - Shuffled-memory control: rung 4's `ShuffledFailedHelpAsyncModel`, likewise.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from the final
+  history entry, here entry 50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled
+  control in ≤ 20/100.
+- **Also reported (no bar, exploratory):** as in rung 5. Final ALLC, TFT, GTFT and WSLS shares; maximum ALLC and
+  ALLD shares over all 50,000 history entries plus the population after the last replacement; the number of runs
+  in which ALLC ever reached 0.15 (300 individuals), and in those runs the first step it did and the maximum ALLD
+  share from then on.
+- **Frozen configuration:** the runner holds the full scientific configuration of each arm as a literal: rung 5's
+  effective configuration at `2da56e1` (payoffs, turns, failure and mutation rates, persistence, selection
+  temperature, starting probabilities, memory settings and the rest of the model keys) with only `n_sites` and
+  the step count changed. Only `random_seed` and the logging keys are left out. Before any run, each arm's
+  effective configuration must equal its literal, and the arm's model class must be the registered one;
+  otherwise the runner stops without a verdict.
+- **Validation (otherwise no verdict):** as in rung 5, plus: each row records `n_sites` (integer), the step count,
+  the model class name and a fingerprint of its effective configuration, and they must equal the registered
+  values for its arm; the history must have exactly 50,000 entries.
+- **Theory screen (done 2026-12-01, `rung6a_large_population/THEORY_SCREEN_RUNG6A.md`):**
+  - Test arm met after 25 turnovers, practically unchanged from N = 200 (ALLC 0.043, ALLD 0.007, GTFT 0.70,
+    cooperation 0.82). p0 met. Shuffled not met (cooperation 0.012).
+  - The control collapses more slowly in turnovers than at N = 200 (ALLD 0.73 against 0.87) and keeps more
+    TFT (0.26), but misses the cooperation endpoint by as much.
+  - What N should change is drift (smaller share fluctuations, fewer ALLC crossings of 0.15), which the
+    screen cannot show. A larger N also gives each individual ten times as many interaction steps per lifetime,
+    so the rung tests population scaling under the existing update schedule, not drift alone.
+- **Test:** seeds 600-699 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
+  attempts per rung, each with its own pre-registration).
+- **Cost:** measured at N = 2,000 (2026-12-01, 100 steps from the start): about 6.5 ms per step in the test and
+  p0 arms and 24 ms in the control, so about 5 and 20 minutes per run and about 3 hours for the 300 runs on 16
+  processes. The run goes in the background. The N × N records take about 36 MB per process (44 MB in the
+  control), plus the 50,000-entry history.
+- **Implementation:** no new model class. The runner is a copy of rung 5's runner with its own constants (N,
+  steps, seeds, output), the frozen configuration and the extended validation. It does not call rung 5's runner
+  functions, whose step defaults and globals are rung 5's.
+  - Tests (unregistered seeds):
+    - the frozen literal equals rung 5's effective configuration at `2da56e1` (read from git at that commit) in
+      every key except `n_sites` and the step count;
+    - the production path, with an instrumented stand-in model: every (arm, seed 600-699) task goes through the
+      worker function to the right class with N = 2,000, exactly 50,000 steps and integer metadata, and its rows
+      pass validation and reach a verdict;
+    - with `n_sites` = 200 and rung 5's step count the rung-6a runner reproduces rung 5's rows for the same seed
+      and arm (on shortened runs);
+    - a short run at N = 2,000 in each arm runs, is deterministic, and has the expected history length and
+      share sums;
+    - the validator rejects a wrong `n_sites` (also as a float), a wrong step count, a short history, a wrong model
+      class, a wrong configuration fingerprint (for example selection temperature 100), and the rung-5
+      rejection cases at the new values;
+    - the pre-run check stops on an effective configuration that differs from the literal.
+
+Rungs 6b onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
