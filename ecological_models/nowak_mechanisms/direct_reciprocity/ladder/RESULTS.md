@@ -174,3 +174,54 @@ all findings fixed.
   mixin order, the single failure per intended give, the executed act in records and payoffs, the runner, the
   validation and the pass rule match the registration. One non-blocking gap: no test of GTFT's forgiveness draw
   followed by the failure draw. Added for both arms. 91 tests pass on the ladder.
+
+## Rung 5: mutation (2026-12-01)
+
+- **Pre-registration:** `README.md`, section "Rung 5", drafted with its theory screen in `bca465a` (revised per
+  Codex review; μ amended from the plan's 0.001 to 0.01 after the screen), agreed 2026-12-01 and committed in
+  `5696d8b` before any runner code. Runner and tests in `2da56e1` (two non-blocking validation and test gaps from
+  the Codex review fixed before that commit). The run was made at `2da56e1`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung5_mutation.run`
+  from the repo root (87 s on 16 processes). Seeds 500-599, three arms, rung 4's settings (alternating donation
+  game b = 1.5, c = 0.5, failed help e = 0.05) plus mutation μ = 0.01. Realized failure rate 0.050 in every arm.
+- **Raw output:** `rung5_mutation/data/rung5_replicates.csv` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.813 | 0.007 | 0.038 | 0.069 | 0.729 | 0.157 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.012 | 0.919 | 0.003 | 0.064 | 0.007 | 0.006 |
+| p0 (persistence 0, reported) | 99/100 (no bar) | 0.832 | 0.015 | 0.038 | 0.281 | 0.406 | 0.260 |
+
+- **Details:**
+  - Test: the lowest final cooperation was 0.655 (endpoint 0.60) and the highest final ALLD 0.085. GTFT survived
+    in every run.
+  - Shuffled: final ALLD was at least 0.635 in every run, and GTFT was lost in 41 runs. ALLC never exceeded
+    0.04: in the control, giving is not rewarded, so ALLC is selected against.
+  - p0: one run failed (seed 583: ALLC rose to 0.27, ALLD followed to 0.385, final cooperation 0.45).
+- **Reported diagnostics (no bar; ALLC "door" threshold 0.15):**
+  - Test: ALLC reached 0.15 in 20 runs (highest 0.205); the mean maximum ALLC was 0.094. ALLD rose above 0.25 in
+    one run only (seed 586: ALLC reached 0.15 at step 1,618, ALLD then rose to 0.53 and was pushed back to 0.06
+    by the end). In the other 19 crossing runs the highest ALLD afterwards was at most 0.105.
+  - p0: ALLC reached 0.15 in 16 runs (highest 0.32). ALLD followed above 0.15 in three of them, and one of these
+    (seed 583) is the arm's only failure.
+  - Shuffled: ALLC never reached 0.15.
+- **Against the theory screen** (step 5,000, screen against simulation mean):
+
+  | Arm | Source | ALLC | ALLD | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Screen | 0.042 | 0.007 | 0.073 | 0.692 | 0.187 | 0.816 |
+  | Test | Simulation | 0.038 | 0.007 | 0.069 | 0.729 | 0.157 | 0.813 |
+  | p0 | Screen | 0.049 | 0.007 | 0.264 | 0.399 | 0.281 | 0.849 |
+  | p0 | Simulation | 0.038 | 0.015 | 0.281 | 0.406 | 0.260 | 0.832 |
+
+  The control collapsed as predicted (screen ALLD 0.874, simulation 0.919). The screen had no drift, so it
+  gave no prediction for the crossings. They happened in a fifth of the test runs and opened the way to ALLD
+  once (seed 586), where the reciprocators recovered.
+- **What it shows:** with mutation feeding ALLC and ALLD into the population, the result still depends on each
+  individual's own history with its partner. ALLC drift is a real but, at this horizon, a recoverable risk in the
+  test arm. Without pair persistence (p0) it led to one failure.
+- **Codex review of the code (2026-12-01, gpt-6.1-sol, medium), before the run:** no verdict-changing bug and no
+  deviation from the registration. Two non-blocking gaps: the validator did not require the ALLD maximum after a
+  crossing to be at least the final ALLD share, and no test showed that the overall ALLD maximum includes the
+  population after the last replacement. Both fixed, with tests. 136 tests pass on the ladder.

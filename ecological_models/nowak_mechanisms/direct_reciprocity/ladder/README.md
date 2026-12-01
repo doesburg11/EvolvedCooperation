@@ -6,7 +6,8 @@
 **met** 2026-12-01: test 100/100, shuffled control 0/100, p0 arm 100/100 (reported). Rung 2 (donation-game payoffs, b = 1.5, c = 0.5)
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 3 (one-way, alternating acts) agreed
 and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed help, e = 0.05) agreed and
-**met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89).** It is built
+**met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89). Rung 5 (mutation,
+μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -369,8 +370,7 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
 
 ## Rung 5: mutation (pre-registration)
 
-**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with the user 2026-12-01, before any rung-5 runner code was written.**
-No rung-5 code has been written beyond the theory screen.
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with the user 2026-12-01, before any rung-5 runner code was written.** **Met** (`RESULTS.md`).
 
 **What it is:** offspring sometimes mutate to another strategy, so ALLC (and ALLD) keep arriving. Everything
 else is rung 4, including the control.
