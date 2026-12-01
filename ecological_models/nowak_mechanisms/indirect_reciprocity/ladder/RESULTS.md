@@ -499,3 +499,7 @@ Rung 10 with observation limited to the donor's 8 neighbouring cells (each occup
 ## Rung 12: food located on cells (2026-12-01)
 
 Rung 11 with food falling on random cells (stock per cell capped at 4, units above lost, stocks persist; each individual eats its own cell's stock). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; populations smaller than in rung 11 (test about 950, shuffled about 390; the shuffled arm lost 47% of the food to full cells, the test arm 14%); ALLC 0.03, DISC 0.97, ALLD 0.003 (the ALLC rise of rungs 10-11 did not appear, cause not shown). Details: `rung12_located_food/RESULTS.md`.
+
+## Rung 13: help paid from stored food (2026-12-01)
+
+Rung 12 with eating before play and help as a transfer from the donor's store (0.1 given, 0.3 received); a donor below 0.1 cannot help and observers judge that as a refusal. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; 2.4% of intended helps in the test arm were unable; test population about 884 (rung 12: 949, other seeds), shuffled about 390; ALLC 0.045, DISC 0.95, ALLD 0.004. Details: `rung13_food_sharing/RESULTS.md`.

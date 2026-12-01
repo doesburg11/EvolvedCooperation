@@ -122,3 +122,7 @@ indefinite stability.
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 3%. Unable share of intended helps in the test
 arm between 1% and 5%: 75%. Test-arm late-window mean population below rung 12's 949: 85%.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.

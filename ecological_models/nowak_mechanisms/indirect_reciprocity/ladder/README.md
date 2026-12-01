@@ -826,11 +826,13 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | 10 (`rung10_movement/`) | Movement in space (50 × 40 grid, neighbours as recipients, births next to the parent, random step; observation global) | 100/100: met |
 | 11 (`rung11_local_observation/`) | Local observation (only the donor's neighbours can observe, about 1.9 observers per encounter) | 100/100: met |
 | 12 (`rung12_located_food/`) | Food located on cells (units fall on random cells, stock capped at 4, the occupant eats its cell's stock) | 100/100: met |
+| 13 (`rung13_food_sharing/`) | Help paid from stored food (eat first; a help moves 0.1 from the donor's store to the recipient as 0.3; no store, no help; inability looks like refusal) | 100/100: met |
 
-Shuffled controls: 0/100 in every step. Current stack (rung 12): private views, mutation 0.001, empathy 0.75,
+Shuffled controls: 0/100 in every step. Current stack (rung 13): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,
 starvation, variable population size up to a capacity of 2,000 (test arm settled near 1,100), a 50 × 40 grid with encounters
-between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe) and food lying on cells (stock capped at 4).
-Not yet in the stack: help as sharing food, death in continuous time, hunting/prey, learned
-behaviour; each needs a proposal and the user's agreement. All results are
+between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe) food lying on cells (stock capped at 4) and help paid from
+stored food (eat first; no store, no help). Not yet in the stack: foraging movement, death when energy runs out,
+hunting/prey, learned behaviour (agreed route 2026-12-01: side check of spread from rare, then foraging, energy death,
+prey catches, learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.
