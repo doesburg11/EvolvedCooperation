@@ -309,7 +309,62 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
     - setting the redirect to the true partner reproduces the test model step for step;
     - runner: missing or duplicate rows, invalid values or flags, and the pass-rule boundaries.
 
-Rungs 4 onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 4: failed help (draft for discussion, not agreed)
+
+**What it is:** an intended give sometimes fails. Everything else is rung 3, including the control.
+
+- **Change:** when a donor intends to give (C), the give fails with probability e = 0.05 and is executed as D.
+  The donor pays nothing and the recipient gets nothing. An intended D is never turned into a give (C → D only).
+  This applies to every donor that intends C (ALLC, and reciprocators following their rule or the default).
+- **Records:** `last_action` stores the executed act. Partners, and the donor's own WSLS record, cannot tell a
+  failed give from a defection.
+- **Draws:** a failure draw is made from the main stream only when e > 0 and the intended act is C, once per
+  intended give, right after the decision. So at e = 0.05 there is exactly one draw per intended give, and at
+  e = 0 the main stream is used as in rung 3. The existing `action_error_probability` (C ↔ D flips) must be 0;
+  the model refuses to start otherwise.
+- **Endpoint measure:** cooperation = share of donor acts in the step that execute a give. Its expected value
+  is at most 0.95, but a single step can be higher, up to 1.0. It is read from the final history entry as
+  before. Endpoints and thresholds are unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50,
+  ALLD ≤ 0.25).
+- **Arms:**
+  - Test: rung 3's alternating model with failures.
+  - Shuffled-memory control: rung 3's control with failures. The redirect decides the intended act, and the
+    failure applies to it as in the test arm.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Also reported:** final strategy shares (TFT, GTFT, WSLS) per arm, from the same final history entry as the
+  endpoints, because the screen predicts a shift toward GTFT. The runner checks that they add up to the
+  reciprocal share.
+- **Theory screen (done 2026-12-01, `rung4_failed_help/THEORY_SCREEN_RUNG4.md`):**
+  - Test arm met (ALLD 0.000, cooperation 0.83 at step 5,000), p0 met, shuffled not met (ALLD 0.897).
+  - Failures lock TFT-TFT pairs into mutual defection and push WSLS-WSLS pairs into a defection-heavy cycle,
+    while GTFT forgives. GTFT is predicted to rise from 0.36 to 0.85.
+  - With stationary pair ages imposed from step 0, the screen's test-arm cooperation starts at 0.68, near the
+    endpoint. From fresh default records, the expected first-step cooperation is 0.81. The predicted final
+    margin (0.83) grows as GTFT spreads. The screen does not show whether that spread is needed to pass.
+- **Test:** seeds 400-499 (fresh), paired across arms, 5,000 steps. **Met if** the test arm meets all endpoints
+  in ≥ 80/100 runs and the shuffled control in ≤ 20/100. If the test arm fails, the attempt rule applies (at
+  most 2 attempts per rung, each with its own pre-registration).
+- **Implementation:**
+  - A mixin applies the failure to the action returned by the existing `_choose_action`. It comes first in the
+    inheritance order, calls `super()._choose_action` once and applies the failure once to its return value.
+    So it wraps the redirect, the default, WSLS and the unconditional strategies alike. It is combined with
+    rung 3's `AlternatingAsyncModel` (test, p0) and `ShuffledAlternatingAsyncModel` (control). Neither rung-3
+    class is modified; rung 3's turn loop records and pays the executed act.
+  - The runner is as rung 3's, with its own seeds, output and validation, plus the strategy shares.
+  - Tests (unregistered seeds):
+    - with e = 0 the rung-4 classes reproduce the rung-3 classes step for step, random streams included;
+    - with e = 1 no give is ever executed;
+    - a failure draw happens only after an intended C, once per intended give, and ALLD uses no failure draws;
+    - a failure makes the payoffs and the record those of a D;
+    - the failure rate over many intended gives is close to e;
+    - a TFT-TFT pair stays in DD after a failure; WSLS after its own failed give (record (D, C)) stays at D;
+    - the control applies the failure once per decision on both the redirected and the default path;
+    - with scripted failure draws, the full probability-weighted pair distributions (end records, payoffs,
+      gives) match the screen's enumeration;
+    - the runner: validation as in rung 3, and strategy shares from the final history entry that add up to the
+      reciprocal share.
+
+Rungs 5 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
