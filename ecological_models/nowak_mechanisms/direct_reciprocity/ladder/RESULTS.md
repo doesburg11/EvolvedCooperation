@@ -62,3 +62,35 @@ all findings fixed.
   the run: the clean-tree check covered only the rung folder (now also the ladder README and the base model), and
   tests were missing for round timing, the three replacement branches and real shuffle draws (added; 10 tests
   pass).
+
+## Rung 2: donation-game payoffs (2026-12-01)
+
+- **Pre-registration:** `README.md`, section "Rung 2", drafted with its theory screen in `2829ad3` (revised per
+  Codex review), agreed 2026-12-01 and committed in `b755299` before any runner code. Runner and tests in
+  `2ace930`. After the Codex review, invalid or missing runs give no verdict (`38ab1f1`), and after the targeted
+  re-review non-integer seeds and success flags are rejected (`b823bd0`). The run was made at `b823bd0`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung2_donation.run`
+  from the repo root (78 s on 16 processes). Seeds 200-299, three arms, all with T/R/P/S = 1.5/1.0/0.0/−0.5.
+- **Raw output:** `rung2_donation/data/rung2_replicates.csv` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean reciprocal share | Mean ALLD share |
+| --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 1.000 | 1.000 | 0.000 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.002 | 0.030 | 0.970 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 1.000 | 1.000 | 0.000 |
+
+- **Details:**
+  - Test and p0: ALLD was lost in all 100 runs of each arm.
+  - Shuffled: ALLD reached fixation in 54 runs (78 in rung 1), and its lowest final share was 0.755 (0.89 in
+    rung 1). Cooperation averaged 0.014 after the burn-in, and 5.3% of reciprocal reads used the default.
+- **Against the theory screen:** all directions as predicted. As predicted, the control collapsed a little less
+  completely than in rung 1, and the p0 arm held more firmly (ALLD lost in 100 runs against 97 in rung 1).
+- **What it shows:** with donation payoffs (benefit 1.5, cost 0.5), the result of rung 1 still holds: maintenance
+  depends on each individual's own history with its current partner.
+- **Codex review of the runner (2026-12-01, gpt-6.1-sol, medium), before the run:** the registered design was
+  implemented correctly. One gap: a non-finite endpoint could still produce a verdict, which the pass rule forbids.
+  Fixed with validation and verdict tests. The targeted re-review found that fractional flags or seeds were
+  truncated rather than rejected; fixed. A short determinism test had run 100 steps of registered seed 201 (no
+  endpoint read); it now uses seed 9201. Rung 1's runner lacked the same validation. All its 300 rows were checked
+  after the run (finite, in [0, 1], integer flags), so its verdict stands.
