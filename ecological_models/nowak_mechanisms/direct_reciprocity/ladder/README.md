@@ -3,8 +3,8 @@
 **Status: plan only (2026-11-30), drafted at the user's request and revised the same day after a Codex review
 (gpt-6.1-sol, medium; summary at the end). Rung 0 (reproduce the Moran base) agreed and **met** 2026-11-30
 (100/100, identical to the recorded runs; `RESULTS.md`). Rung 1's theory screen is done
-(`rung1_shuffled/THEORY_SCREEN_RUNG1.md`: test maintained, shuffled control collapses); its pre-registration is
-a draft, not agreed.** It is built
+(`rung1_shuffled/THEORY_SCREEN_RUNG1.md`: test maintained, shuffled control collapses); its pre-registration was
+agreed 2026-12-01.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -155,7 +155,10 @@ hunting switched off.
   `moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/data/direct_reciprocity_stability_vs_invasion_20260502_202922_summary.csv`
   (Codex re-audited all 500 replicate rows of that file and replayed seed 0 exactly with the current code).
 
-## Rung 1: the shuffled-memory control (draft for discussion, not agreed)
+## Rung 1: the shuffled-memory control (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-1 model code was written.** The implementation details
+in the last bullet were added at agreement, also before code.
 
 **What it is:** the first rung that can meet the ladder's definition. The test arm is rung 0 unchanged. What is
 new is the control.
@@ -185,6 +188,20 @@ new is the control.
   partners were forgotten, ALLD would be close to neutral. The screen gives directions, not pass rates.
 - **Test:** rung-0 settings, seeds 100-199, paired across arms. **Met if** the test arm meets all endpoints in
   ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Endpoints:** as rung 0 (final history entry: cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). The p0
+  arm is reported against the same endpoints; it has no bar.
+- **Implementation details (fixed at agreement):**
+  - The test and p0 arms run the existing class `DirectReciprocityWellMixedAsyncModel` unchanged (p0 only sets
+    `partner_persistence_probability` = 0). The control is a subclass that changes only the reads, adds `met`,
+    and clears it.
+  - Every read is a fresh draw: each reciprocal actor, in each round, draws its own x.
+  - `met[i, j]` is set for both members when a pair plays a round and, like memory updates, becomes visible from
+    the next round on. It is cleared exactly when the existing code resets memory (a replacement that changes the
+    individual at the death site).
+  - Shuffle stream: `numpy.random.default_rng([seed, 1])`; the main stream is the model's own, seeded as in
+    rung 0.
+  - A check before the run: with the redirect set to read the true partner, the subclass reproduces the base class
+    step for step.
 
 Rungs 2 onward are written as pre-registrations one at a time, after the previous rung's result.
 
