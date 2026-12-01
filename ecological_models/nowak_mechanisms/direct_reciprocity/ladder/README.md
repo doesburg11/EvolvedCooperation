@@ -202,7 +202,37 @@ new is the control.
   - A check before the run: with the redirect set to read the true partner, the subclass reproduces the base class
     step for step.
 
-Rungs 2 onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 2: donation-game payoffs (draft for discussion, not agreed)
+
+**What it is:** the payoffs become a donation game. Everything else is rung 1, including the control.
+
+- **Change:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5, so T/R/P/S = 1.5/1.0/0.0/−0.5. Only
+  `temptation_payoff` changes (1.7 → 1.5). WSLS's aspiration stays at 1.0, so WSLS still stays after R and T and
+  shifts after P and S.
+- **Arms:** all three use the donation payoffs.
+  - Test: `DirectReciprocityWellMixedAsyncModel` unchanged, rung-0 settings plus `temptation_payoff` = 1.5.
+  - Shuffled-memory control: rung 1's `ShuffledMemoryAsyncModel`, unchanged, with the same configuration.
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Theory screen (done 2026-12-01, `rung2_donation/THEORY_SCREEN_RUNG2.md`):** rung 1's recursion with the new
+  payoffs. Test arm met (ALLD 0.000), p0 met in both variants, shuffled not met (ALLD 0.916 at step 5,000,
+  against 0.936 in rung 1). Lower T weakens ALLD in every arm, so the control collapses a little more slowly.
+  Cooperation still falls below 0.60 by about step 50.
+- **Test:** seeds 200-299 (fresh), paired across arms; 5,000 steps; endpoints as rung 0 (final history entry:
+  cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25). **Met if** the test arm meets all endpoints in
+  ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Implementation:**
+  - A runner `rung2_donation/run.py` owns its scenarios, dispatch, seeds (200-299) and output
+    (`rung2_donation/data/rung2_replicates.csv`). It builds the donation configuration for all three arms,
+    including the shuffled control: the rung-0 scenario updates plus `temptation_payoff` = 1.5 (p0 also sets
+    persistence 0).
+  - The test and p0 arms go through the existing `_run_one`. The control uses rung 1's `ShuffledMemoryAsyncModel`
+    unchanged. Rung 1's model and runner are not modified, and no rung-1 module global is changed at run time.
+  - A test checks that, for each arm and the same seed, the model configuration differs from rung 1's
+    corresponding arm only in `temptation_payoff`. The check that blocks a run with uncommitted changes is as
+    in rung 1.
+  - The screen's r = 0 variant is a theory sensitivity calculation, not a fourth simulation arm.
+
+Rungs 3 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
