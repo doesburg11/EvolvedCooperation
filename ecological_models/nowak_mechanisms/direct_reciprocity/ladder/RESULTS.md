@@ -225,3 +225,56 @@ all findings fixed.
   deviation from the registration. Two non-blocking gaps: the validator did not require the ALLD maximum after a
   crossing to be at least the final ALLD share, and no test showed that the overall ALLD maximum includes the
   population after the last replacement. Both fixed, with tests. 136 tests pass on the ladder.
+
+## Rung 6a: larger population (2026-12-01)
+
+- **Pre-registration:** `README.md`, section "Rung 6a", drafted with its theory screen in `b5c7fd5` (revised per
+  Codex review), agreed 2026-12-01 and committed in `17a36cd` before any runner code. Runner and tests in
+  `0caca56` (Codex review findings fixed before that commit). The run was made at `0caca56`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung6a_large_population.run`
+  from the repo root (223 min on 16 processes). Seeds 600-699, three arms, rung 5's configuration frozen at
+  `2da56e1` with N = 2,000 and 50,000 steps (25 turnovers). Every row carries the registered model class and
+  configuration fingerprint (test and shuffled `14bff23e1c513a6c`, p0 `99d038ed7456dcc6`). Realized failure rate
+  0.050 in every arm.
+- **Raw output:** `rung6a_large_population/data/rung6a_replicates.csv`, with the per-row log
+  `rung6a_partial.jsonl` and `run.log` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.816 | 0.006 | 0.043 | 0.066 | 0.707 | 0.178 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.011 | 0.780 | 0.003 | 0.203 | 0.009 | 0.005 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.848 | 0.008 | 0.049 | 0.257 | 0.420 | 0.267 |
+
+- **Details:**
+  - Test: final cooperation lay between 0.790 and 0.842 (endpoint 0.60), final ALLD at most 0.024, and the
+    reciprocal share at least 0.905. The spread between runs is much narrower than at N = 200 (rung 5: lowest
+    cooperation 0.655, highest ALLD 0.085).
+  - Shuffled: final ALLD between 0.649 and 0.883, final cooperation at most 0.017. GTFT survived at low shares
+    (0.002 to 0.018) in every run; at N = 200 it was lost in 41 runs.
+  - p0: final cooperation at least 0.822, final ALLD at most 0.022.
+- **Reported diagnostics (no bar; ALLC "door" threshold 0.15):** ALLC never reached 0.15 in any arm. The highest
+  ALLC share at any point was 0.095 in the test arm (mean maximum 0.055; rung 5: 0.094, with 20 crossings) and
+  0.121 in p0 (rung 5: 16 crossings). The highest ALLD share at any point in the test arm was 0.062.
+- **Against the theory screen** (end of 25 turnovers, screen against simulation mean):
+
+  | Arm | Source | ALLC | ALLD | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Screen | 0.043 | 0.007 | 0.068 | 0.700 | 0.182 | 0.816 |
+  | Test | Simulation | 0.043 | 0.006 | 0.066 | 0.707 | 0.178 | 0.816 |
+  | p0 | Screen (r = 0.333) | 0.050 | 0.007 | 0.262 | 0.401 | 0.280 | 0.849 |
+  | p0 | Simulation | 0.049 | 0.008 | 0.257 | 0.420 | 0.267 | 0.848 |
+  | Shuffled | Screen | 0.003 | 0.726 | 0.256 | 0.010 | 0.005 | 0.012 |
+  | Shuffled | Simulation | 0.003 | 0.780 | 0.203 | 0.009 | 0.005 | 0.011 |
+
+  The test and p0 arms match the screen to within 0.02 in every share. The control collapsed less far than at
+  N = 200 (ALLD 0.78 against 0.92), consistent with the direction the screen gave, though further than the
+  screen's value (0.73).
+- **What it shows:** at ten times the population, over the same number of turnovers, the test/control contrast
+  is unchanged, consistent with the result depending on each individual's own history with its partner. The
+  screen expected fewer ALLC crossings with less drift; none were observed in 300 runs (at N = 200: 36 of 200 in
+  the test and p0 arms). This is population scaling under the existing update schedule (each individual also
+  gets ten times as many interaction steps per lifetime), not a test of drift alone.
+- **Codex check of this section (2026-12-01, gpt-reserve, medium):** all numbers match the CSV, the log, the
+  screen and the rung-5 section. Two wording points (the screen gave the control's direction, not its value; a
+  causal reading of the contrast, and "did not appear" for zero observed crossings) were softened.
