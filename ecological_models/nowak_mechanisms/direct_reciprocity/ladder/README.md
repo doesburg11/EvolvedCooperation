@@ -115,7 +115,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 2 | Fixed | **Donation-game payoffs:** T = b, R = b − c, P = 0, S = −c with b = 1.5, c = 0.5 (TFT benchmark w > c/b = 1/3). R and S stay at 1 and −0.5, so only T changes (1.7 → 1.5) and selection strength barely moves. | Food sharing is a donation. Links the ladder to the threshold model's `w > c/b`, which is a TFT benchmark here, not an exact condition for the five-strategy, finite model. |
 | 3 | Fixed | **One-way, alternating acts:** within a pair, the two take turns as donor. Memory is "the partner's last act as donor toward me". The pre-registration must define who acts first, how many turns a step has, and what WSLS evaluates (candidate: the payoff of a full donor-recipient cycle, since a single donor act always pays −c or 0, below the aspiration). | Sharing a catch is one-way and happens at different times for the two partners. The alternating game is a distinct strategic problem (Nowak & Sigmund 1994), so WSLS's robustness does not carry over automatically. |
 | 4 | Fixed | **Failed help:** an intended help fails with probability e = 0.05 (C → D only; memory records the executed act). The existing code flips C ↔ D, so this is a change, not a reuse. | Ecology is noisy, and TFT is fragile under errors. |
-| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001; amended to 0.01 in the rung-5 draft), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
+| 5 | Fixed | **Mutation** among the five strategies (μ = 0.001; amended to 0.01 in the rung-5 pre-registration), so ALLC can drift in | ALLC opens the door to ALLD (Moran with 5% ALLC: 85/100) |
 | S1 (side) | Fixed | Spread from rare (5% reciprocal foothold) on the current stack | Reported; not part of the main line |
 | 6a | Fixed | **Larger population** (N = 2,000), same horizon in turnovers | See "Lessons" |
 | 6b | Fixed | **Bounded memory:** each individual keeps records of at most M partners (M and the eviction rule set in the theory screen). Records are cleared when either individual is replaced; strangers get the optimistic default, as now. | Memory of everyone is unrealistic, and an N × N matrix does not scale. |
@@ -367,9 +367,9 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
     - the runner: validation as in rung 3, and strategy shares from the final history entry that add up to the
       reciprocal share.
 
-## Rung 5: mutation (pre-registration, draft)
+## Rung 5: mutation (pre-registration)
 
-**Status: draft 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium); not yet agreed.**
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with the user 2026-12-01, before any rung-5 runner code was written.**
 No rung-5 code has been written beyond the theory screen.
 
 **What it is:** offspring sometimes mutate to another strategy, so ALLC (and ALLD) keep arriving. Everything
