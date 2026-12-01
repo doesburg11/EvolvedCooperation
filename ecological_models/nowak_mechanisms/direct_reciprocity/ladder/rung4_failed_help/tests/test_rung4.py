@@ -309,3 +309,26 @@ def test_invalid_rows_give_no_verdict():
         mutate(rows)
         with pytest.raises(RuntimeError):
             rung4.verdict(rows)
+
+
+@pytest.mark.parametrize("arm", ["test", "shuffled"])
+def test_gtft_forgiveness_draw_comes_before_the_failure_draw(arm):
+    cls = ShuffledFailedHelpAsyncModel if arm == "shuffled" else FailedHelpAsyncModel
+    a, j, x = 0, 1, 2
+    for draws, expected, used in (
+        ([0.1, 0.0], D, 2),   # forgives (0.1 < 0.25), then the give fails
+        ([0.1, 0.99], C, 2),  # forgives, give succeeds
+        ([0.9], D, 1),        # does not forgive: intended D, no failure draw
+    ):
+        m = cls(_cfg(arm, 9410))
+        m.strategy[a] = STRATEGY_IDS["GTFT"]
+        act = np.full_like(m.last_action, C)
+        if arm == "shuffled":
+            m._met_snapshot = np.zeros_like(m.met)
+            m._met_snapshot[a, [j, x]] = True
+            act[x, a] = D  # the redirected record shows a defection
+        else:
+            act[j, a] = D
+        m.rng = _Script(draws)
+        assert m._choose_action(a, j, act, m.last_payoff) == expected
+        assert m.rng.used == used
