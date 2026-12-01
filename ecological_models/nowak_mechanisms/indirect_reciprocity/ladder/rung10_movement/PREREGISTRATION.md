@@ -125,3 +125,7 @@ Wherever the frozen order says a `randint(0, m)` is drawn "even when m = 1", the
 `randint(0, 1)` returns 0 without consuming a random number (shown by `test_isolated_donor_is_skipped_without_draws`).
 A one-candidate choice therefore uses no random number; the model and the independent oracle behave the same way. The
 design and all other draws are unchanged.
+
+## Outcome (2026-12-01)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; see `RESULTS.md`.

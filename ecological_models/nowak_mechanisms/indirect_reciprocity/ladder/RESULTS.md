@@ -487,3 +487,7 @@ Rung 7 with starvation: individuals with energy below θ = 1 at reproduction can
 ## Rung 9: births into free space (2026-12-01)
 
 Rung 8 with a variable population: capacity 2,000, half of the population survives (among the non-starved), and births fill free slots only as far as energy budgets allow (cost 4 per birth; no unfunded births). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; the test arm settled near 1,080 individuals and the all-defector shuffled arm near 610; budgets, not space, limited births in every generation; late ALLD 0.001. κ changed too, so differences from rung 8 are not attributable to free space alone. Details: `rung9_free_space/RESULTS.md`.
+
+## Rung 10: movement in space (2026-12-01)
+
+Rung 9 on a 50 × 40 wrap-around grid: recipients are drawn among the 8 neighbouring cells, offspring are placed next to the parent, everyone takes a random step each generation; observation stays global. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test population about 1,100; ALLC higher than in rung 9 (0.14 against 0.02, other seeds), DISC 0.86, ALLD 0.003; 0.8% of donor turns found no neighbour. The full spatial setting did not maintain cooperation in the shuffled arm. Details: `rung10_movement/RESULTS.md`.
