@@ -503,8 +503,8 @@ turnovers. Everything else is rung 5, including the control.
 
 ## Rung 6b: bounded memory (pre-registration)
 
-**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), not yet agreed. No
-rung-6b model or runner code has been written.**
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with
+the user 2026-12-01, before any rung-6b model or runner code was written.**
 
 **What it is:** the rung-6a model in which each individual keeps records of at most **M = 5** partners and forgets
 the one it met least recently when a new partner would exceed that. Everything else is rung 6a, including the
