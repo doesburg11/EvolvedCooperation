@@ -65,7 +65,42 @@ def test_registered_constants():
 def test_shuffled_arm_uses_donation_payoff():
     from ...rung1_shuffled.model import ShuffledMemoryAsyncModel
 
-    model = ShuffledMemoryAsyncModel(rung2.model_config(rung2.DONATION_SCENARIO, 201, steps=10))
+    model = ShuffledMemoryAsyncModel(rung2.model_config(rung2.DONATION_SCENARIO, 9201, steps=10))
     assert model._pair_payoff(0, 1) == (1.5, -0.5)
-    row = rung2.run_shuffled(201, steps=100)
-    assert row == rung2.run_shuffled(201, steps=100)
+    row = rung2.run_shuffled(9201, steps=100)  # outside the registered seeds
+    assert row == rung2.run_shuffled(9201, steps=100)
+
+
+def _rows(test_ok, shuffled_ok):
+    rows = []
+    for arm, ok in (("test", test_ok), ("shuffled", shuffled_ok), ("p0", 100)):
+        for k, seed in enumerate(rung2.SEEDS):
+            rows.append({"arm": arm, "seed": seed, "final_mean_cooperation_rate": 0.5,
+                         "final_reciprocal_strategy_frequency": 0.5, "final_ALLD_frequency": 0.5,
+                         "final_threshold_success": int(k < ok)})
+    return rows
+
+
+def test_verdict_boundaries():
+    assert rung2.verdict(_rows(80, 20))[0] is True
+    assert rung2.verdict(_rows(79, 20))[0] is False
+    assert rung2.verdict(_rows(80, 21))[0] is False
+    assert rung2.verdict(_rows(80, 20))[1] == {"test": 80, "shuffled": 20, "p0": 100}
+
+
+def test_invalid_rows_give_no_verdict():
+    import math
+
+    import pytest
+
+    for mutate in (
+        lambda r: r[150].update(final_ALLD_frequency=math.nan),
+        lambda r: r[3].update(final_mean_cooperation_rate=1.2),
+        lambda r: r[7].update(final_threshold_success=2),
+        lambda r: r.pop(),
+        lambda r: r.append(dict(r[0])),
+    ):
+        rows = _rows(80, 20)
+        mutate(rows)
+        with pytest.raises(RuntimeError):
+            rung2.verdict(rows)

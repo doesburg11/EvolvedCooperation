@@ -17,6 +17,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import csv
+import math
 import subprocess
 from multiprocessing import Pool
 from pathlib import Path
@@ -119,6 +120,29 @@ def _run(task: tuple[str, int]) -> dict[str, Any]:
     return {"arm": arm, **row}
 
 
+ENDPOINT_FIELDS = ("final_mean_cooperation_rate", "final_reciprocal_strategy_frequency", "final_ALLD_frequency")
+
+
+def validate(rows: list[dict[str, Any]]) -> None:
+    """Every registered (arm, seed) once, with finite endpoints in [0, 1]; otherwise no verdict."""
+    keys = sorted((r["arm"], int(r["seed"])) for r in rows)
+    if keys != sorted((arm, seed) for arm in ARMS for seed in SEEDS):
+        raise RuntimeError("runs missing or duplicated: no verdict")
+    for r in rows:
+        for field in ENDPOINT_FIELDS:
+            v = float(r[field])
+            if not (math.isfinite(v) and 0.0 <= v <= 1.0):
+                raise RuntimeError(f"invalid endpoint {field}={v} in {r['arm']} seed {r['seed']}: no verdict")
+        if int(r["final_threshold_success"]) not in (0, 1):
+            raise RuntimeError(f"invalid success flag in {r['arm']} seed {r['seed']}: no verdict")
+
+
+def verdict(rows: list[dict[str, Any]]) -> tuple[bool, dict[str, int]]:
+    validate(rows)
+    counts = {arm: sum(int(r["final_threshold_success"]) for r in rows if r["arm"] == arm) for arm in ARMS}
+    return counts["test"] >= TEST_PASS_MIN and counts["shuffled"] <= CONTROL_PASS_MAX, counts
+
+
 def main() -> None:
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     inputs = [str(Path(__file__).resolve().parent.parent),  # the ladder: registration, rung 1 model, this rung
@@ -131,8 +155,7 @@ def main() -> None:
     tasks = [(arm, seed) for arm in ARMS for seed in SEEDS]
     with Pool(PROCESSES) as pool:
         rows = pool.map(_run, tasks)
-    if len(rows) != len(tasks):
-        raise RuntimeError("missing runs: no verdict")
+    met, counts = verdict(rows)  # raises before anything is written if a run is invalid
 
     fields = ["commit", "arm", "scenario", "seed", "simulation_steps", "partner_persistence_probability",
               "selection_temperature", "rounds_per_pair_per_step", "mean_cooperation_after_burn_in",
@@ -149,17 +172,14 @@ def main() -> None:
 
     print(f"[rung2] commit {commit}")
     print(f"[rung2] wrote {out}")
-    counts = {}
     for arm in ARMS:
         arm_rows = [r for r in rows if r["arm"] == arm]
-        counts[arm] = sum(int(r["final_threshold_success"]) for r in arm_rows)
         n = len(arm_rows)
         mean = lambda k: sum(float(r[k]) for r in arm_rows) / n  # noqa: E731
         print(
             f"[rung2] {arm:8s} met {counts[arm]:3d}/{n}  final coop {mean('final_mean_cooperation_rate'):.3f}"
             f"  recip {mean('final_reciprocal_strategy_frequency'):.3f}  ALLD {mean('final_ALLD_frequency'):.3f}"
         )
-    met = counts["test"] >= TEST_PASS_MIN and counts["shuffled"] <= CONTROL_PASS_MAX
     print(f"[rung2] verdict: {'MET' if met else 'NOT MET'} "
           f"(test {counts['test']} >= {TEST_PASS_MIN}, shuffled {counts['shuffled']} <= {CONTROL_PASS_MAX}; "
           f"p0 reported: {counts['p0']})")
