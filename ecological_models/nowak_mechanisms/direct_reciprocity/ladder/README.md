@@ -202,7 +202,9 @@ new is the control.
   - A check before the run: with the redirect set to read the true partner, the subclass reproduces the base class
     step for step.
 
-## Rung 2: donation-game payoffs (draft for discussion, not agreed)
+## Rung 2: donation-game payoffs (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-2 runner code was written.**
 
 **What it is:** the payoffs become a donation game. Everything else is rung 1, including the control.
 
