@@ -309,7 +309,9 @@ in rung 2 (b = 1.5, c = 0.5); everything else is rung 2, including the control.
     - setting the redirect to the true partner reproduces the test model step for step;
     - runner: missing or duplicate rows, invalid values or flags, and the pass-rule boundaries.
 
-## Rung 4: failed help (draft for discussion, not agreed)
+## Rung 4: failed help (pre-registration)
+
+**Status: agreed with the user 2026-12-01, before any rung-4 model code was written.**
 
 **What it is:** an intended give sometimes fails. Everything else is rung 3, including the control.
 
