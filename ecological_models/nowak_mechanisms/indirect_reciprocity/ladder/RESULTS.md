@@ -479,3 +479,7 @@ Rung 6d1 with a birth budget floor(E / 1) and a cost of 1 per birth. **Met**: 10
 ## Rung 7: food from the environment (2026-11-30)
 
 Rung 6d2 with 2,000 food units per generation (f = 1) handed one at a time to random individuals and added to their energy. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.004; defectors barred from breeding 10% of the time, discriminators 5% (descriptively, rung 6d2 on other seeds: 0.001 and 36%). Details: `rung7_food/RESULTS.md`.
+
+## Rung 8: starvation (2026-12-01)
+
+Rung 7 with starvation: individuals with energy below θ = 1 at reproduction cannot survive; the half that survives is drawn at random among the rest. **Met**: 100/100 test runs against 0/100 shuffled; late ALLD 0.002; defectors starved 11% of the time, discriminators 5%; starvation never removed more than half the population. Details: `rung8_starvation/RESULTS.md`.

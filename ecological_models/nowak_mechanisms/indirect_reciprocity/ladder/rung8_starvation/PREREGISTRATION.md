@@ -1,5 +1,7 @@
 # Rung 8: starvation, pre-registration (2026-11-30)
 
+**Outcome (2026-12-01): MET, 100/100 test against 0/100 shuffled. See `RESULTS.md`.**
+
 **Status: agreed with the user 2026-11-30 (θ = 1), before the model copy or any run.** Step after rung 7 (food from
 the environment, met 100/100). An explicit, dated exception to the earlier stops for this one step; all earlier
 results stand.
