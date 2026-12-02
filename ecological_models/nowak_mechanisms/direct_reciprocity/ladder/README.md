@@ -922,6 +922,40 @@ M = 5, the control, the p0 and unconditional-sharing arms).
 
 Rungs 8b onward are written as pre-registrations one at a time, after the previous rung's result.
 
+## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
+
+Every rung so far assumes the benefit: a gift costs c = 0.5 and is worth b = 1.5 to the recipient (b / c = 3). The
+indirect-reciprocity ladder stopped on exactly this point. A plain 1:1 transfer collapsed even with real
+reputations (its screen 16b; it held only from about a 2× benefit), and a benefit from food above a storage limit
+gave an effective b / c of only about 1.2-1.33, below the model's threshold of about 1.6 (its rung 18b). In its
+PredPreyGrass port, helping with b / c = 3 assumed was carried by local, related recipients (relatedness 0.88 nearby
+against 0.08 global), not by reputations. See `../../indirect_reciprocity/ladder/README.md` (on `main`).
+
+**Risk pooling** is the candidate ecological source of the benefit, and it belongs on this ladder rather than the
+indirect-reciprocity one: food sharing that evens out hunting luck is classically held together by repeated
+exchange with the same partners, which is direct reciprocity. This ladder's goal (solo hunters sharing catches with
+remembered partners) already describes it, and rungs 8b (lumpy food) and 9b (conserved transfer, the benefit only
+from the recipient's state) are its planned ingredients. What is added here is a check before 9b:
+
+- **Mechanism.** A 1:1 transfer creates a benefit only if a unit of food is worth more to the recipient than to the
+  donor: effective b / c = V′(recipient's store) / V′(donor's store), where V(S) is the expected future survival and
+  reproduction of an individual with store S. That needs V to be concave over the stores where gifts happen, and
+  food that comes in large packets at different times for different individuals.
+- **Likely problem.** With a starvation line and a store needed for births, V(S) is probably S-shaped rather than
+  concave: energy just below the birth threshold is worth a lot to the donor too. This is a candidate explanation
+  for the indirect-reciprocity ladder's 16b and 18b failures; it was not tested there.
+- **Shared theory screen (before rung 9b, and useful to both ladders).** Estimate V(S) in the rung-8b/9a model
+  (for example from the realized survival and births that follow a given store), and compute the effective b / c
+  for the donor-recipient store pairs that actually occur when a gift is given. Compare it with the reciprocity
+  threshold of the current stack.
+- **If it falls short,** list what would make V concave (a storage cap, spoilage over time, rarer and larger
+  catches, a lower birth threshold) and register any such change as its own ingredient, since it is chosen rather
+  than given by the ecology.
+- **Separation from other routes.** As in rung 11b, a met result needs the shuffled-memory control to fail; kin
+  and spatial assortment are the routes that took over in the indirect-reciprocity port.
+
+Not yet agreed as a rung; it needs a proposal and the user's agreement like every other step.
+
 ## What the ladder would show if it reaches the goal
 
 That direct reciprocity maintains costly food sharing in a world with energy, starvation, population size set by
