@@ -8,7 +8,8 @@ agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 3 (one
 and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed help, e = 0.05) agreed and
 **met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89). Rung 5 (mutation,
 μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6a (N = 2,000, 25 turnovers)
-agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100.** It is built
+agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
+and **met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -504,7 +505,7 @@ turnovers. Everything else is rung 5, including the control.
 ## Rung 6b: bounded memory (pre-registration)
 
 **Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with
-the user 2026-12-01, before any rung-6b model or runner code was written.**
+the user 2026-12-01, before any rung-6b model or runner code was written.** **Met** (`RESULTS.md`).
 
 **What it is:** the rung-6a model in which each individual keeps records of at most **M = 5** partners and forgets
 the one it met least recently when a new partner would exceed that. Everything else is rung 6a, including the
