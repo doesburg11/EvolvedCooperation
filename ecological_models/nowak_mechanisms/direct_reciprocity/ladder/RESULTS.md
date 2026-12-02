@@ -429,6 +429,9 @@ all findings fixed.
   the run does not test that account directly, and how much of that weight the δ = 0.01 store actually removes
   was not computed. Births do not yet cost energy and energy does not affect survival (rung 7b
   onward).
+- **Omission (noted 2026-12-02, after the run):** the ladder's definition asks every rung from 7a on for an
+  unconditional-sharing arm and for the donor's energy given and its effect on survival and births. Rung 7a's
+  pre-registration registered neither, so this result does not include them; they are added from rung 7b on.
 - **Codex check of this section (2026-12-02, gpt-reserve, medium):** numbers checked against the CSV, the log, the
   screen and the rung-6b section. Three points fixed: the variance ratio (5 to 18 times, not 6 to 13), "mostly
   ALLC" for negative stores (not counted by strategy), and "the store largely removes" the extra weight (not
