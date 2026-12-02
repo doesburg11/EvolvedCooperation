@@ -599,7 +599,8 @@ control.
 ## Rung 7a: an energy store (pre-registration)
 
 **Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
-medium), and agreed by the user on 2026-12-02. Code follows.**
+medium), and agreed by the user on 2026-12-02. Model, runner and tests written and reviewed by Codex the same
+day; registered run started 2026-12-02.**
 
 **What it is:** the rung-6b model in which reproduction depends on an energy store instead of the current step's
 payoff. Everything else is rung 6b, including bounded memory (M = 5) and the control.
@@ -610,7 +611,9 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
   S ← (1 − δ) S + y + π,
 
   - y = 1, the baseline income per step (a new configuration key, `baseline_income`; it takes the value of rung
-    6b's `base_fitness`, which the rung-7a model no longer reads);
+    6b's `base_fitness`, which the rung-7a model no longer reads; *clarification after agreement, 2026-12-02,
+    Codex code review:* the inherited constructor still reads the key once, to fill a field that the rung-7a
+    constructor overwrites before the first step, so it has no effect);
   - π, the step's gift balance: −c for each of the individual's own executed gives and +b for each gift it
     received (b = 1.5, c = 0.5; the step payoff of rungs 3-6b). The gift is still an explicit conversion (b > c),
     to be removed at rung 9b;
@@ -685,7 +688,9 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
 - **Test:** seeds 800-899 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
   attempts per rung, each with its own pre-registration).
 - **Cost:** about that of rung 6b (one vector update per step); rung 6b took 320 minutes on 16 processes under
-  load. To be measured after the code is written and recorded here before the run.
+  load. Measured 2026-12-02 (2,000 steps per arm, seed 9810, against rung 6b on the same seed): test 1.01 and p0
+  0.98 times rung 6b's time (the shuffled arm's 0.64 was disturbed by another process starting); expected about
+  4-5 hours for the 300 runs on 16 processes.
 - **Implementation tests** (unregistered seeds, before the run):
   - with δ = 1 the new classes reproduce rung 6b's scientific output exactly for the same seed and arm: the full
     history, the final strategies, records and memory, and the states of both random streams (test, shuffled,
