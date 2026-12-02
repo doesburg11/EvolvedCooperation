@@ -836,8 +836,8 @@ control).
 
 **Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
 same day after a Codex review (gpt-6.1-sol, medium); theory screen revised with rung 7b's measured values after
-rung 7b's result (same day, Codex review and targeted re-review); not yet agreed. It
-builds on rung 7b and is agreed and run only after rung 7b's result. No rung-8a model or runner code has been
+rung 7b's result (same day, Codex review and targeted re-review); agreed by the user on 2026-12-02 as drafted,
+after rung 7b's result. No rung-8a model or runner code has been
 written.**
 
 **What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
