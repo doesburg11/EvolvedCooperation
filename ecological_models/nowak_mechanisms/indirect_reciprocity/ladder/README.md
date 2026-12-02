@@ -58,7 +58,7 @@ with others according to reputation.
 - Results go into `RESULTS.md` from the first result on; the site gets a "Definition and Progress" page like the
   kin ladder's once rung 1 has a result.
 
-## The rungs (planned; each needs its own agreement)
+## The rungs (as planned at the start; the ladder closed 2026-12-02, see the conclusion at the end)
 
 | Rung | Population | Ingredient added | Why this order |
 | --- | --- | --- | --- |
@@ -864,3 +864,23 @@ theory screen proposed there (estimate the value of energy V(S) and the effectiv
 for the gifts that occur) applies to this ladder as well. Here it should only be tested later, in a setting where
 repeat encounters between the same individuals are rare; otherwise reputation cannot be separated from direct
 reciprocity and kin, which carried helping in the PredPreyGrass port. Not agreed as a step.
+
+## Conclusion of the ladder (2026-12-02)
+
+The ladder is closed. In the abstract setting it met its registered contrast through rung 17a2: with help assumed to be worth three times its cost, reputation-based helping was maintained through rung 17a2 (evolving tendencies on a full 50 × 40 grid with local observation, energy, food, starvation and movement), against shuffled-reputation controls that failed. The steps towards a realistic ecology did not keep that result:
+
+- **Living prey (18a, screen):** in the screen, the difference between real and shuffled reputations was not preserved.
+- **A benefit from the ecology (18b, theory screen):** giving away surplus food gives an effective benefit-to-cost ratio of only about 1.2-1.3, far below the assumed 3.
+- **The predator-prey-grass port (screens):** with the threefold benefit assumed, helping was maintained with real and with shuffled reputations alike. With help to random carnivores anywhere on the grid instead of neighbours, defectors took over with both. The donor-recipient trait-association statistic r (regression of the recipient's helping tendency on the donor's) was 0.88 with neighbours and 0.08 with random recipients, so helping there is consistent with kin selection or spatial assortment, and gives no evidence that reputations are required.
+
+**Information density.** A last measurement compared how much information donors have in the two worlds (analogous information-density metrics, no new dynamics; the informed-share definitions differ):
+
+| | Ladder (rung 17a2; `side_info_density/probe_info.py`, 4 seeds, 1,000 steps) | PPG port (PredPreyGrass `eco_evolutionary_ir_sharing/info_density_check.py`, 6 runs, steps 20,000-25,000) |
+| --- | --- | --- |
+| Help decisions per individual per step | 10 | 0.02 |
+| Observers per act (besides the recipient) | 3.5 | 0.3 |
+| Decisions where the donor had itself seen the recipient act | 82% (same step only: a lower bound) | 37% (whole lifetime: an upper bound) |
+
+Even comparing the ladder's lower bound with the predator-prey-grass upper bound, donors in the predator-prey-grass world had fewer direct observations of the individuals they met. This is a plausible reason, not a tested cause, why reputations had little to work with there.
+
+**In short:** indirect reciprocity was maintained in a dense world where help is valuable and acts are seen often. In the predator-prey-grass world, the modelled ecological benefit of help was far below the assumed threefold benefit, acts are rarely seen, and helping is consistent with local assortment, including help to relatives, rather than dependence on reputations. Not tested: emergence from no discrimination at all (17c, left open), and the planned step to learning predators, which was not started because fixed rules showed no role for reputations in that world.

@@ -1,0 +1,15 @@
+Information-density measurement (2026-12-02; measurement only, not registered, agreed with the user as the last
+step before closing the ladder). Rung 17a2's registered model (test arm, main start, registered settings), with
+play_sp patched to count, without any extra random draws: per donor decision with a recipient, whether the donor has
+itself observed at least one act by that recipient EARLIER IN THE SAME STEP (a lower bound for "informed", since
+views carried from earlier steps are not counted), and observers per act. Compared with the same quantities in the
+PredPreyGrass port (eco_evolutionary_ir_sharing/info_density_check.py, where "informed" counts the donor's whole
+lifetime, an upper bound). Seeds 0-3, 1,000 steps.
+
+seed | extinct_at | decisions | informed share (same step) | observers per act
+0 | -1 | 19927310 | 0.822 | 3.49
+1 | -1 | 19932200 | 0.822 | 3.50
+2 | -1 | 19935480 | 0.822 | 3.49
+3 | -1 | 19933100 | 0.822 | 3.49
+
+mean informed share 0.822; mean observers per act 3.49
