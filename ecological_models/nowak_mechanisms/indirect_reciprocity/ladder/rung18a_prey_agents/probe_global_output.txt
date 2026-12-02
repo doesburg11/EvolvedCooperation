@@ -1,0 +1,22 @@
+Rung 18a screen (not registered, not a test; 2026-12-02): rung 17a2's registered model (heritable g and b,
+random placement order, foraging movement, catches of 8) with the catches that fell on random cells replaced by
+PREY AGENTS living on the same 50 x 40 grid (at most one prey per cell; a prey is a stock of 8 on its cell).
+Each step, before predators eat: (1) each prey dies with probability DELTA; (2) each surviving prey (snapshot, ascending
+cell) reproduces with probability BETA into one uniformly random Moore neighbour cell if that cell holds no prey
+(grass is implicit: one prey per cell is the local carrying capacity); (3) each prey (snapshot, ascending cell) moves
+to one uniformly random Moore neighbour cell if it holds no prey. Then, as in rung 16a, each predator eats the stock on
+its cell with probability P_CATCH (8 units = one prey, which dies; otherwise the prey escapes and stays; agreed
+2026-12-02 after a first test with certain catches: all prey eaten by step 10, predators extinct at step 26). Predators' foraging step (move to the neighbouring empty cell with the
+most stock) now moves towards prey. Start: prey on each cell with probability 0.5 (draws after the placement
+permutation). BETA and DELTA are passed through the unused food argument F = 8 * (10000 * round(100 P_CATCH) + 100 * round(100 BETA) + round(100 DELTA)).
+
+GLOBAL BIRTH PLACEMENT: every offspring on a uniformly random empty cell (diagnostic).
+2000 steps, seeds (0, 1), start (0.1, 0.8, 0.1) (17a2 main). Columns: p_catch beta delta arm seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) | mean g at 1000, late mean g | late disc / uncond / defector share
+0.1  0.9  0.02 test     0 |    20 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (9s)
+0.1  0.9  0.02 test     1 |    17 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (9s)
+0.1  0.9  0.02 shuffled 0 |    20 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (9s)
+0.1  0.9  0.02 shuffled 1 |    20 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (9s)
+0.3  0.9  0.02 test     0 |    -1 |  2000.0 (2000) |  346.8 | 1.000 0.999 | 0.000 1.000 0.000  (430s)
+0.3  0.9  0.02 test     1 |    -1 |  2000.0 (2000) |  344.8 | 0.999 0.997 | 0.000 1.000 0.000  (444s)
+0.3  0.9  0.02 shuffled 0 |    54 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (13s)
+0.3  0.9  0.02 shuffled 1 |    48 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (13s)

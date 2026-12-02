@@ -16,6 +16,7 @@ rung 16a's (250 catches = 2,000 units per step)? Kill rule (agreed 2026-12-02): 
 Usage: PYTHONPATH=. python -m ...rung18a_prey_agents.probe_prey   (writes probe_output.txt)
 """
 import inspect
+import sys
 import time
 from multiprocessing import Pool
 from pathlib import Path
@@ -100,6 +101,16 @@ _ns = dict(vars(M))
 _ns.update(located_catch=prey_catch, check_catch=no_check, init_prey=init_prey)
 _g = inspect.getsource(M.generation_sp.py_func).replace("cache=True", "cache=False")
 assert _g.lstrip().startswith("@njit"); exec(compile(_g, "generation_sp_prey", "exec"), _ns)
+GLOBAL = "--global" in sys.argv   # diagnostic (agreed 2026-12-02, hard stop): offspring placed on a uniformly random empty cell
+if GLOBAL:
+    SETTINGS = [(0.1, 0.9, 0.02), (0.3, 0.9, 0.02)]   # the two coexisting settings
+    _sp = inspect.getsource(M.spatial_step.py_func).replace("cache=True", "cache=False")
+    for a, b in (("        for rad in (1, 2):\n", "        for rad in (1, 2):\n            if GLOBAL_:\n                break\n"),
+                 ("        if tier[t] >= 2:", "        if tier[t] >= 2 and not GLOBAL_:")):
+        assert _sp.count(a) == 1
+        _sp = _sp.replace(a, b)
+    _ns["GLOBAL_"] = True
+    exec(compile(_sp, "spatial_step_global", "exec"), _ns)
 _r = inspect.getsource(M.run_sp).replace("def run_sp(", "def run_sp_prey(", 1)
 _old = "    stock = np.zeros(cap, np.int64)\n"
 assert _r.count(_old) == 1
@@ -126,7 +137,7 @@ def main():
     with Pool(len(jobs)) as pool:
         res = pool.map(one, jobs)
     L = slice(1501, GENS + 1)
-    lines = [__doc__.split("\n\n")[0], "", f"{GENS} steps, seeds {SEEDS}, start {R.MAIN} (17a2 main). Columns: p_catch beta delta arm "
+    lines = [__doc__.split("\n\n")[0], "", "GLOBAL BIRTH PLACEMENT: every offspring on a uniformly random empty cell (diagnostic)." if GLOBAL else "", f"{GENS} steps, seeds {SEEDS}, start {R.MAIN} (17a2 main). Columns: p_catch beta delta arm "
              "seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) "
              "| mean g at 1000, late mean g | late disc / uncond / defector share"]
     for r in res:
@@ -137,7 +148,7 @@ def main():
                      f"({nl.min():4d}) | {r['eaten'][1500:].mean() / R.CATCH:6.1f} | {gs[1000, 0]:.3f} {late[0]:.3f} | "
                      f"{late[3]:.3f} {late[2]:.3f} {late[4]:.3f}  ({r['sec']:.0f}s)")
     txt = "\n".join(lines) + "\n"
-    (HERE / "probe_output.txt").write_text(txt)
+    (HERE / ("probe_global_output.txt" if GLOBAL else "probe_output.txt")).write_text(txt)
     print(txt)
 
 
