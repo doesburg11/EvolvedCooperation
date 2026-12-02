@@ -837,8 +837,7 @@ control).
 **Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
 same day after a Codex review (gpt-6.1-sol, medium); theory screen revised with rung 7b's measured values after
 rung 7b's result (same day, Codex review and targeted re-review); agreed by the user on 2026-12-02 as drafted,
-after rung 7b's result. No rung-8a model or runner code has been
-written.**
+after rung 7b's result. Model, runner and tests written and reviewed by Codex the same day.**
 
 **What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
 Everything else is rung 7b (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory
@@ -899,7 +898,9 @@ M = 5, the control, the p0 and unconditional-sharing arms).
     approximation misses rung 7b's measured eligible shares in the control (ALLD 0.43 against 0.54, TFT 0.45
     against 0.25).
 - **Test:** seeds 1000-1099 (fresh), paired across the four arms. Attempt rule as before.
-- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step; to be measured.
+- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step. Measured 2026-12-02 (2,000 steps
+  per arm, seed 10930, against rung 7b on the same seed): 1.01 times rung 7b's time per run; expected about 5
+  hours for the 400 runs on 16 processes (rung 7b: 288 min).
 - **Implementation tests** (unregistered seeds, before the run):
   - with `food_distribution` = "even" the new classes reproduce rung 7b's scientific output exactly (history,
     strategies, stores, ages, memory, the main and shuffle streams, all counters; N = 200 with F = 200, shortened
