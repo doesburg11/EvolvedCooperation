@@ -348,3 +348,88 @@ all findings fixed.
 - **Codex check of this section (2026-12-02, gpt-reserve, medium):** all numbers match the CSV, the log, the
   screen and the rung-6a section. Two wording points (p0 "no longer" remembers re-meetings, where it rarely does;
   the control "removes" cooperation and the current partner "almost always" remembered) were made precise.
+
+## Rung 7a: an energy store (2026-12-02)
+
+- **Pre-registration:** `README.md`, section "Rung 7a", drafted with its theory screen in `7d31b73` (revised per
+  Codex review), agreed 2026-12-02 and committed in `0a51509` before any model or runner code. Model, runner and
+  tests in `7d9919b` (Codex code review findings fixed before that commit). The run was made at `7d9919b`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung7a_energy_store.run`
+  from the repo root (291 min on 16 processes). Seeds 800-899, three arms, rung 6b's configuration frozen at
+  `2585b30` plus `baseline_income` = 1.0 and `store_leak` = 0.01 (N = 2,000, 50,000 steps, 25 turnovers, M = 5).
+  Every row carries the registered model class and configuration fingerprint (test and shuffled
+  `42aff82e18b8e74f`, p0 `2a25083e57983853`). Realized failure rate 0.050 in every arm.
+- **Raw output:** `rung7a_energy_store/data/rung7a_replicates.csv`, with the per-row log `rung7a_partial.jsonl`
+  and `run.log` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.833 | 0.004 | 0.032 | 0.022 | 0.836 | 0.106 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.011 | 0.771 | 0.003 | 0.213 | 0.009 | 0.005 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.877 | 0.004 | 0.039 | 0.335 | 0.365 | 0.257 |
+
+- **Details:**
+  - Test: final cooperation between 0.801 and 0.858 (endpoint 0.60), final ALLD at most 0.0075, reciprocal share
+    at least 0.909, GTFT at least 0.789. Against rung 6b (current-step payoff): ALLD 0.006 → 0.004, GTFT
+    0.703 → 0.836, TFT 0.068 → 0.022, WSLS 0.182 → 0.106, cooperation 0.814 → 0.833.
+  - Shuffled: final ALLD between 0.659 and 0.877, final cooperation at most 0.019. It collapsed further than in
+    rung 6b (ALLD 0.727 → 0.771).
+  - p0: final cooperation at least 0.854, final ALLD at most 0.009; practically rung 6b's mix (cooperation 0.872 →
+    0.877).
+- **Reported diagnostics (no bar; ALLC "door" threshold 0.15):** ALLC never reached 0.15 in any arm. The highest
+  ALLC share at any point was 0.091 in the test arm and 0.111 in p0. The highest ALLD share at any point in the
+  test arm was 0.066. Memory diagnostics are rung 6b's to three decimals (test: both remember 0.0065 of new pairs,
+  0.095 evictions per individual-step, mean memory at the end 4.93; control default reads 0.5%).
+- **The store (reported, no bar; means over runs of the per-run values; every strategy was present at the end of
+  every run, ALLD included):**
+
+  | Arm | Quantity | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Mean δS at the end | 3.34 | 2.24 | 3.23 | 3.39 | 3.36 |
+  | Test | Variance of δS across individuals | 0.188 | 0.072 | 0.141 | 0.149 | 0.165 |
+  | Test | Mean last-step π | 2.45 | 1.35 | 2.36 | 2.51 | 2.49 |
+  | Test | Variance of last-step π | 1.34 | 1.30 | 1.20 | 0.91 | 0.86 |
+  | Shuffled | Mean δS at the end | -0.32 | 1.05 | 1.03 | 0.68 | 0.35 |
+  | p0 | Mean δS at the end | 3.47 | 2.46 | 3.52 | 3.51 | 3.51 |
+
+  - In the test arm ALLD's average recent income δS is 1.0-1.15 below the reciprocators' (2.24 against
+    3.23-3.39), about the gap in the last step's gift balance (1.35 against 2.36-2.51). The spread of δS across
+    individuals within a strategy (variance 0.07-0.19) is 5 to 18 times smaller than that of one step's gift
+    balance (0.86-1.34; 5-9 times for the reciprocators, 18 for ALLD). Averaging 100 independent steps would shrink it by a factor of about 200, so most of the
+    remaining spread is persistent between individuals (for example the partner of the moment, or the age of the
+    store); the run does not separate these.
+  - Negative stores occurred only in the control (0.3% of individuals at the end, at most 0.65% in a run; ALLC's mean
+    δS there is -0.32, but negative stores were not counted by strategy). The overall range of δS was 0.91-4.23 in the test arm and -0.47-3.70 in the
+    control.
+  - Adjustment period: 11.2% of the population was younger than 230 updates at a parent draw in every arm (the
+    screen's stationary estimate was 10.8%). In the test and p0 arms these young individuals were drawn as parents
+    half as often as their share (5.6% and 5.4% of draws): they start at δS = y = 1, below the established
+    reciprocators' 3.2-3.5. In the control, where the established population's δS is about 1 as well, they were
+    drawn about as often as their share (10.4%).
+- **Against the theory screen** (δ = 0.01, current-mix, age-averaged approximation; end of 25 turnovers):
+
+  | Arm | Source | ALLC | ALLD | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Screen | 0.030 | 0.004 | 0.020 | 0.845 | 0.101 | 0.832 |
+  | Test | Simulation | 0.032 | 0.004 | 0.022 | 0.836 | 0.106 | 0.833 |
+  | p0 | Screen | 0.038 | 0.004 | 0.338 | 0.363 | 0.257 | 0.877 |
+  | p0 | Simulation | 0.039 | 0.004 | 0.335 | 0.365 | 0.257 | 0.877 |
+  | Shuffled | Screen | 0.003 | 0.762 | 0.221 | 0.009 | 0.005 | 0.011 |
+  | Shuffled | Simulation | 0.003 | 0.771 | 0.213 | 0.009 | 0.005 | 0.011 |
+
+  Every share is within 0.01 of the screen; the largest differences are GTFT in the test arm (0.009 lower) and
+  ALLD in the control (0.009 higher). The direction of every change from rung 6b that the screen predicted (fewer
+  ALLD and more GTFT in the test arm, more ALLD in the control) appeared in the simulation.
+- **What it shows:** when reproduction depends on an energy store averaged over about 100 steps instead of the
+  current step's payoff, reciprocity with a persistent partner still beats defection (100/100) and the
+  shuffled-memory control still fails (0/100). The store did not weaken the contrast; the test arm ended with
+  fewer defectors and more GTFT than in rung 6b. This agrees with the screen's account, in which per-step
+  selection gives types with a variable income an extra weight and a store averaging over many steps removes it;
+  the run does not test that account directly, and how much of that weight the δ = 0.01 store actually removes
+  was not computed. Births do not yet cost energy and energy does not affect survival (rung 7b
+  onward).
+- **Codex check of this section (2026-12-02, gpt-reserve, medium):** numbers checked against the CSV, the log, the
+  screen and the rung-6b section. Three points fixed: the variance ratio (5 to 18 times, not 6 to 13), "mostly
+  ALLC" for negative stores (not counted by strategy), and "the store largely removes" the extra weight (not
+  computed).

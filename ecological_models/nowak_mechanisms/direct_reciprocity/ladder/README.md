@@ -9,7 +9,8 @@ and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed hel
 **met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89). Rung 5 (mutation,
 μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6a (N = 2,000, 25 turnovers)
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
-and **met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
+and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy store, δ = 0.01) agreed and
+**met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -600,7 +601,7 @@ control.
 
 **Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
 medium), and agreed by the user on 2026-12-02. Model, runner and tests written and reviewed by Codex the same
-day; registered run started 2026-12-02.**
+day.** **Met** (`RESULTS.md`).
 
 **What it is:** the rung-6b model in which reproduction depends on an energy store instead of the current step's
 payoff. Everything else is rung 6b, including bounded memory (M = 5) and the control.
