@@ -596,7 +596,115 @@ control.
   - the runner checks of rung 6a (frozen literal against rung 6a's at `0caca56` plus `memory_capacity`, production
     path with a stand-in model, validator rejections, pre-run stop on a changed configuration).
 
-Rungs 7a onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 7a: an energy store (pre-registration)
+
+**Status: drafted 2026-12-02 at the user's request and revised the same day after a Codex review (gpt-6.1-sol,
+medium); not yet agreed. No rung-7a model or runner code has been written.**
+
+**What it is:** the rung-6b model in which reproduction depends on an energy store instead of the current step's
+payoff. Everything else is rung 6b, including bounded memory (M = 5) and the control.
+
+- **The store.** Each individual has a store S (a real number, possibly negative). After the step's turns, every
+  individual's store is updated as
+
+  S ← (1 − δ) S + y + π,
+
+  - y = 1, the baseline income per step (a new configuration key, `baseline_income`; it takes the value of rung
+    6b's `base_fitness`, which the rung-7a model no longer reads);
+  - π, the step's gift balance: −c for each of the individual's own executed gives and +b for each gift it
+    received (b = 1.5, c = 0.5; the step payoff of rungs 3-6b). The gift is still an explicit conversion (b > c),
+    to be removed at rung 9b;
+  - δ = **0.01**, the share of the store lost per step (a new key, `store_leak`).
+
+  The update is computed as ((1 − δ) S + y) + π, so that with δ = 1 the store equals rung 6b's fitness
+  `base_fitness + payoff` to the last bit.
+- **Reproduction.** The parent is drawn with probability proportional to exp(δ S / T), T = 1 (rung 6b's centered
+  softmax helper, same temperature, same draw). δ S is an exponentially weighted average of recent income y + π (weight δ on the
+  latest step, so about the last 100 steps at δ = 0.01); at a constant income it settles at y + π, the scale of
+  rung 6b's fitness. **With δ = 1 the model is rung 6b exactly.** The death site is drawn uniformly, as now; the
+  store does not affect survival.
+- **New individuals.** A replacement that changes the individual (rung 5's rule: a different parent or a mutation)
+  sets the new individual's store to y / δ (= 100), the store of an individual whose gift balance has been zero.
+  It does not depend on the parent's store, and the parent loses nothing (births that cost energy are rung 7b). An
+  unmutated offspring on its parent's own site keeps the store, as it keeps the memory. At step 0 every store is
+  y / δ.
+- **Order within a step:** pairing and memory insertion (rung 6b), the 6 turns, the store update for every
+  individual, the parent and death draws from the updated stores, the replacement (memory and store reset if the
+  individual changed). **Random-number order is unchanged** (the store uses no random numbers), so with δ = 1
+  the model must reproduce rung 6b's runs exactly.
+- **Shuffled-memory control:** rung 6b's control with the same store. The store only changes who reproduces; it
+  does not change how records are read or redirected.
+- **Unchanged:** all rung-6b settings (N = 2,000, 50,000 steps = 25 turnovers, M = 5 with least-recently-met
+  removal, μ = 0.01, failed help e = 0.05, persistence 0.9, p0 arm 0, selection temperature 1, starting
+  probabilities ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36, WSLS 0.27).
+- **Arms:**
+  - Test: the new energy-store model (a subclass of rung 6b's `BoundedMemoryFailedHelpAsyncModel`).
+  - Shuffled-memory control: its shuffled version (a subclass of rung 6b's `BoundedShuffledFailedHelpAsyncModel`).
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):**
+  - as in rung 6b: final shares, maxima, ALLC crossings of 0.15 with the first step and the later ALLD maximum,
+    and the memory diagnostics;
+  - the store at the end of the run (after the last step's replacement), per strategy: the count, the mean and
+    the across-individual variance of δ S (the average recent income) (empty when the strategy has no
+    individuals); and the mean and variance of the last step's gift balance π grouped by the strategy of the
+    individual that earned it, taken before the last replacement (its own counts; empty when zero); over everyone: the minimum and maximum of
+    δ S and the share of individuals with a negative store (stores are not clipped);
+  - the adjustment period: an individual's age is the number of store updates it has completed, counted from the
+    last replacement that changed it (founders from step 0), taken at each parent draw after the step's update.
+    Over the run: the share of parent draws that went to an individual of age below 230 (ln 10 / δ, the age at
+    which a constant income has completed 90% of the adjustment from y to y + π), and the share of the population
+    of age below 230, averaged over the same draws.
+- **Frozen configuration:** rung 6b's literal with two added keys, `baseline_income` = 1.0 and `store_leak` =
+  0.01, and the checks of rung 6b (effective configuration equals the literal, registered model class,
+  configuration fingerprint per row).
+- **Validation (otherwise no verdict):** as in rung 6b, with the new classes and fingerprints, plus:
+  `store_leak` equals 0.01 and `baseline_income` 1.0 in every row; per-strategy counts are non-negative integers
+  that add up to N, and their store fields are finite when the count is positive and empty when it is zero; the
+  overall store minimum ≤ maximum, both finite; the share of negative stores and the two adjustment-period shares
+  are in the unit interval.
+- **Theory screen (done 2026-12-02, `rung7a_energy_store/THEORY_SCREEN_RUNG7A.md`):**
+  - δ = 1 is rung 6b's screen. For δ < 1 the screen uses a current-mix, age-averaged approximation: the store
+    holds the type's mean income against the current mix, without fluctuation or lag, adjusted over the
+    individual's age, with the population's age distribution for every type. It is not an estimate at a given δ.
+  - In that approximation the test arm is met with fewer defectors and more GTFT than in rung 6b (ALLD 0.004 against
+    0.007, GTFT 0.85 against 0.70, cooperation 0.83 against 0.82); p0 is met; the control is not met (ALLD 0.76
+    against 0.73). δ = 0.1 and 0.01 give the same shares to within 0.004.
+  - The reason in the calculation: per-step softmax gives a type the weight E[exp(y + π)], which exceeds
+    exp(y + mean) by a factor that depends on the spread and shape of its income; at rung 6b's predicted end mix
+    the factor is largest for ALLD (2.6) and smallest for GTFT (1.3), and the approximation removes it. How much
+    of it a store with δ = 0.01 actually removes is not computed.
+  - δ = 0.01 is proposed: the store spans about ten partnerships, so the limit is a closer approximation than at
+    δ = 0.1, and it is short against a lifetime (about 2,000 steps; about 11% of individuals have completed less
+    than 90% of their store's adjustment, which takes 230 updates).
+  - The screen cannot see the remaining variance of a 100-step average or its correlation with the current
+    partner. The rung tests whether the contrast survives when reproduction depends on an accumulated store,
+    with a lag and an adjustment period, instead of the current step's payoff. Births do not yet cost energy and
+    energy does not yet affect survival.
+- **Test:** seeds 800-899 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
+  attempts per rung, each with its own pre-registration).
+- **Cost:** about that of rung 6b (one vector update per step); rung 6b took 320 minutes on 16 processes under
+  load. To be measured after the code is written and recorded here before the run.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with δ = 1 the new classes reproduce rung 6b's scientific output exactly for the same seed and arm: the full
+    history, the final strategies, records and memory, and the states of both random streams (test, shuffled,
+    p0; N = 200, shortened runs; class and configuration metadata differ by design);
+  - the store update on a scripted step (gives, receipts, failed gives counted as no give, the leak, the income),
+    and over many steps: a constant income x drives δ S to y + x geometrically at rate 1 − δ, and negative
+    stores are kept (no clipping);
+  - the parent draw uses the existing centered softmax of δ S / T (checked against a direct computation of the
+    probabilities);
+  - the age counter: zero after a replacement that changes the individual, kept through an unmutated
+    self-replacement, and read after the step's store update at the parent draw; the adjustment-period shares and
+    the per-strategy diagnostics on scripted states (denominators, empty strategies);
+  - a replacement that changes the individual (a different parent, or a mutant on its parent's own site) sets the
+    store to y / δ; an unmutated offspring on its parent's own site keeps it; other stores are untouched;
+  - changing `base_fitness` does not change a run; the model refuses δ outside (0, 1] and a non-finite δ or y;
+  - the runner checks of rung 6b (frozen literal against rung 6b's at `2585b30` plus the two keys, production
+    path with a stand-in model, validator rejections, pre-run stop on a changed configuration).
+
+Rungs 7b onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
