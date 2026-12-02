@@ -10,7 +10,8 @@ and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed hel
 μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6a (N = 2,000, 25 turnovers)
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
 and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy store, δ = 0.01) agreed and
-**met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
+**met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7b (births need energy, κ = 100) agreed and
+**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -688,6 +689,10 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
     energy does not yet affect survival.
 - **Test:** seeds 800-899 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
   attempts per rung, each with its own pre-registration).
+- **Omission noted after the run (2026-12-02, Codex review of the rung-7b draft):** the ladder's definition
+  (condition 1) asks every rung from 7a on to report the donor's energy given and its effect on survival and
+  births, and to run an unconditional-sharing arm. This pre-registration registered neither. Rung 7a's result
+  stands as registered; both are added from rung 7b on.
 - **Cost:** about that of rung 6b (one vector update per step); rung 6b took 320 minutes on 16 processes under
   load. Measured 2026-12-02 (2,000 steps per arm, seed 9810, against rung 6b on the same seed): test 1.01 and p0
   0.98 times rung 6b's time (the shuffled arm's 0.64 was disturbed by another process starting); expected about
@@ -710,7 +715,201 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
   - the runner checks of rung 6b (frozen literal against rung 6b's at `2585b30` plus the two keys, production
     path with a stand-in model, validator rejections, pre-run stop on a changed configuration).
 
-Rungs 7b onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 7b: births that need energy (pre-registration)
+
+**Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
+medium), and agreed by the user on 2026-12-02 as drafted (unconditional arm with mutation among all five
+strategies). Model, runner and tests written and reviewed by Codex the same day.** **Met** 2026-12-02: test
+100/100, shuffled control 0/100 (`RESULTS.md`).
+
+**What it is:** the rung-7a model in which a birth costs the parent energy and only an individual that can pay
+can become a parent. Everything else is rung 7a (energy store with δ = 0.01, y = 1; bounded memory M = 5; the
+control).
+
+- **The cost.** A birth is a replacement that changes the individual (rung 5's rule: a different parent, or a
+  mutant on its parent's own site). At every birth the parent pays κ = **100** (a new configuration key,
+  `birth_cost`): S_parent ← S_parent − κ, applied after the parent and death draws and before the death site is
+  overwritten. κ = y / δ, the newborn's starting store (unchanged from rung 7a). In δ S units the cost is δκ =
+  y = 1. Energy accounting per case:
+  - a funded birth to another site: the newborn's 100 comes out of the parent; the dead individual's store is lost
+    (as in rung 7a);
+  - a funded mutant on its parent's own site: the parent pays 100 and is replaced in the same step, so its
+    remaining store S − 100 is lost and the newborn starts at 100 (the total changes by 100 − S);
+  - an unfunded birth (below): the newborn's 100 is not paid by anyone, as in rung 7a. An unmutated offspring on its parent's
+  own site is not a birth (the individual continues, as in rung 7a): no cost, store and age kept.
+- **Eligibility.** At the parent draw (after the step's store update), only individuals with S ≥ κ are
+  **eligible**. The parent is drawn with probability proportional to exp(δ S / T) among the eligible (the centered
+  softmax over the eligible individuals' δ S, probability 0 for the others), with the same single `choice` draw as
+  rung 7a. A parent therefore never goes negative by paying.
+- **Fallback draw.** If no individual is eligible, the parent is drawn from everyone with rung 7a's weights and
+  pays nothing (as in the indirect-reciprocity ladder's rung 6d2). If that draw is a birth, it is an **unfunded
+  birth**; if it is an unmutated self-replacement, it is not a birth. Both are counted.
+- **κ = 0 is an explicit branch** that calls rung 7a's replacement unchanged (no eligibility, no cost), so with κ =
+  0 the classes reproduce rung 7a exactly.
+- **Order within a step:** pairing and memory, the 6 turns, the store update, the eligibility check, the parent
+  and death draws (unchanged random-number order), the mutation draw, the cost, the replacement (memory, store and
+  age reset if the individual changed).
+- **Shuffled-memory control:** rung 7a's control with the same cost and eligibility.
+- **Unchanged:** all rung-7a settings (N = 2,000, 50,000 steps = 25 turnovers, M = 5, μ = 0.01, e = 0.05,
+  persistence 0.9, p0 arm 0, T = 1, δ = 0.01, y = 1, starting probabilities ALLD 0.05, ALLC 0, TFT 0.32, GTFT 0.36,
+  WSLS 0.27; every store starts at y / δ, which is exactly κ, so everyone is eligible before the first update).
+- **Arms:**
+  - Test: the new model (a subclass of rung 7a's `StoreBoundedMemoryFailedHelpAsyncModel`).
+  - Shuffled-memory control: its shuffled version (a subclass of `StoreBoundedShuffledFailedHelpAsyncModel`).
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+  - **Unconditional sharing** (reported, no bar): the test arm's model and settings with
+    `initial_strategy_frequencies` = ALLC 1.0 (every individual shares without reading memory at step 0; mutation
+    as registered then brings in the other four strategies). The ladder's definition (condition 1) requires this
+    arm from rung 7a on, to see whether the ecology maintains sharing without any return. As specified here it
+    tests whether unconditional sharers are maintained against defectors arising by mutation; it is not a
+    no-memory control, since mutant reciprocators still use memory.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):**
+  - as in rung 7a: final shares, maxima, ALLC crossings, memory diagnostics, the store per strategy at the end and
+    the last step's gift balance per strategy, the store range and negative share, and the adjustment-period
+    shares;
+  - draws and births, as counts over the run, in four disjoint categories adding up to the number of steps:
+    funded births (a cost was paid), unfunded births, unmutated self-replacements after an eligible draw, and
+    unmutated self-replacements after a fallback draw; funded births per strategy of the parent (its strategy
+    before mutation);
+  - donor energy given (condition 1 of the ladder's definition): per strategy, the executed gives and the energy
+    given (c per executed give) per individual-step, over the run (individual-steps of that strategy as
+    denominator, counted at each step's turns), together with the energy received; its effect on births is the
+    funded births per strategy above and the barred shares below. Survival is not yet affected by energy (death
+    is uniform until rung 9a), which is reported as such;
+  - the **barred share**: at each parent draw, the share of individuals with S < κ, per strategy (individual-draws
+    of that strategy as denominator; empty when a strategy never had individuals at a draw) and overall, averaged
+    over the run; and the same over the last 10,000 steps (steps 40,001-50,000);
+  - the number of draws at which no individual was eligible (= unfunded births + self-replacements after a
+    fallback draw).
+- **Frozen configuration:** rung 7a's literal (at `7d9919b`) with one added key, `birth_cost` = 100.0, and the
+  checks of rung 7a (effective configuration equals the literal, registered model class, configuration
+  fingerprint per row).
+- **Validation (otherwise no verdict):** as in rung 7a, with the new classes and fingerprints, plus: `birth_cost`
+  equals 100.0 in every row; the four draw categories are non-negative integers adding up to the number of steps;
+  the draws with no eligible individual equal unfunded births plus fallback self-replacements; funded births per
+  strategy add up to the funded births; barred shares and donor-energy rates are finite and in their ranges, or
+  empty exactly when their denominator is zero; the unconditional arm's rows carry its own fingerprint and start
+  (its endpoints are reported, never part of the verdict).
+- **Theory screen (done 2026-12-02, `rung7b_birth_cost/THEORY_SCREEN_RUNG7B.md`):** rung 7a's approximation plus
+  eligibility by type (a type is barred iff its mean gift balance is negative) and a first-order cost per birth.
+  - Test and p0 arms: practically unchanged (test ALLD 0.004, GTFT 0.842, cooperation 0.832; p0 cooperation 0.877).
+    In the approximation (fully adjusted parents, isolated births) no type is barred; young parents and repeated
+    births can bar individuals in the model. The cost lowers every type's weight by about 4%, ALLD's by 1.3%
+    because it is a parent less often, small against ALLD's income deficit.
+  - Unconditional-sharing arm: sharing is lost (ALLD 0.93 at the end, 0.91 under rung 7a's rules): without a
+    unconditional sharers are not maintained against mutant defectors (mutant reciprocators, which use memory,
+    recover only slowly: TFT 0.07 at the end).
+  - Control: a further collapse (ALLD 0.80 against 0.76, cooperation 0.006). ALLC, GTFT and WSLS have negative
+    mean gift balances and are barred; only ALLD and TFT reproduce.
+  - The approximation drops income fluctuations, which matter most in the control, where ALLD's and TFT's δ S
+    sit near the eligibility line; the barred shares and unfunded births measure that.
+- **Why this rung:** it makes reproduction a use of the stored energy (with a cost and a threshold) instead of a
+  free draw on it, the next ingredient towards births that are limited by food. It does not yet bring food from
+  the environment (rung 8a) or starvation (rung 9a); the gift is still an explicit conversion (b > c).
+- **Test:** seeds 900-999 (fresh), paired across the four arms. If the test arm fails, the attempt rule applies.
+- **Cost:** about 4/3 of rung 7a's (291 minutes on 16 processes for three arms). Measured 2026-12-02 (2,000 steps
+  per arm, seed 9930, against rung 7a on the same seed): 1.02-1.06 times rung 7a's time per run; expected about
+  5-7 hours for the 400 runs on 16 processes.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with κ = 0 the new classes reproduce rung 7a's scientific output exactly for the same seed and arm (history,
+    strategies, stores, ages, records and memory, both random streams, counters; N = 200, shortened runs);
+  - eligibility: an individual with S < κ is never drawn (scripted stores); the draw among the eligible equals a
+    direct computation of the restricted softmax on the same random state; with everyone eligible it is rung 7a's
+    draw;
+  - the cost: a funded birth to another site lowers the parent's store by exactly κ and sets the newborn's to
+    y / δ; a mutant on its parent's site gets y / δ; an unmutated self-replacement costs nothing and keeps store
+    and age; other stores are untouched;
+  - a fallback draw (nobody eligible, scripted) is drawn with rung 7a's weights and costs nothing; it is counted
+    as an unfunded birth, or, when the parent is the death site and does not mutate, as a fallback
+    self-replacement;
+  - the donor-energy counts on a scripted step (gives per strategy, denominators);
+  - the unconditional arm starts with every individual ALLC;
+  - the birth counts and barred shares on scripted sequences (denominators, empty strategies, the last-10,000
+    window);
+  - the model refuses a negative or non-finite κ;
+  - the runner checks of rung 7a (frozen literal against rung 7a's at `7d9919b` plus the key, production path with
+    a stand-in model, validator rejections, pre-run stop on a changed configuration).
+
+## Rung 8a: food from the environment (pre-registration)
+
+**Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
+same day after a Codex review (gpt-6.1-sol, medium); not yet agreed. It
+builds on rung 7b and is agreed and run only after rung 7b's result. No rung-8a model or runner code has been
+written.**
+
+**What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
+Everything else is rung 7b (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory
+M = 5, the control, the p0 and unconditional-sharing arms).
+
+- **Food.** Each step a fixed total of F = **2,000** food units (a new key, `food_per_step`), each worth 1, is shared
+  out: unit by unit, each to a uniformly random individual (independent of strategy, store, age and partner).
+  food_i, the units individual i receives, is Binomial(F, 1/N): mean F / N = 1 = y, variance about 1. The model
+  refuses F ≠ N × `baseline_income`, so the mean income stays y and the newborn's store y / δ = κ = 100 is
+  unchanged.
+- **The store update** becomes S ← ((1 − δ) S + food_i) + π, in place of ((1 − δ) S + y) + π. Gifts already come out
+  of the store (since rung 7a, π includes −c for each own executed give); a donor may still give with a store below
+  c, and stores are not clipped (a limit on giving belongs with starvation, rung 9a).
+- **Random numbers.** The food draws come from their own generator, seeded with (seed, 2) (the shuffled control's
+  redirect stream uses (seed, 1)): each step F integers in [0, N), drawn after the turns and before the store update.
+  The main stream's draws are unchanged.
+- **`food_distribution` = "random"** (a new key). The value "even" is an explicit branch that gives every
+  individual exactly y each step, without draws, and reproduces rung 7b exactly; it exists for that test.
+- **Order within a step:** pairing and memory, the 6 turns, the food draw, the store update, eligibility, the parent
+  and death draws, mutation, the cost, the replacement (rung 7b).
+- **Arms:** test, shuffled-memory control, p0 (reported, no bar) and unconditional sharing (reported, no bar), as in
+  rung 7b, with the new classes (subclasses of rung 7b's).
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):** everything rung 7b reports (final shares, maxima, ALLC crossings, memory,
+  store per strategy, adjustment period, draw categories, funded births per strategy, barred shares over the run and
+  the last 10,000 steps, donor energy given and received per strategy), plus food: units received per strategy and
+  per individual-step (individual-steps of that strategy as denominator, strategies during the step), and the
+  variance of food per individual-step, pooled over all N × steps allocations of the run (each individual's food in
+  each step, before the step's replacement): Σ food² / (N × steps) − (F / N)², with Σ food² reported.
+- **Frozen configuration:** rung 7b's literal (at its run commit `5322274`) with two added keys, `food_per_step` =
+  2000 and `food_distribution` = "random", and rung 7b's checks.
+- **Validation (otherwise no verdict):** as in rung 7b, plus: the two keys in every row; food units per strategy are
+  non-negative integers adding up to F × steps, and zero for a strategy with no individual-steps; the food rate per
+  strategy is finite and equals units / individual-steps (empty exactly when the strategy had no individual-steps);
+  Σ food² is an integer ≥ F × steps (every unit counts at least once), and the reported variance is finite,
+  non-negative and equals Σ food² / (N × steps) − (F / N)².
+- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`):**
+  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly.
+  - A stationary, food-only benchmark: food adds a variance of 0.005 to δ S (standard deviation 0.07), small
+    against the within-type spreads at the end of rung 7a (0.07-0.19 in the test arm). Birth resets, eligibility
+    and costs are not represented.
+  - Without eligibility its effect on the parent weight is a factor common to every type. With rung 7b's
+    eligibility rule it is not: in the test and p0 arms every type is far above the line and the factor is still
+    common, but in the control (ALLD and TFT near the line) the illustration with rung 7a's values gives TFT a
+    relative gain of about 1.3% against ALLD.
+  - Expected: the test and p0 arms practically where rung 7b leaves them; the control changed near the eligibility
+    line, by an amount the screen does not predict. The rung's purpose is structural: income from the environment
+    in discrete random units, the form that rung 8b changes (rare large catches).
+  - Before agreement, the spreads are to be recomputed with rung 7b's measured values.
+- **Test:** seeds 1000-1099 (fresh), paired across the four arms. Attempt rule as before.
+- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step; to be measured.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with `food_distribution` = "even" the new classes reproduce rung 7b's scientific output exactly (history,
+    strategies, stores, ages, memory, the main and shuffle streams, all counters; N = 200 with F = 200, shortened
+    runs); every test or setup check at a reduced N sets F = N × y (rung 7b's setup check builds a model at N =
+    10, so F = 10 there);
+  - with "random" the main stream's draws are those of the "even" run until the stores differ (checked on the first
+    step: same pairs and acts), and the food stream is (seed, 2);
+  - the food draw: F units per step; a frozen sampling test (food stream (31, 2), 100,000 steps, N = 50, F =
+    50): each individual's mean food within 0.02 of 1 (6.3 standard errors; at 20,000 steps, as first drafted, the
+    stream gives 1.0215 for one individual, Codex re-review), its variance within 5% of 1 − 1/N, no trend with the index (absolute
+    least-squares slope of mean food on index below 5 × 10⁻⁴ per index), as in the indirect-reciprocity ladder's
+    rung 7;
+  - Σ food² and the variance on a scripted sequence of food draws;
+  - the store update on a scripted step with scripted food (food replaces y; gives and receipts as before);
+  - food per strategy on a scripted step (denominators, strategies during the step);
+  - the model refuses F ≠ N × y, a negative or non-integer F, and an unknown distribution;
+  - the runner checks of rung 7b (frozen literal against rung 7b's at `5322274` plus the keys, production path with
+    a stand-in model, validator rejections, pre-run stop on a changed configuration).
+
+Rungs 8b onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 

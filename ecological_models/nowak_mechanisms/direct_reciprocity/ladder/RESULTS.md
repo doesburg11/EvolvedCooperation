@@ -429,7 +429,125 @@ all findings fixed.
   the run does not test that account directly, and how much of that weight the δ = 0.01 store actually removes
   was not computed. Births do not yet cost energy and energy does not affect survival (rung 7b
   onward).
+- **Omission (noted 2026-12-02, after the run):** the ladder's definition asks every rung from 7a on for an
+  unconditional-sharing arm and for the donor's energy given and its effect on survival and births. Rung 7a's
+  pre-registration registered neither, so this result does not include them; they are added from rung 7b on.
 - **Codex check of this section (2026-12-02, gpt-reserve, medium):** numbers checked against the CSV, the log, the
   screen and the rung-6b section. Three points fixed: the variance ratio (5 to 18 times, not 6 to 13), "mostly
   ALLC" for negative stores (not counted by strategy), and "the store largely removes" the extra weight (not
   computed).
+
+## Rung 7b: births that need energy (2026-12-02)
+
+- **Pre-registration:** `README.md`, section "Rung 7b", drafted with its theory screen in `2e49aab` (revised per
+  Codex review), agreed 2026-12-02 and committed in `216bad8` before any model or runner code. Model, runner and
+  tests in `5322274` (Codex code review findings fixed before that commit). The run was made at `5322274`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung7b_birth_cost.run`
+  from the repo root (288 min on 16 processes, below the registered estimate of 5-7 hours). Seeds
+  900-999, four arms paired on seed, rung 7a's configuration frozen at `7d9919b` plus `birth_cost` = 100.0.
+  Every row carries the registered model class and configuration fingerprint (test and shuffled
+  `e0b582bc4f5614e3`, p0 `49208aed4930c62b`, unconditional `2e802ed1294984f9`). Realized failure rate 0.050 in
+  every arm. First attempt.
+- **Raw output:** `rung7b_birth_cost/data/rung7b_replicates.csv`, with the per-row log `rung7b_partial.jsonl` (not
+  committed; each row records the commit). *Housekeeping:* a partial copy of the per-row log, written while the
+  run was in progress, was committed by mistake in `c7486fc`; it is removed from the index in the results commit
+  and the data folder now has rung 7a's `.gitignore`.
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.832 | 0.004 | 0.033 | 0.023 | 0.833 | 0.107 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.004 | 0.987 | 0.003 | 0.005 | 0.003 | 0.003 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.877 | 0.004 | 0.039 | 0.338 | 0.358 | 0.262 |
+| Unconditional sharing (start 100% ALLC, reported) | 0/100 (no bar) | 0.005 | 0.988 | 0.003 | 0.004 | 0.003 | 0.003 |
+
+- **Details:**
+  - Test: final cooperation between 0.806 and 0.852 (endpoint 0.60), final ALLD at most 0.008, reciprocal share
+    at least 0.922, GTFT at least 0.778. Practically rung 7a's mix (cooperation 0.833 → 0.832, GTFT 0.836 →
+    0.833, ALLD 0.004 → 0.004).
+  - Shuffled: final ALLD between 0.978 and 0.992, final cooperation at most 0.008. It collapsed much further than
+    in rung 7a (ALLD 0.771 → 0.987); TFT, which held 0.213 there, fell to 0.005 (at most 0.012 in a run).
+  - p0: final cooperation at least 0.858, final ALLD at most 0.0085; practically rung 7a's mix.
+  - Unconditional sharing: ALLC (1.0 at the start) was replaced by ALLD in every run (final ALLD 0.982-0.995);
+    mutant reciprocators did not recover (TFT at most 0.0085 at the end).
+- **Births (reported, no bar; means over runs):** in every run, funded births and unmutated self-replacements after an
+  eligible draw add up to the 50,000 draws; per arm, 49,974.8-49,975.5 funded births and 24.5-25.2
+  self-replacements on average (the expected number of self-replacements is 50,000 × (1 − μ) / N = 24.75). No draw found nobody eligible, so there were no fallback draws and no unfunded births in any run.
+- **The barred share** (share of individuals with S < κ at a parent draw; over the run / over the last 10,000
+  steps):
+
+  | Arm | ALLC | ALLD | TFT | GTFT | WSLS | All |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 0.0005 / 0.0004 | 0.001 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+  | Shuffled | 0.93 / 1.00 | 0.38 / 0.46 | 0.24 / 0.75 | 0.19 / 0.99 | 0.22 / 1.00 | 0.35 / 0.47 |
+  | p0 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+  | Unconditional | 0.10 / 1.00 | 0.34 / 0.42 | 0.51 / 0.84 | 0.63 / 0.98 | 0.48 / 1.00 | 0.30 / 0.43 |
+
+  In the test and p0 arms practically nobody was ever barred. In the control and the unconditional arm, late in
+  the run nearly every ALLC, GTFT and WSLS individual was barred, and so were 75-84% of TFT individuals against
+  42-46% of ALLD individuals.
+- **Donor energy (condition 1 of the ladder's definition; per individual-step over the run, means over runs):**
+
+  | Arm | Quantity | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Energy given (c per executed give) | 1.43 | 0 | 1.01 | 1.25 | 1.20 |
+  | Test | Energy received (b per gift) | 3.80 | 1.19 | 3.16 | 3.73 | 3.54 |
+  | Test | Births per individual-step × N | 0.94 | 0.36 | 0.85 | 1.04 | 0.96 |
+  | Shuffled | Energy given | 1.43 | 0 | 0.24 | 0.68 | 0.73 |
+  | Shuffled | Energy received | 0.26 | 0.10 | 0.74 | 1.35 | 1.39 |
+  | Shuffled | Births per individual-step × N | 0.03 | 1.06 | 0.89 | 0.69 | 0.70 |
+  | p0 | Births per individual-step × N | 0.97 | 0.37 | 1.01 | 1.01 | 1.00 |
+  | Unconditional | Births per individual-step × N | 0.76 | 1.06 | 0.57 | 0.34 | 0.66 |
+
+  "Births per individual-step × N" is a strategy's funded births divided by its individual-steps, times N; 1
+  is the population average. In the test arm every strategy that gives received more than it gave (GTFT: 1.25
+  given, 3.73 received), and ALLD, which gives nothing, received 1.19 and had about a third of the average
+  birth rate (0.36). Survival does not depend on energy at this rung (death is uniform until rung 9a), so the
+  donor's energy affects only its births.
+- **The store at the end (mean δS per strategy, means over runs; every strategy present at the end of every run,
+  except GTFT in one unconditional run):** test ALLC 3.28, ALLD 2.23, TFT 3.20, GTFT 3.34, WSLS 3.31 (rung 7a:
+  2.24-3.39); shuffled ALLC −0.35, ALLD 0.97, TFT 0.99, GTFT 0.67, WSLS 0.33. In the control ALLD and TFT both
+  sit just below the eligibility line (δS = δκ = 1) on average. Negative stores occurred only in the control and
+  the unconditional arm (0.25% of individuals at the end, at most 0.75% in a run). Adjustment period: young
+  individuals (11.2% of the population) were 5.8% of parents in the test arm (5.5% in p0) and 15.1% in the
+  control (14.0% in the unconditional arm); in rung 7a's control the share was 10.4%.
+- **Against the theory screen** (rung 7a's approximation plus eligibility by type and a first-order cost per
+  birth; end of 25 turnovers):
+
+  | Arm | Source | ALLC | ALLD | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Screen | 0.030 | 0.004 | 0.021 | 0.842 | 0.103 | 0.832 |
+  | Test | Simulation | 0.033 | 0.004 | 0.023 | 0.833 | 0.107 | 0.832 |
+  | p0 | Screen | 0.039 | 0.004 | 0.338 | 0.362 | 0.258 | 0.877 |
+  | p0 | Simulation | 0.039 | 0.004 | 0.338 | 0.358 | 0.262 | 0.877 |
+  | Shuffled | Screen | 0.003 | 0.804 | 0.189 | 0.003 | 0.003 | 0.006 |
+  | Shuffled | Simulation | 0.003 | 0.987 | 0.005 | 0.003 | 0.003 | 0.004 |
+  | Unconditional | Screen | 0.003 | 0.925 | 0.068 | 0.003 | 0.003 | 0.007 |
+  | Unconditional | Simulation | 0.003 | 0.988 | 0.004 | 0.003 | 0.003 | 0.005 |
+
+  - Test and p0 arms: every share within 0.01 of the screen, as predicted ("practically unchanged").
+  - Control and unconditional arm: the direction was right (a further collapse; sharing lost; ALLC, GTFT and
+    WSLS barred), but the size was not. The screen kept TFT at 0.19 in the control and growing to 0.07 in the
+    unconditional arm; in the simulation TFT fell to 0.005 and 0.004. The screen treats a type as barred only
+    when its mean gift balance is negative, so TFT (mean balance +0.01) and ALLD were never barred in it. In the
+    simulation both sit just below the eligibility line on average, so whether an individual is eligible depends
+    on fluctuations and on how long ago it paid for its last birth, which the screen drops; the pre-registration
+    named this as the screen's main gap for the control. Late in the run TFT individuals were barred more often
+    than ALLD individuals (0.75 against 0.46), although their mean δS at the end was slightly higher (0.99 against
+    0.97); the run does not show why (the barred shares are averages over the last 10,000 steps, the stores a
+    snapshot at the end).
+- **What it shows:** when a birth costs the parent the newborn's starting store and only individuals who can pay
+  can reproduce, reciprocity with a persistent partner still beats defection (100/100) and the shuffled-memory
+  control still fails (0/100). In the test arm the cost changes nothing measurable: reciprocators sit far above
+  the line and are almost never barred (barred shares below 0.001), while ALLD reproduces at about a third of
+  the average rate. In the shuffled-memory control cooperation ended lower than in rung 7a's control (ALLD 0.987 against 0.771, on fresh seeds; the birth cost
+  and eligibility are the registered difference): ALLC, GTFT and WSLS were barred late in the run, and TFT was
+  barred more often than ALLD. In the registered unconditional-sharing arm, sharing was not maintained against
+  mutant defectors. Together with the failing shuffled-memory control, this is consistent with the test arm's
+  sharing depending on memory of the partner. The gift is still an explicit conversion (b > c), food does not
+  yet come from the environment (rung 8a), and survival does not yet depend on energy (rung 9a).
+- **Codex check of this section (2026-12-02, gpt-reserve, medium):** numbers checked against the CSV, the screen
+  output, the pre-registration and the rung-7a section. Fixed: mean final cooperation (test 0.832, control 0.004),
+  the unconditional arm's TFT maximum (0.0085), the birth counts (given as ranges of arm means, not as exact
+  counts), "never barred" (almost never), and two causal phrasings (the cost "removes" the rest of cooperation;
+  sharing "depends on memory"), now stated as what was observed.

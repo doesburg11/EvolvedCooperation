@@ -1,0 +1,15 @@
+Food per individual-step: mean 1.000, variance 0.9995
+Added variance of delta S (independent steps): 0.00502 (sd 0.0709)
+Common weight factor exp(Var / 2): 1.00251 (the same for every type)
+
+Within-type variance of delta S at the end of rung 7a (mean over runs where present) and with food added:
+  test     ALLC 0.1878 -> 0.1928  ALLD 0.0716 -> 0.0766  TFT 0.1407 -> 0.1458  GTFT 0.1494 -> 0.1544  WSLS 0.1646 -> 0.1696
+  shuffled ALLC 0.0360 -> 0.0410  ALLD 0.0109 -> 0.0159  TFT 0.0100 -> 0.0150  GTFT 0.0085 -> 0.0135  WSLS 0.0205 -> 0.0255
+  p0       ALLC 0.1584 -> 0.1634  ALLD 0.0534 -> 0.0584  TFT 0.1567 -> 0.1617  GTFT 0.1622 -> 0.1672  WSLS 0.1540 -> 0.1590
+
+Age factor of the benchmark variance, 1 - (1 - delta)^(2a): a=10: 0.182  a=50: 0.634  a=100: 0.866  a=230: 0.990  a=500: 1.000
+
+Illustration with eligibility (normal approximation, rung 7a's means and variances; rung 7a has no birth cost, so this is not a rung-8a prediction). Per type: eligible share before -> after adding the benchmark variance; eligible-weight multiplier after / before:
+  test     ALLC 1.000->1.000 x1.0025  ALLD 1.000->1.000 x1.0025  TFT 1.000->1.000 x1.0025  GTFT 1.000->1.000 x1.0025  WSLS 1.000->1.000 x1.0025
+  shuffled ALLC 0.000->0.000 x20.7462  ALLD 0.669->0.641 x0.9759  TFT 0.597->0.580 x0.9889  GTFT 0.000->0.003 x11.4039  WSLS 0.000->0.000 x8.8035
+  p0       ALLC 1.000->1.000 x1.0025  ALLD 1.000->1.000 x1.0025  TFT 1.000->1.000 x1.0025  GTFT 1.000->1.000 x1.0025  WSLS 1.000->1.000 x1.0025
