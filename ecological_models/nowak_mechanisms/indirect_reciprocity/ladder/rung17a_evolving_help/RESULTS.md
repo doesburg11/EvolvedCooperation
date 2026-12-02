@@ -55,3 +55,14 @@ probabilities; consultation probability q = 0.8 is fixed, not evolved. b / c = 3
 learning. Not recovery, spread from rare or indefinite stability.
 
 **What follows (roadmap).** Rung 17b, lifetime learning; it needs its own proposal and the user's agreement.
+
+**Note added 2026-12-02 (after the registered 17a run; screen-level evidence).** The registered model places a
+step's offspring in the frozen layout order of rung 10 (offspring of the ALLD-, then ALLC-, then DISC-founder
+lineage), so on a nearly full grid DISC-lineage offspring are placed last and more often away from their parents.
+Changing only this order in the screen probe (`../rung17a_evolving_help/probe_placement_order.py`,
+`probe_placement_output.txt`; 3 seeds, 400 steps) changed the unconditional share at step 400 from 0.00-0.03
+(below the start of 0.10) to 0.12-0.33 (above it in all three seeds, although trajectories varied), closer to the registered model. This is consistent with placement order contributing
+substantially to the roughly 30% unconditional share in rungs 16a and 17a; that share should not be read as a result
+about reputations or selection on b until the follow-up below. The
+verdicts are unaffected (unconditional helpers count as cooperative; shuffled arms collapsed). A follow-up step with
+offspring placed in random order is planned (rung 17a2).

@@ -830,9 +830,9 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | side (`side13_spread_from_rare/`) | Spread from rare on rung 13's setting (screen only, not registered) | 1%, 5%, 20% DISC: 0/4 each; 50%: 3/4 (threshold between 20% and 50%) |
 | 14 (`rung14_foraging/`) | Foraging movement (step to the empty neighbouring cell with the most food, ties at random) | 100/100: met |
 | 15 (`rung15_energy_death/`) | Death by starvation or a 10% background risk per step (no survivor target floor(n / 2)) | 100/100: met |
-| 16a (`rung16_prey_catches/`) | Food as large catches (250 catches of 8 units per step on random cells; a catch on a cell still holding food is lost) | 100/100: met (ALLC 0.30) |
+| 16a (`rung16_prey_catches/`) | Food as large catches (250 catches of 8 units per step on random cells; a catch on a cell still holding food is lost) | 100/100: met (ALLC 0.30, placement order may contribute) |
 | 16b (`rung16b_transfer/`) | Help as a 1:1 transfer, then help from need (screens only, not registered) | cooperation collapsed in the test arm in both screens; stopped, b / c = 3 stays assumed |
-| 17a (`rung17a_evolving_help/`) | Heritable help probabilities g (to those seen as good) and b (to those seen as bad), mutation σ = 0.05 from the old strategy corners | 100/100: met (mean b 0.30; unconditional class 0.30, like the unconditional founder lineage) |
+| 17a (`rung17a_evolving_help/`) | Heritable help probabilities g (to those seen as good) and b (to those seen as bad), mutation σ = 0.05 from the old strategy corners | 100/100: met (mean b 0.30; unconditional class 0.30, placement order may contribute, see note) |
 
 Shuffled controls: 0/100 in every step. Current stack (rung 17a): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,

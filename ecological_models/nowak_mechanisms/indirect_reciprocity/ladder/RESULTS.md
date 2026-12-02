@@ -523,3 +523,14 @@ Rung 15 with each step's food arriving as 250 catches of 8 units on random cells
 ## Rung 17a: evolving help probabilities (2026-12-02)
 
 Rung 16a with the fixed strategies replaced by two heritable genes, g (help probability towards a recipient seen as good, and when not consulting) and b (towards one seen as bad), mutating by normal(0, 0.05) at μ = 0.001 from the old strategy corners. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test mean g 0.999, shuffled 0.087 (all defectors). Mean b did not fall: 0.30 in the test arm, with an unconditional class of 0.30 over the late window, the same share as the unconditional founder lineage; both gene-level forecasts (b below 0.1, discriminators above 0.9) were wrong. Details: `rung17a_evolving_help/RESULTS.md`.
+
+**Note added 2026-12-02 (after the registered 17a run; screen-level evidence).** The registered model places a
+step's offspring in the frozen layout order of rung 10 (offspring of the ALLD-, then ALLC-, then DISC-founder
+lineage), so on a nearly full grid DISC-lineage offspring are placed last and more often away from their parents.
+Changing only this order in the screen probe (`../rung17a_evolving_help/probe_placement_order.py`,
+`probe_placement_output.txt`; 3 seeds, 400 steps) changed the unconditional share at step 400 from 0.00-0.03
+(below the start of 0.10) to 0.12-0.33 (above it in all three seeds, although trajectories varied), closer to the registered model. This is consistent with placement order contributing
+substantially to the roughly 30% unconditional share in rungs 16a and 17a; that share should not be read as a result
+about reputations or selection on b until the follow-up below. The
+verdicts are unaffected (unconditional helpers count as cooperative; shuffled arms collapsed). A follow-up step with
+offspring placed in random order is planned (rung 17a2).

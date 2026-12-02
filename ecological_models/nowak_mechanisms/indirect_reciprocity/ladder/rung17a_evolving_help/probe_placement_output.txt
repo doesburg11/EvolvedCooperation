@@ -1,0 +1,11 @@
+Placement-order check, test arm, catch 8, sigma 0.05, 400 steps, mean b (= unconditional share here) at steps 50/100/200/300/400 (start 0.10)
+BO=0 (parent order, as the screen probe)
+0 50:0.066 100:0.048 200:0.031 300:0.007 400:0.003
+1 50:0.101 100:0.095 200:0.132 300:0.052 400:0.022
+2 50:0.037 100:0.034 200:0.022 300:0.049 400:0.032
+BO=1 (block order ALLD, ALLC, DISC, as the registered model since rung 10)
+0 50:0.168 100:0.231 200:0.257 300:0.360 400:0.327
+1 50:0.070 100:0.104 200:0.180 300:0.159 400:0.122
+2 50:0.212 100:0.201 200:0.179 300:0.207 400:0.168
+Registered rung 16a model, ALLC share, mean of first 20 test runs: 0:0.100 10:0.099 30:0.112 100:0.158 300:0.249 1000:0.295
+Registered rung 15 model, same: 0:0.100 10:0.095 30:0.097 100:0.098 300:0.099 1000:0.086
