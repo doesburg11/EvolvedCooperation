@@ -830,7 +830,84 @@ control).
   - the runner checks of rung 7a (frozen literal against rung 7a's at `7d9919b` plus the key, production path with
     a stand-in model, validator rejections, pre-run stop on a changed configuration).
 
-Rungs 8a onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 8a: food from the environment (pre-registration)
+
+**Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
+same day after a Codex review (gpt-6.1-sol, medium); not yet agreed. It
+builds on rung 7b and is agreed and run only after rung 7b's result. No rung-8a model or runner code has been
+written.**
+
+**What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
+Everything else is rung 7b (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory
+M = 5, the control, the p0 and unconditional-sharing arms).
+
+- **Food.** Each step a fixed total of F = **2,000** food units (a new key, `food_per_step`), each worth 1, is shared
+  out: unit by unit, each to a uniformly random individual (independent of strategy, store, age and partner).
+  food_i, the units individual i receives, is Binomial(F, 1/N): mean F / N = 1 = y, variance about 1. The model
+  refuses F ≠ N × `baseline_income`, so the mean income stays y and the newborn's store y / δ = κ = 100 is
+  unchanged.
+- **The store update** becomes S ← ((1 − δ) S + food_i) + π, in place of ((1 − δ) S + y) + π. Gifts already come out
+  of the store (since rung 7a, π includes −c for each own executed give); a donor may still give with a store below
+  c, and stores are not clipped (a limit on giving belongs with starvation, rung 9a).
+- **Random numbers.** The food draws come from their own generator, seeded with (seed, 2) (the shuffled control's
+  redirect stream uses (seed, 1)): each step F integers in [0, N), drawn after the turns and before the store update.
+  The main stream's draws are unchanged.
+- **`food_distribution` = "random"** (a new key). The value "even" is an explicit branch that gives every
+  individual exactly y each step, without draws, and reproduces rung 7b exactly; it exists for that test.
+- **Order within a step:** pairing and memory, the 6 turns, the food draw, the store update, eligibility, the parent
+  and death draws, mutation, the cost, the replacement (rung 7b).
+- **Arms:** test, shuffled-memory control, p0 (reported, no bar) and unconditional sharing (reported, no bar), as in
+  rung 7b, with the new classes (subclasses of rung 7b's).
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):** everything rung 7b reports (final shares, maxima, ALLC crossings, memory,
+  store per strategy, adjustment period, draw categories, funded births per strategy, barred shares over the run and
+  the last 10,000 steps, donor energy given and received per strategy), plus food: units received per strategy and
+  per individual-step (individual-steps of that strategy as denominator, strategies during the step), and the
+  variance of food per individual-step, pooled over all N × steps allocations of the run (each individual's food in
+  each step, before the step's replacement): Σ food² / (N × steps) − (F / N)², with Σ food² reported.
+- **Frozen configuration:** rung 7b's literal (at its run commit `5322274`) with two added keys, `food_per_step` =
+  2000 and `food_distribution` = "random", and rung 7b's checks.
+- **Validation (otherwise no verdict):** as in rung 7b, plus: the two keys in every row; food units per strategy are
+  non-negative integers adding up to F × steps, and zero for a strategy with no individual-steps; the food rate per
+  strategy is finite and equals units / individual-steps (empty exactly when the strategy had no individual-steps);
+  Σ food² is an integer ≥ F × steps (every unit counts at least once), and the reported variance is finite,
+  non-negative and equals Σ food² / (N × steps) − (F / N)².
+- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`):**
+  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly.
+  - A stationary, food-only benchmark: food adds a variance of 0.005 to δ S (standard deviation 0.07), small
+    against the within-type spreads at the end of rung 7a (0.07-0.19 in the test arm). Birth resets, eligibility
+    and costs are not represented.
+  - Without eligibility its effect on the parent weight is a factor common to every type. With rung 7b's
+    eligibility rule it is not: in the test and p0 arms every type is far above the line and the factor is still
+    common, but in the control (ALLD and TFT near the line) the illustration with rung 7a's values gives TFT a
+    relative gain of about 1.3% against ALLD.
+  - Expected: the test and p0 arms practically where rung 7b leaves them; the control changed near the eligibility
+    line, by an amount the screen does not predict. The rung's purpose is structural: income from the environment
+    in discrete random units, the form that rung 8b changes (rare large catches).
+  - Before agreement, the spreads are to be recomputed with rung 7b's measured values.
+- **Test:** seeds 1000-1099 (fresh), paired across the four arms. Attempt rule as before.
+- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step; to be measured.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with `food_distribution` = "even" the new classes reproduce rung 7b's scientific output exactly (history,
+    strategies, stores, ages, memory, the main and shuffle streams, all counters; N = 200 with F = 200, shortened
+    runs); every test or setup check at a reduced N sets F = N × y (rung 7b's setup check builds a model at N =
+    10, so F = 10 there);
+  - with "random" the main stream's draws are those of the "even" run until the stores differ (checked on the first
+    step: same pairs and acts), and the food stream is (seed, 2);
+  - the food draw: F units per step; a frozen sampling test (food stream (31, 2), 100,000 steps, N = 50, F =
+    50): each individual's mean food within 0.02 of 1 (6.3 standard errors; at 20,000 steps, as first drafted, the
+    stream gives 1.0215 for one individual, Codex re-review), its variance within 5% of 1 − 1/N, no trend with the index (absolute
+    least-squares slope of mean food on index below 5 × 10⁻⁴ per index), as in the indirect-reciprocity ladder's
+    rung 7;
+  - Σ food² and the variance on a scripted sequence of food draws;
+  - the store update on a scripted step with scripted food (food replaces y; gives and receipts as before);
+  - food per strategy on a scripted step (denominators, strategies during the step);
+  - the model refuses F ≠ N × y, a negative or non-integer F, and an unknown distribution;
+  - the runner checks of rung 7b (frozen literal against rung 7b's at `5322274` plus the keys, production path with
+    a stand-in model, validator rejections, pre-run stop on a changed configuration).
+
+Rungs 8b onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
