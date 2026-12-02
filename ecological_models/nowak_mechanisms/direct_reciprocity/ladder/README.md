@@ -835,7 +835,8 @@ control).
 ## Rung 8a: food from the environment (pre-registration)
 
 **Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
-same day after a Codex review (gpt-6.1-sol, medium); not yet agreed. It
+same day after a Codex review (gpt-6.1-sol, medium); theory screen revised with rung 7b's measured values after
+rung 7b's result (same day, Codex review and targeted re-review); not yet agreed. It
 builds on rung 7b and is agreed and run only after rung 7b's result. No rung-8a model or runner code has been
 written.**
 
@@ -875,19 +876,28 @@ M = 5, the control, the p0 and unconditional-sharing arms).
   strategy is finite and equals units / individual-steps (empty exactly when the strategy had no individual-steps);
   Σ food² is an integer ≥ F × steps (every unit counts at least once), and the reported variance is finite,
   non-negative and equals Σ food² / (N × steps) − (F / N)².
-- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`):**
-  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly.
-  - A stationary, food-only benchmark: food adds a variance of 0.005 to δ S (standard deviation 0.07), small
-    against the within-type spreads at the end of rung 7a (0.07-0.19 in the test arm). Birth resets, eligibility
-    and costs are not represented.
-  - Without eligibility its effect on the parent weight is a factor common to every type. With rung 7b's
-    eligibility rule it is not: in the test and p0 arms every type is far above the line and the factor is still
-    common, but in the control (ALLD and TFT near the line) the illustration with rung 7a's values gives TFT a
-    relative gain of about 1.3% against ALLD.
-  - Expected: the test and p0 arms practically where rung 7b leaves them; the control changed near the eligibility
-    line, by an amount the screen does not predict. The rung's purpose is structural: income from the environment
-    in discrete random units, the form that rung 8b changes (rare large catches).
-  - Before agreement, the spreads are to be recomputed with rung 7b's measured values.
+- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`; revised the same day with rung 7b's
+  measured values, after rung 7b's run):**
+  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly. That
+    prediction matched rung 7b's test and p0 arms to within 0.01, but not its control (ALLD 0.987 against 0.80).
+  - Food adds a variance of about 0.005 to δ S (standard deviation 0.07, 7 units of S): 2-12% of the within-type
+    variance at the end of rung 7b in the test and p0 arms, 15-130% in the control.
+  - Rung 7b had a knife-edge: κ = y / δ is exactly where the store of an individual with a zero gift balance
+    settles: a newborn starts there and stays there while its gift balance is zero, and once a give or a payment
+    takes it below κ it climbs back towards κ without reaching it, so in the control's ALLD world it stays barred
+    until a gift lifts it to κ. This is a candidate, post-hoc explanation of TFT being barred more often than ALLD in
+    rung 7b's control. Random food removes the knife-edge.
+  - A store-only simulation (independent Poisson gift counts per type, both moments matched only for TFT, the
+    others by the mean; fixed mix; it reproduces the direction of rung 7b's control but underestimates its barred
+    shares by 0.2-0.4): with random food ALLD and TFT in the control are barred about equally often (0.50 and
+    0.49, against 0.19 and 0.35 with fixed income), and TFT's birth rate per individual rises close to ALLD's (0.95
+    against 1.01, from 0.82). In the test arm almost nobody is barred with either income (at most 0.0003).
+  - Expected: the test and p0 arms practically where rung 7b left them. The control and the unconditional arm
+    move back towards rung 7a's control (more TFT, less ALLD than in rung 7b), by an amount the screen does not
+    predict; cooperation in the control stays near zero, so it is still expected to fail its endpoints. The first
+    version's control illustration (TFT +1.3% relative to ALLD, from a normal approximation) is withdrawn: that
+    approximation misses rung 7b's measured eligible shares in the control (ALLD 0.43 against 0.54, TFT 0.45
+    against 0.25).
 - **Test:** seeds 1000-1099 (fresh), paired across the four arms. Attempt rule as before.
 - **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step; to be measured.
 - **Implementation tests** (unregistered seeds, before the run):

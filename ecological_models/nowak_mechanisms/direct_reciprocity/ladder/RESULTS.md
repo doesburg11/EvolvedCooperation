@@ -546,6 +546,15 @@ all findings fixed.
   mutant defectors. Together with the failing shuffled-memory control, this is consistent with the test arm's
   sharing depending on memory of the partner. The gift is still an explicit conversion (b > c), food does not
   yet come from the environment (rung 8a), and survival does not yet depend on energy (rung 9a).
+- **Post-hoc note (2026-12-02, after this section was written; from the rung-8a screen, not registered):** κ = y /
+  δ = 100 is exactly the store at which an individual with a zero gift balance settles. A newborn starts there and,
+  with π = 0, stays exactly at κ (eligible); once a give or a payment takes it below κ, its store returns towards κ
+  from below without reaching it, so with a zero gift balance it stays barred until a gift lifts it to κ (checked
+  in floating point). In the control's ALLD world, with stores at or just below κ, eligibility near the line
+  therefore keeps a lasting record of whether the last event that crossed κ was a gain or a loss. This
+  is a candidate explanation of TFT being barred more often than ALLD and of the screen's miss in the control. A
+  store-only simulation (`rung8a_food/THEORY_SCREEN_RUNG8A.md`, point 6) reproduces the direction (TFT barred
+  more often than ALLD) but not the levels. The verdict is unaffected: the test arm never came near the line.
 - **Codex check of this section (2026-12-02, gpt-reserve, medium):** numbers checked against the CSV, the screen
   output, the pre-registration and the rung-7a section. Fixed: mean final cooperation (test 0.832, control 0.004),
   the unconditional arm's TFT maximum (0.0085), the birth counts (given as ranges of arm means, not as exact
