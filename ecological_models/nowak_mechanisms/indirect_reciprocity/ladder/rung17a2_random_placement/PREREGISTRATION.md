@@ -82,3 +82,8 @@ discrimination, spread from rare or indefinite stability.
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 5%. Test-arm late-window unconditional share
 (estimand above) below 0.1: 70%. Test-arm mean b at step 4,000 below 0.1 in at least 90 of the 100 runs (an extinct
 run does not count as below): 55%.
+
+## Outcome (2026-12-02)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; registered unconditional-share
+estimand 0.000 (rung 17a 0.299); mean b at step 4,000 below 0.1 in 100/100 test runs; see `RESULTS.md`.

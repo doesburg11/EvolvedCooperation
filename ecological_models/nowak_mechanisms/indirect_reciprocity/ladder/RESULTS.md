@@ -534,3 +534,7 @@ substantially to the roughly 30% unconditional share in rungs 16a and 17a; that 
 about reputations or selection on b until the follow-up below. The
 verdicts are unaffected (unconditional helpers count as cooperative; shuffled arms collapsed). A follow-up step with
 offspring placed in random order is planned (rung 17a2).
+
+## Rung 17a2: offspring placed in random order (2026-12-02)
+
+Rung 17a with each step's offspring placed in a uniformly random order instead of the frozen layout order (ALLD-, ALLC-, then DISC-founder lineage) used since rung 10. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions. The unconditional class disappeared in every test run (registered estimand 0.000 against rung 17a's 0.299; mean b at step 4,000 below 0.1 in 100/100 runs, rung 17a 0/100). Different seeds, not paired: this descriptively supports the screen-level finding that the placement order contributed to the unconditional share in rungs 17a and probably 16a. Details: `rung17a2_random_placement/RESULTS.md`.
