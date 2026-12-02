@@ -10,7 +10,8 @@ and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed hel
 μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6a (N = 2,000, 25 turnovers)
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
 and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy store, δ = 0.01) agreed and
-**met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
+**met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7b (births need energy, κ = 100) agreed and
+**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -718,7 +719,8 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
 
 **Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
 medium), and agreed by the user on 2026-12-02 as drafted (unconditional arm with mutation among all five
-strategies). Model, runner and tests written and reviewed by Codex the same day.**
+strategies). Model, runner and tests written and reviewed by Codex the same day.** **Met** 2026-12-02: test
+100/100, shuffled control 0/100 (`RESULTS.md`).
 
 **What it is:** the rung-7a model in which a birth costs the parent energy and only an individual that can pay
 can become a parent. Everything else is rung 7a (energy store with δ = 0.01, y = 1; bounded memory M = 5; the
