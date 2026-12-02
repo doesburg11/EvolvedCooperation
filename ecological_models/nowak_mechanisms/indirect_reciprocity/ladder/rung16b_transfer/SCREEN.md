@@ -20,3 +20,17 @@ did not rescue it. The ecology as built (random catches, a store that halves eac
 itself make a unit of food worth more to the recipient than to the donor. Cooperation held from about BC 2 and filled
 the grid from about 2.5. Shuffled cells were run only at BC 1 and 3. Not run as a registered test: the outcome at
 BC = 1 looked predictable.
+
+## 16b′: help from need (2026-12-02, user's choice of option 1; not registered)
+
+`probe_need.py`, NEED = 1: a turn counts as a possible help only if the recipient's store is below the starvation line
+(otherwise no draws and no observation); a help moves exactly the recipient's deficit, 1:1, and is possible only if
+the donor keeps at least the starvation line itself (otherwise unable, seen as a refusal). Raw output:
+`probeneed1_TR0.1_BC1.txt`.
+
+Result: cooperators over steps 1,001-1,500 were 0.006-0.020 in the test arm and 0.005-0.016 in the shuffled arm (4
+seeds each), population about 600-620, about 63% starving per step, about 38% of turns without need. Cooperation
+collapsed in both arms. As agreed in advance, the step stops here: in this model, need alone did not make a 1:1
+transfer pay enough for reputations to keep cooperation. A likely reason (not tested): a rescue costs the donor energy
+it would have used for births, and a rescued recipient is often short again in the next step. The assumed benefit
+stays at 3× for later rungs unless the user decides otherwise.
