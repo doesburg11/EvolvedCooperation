@@ -944,6 +944,13 @@ from the recipient's state) are its planned ingredients. What is added here is a
 - **Likely problem.** With a starvation line and a store needed for births, V(S) is probably S-shaped rather than
   concave: energy just below the birth threshold is worth a lot to the donor too. This is a candidate explanation
   for the indirect-reciprocity ladder's 16b and 18b failures; it was not tested there.
+- **The birth rule works against pooling too (added 2026-12-02).** From rung 7a on, the parent is drawn with
+  probability proportional to exp(δ S / T): S is the store, δ the leak, T the temperature. That weight is convex
+  in S, so a type with more spread in S gets more expected weight at the same mean (the factor exp(Var / 2) for a
+  normal δ S, rung 8a's screen). Lowering the spread, which is what pooling does, is then penalised by the parent
+  draw itself, not only by an S-shaped V. Rung 7b's eligibility step S ≥ κ adds a threshold on top. The shared
+  screen should therefore estimate V(S) from the model's whole birth and death rule, not from the ecology alone,
+  and a comparison may only mean something once births come at a threshold (rung 10) instead of from the softmax.
 - **Shared theory screen (before rung 9b, and useful to both ladders).** Estimate V(S) in the rung-8b/9a model
   (for example from the realized survival and births that follow a given store), and compute the effective b / c
   for the donor-recipient store pairs that actually occur when a gift is given. Compare it with the reciprocity
@@ -953,6 +960,13 @@ from the recipient's state) are its planned ingredients. What is added here is a
   than given by the ecology.
 - **Separation from other routes.** As in rung 11b, a met result needs the shuffled-memory control to fail; kin
   and spatial assortment are the routes that took over in the indirect-reciprocity port.
+- **Prior code (added 2026-12-02).** Collin Lysford's NetLogo vampire-bat model (2017, `bats.nlogo`, no licence
+  stated, not copied here) builds on the same argument: blood sharing with non-kin pays because food has
+  diminishing marginal utility, so trades that are equal in amount benefit both bats over time (it cites Carter
+  and Wilkinson 2015, Proc. R. Soc. B 282: 20152524). Donors there decide from the lifetime amounts shared and
+  owed with each partner, and the model has hunting luck, starvation, pregnancy costs and inheritance of the
+  sharing traits. It has no control that removes the partner history, and the diminishing utility is stated in its
+  description rather than measured, so it shows the idea can be coded in an ecology but does not test it.
 
 Not yet agreed as a rung; it needs a proposal and the user's agreement like every other step.
 
