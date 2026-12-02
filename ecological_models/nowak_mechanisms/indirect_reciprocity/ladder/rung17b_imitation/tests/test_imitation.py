@@ -81,9 +81,11 @@ def _both(W, H, cells, E, p, seed):
     row = np.zeros(2, np.int64)
     G2, B2 = G.copy(), Bg.copy()
     _seed(seed)
+    E_, pos_, grid_ = E.copy(), pos.copy(), grid.copy()
     bad = M.imitate(G2, B2, E, pos, grid, W, H, p, 4.0, row)
     nm = _next()
     assert bad == 0
+    assert np.array_equal(E, E_) and np.array_equal(pos, pos_) and np.array_equal(grid, grid_)   # non-gene inputs
     assert np.array_equal(G2, Go) and np.array_equal(B2, Bo)
     assert (row[0], row[1]) == (att, cop) and nm == no
     return att, cop, G, Bg, G2, B2
@@ -242,6 +244,8 @@ def test_one_transition_with_imitation_against_oracle():
             M.gene_stats(Go, Bo, row)
             assert np.allclose(b[-5][1], row)       # recorded gene state is post-imitation
             assert np.array_equal(a[0], b[0])      # counts unchanged by imitation within the transition
+            for x, y in zip(a[17:22], b[17:22]):    # views, carried energy, positions, grid, stock unchanged
+                assert np.array_equal(np.asarray(x), np.asarray(y))
 
 
 def test_run_rejects_bad_imit_p():
@@ -351,6 +355,32 @@ def test_verdict_rules():
         R.verdict(rows[1:])
     with pytest.raises(ValueError):
         R.verdict(rows + [rows[0]])
+
+
+def test_reported_takeover_fields():
+    gs = _gs(0.5, 0.5)
+    gs[700:, 0] = 0.85
+    gs[1000:, 2] = 0.8
+    assert R.first_state_g08(gs) == 700 and R.takeover_at(gs, 1000) and not R.takeover_at(gs, 999)
+    gs[1000] = np.nan
+    assert not R.takeover_at(gs, 1000) and R.first_state_g08(_gs(0.1, 0.0)) == -1
+
+
+def test_validator_rejects_final_class_share_corruption(monkeypatch, tmp_path):
+    from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung17b_imitation.tests import test_run17b as T
+    rows, counts, audits = T._small(monkeypatch, tmp_path, seeds=(4405,), FOOD=64)
+    k = ("p02", "test", 4405)
+    gs = dict(T._GS)
+    g2 = np.asarray(gs[k]).copy()
+    g2[-1, 2:6] = [0.0, 1.0, 0.0, 0.0]                     # final shares changed, mean g / b and final genes kept
+    gs[k] = g2
+    with pytest.raises(ValueError):
+        T._validate(rows, counts, audits, gs=gs)
+    for fld in ("takeover_1000", "first_state_g08"):
+        bad = [dict(r) for r in rows]
+        i = next(i for i, r in enumerate(bad) if r["condition"] == "p02" and r["arm"] == "test")
+        bad[i][fld] = (not bad[i][fld]) if fld == "takeover_1000" else bad[i][fld] + 1
+        T._rejects(bad, counts, audits)
 
 
 def test_validator_rejects_imitation_corruption(monkeypatch, tmp_path):

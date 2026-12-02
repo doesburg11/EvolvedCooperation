@@ -289,7 +289,8 @@ def run_one(job):
     inwin = (states >= WIN[0]) & (states <= WIN[1])
     mnan = lambda v: None if np.isnan(v).all() else float(np.nanmean(v))
     row = {"imit_p": IMIT[c], "imit_attempts": int(imhist[:, 0].sum()), "imit_copies": int(imhist[:, 1].sum()),
-           "takeover": bool(takeover(genestate)), "genes": GENES, "sigma": SIGMA, "rand_place": RAND_PLACE, "births_eligible_total": int(ghist[:, 1].sum()),
+           "takeover": bool(takeover(genestate)),
+           "takeover_1000": takeover_at(genestate, G_END), "first_state_g08": first_state_g08(genestate), "genes": GENES, "sigma": SIGMA, "rand_place": RAND_PLACE, "births_eligible_total": int(ghist[:, 1].sum()),
            "unable_alld_total": int(ghist[:, 4].sum()), **gene_summ(genestate, Gf, Bf), "catch": CATCH, "pdeath": PDEATH, "forage": FORAGE, "forage_food_total": int(fghist[:, 0].sum()), "share": SHARE, "unable_allc_total": int(unhist[:, 0].sum()), "unable_disc_total": int(unhist[:, 1].sum()), "fcap": FCAP, "food_lost_total": int(fohist[:, 0].sum()), "ro": RO, "obs_candidates_total": int(obshist[:, 0].sum()), "space": SPACE, "grid_w": GRID[0], "grid_h": GRID[1], "radius": RADIUS,
            "skips_total": int(sphist[:, :3].sum()), "moves_total": int(sphist[:, 6].sum()),
            "assort_coop_win": mnan(asshist[inwin, 0]), "assort_def_win": mnan(asshist[inwin, 1]),
@@ -409,6 +410,18 @@ def takeover(gs):
     if np.isnan(w[:, [0, 2]]).any():
         return False
     return bool(w[:, 0].mean() >= ENDPOINT - 1e-12 and w[:, 2].mean() >= ENDPOINT - 1e-12)
+
+
+def takeover_at(gs, t):
+    """Reported (not tested): mean g >= 0.8 and discriminator share >= 0.8 in state t; extinct: False."""
+    v = np.asarray(gs, float)[t]
+    return bool(not np.isnan(v[[0, 2]]).any() and v[0] >= ENDPOINT - 1e-12 and v[2] >= ENDPOINT - 1e-12)
+
+
+def first_state_g08(gs):
+    """Reported time to takeover: first state with mean g >= 0.8 (-1 if none)."""
+    w = np.nonzero(np.asarray(gs, float)[:, 0] >= ENDPOINT - 1e-12)[0]
+    return int(w[0]) if len(w) else -1
 
 
 def check_imitation_audit(key, r, au, cnt, n_act, term):
@@ -589,6 +602,14 @@ def validate(rows, counts, audits, genestates, finals=None):
             raise ValueError(f"{key}: final genes shape or range")
         if nf and not np.allclose([Gf.mean(), Bf.mean()], np.asarray(genestates[key])[-1, :2], rtol=0, atol=1e-9):
             raise ValueError(f"{key}: final genes do not match the last gene state")
+        if nf:                                              # rung 17b: all six final statistics from the final genes
+            fs = np.zeros(model.NGS)
+            model.gene_stats(Gf, Bf, fs)
+            if not np.allclose(fs, np.asarray(genestates[key])[-1], rtol=0, atol=1e-9):
+                raise ValueError(f"{key}: final class shares do not match the final genes")
+        if r.get("takeover_1000") is not takeover_at(genestates[key], G_END) or \
+                r.get("first_state_g08") != first_state_g08(genestates[key]):
+            raise ValueError(f"{key}: takeover at state G_END or time to mean g >= 0.8 does not match the gene states")
         gsm = gene_summ(genestates[key], Gf, Bf)
         if any(r[f_] != v_ for f_, v_ in gsm.items()):
             raise ValueError(f"{key}: gene summaries do not match the gene states / final genes")
@@ -727,6 +748,10 @@ def describe(rows):
                 runs_final_mean_b_below_01=int(sum(alive(r) and r["final_mean_b"] is not None
                                                    and r["final_mean_b"] < 0.1 for r in rr)),
                 takeovers=int(sum(bool(r["takeover"]) for r in rr)),
+                takeovers_state_1000=int(sum(bool(r["takeover_1000"]) for r in rr)),
+                median_first_state_g08=(lambda v: float(np.median(v)) if v else None)(
+                    [r["first_state_g08"] for r in rr if r["first_state_g08"] >= 0]),
+                runs_reaching_g08=int(sum(r["first_state_g08"] >= 0 for r in rr)),
                 imit_attempts_per_individual_step=(float(sum(r["imit_attempts"] for r in rr) /
                                                          sum(r["mean_n"] * GENS
                                                              for r in rr))),
