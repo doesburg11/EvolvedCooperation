@@ -70,13 +70,18 @@ def kw(gens):
                 forage=R.FORAGE, pdeath=R.PDEATH, catch=R.CATCH, genes=True, sigma=R.SIGMA, rand_place=True)
 
 
+RARE_STARTS = ((0.0, 0.05, 0.95), (0.0, 0.2, 0.8), (0.0, 0.35, 0.65))   # (ALLC, DISC, ALLD)
+RARE_PS = (0.0, 0.05, 0.2)
+
+
 def one(job):
-    p, arm, seed = job
+    p, arm, seed = job[:3]
+    start = job[3] if len(job) > 3 else R.MAIN
     t0 = time.time()
     imcnt = np.zeros((GENS, 2), np.int64)
-    out = run_sp_imit(p, imcnt, R.Q, R.O, R.E, R.A, 0.001, R.MAIN, R.ARMS[arm], seed, R.GRID, **kw(GENS))
+    out = run_sp_imit(p, imcnt, R.Q, R.O, R.E, R.A, 0.001, start, R.ARMS[arm], seed, R.GRID, **kw(GENS))
     counts, ext, gs = out[0], out[10], out[17]
-    return dict(p=p, arm=arm, seed=seed, ext=int(ext), gs=gs, n=counts[:, 2], imcnt=imcnt, sec=time.time() - t0)
+    return dict(start=start, p=p, arm=arm, seed=seed, ext=int(ext), gs=gs, n=counts[:, 2], imcnt=imcnt, sec=time.time() - t0)
 
 
 def check():
@@ -108,5 +113,26 @@ def main():
     print(txt)
 
 
+def rare():
+    jobs = [(p, arm, s, st) for st in RARE_STARTS for p in RARE_PS for arm in ("test", "shuffled") for s in SEEDS]
+    with Pool(32) as pool:
+        res = pool.map(one, jobs)
+    lines = ["Spread-from-rare screen (2026-12-02): as above, but started with DISC share d and ALLD 1 - d (no ALLC), "
+             f"random placement; {GENS} steps, seeds {SEEDS}. Columns: d P arm seed | ext | mean g, mean b, uncond, "
+             "disc, defector share at step 1000 | same, mean over steps 1501-2000 | attempts / copies per "
+             "individual-step (late) | min n"]
+    for r in res:
+        gs, L = r["gs"], slice(1501, GENS + 1)
+        late = np.nanmean(gs[L], axis=0) if np.isfinite(gs[L, 0]).any() else np.full(6, np.nan)
+        nl = r["n"][1501:GENS + 1].sum()
+        ia, ic = r["imcnt"][1500:].sum(axis=0) / max(nl, 1)
+        f = lambda v: " ".join(f"{x:.3f}" for x in (v[0], v[1], v[3], v[2], v[4]))
+        lines.append(f"{r['start'][1]:<4} {r['p']:<4} {r['arm']:<8} {r['seed']} | {r['ext']:>5} | {f(gs[1000])} | "
+                     f"{f(late)} | {ia:.4f} {ic:.4f} | {r['n'][1:].min()}")
+    txt = "\n".join(lines) + "\n"
+    (HERE / "probe_rare_output.txt").write_text(txt)
+    print(txt)
+
+
 if __name__ == "__main__":
-    check() if "--check" in sys.argv else main()
+    check() if "--check" in sys.argv else rare() if "--rare" in sys.argv else main()
