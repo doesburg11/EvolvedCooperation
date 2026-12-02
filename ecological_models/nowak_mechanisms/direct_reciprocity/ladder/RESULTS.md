@@ -278,3 +278,73 @@ all findings fixed.
 - **Codex check of this section (2026-12-01, gpt-reserve, medium):** all numbers match the CSV, the log, the
   screen and the rung-5 section. Two wording points (the screen gave the control's direction, not its value; a
   causal reading of the contrast, and "did not appear" for zero observed crossings) were softened.
+
+## Rung 6b: bounded memory (2026-12-02)
+
+- **Pre-registration:** `README.md`, section "Rung 6b", drafted with its theory screen in `6bc37c1` (revised per
+  Codex review), agreed 2026-12-01 and committed in `d07eb88` before any model or runner code. Model, runner and
+  tests in `2585b30` (Codex review findings fixed before that commit). The run was made at `2585b30`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung6b_bounded_memory.run`
+  from the repo root (320 min on 16 processes, under load from other jobs). Seeds 700-799, three arms, rung 6a's
+  configuration frozen at `0caca56` plus `memory_capacity` = 5 (N = 2,000, 50,000 steps, 25 turnovers). Every
+  row carries the registered model class and configuration fingerprint (test and shuffled `acb75c371c4d507e`, p0
+  `2cf2e834cbd32f07`). Realized failure rate 0.050 in every arm.
+- **Raw output:** `rung6b_bounded_memory/data/rung6b_replicates.csv`, with the per-row log `rung6b_partial.jsonl`
+  and `run.log` (not committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.814 | 0.006 | 0.041 | 0.068 | 0.703 | 0.182 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.013 | 0.727 | 0.003 | 0.254 | 0.011 | 0.005 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.872 | 0.008 | 0.050 | 0.332 | 0.345 | 0.265 |
+
+- **Details:**
+  - Test: final cooperation between 0.787 and 0.849 (endpoint 0.60), final ALLD at most 0.015, reciprocal share
+    at least 0.912. Practically the same as rung 6a with full memory (0.816, ALLD 0.006, GTFT 0.707).
+  - Shuffled: final ALLD between 0.569 and 0.874, final cooperation at most 0.022. GTFT survived at low shares
+    (at least 0.0025) in every run.
+  - p0: final cooperation at least 0.834, final ALLD at most 0.031. With M = 5, p0 rarely remembers its
+    re-meetings (0.25% of new pairs); its mix moved from GTFT towards TFT (TFT 0.257 → 0.332, GTFT 0.420 → 0.345 against rung 6a)
+    and its cooperation rose slightly (0.848 → 0.872), the direction the screen gave.
+- **Memory diagnostics (reported, no bar; means over runs; every share varied by less than 0.0002 across runs):**
+
+  | Arm | Re-meetings, both remember | One remembers | Neither | Immediate re-pairings | Evictions per individual-step | Replacement deletions per individual-step | Mean memory at end |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 0.0065 | 0.0010 | 0.9925 | 0.0050 | 0.095 | 0.0049 | 4.93 (max 5) |
+  | Shuffled | 0.0065 | 0.0010 | 0.9925 | 0.0050 | 0.095 | 0.0049 | 4.93 (max 5) |
+  | p0 | 0.0025 | 0.00001 | 0.9975 | 0.0005 | 0.992 | 0.0050 | 4.99 (max 5) |
+
+  Re-meeting shares are fractions of newly formed pairs; immediate re-pairings (the former partner of the
+  previous step) are a subset of them. The share in which both remember (0.0065) is close to the screen's estimate
+  r ≈ 0.0070 for the test arm and equals it in p0 (0.0025). Immediate re-pairings account for most of these
+  (0.0050, matching the screen's a = 0.0050). In the control, 0.5% of reads found no other remembered partner and
+  read the default (C, C).
+- **Reported diagnostics (no bar; ALLC "door" threshold 0.15):** ALLC never reached 0.15 in any arm. The highest
+  ALLC share at any point was 0.081 in the test arm and 0.123 in p0. The highest ALLD share at any point in the
+  test arm was 0.058.
+- **Against the theory screen** (end of 25 turnovers, screen against simulation mean):
+
+  | Arm | Source | ALLC | ALLD | TFT | GTFT | WSLS | Cooperation |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Screen (M = 5, r = 0.0070) | 0.043 | 0.007 | 0.068 | 0.700 | 0.182 | 0.816 |
+  | Test | Simulation | 0.041 | 0.006 | 0.068 | 0.703 | 0.182 | 0.814 |
+  | p0 | Screen (M = 5, r = 0.0025) | 0.048 | 0.007 | 0.334 | 0.342 | 0.269 | 0.874 |
+  | p0 | Simulation | 0.050 | 0.008 | 0.332 | 0.345 | 0.265 | 0.872 |
+  | Shuffled | Screen (M ≥ 2) | 0.003 | 0.726 | 0.256 | 0.010 | 0.005 | 0.012 |
+  | Shuffled | Simulation | 0.003 | 0.727 | 0.254 | 0.011 | 0.005 | 0.013 |
+
+  All three arms match the screen to within 0.005 in every share. In rung 6a (full memory) the control had
+  collapsed further than the screen (ALLD 0.780 against 0.726); with redirects confined to at most four recent
+  records it lands on the screen's value. This rung was not designed to explain that difference.
+- **What it shows:** keeping only the five most recently met partners left the test arm unchanged, and the
+  control that redirects reads within that bounded memory again collapsed (0/100 meeting the endpoints).
+  In the test arm each step's partner is kept from the previous step 90% of the time, so its record is already in
+  memory; a newly formed pair is rarely remembered (0.75% of new pairs) and starts from the default (C, C), which
+  with full memory had happened for about 95% of new pairs. The result is consistent with reciprocity resting on
+  each individual's history with its current partner within an ongoing partnership, not on a long record of
+  everyone met. As registered, it does not show that the current partner's record alone suffices (M = 5 still
+  keeps up to four former partners).
+- **Codex check of this section (2026-12-02, gpt-reserve, medium):** all numbers match the CSV, the log, the
+  screen and the rung-6a section. Two wording points (p0 "no longer" remembers re-meetings, where it rarely does;
+  the control "removes" cooperation and the current partner "almost always" remembered) were made precise.

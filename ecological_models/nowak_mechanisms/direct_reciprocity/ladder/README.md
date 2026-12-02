@@ -8,7 +8,8 @@ agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 3 (one
 and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed help, e = 0.05) agreed and
 **met** 2026-12-01: test 100/100, shuffled control 0/100; GTFT takes over the test arm (0.89). Rung 5 (mutation,
 μ = 0.01) agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6a (N = 2,000, 25 turnovers)
-agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100.** It is built
+agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
+and **met** 2026-12-02: test 100/100, shuffled control 0/100.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -501,7 +502,101 @@ turnovers. Everything else is rung 5, including the control.
       rejection cases at the new values;
     - the pre-run check stops on an effective configuration that differs from the literal.
 
-Rungs 6b onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 6b: bounded memory (pre-registration)
+
+**Status: drafted 2026-12-01, revised the same day after a Codex review (gpt-6.1-sol, medium), and agreed with
+the user 2026-12-01, before any rung-6b model or runner code was written.** **Met** (`RESULTS.md`).
+
+**What it is:** the rung-6a model in which each individual keeps records of at most **M = 5** partners and forgets
+the one it met least recently when a new partner would exceed that. Everything else is rung 6a, including the
+control.
+
+- **Records are kept by each individual separately.** In rungs 1-6a both members of a pair read one shared pair
+  of cells (`last_action[i, j]`, `last_action[j, i]`). With full memory the two members' views are always the
+  same, so this is only a change of storage; it matters once one member forgets the other. Individual i holds,
+  for each partner j in its memory, i's own last act as donor toward j and j's last act as donor toward i. TFT and
+  GTFT read the second; WSLS reads both (rung 3's rule). A partner not in memory is read as the default (both acts
+  C), as a stranger is now.
+- **Memory rule** (it uses no random numbers):
+  - At the start of each step, after pairing and before the first turn, each individual puts its current partner
+    into memory if it is not there, and marks every current partner as met at this step.
+  - If that makes the memory hold more than M partners, the one with the oldest last-met step is removed. The
+    current partner is never removed. (Each individual has one partner per step, so there are no ties.)
+  - A removed partner's record is deleted (only from the forgetting individual's memory; the other keeps its own).
+    If they meet again, they start from the default for the forgetting side.
+  - An act is written to the donor's record of the recipient and the recipient's record of the donor, and is
+    visible from the next turn, as now. Both are in each other's memory during the step.
+  - When a replacement changes an individual (rung 5's rule: a different parent or a mutation, including a mutant
+    on its parent's own site), the new individual's memory is empty and every other individual's record of that
+    site is deleted, freeing its slot. An unmutated offspring on its parent's own site keeps the memory, as now.
+  - **Random-number order is unchanged:** pairing, first-donor coins, GTFT forgiveness, failed help, parent
+    choice, death site and mutation draw from the main stream in the same order as in rung 6a, and the control's
+    redirect draws from its own stream (as in rung 1), choosing among the candidates in ascending site order.
+    With M = N − 1 no record is ever removed, so the model must reproduce rung 6a's runs exactly.
+- **Shuffled-memory control:** as in rungs 1-6a, but the pool a read is redirected to is the actor's
+  **remembered** partners other than the current one (at most M − 1 = 4), instead of everyone it has met. It
+  reads its own record of that partner (after the per-individual split). With no other remembered partner it uses
+  the default. This needs M ≥ 2 (the model refuses M < 2).
+- **Unchanged:** all rung-6a settings (N = 2,000, 50,000 steps = 25 turnovers, μ = 0.01, failed help e = 0.05,
+  persistence 0.9, p0 arm 0, selection temperature 1, starting probabilities ALLD 0.05, ALLC 0, TFT 0.32,
+  GTFT 0.36, WSLS 0.27).
+- **Arms:**
+  - Test: the new bounded-memory model (a subclass of rung 4's `FailedHelpAsyncModel`).
+  - Shuffled-memory control: its shuffled version (a subclass of rung 4's `ShuffledFailedHelpAsyncModel`).
+  - p0 (reported, no bar): the test arm with `partner_persistence_probability` = 0.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):**
+  - as in rung 6a: final shares, maxima, ALLC crossings of 0.15 with the first step and the later ALLD maximum;
+  - re-meetings: among newly formed pairs (drawn from the freed pool, including two former partners drawn
+    together again), the counts in which both, exactly one, or neither member already remembered the other,
+    checked **before** the step's insertions and removals; and, separately, the count of immediate re-pairings
+    (the same two as in the previous step). Shares are these counts over the number of newly formed pairs
+    (recorded as integers; empty if that number is 0);
+  - memory: the mean number of remembered partners per individual at the end, removals by eviction per individual
+    per step, and deletions by replacement per individual per step (counted separately);
+  - the control's share of reads that took the default.
+- **Frozen configuration:** rung 6a's literal with one added key, `memory_capacity` = 5, and the checks of rung 6a
+  (effective configuration equals the literal, registered model class, configuration fingerprint per row).
+- **Validation (otherwise no verdict):** as in rung 6a, with the new classes and fingerprints, plus:
+  `memory_capacity` equals 5 in every row; the re-meeting counts are non-negative integers that add up to the
+  number of newly formed pairs; the end memory occupancy is between 0 and M.
+- **Theory screen (done 2026-12-01, `rung6b_bounded_memory/THEORY_SCREEN_RUNG6B.md`):**
+  - Bounded memory enters the recursion only through re-meetings (r) and the control's naive share (ν). With
+    M = 5, r ≈ 0.007 in the test arm (mostly the partner just left, drawn again from the freed pool) and 0.0025
+    in p0 (full memory: about 0.048 and 0.333). ν is taken as with full memory for M ≥ 2 (an approximation).
+  - Test arm met, the same as in rung 6a's screen to three decimals (ALLC 0.043, ALLD 0.007, GTFT 0.70,
+    cooperation 0.82). p0 met (cooperation 0.87 against 0.85 with full memory). Shuffled not met, as in rung 6a.
+  - The screen cannot see the control's small redirect pool (at most 4 recent records, so reads are correlated)
+    or one-sided forgetting after a re-meeting. It predicts no change. The rung tests partner-specific reads
+    against redirected reads within a bounded personal memory, and adds the per-individual records that later
+    rungs need. It does not show that the current partner's record alone would suffice (M = 5 keeps a few former
+    partners).
+- **Test:** seeds 700-799 (fresh), paired across arms. If the test arm fails, the attempt rule applies (at most 2
+  attempts per rung, each with its own pre-registration).
+- **Cost:** measured 2026-12-01 after the code was written (100 steps at N = 2,000 from the start, while the
+  machine was also running other jobs, load about 29): about 13 ms per step in the test arm, 21 ms in the control
+  and 16 ms in p0, so about 11, 17 and 13 minutes per run and about 4 hours for the 300 runs on 16 processes. The
+  per-individual records add two N × N small-integer matrices and an N × N last-met matrix (about 40 MB per
+  process). The run goes in the background.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with M = N − 1 (no removal possible) the new classes reproduce rung 6a's scientific output exactly for the
+    same seed and arm: the full history, the final strategies and records, and the states of both random streams
+    (test, shuffled, p0; N = 200, shortened runs; class and configuration metadata differ by design);
+  - no individual ever remembers more than M partners; the current partner is never removed; the least recently
+    met partner is the one removed;
+  - after i forgets j, i reads j as the default while j still reads its record of i, and an act after a
+    re-meeting updates both records correctly (scripted);
+  - an unmutated offspring on its parent's own site keeps its memory;
+  - the re-meeting counts on a scripted pairing sequence (both, one, neither, immediate re-pairing);
+  - a replacement empties the new individual's memory and deletes every record of it, also when a mutant takes its
+    parent's own site;
+  - the control redirects only to remembered partners other than the current one, takes the default when there
+    are none, picks candidates in ascending site order, and refuses M < 2 or a non-integer M;
+  - the runner checks of rung 6a (frozen literal against rung 6a's at `0caca56` plus `memory_capacity`, production
+    path with a stand-in model, validator rejections, pre-run stop on a changed configuration).
+
+Rungs 7a onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## What the ladder would show if it reaches the goal
 
