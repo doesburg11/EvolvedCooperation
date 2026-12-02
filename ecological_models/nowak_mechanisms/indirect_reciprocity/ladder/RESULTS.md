@@ -1,5 +1,11 @@
 # Indirect Reciprocity Ladder: Results
 
+> **CLOSED (2026-12-02, decided by the user).** The ladder met its registered contrast in the abstract setting
+> through rung 17a2; no step towards the predator-prey-grass ecology kept a reputation contrast (living prey,
+> surplus benefit, PPG port), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
+> Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
+> observation radius); the last would be the one remaining check of why reputations failed there.
+
 ## Rung 1: sampled encounters, oracle-label baseline (2026-11-26)
 
 **Verdict: MET (attempt 1).** With sampled encounters (k = 10 donor turns per generation, random recipients) and
@@ -574,3 +580,12 @@ The ladder is closed. In the abstract setting it met its registered contrast thr
 Even comparing the ladder's lower bound with the predator-prey-grass upper bound, donors in the predator-prey-grass world had fewer direct observations of the individuals they met. This is a plausible reason, not a tested cause, why reputations had little to work with there.
 
 **In short:** indirect reciprocity was maintained in a dense world where help is valuable and acts are seen often. In the predator-prey-grass world, the modelled ecological benefit of help was far below the assumed threefold benefit, acts are rarely seen, and helping is consistent with local assortment, including help to relatives, rather than dependence on reputations. Not tested: emergence from no discrimination at all (17c, left open), and the planned step to learning predators, which was not started because fixed rules showed no role for reputations in that world.
+
+**Closing decision (2026-12-02, the user's decision).** The ladder is closed. Reasons: the core question is answered
+for this project (indirect reciprocity is maintained in a dense abstract world; in the predator-prey-grass world it
+showed no detectable role in five checks); making reputations work there would need further added ingredients
+(observation at a distance, gossip, higher density), and the benefit of help would still have to be assumed, since the
+modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued: 17c (emergence from zero), learning
+predators, and a final PPG screen with random recipients and more information, the one cheap check left of whether
+sparse information was the obstacle. The more promising direction for cooperation in the predator-prey-grass world is
+the one this line ended on: help to neighbours consistent with kin selection or spatial assortment (see the kin ladder).

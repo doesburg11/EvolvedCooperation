@@ -1,5 +1,11 @@
 # Indirect Reciprocity Ladder: From the Threshold Model to an Ecological Model (plan, 2026-11-26)
 
+> **CLOSED (2026-12-02, decided by the user).** The ladder met its registered contrast in the abstract setting
+> through rung 17a2; no step towards the predator-prey-grass ecology kept a reputation contrast (living prey,
+> surplus benefit, PPG port), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
+> Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
+> observation radius); the last would be the one remaining check of why reputations failed there.
+
 **Status: plan drafted 2026-11-26 at the user's request and revised the same day after a Codex review (gpt-6.1-sol,
 medium); rung 1 agreed the same day and **met** (20/20 against 0/20 shuffled; an oracle-label baseline, not yet indirect reciprocity by the definition; `RESULTS.md`). Rung 2 (reputation earned by actions, simple standing) **met** the same day (20/20 against 0/20 shuffled), the ladder's first indirect-reciprocity result by its definition. Rung 2b (each act observed with probability 0.5) **met** the same day (20/20 against 0/20). Rung 3a (execution errors, e = 0.1) **met** the same day (19/20 against 0/20). Rung 3b (assessment errors, a = 0.02) **met** narrowly the same day (17/20 against 0/20). Rung 4a (unconditional cooperators, base settings kept fixed) was **not met** in attempt 1 (14/20 against 16 needed; 0/20 shuffled); attempt 2 (5% ALLC, the user's choice) was **not met** either (11/20). **Rung 4a has a hard stop** on q = 0.6. **Rebase (agreed 2026-11-26): on q = 0.8, rungs 2-3b were re-confirmed (each 100/100 against 0/100 shuffled) and rung 4a attempt 3 met its registered criterion (cooperators ≥ 0.8 at generation 500 in 100/100 test runs against 0/100 shuffled); see the last section and `RESULTS.md`. Rung 4b (mutation, μ = 0.001) **met its registered maintenance criterion** (96/100 test runs met both endpoints against 0/100 shuffled; maintenance from a cooperative start over 2,000 generations at q = 0.8, not recovery from defection, spread from rare or other mutation rates; `RESULTS.md`). Rung 5a (private assessment) was **not met** (45/100 against the bar of 80; control 0/100): under the agreed hard stop **the original line ends at rung 4b** (`RESULTS.md`). A separate, unregistered gossip follow-up is linked at the end of this file. **Built like the kin-selection ladder (`../../kin_selection/ladder/`): start from a model that
 works and add one ingredient per rung, each rung tested against a control before the next.
@@ -884,3 +890,12 @@ The ladder is closed. In the abstract setting it met its registered contrast thr
 Even comparing the ladder's lower bound with the predator-prey-grass upper bound, donors in the predator-prey-grass world had fewer direct observations of the individuals they met. This is a plausible reason, not a tested cause, why reputations had little to work with there.
 
 **In short:** indirect reciprocity was maintained in a dense world where help is valuable and acts are seen often. In the predator-prey-grass world, the modelled ecological benefit of help was far below the assumed threefold benefit, acts are rarely seen, and helping is consistent with local assortment, including help to relatives, rather than dependence on reputations. Not tested: emergence from no discrimination at all (17c, left open), and the planned step to learning predators, which was not started because fixed rules showed no role for reputations in that world.
+
+**Closing decision (2026-12-02, the user's decision).** The ladder is closed. Reasons: the core question is answered
+for this project (indirect reciprocity is maintained in a dense abstract world; in the predator-prey-grass world it
+showed no detectable role in five checks); making reputations work there would need further added ingredients
+(observation at a distance, gossip, higher density), and the benefit of help would still have to be assumed, since the
+modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued: 17c (emergence from zero), learning
+predators, and a final PPG screen with random recipients and more information, the one cheap check left of whether
+sparse information was the obstacle. The more promising direction for cooperation in the predator-prey-grass world is
+the one this line ended on: help to neighbours consistent with kin selection or spatial assortment (see the kin ladder).
