@@ -718,7 +718,7 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
 
 **Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
 medium), and agreed by the user on 2026-12-02 as drafted (unconditional arm with mutation among all five
-strategies). Code follows.**
+strategies). Model, runner and tests written and reviewed by Codex the same day.**
 
 **What it is:** the rung-7a model in which a birth costs the parent energy and only an individual that can pay
 can become a parent. Everything else is rung 7a (energy store with δ = 0.01, y = 1; bounded memory M = 5; the
@@ -807,8 +807,9 @@ control).
   free draw on it, the next ingredient towards births that are limited by food. It does not yet bring food from
   the environment (rung 8a) or starvation (rung 9a); the gift is still an explicit conversion (b > c).
 - **Test:** seeds 900-999 (fresh), paired across the four arms. If the test arm fails, the attempt rule applies.
-- **Cost:** about 4/3 of rung 7a's (291 minutes on 16 processes for three arms); to be measured after the code is written and
-  recorded here before the run.
+- **Cost:** about 4/3 of rung 7a's (291 minutes on 16 processes for three arms). Measured 2026-12-02 (2,000 steps
+  per arm, seed 9930, against rung 7a on the same seed): 1.02-1.06 times rung 7a's time per run; expected about
+  5-7 hours for the 400 runs on 16 processes.
 - **Implementation tests** (unregistered seeds, before the run):
   - with κ = 0 the new classes reproduce rung 7a's scientific output exactly for the same seed and arm (history,
     strategies, stores, ages, records and memory, both random streams, counters; N = 200, shortened runs);
