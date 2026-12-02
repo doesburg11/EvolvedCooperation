@@ -106,6 +106,7 @@ stability. 17a2's founder-lineage labels are unaffected by imitation, so lineage
 
 Met: 25%. Discriminator takeover in A between 30 and 70 runs: 70%. C above 20/100: 3%.
 
-## Outcome
+## Outcome (2026-12-02)
 
-(pending)
+**Not met:** late-window discriminator takeover A 73/100, B 71/100 (pairs: both 56, neither 12, B only 15, A only 17; exact one-sided
+McNemar p = 0.70); shuffled C 0/100; no extinctions; see `RESULTS.md`.
