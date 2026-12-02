@@ -132,3 +132,8 @@ reputations. Not recovery, emergence from no discrimination (rung 17c), spread f
 
 Met: 85%. Shuffled arm meeting either endpoint in more than 20 runs: 5%. Test-arm mean b at step 4,000 below 0.1 in at
 least 90 runs: 75%. Test-arm discriminator share (g − b ≥ 0.5) over the late window above 0.9 on average: 80%.
+
+## Outcome (2026-12-02)
+
+**Met:** test 100/100 on both endpoints, shuffled 0/100 and 0/100, no extinctions; the two gene-level forecasts
+failed (late-window mean b about 0.30); see `RESULTS.md`.

@@ -831,12 +831,14 @@ runs meeting both endpoints, shuffled ≤ 20/100 on each). Details per step in e
 | 14 (`rung14_foraging/`) | Foraging movement (step to the empty neighbouring cell with the most food, ties at random) | 100/100: met |
 | 15 (`rung15_energy_death/`) | Death by starvation or a 10% background risk per step (no survivor target floor(n / 2)) | 100/100: met |
 | 16a (`rung16_prey_catches/`) | Food as large catches (250 catches of 8 units per step on random cells; a catch on a cell still holding food is lost) | 100/100: met (ALLC 0.30) |
+| 16b (`rung16b_transfer/`) | Help as a 1:1 transfer, then help from need (screens only, not registered) | cooperation collapsed in the test arm in both screens; stopped, b / c = 3 stays assumed |
+| 17a (`rung17a_evolving_help/`) | Heritable help probabilities g (to those seen as good) and b (to those seen as bad), mutation σ = 0.05 from the old strategy corners | 100/100: met (mean b 0.30; unconditional class 0.30, like the unconditional founder lineage) |
 
-Shuffled controls: 0/100 in every step. Current stack (rung 16a): private views, mutation 0.001, empathy 0.75,
+Shuffled controls: 0/100 in every step. Current stack (rung 17a): private views, mutation 0.001, empathy 0.75,
 overlapping generations with survivor memory, energy store, births that need energy (cost 4), environmental food,
 starvation, variable population size up to a capacity of 2,000 (test arm at full capacity since rung 15), a 50 × 40 grid with encounters
 between neighbours, births next to the parent, random movement, local observation (only the donor's neighbours observe), food lying on cells (at most one catch of 8 per cell) and help paid from
 stored food (eat first; no store, no help), foraging movement, and death by starvation or a 10% background
-risk (no survivor target), with food arriving as catches of 8. Not yet in the stack: help without a multiplier, hunting (catches are not yet chosen or worked for), learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging, energy death and catches done; next help as a 1:1 transfer (16b),
-learning, then a port to PPG); each needs a proposal and the user's agreement. All results are
+risk (no survivor target), with food arriving as catches of 8, and help probabilities as heritable genes (g, b) instead of fixed strategies. Not yet in the stack: help without a multiplier (16b screens collapsed; b / c = 3 assumed), hunting (catches are not yet chosen or worked for), learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging, energy death, catches and evolving help probabilities done; 1:1 transfer stopped at the screen (16b); next lifetime
+learning (17b), then a port to PPG); each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.

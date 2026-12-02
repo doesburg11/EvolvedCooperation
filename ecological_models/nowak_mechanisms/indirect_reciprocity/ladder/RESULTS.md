@@ -519,3 +519,7 @@ Rung 14 without the survivor target floor(n / 2): each non-starved individual su
 ## Rung 16a: food as large catches (2026-12-02)
 
 Rung 15 with each step's food arriving as 250 catches of 8 units on random cells (a catch on a cell still holding food is lost). **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; in these separate runs the test arm again filled the grid (smallest 756), with more starvation than rung 15 (0.044 against 0.017 deaths per individual-step); shuffled about 616 with starvation deaths about 0.63 per individual-step; ALLC 0.30, DISC 0.70, ALLD 0.002 (DISC below 0.8 in 99/100 test runs). Details: `rung16_prey_catches/RESULTS.md`.
+
+## Rung 17a: evolving help probabilities (2026-12-02)
+
+Rung 16a with the fixed strategies replaced by two heritable genes, g (help probability towards a recipient seen as good, and when not consulting) and b (towards one seen as bad), mutating by normal(0, 0.05) at μ = 0.001 from the old strategy corners. **Met**: 100/100 test runs against 0/100 shuffled, no extinctions; test mean g 0.999, shuffled 0.087 (all defectors). Mean b did not fall: 0.30 in the test arm, with an unconditional class of 0.30 over the late window, the same share as the unconditional founder lineage; both gene-level forecasts (b below 0.1, discriminators above 0.9) were wrong. Details: `rung17a_evolving_help/RESULTS.md`.
