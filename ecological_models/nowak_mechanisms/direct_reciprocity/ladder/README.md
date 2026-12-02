@@ -598,8 +598,8 @@ control.
 
 ## Rung 7a: an energy store (pre-registration)
 
-**Status: drafted 2026-12-02 at the user's request and revised the same day after a Codex review (gpt-6.1-sol,
-medium); not yet agreed. No rung-7a model or runner code has been written.**
+**Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
+medium), and agreed by the user on 2026-12-02. Code follows.**
 
 **What it is:** the rung-6b model in which reproduction depends on an energy store instead of the current step's
 payoff. Everything else is rung 6b, including bounded memory (M = 5) and the control.
