@@ -1,0 +1,10 @@
+probe rung 17a SIG 0.02: rung 16a setting, gens 1500, 4 seeds per cell; first column = catch size (0 = rung 15 food)
+R arm  seed ext | coop@1000 coopWin(1001-end) DISCwin n_win | meanB  assort-def (end) | skipped turns | starving share per step | cpu s
+8 test 0 0 | 1.000 1.000 1.000 2000 | 0.000 nan | 0.000 | 0.058 | 98
+8 test 1 0 | 0.999 1.000 1.000 2000 | 0.001 nan | 0.000 | 0.057 | 101
+8 test 2 0 | 0.999 0.999 1.000 2000 | 0.005 nan | 0.000 | 0.058 | 84
+8 test 3 0 | 1.000 1.000 1.000 2000 | 0.000 nan | 0.000 | 0.057 | 103
+8 shuf 0 0 | 0.000 0.000 0.000 610 | 0.011 0.000 | 0.047 | 0.610 | 17
+8 shuf 1 0 | 0.081 0.082 0.000 587 | 0.013 0.000 | 0.055 | 0.592 | 14
+8 shuf 2 0 | 0.000 0.000 0.000 616 | 0.000 0.000 | 0.055 | 0.650 | 14
+8 shuf 3 0 | 0.002 0.002 0.000 616 | 0.000 0.000 | 0.055 | 0.625 | 14
