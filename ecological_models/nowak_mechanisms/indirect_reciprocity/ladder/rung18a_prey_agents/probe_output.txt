@@ -1,0 +1,29 @@
+Rung 18a screen (not registered, not a test; 2026-12-02): rung 17a2's registered model (heritable g and b,
+random placement order, foraging movement, catches of 8) with the catches that fell on random cells replaced by
+PREY AGENTS living on the same 50 x 40 grid (at most one prey per cell; a prey is a stock of 8 on its cell).
+Each step, before predators eat: (1) each prey dies with probability DELTA; (2) each surviving prey (snapshot, ascending
+cell) reproduces with probability BETA into one uniformly random Moore neighbour cell if that cell holds no prey
+(grass is implicit: one prey per cell is the local carrying capacity); (3) each prey (snapshot, ascending cell) moves
+to one uniformly random Moore neighbour cell if it holds no prey. Then, as in rung 16a, each predator eats the stock on
+its cell with probability P_CATCH (8 units = one prey, which dies; otherwise the prey escapes and stays; agreed
+2026-12-02 after a first test with certain catches: all prey eaten by step 10, predators extinct at step 26). Predators' foraging step (move to the neighbouring empty cell with the
+most stock) now moves towards prey. Start: prey on each cell with probability 0.5 (draws after the placement
+permutation). BETA and DELTA are passed through the unused food argument F = 8 * (10000 * round(100 P_CATCH) + 100 * round(100 BETA) + round(100 DELTA)).
+
+2000 steps, seeds (0, 1), start (0.1, 0.8, 0.1) (17a2 main). Columns: p_catch beta delta arm seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) | mean g at 1000, late mean g | late disc / uncond / defector share
+0.1  0.3  0.02 test     0 |    39 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (5s)
+0.1  0.3  0.02 test     1 |    27 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (5s)
+0.1  0.3  0.02 shuffled 0 |  1569 |    79.0 (   0) |    6.3 | 0.833 0.765 | 0.000 1.000 0.000  (190s)
+0.1  0.3  0.02 shuffled 1 |   420 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (46s)
+0.1  0.9  0.02 test     0 |    -1 |  2000.0 (2000) |  181.3 | 1.000 1.000 | 0.000 1.000 0.000  (375s)
+0.1  0.9  0.02 test     1 |    -1 |  2000.0 (2000) |  181.4 | 0.999 0.999 | 0.000 1.000 0.000  (340s)
+0.1  0.9  0.02 shuffled 0 |    -1 |  2000.0 (2000) |  180.7 | 0.998 0.880 | 0.000 1.000 0.000  (279s)
+0.1  0.9  0.02 shuffled 1 |    -1 |  2000.0 (2000) |  180.8 | 1.000 0.998 | 0.000 1.000 0.000  (348s)
+0.3  0.3  0.02 test     0 |  1507 |     0.2 (   0) |    0.0 | 1.000 1.000 | 0.983 0.017 0.000  (122s)
+0.3  0.3  0.02 test     1 |    -1 |   913.7 (  34) |   55.5 | 1.000 1.000 | 0.000 1.000 0.000  (149s)
+0.3  0.3  0.02 shuffled 0 |   154 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (20s)
+0.3  0.3  0.02 shuffled 1 |   180 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (23s)
+0.3  0.9  0.02 test     0 |    -1 |  2000.0 (2000) |  344.9 | 1.000 0.999 | 0.000 1.000 0.000  (413s)
+0.3  0.9  0.02 test     1 |    -1 |  2000.0 (2000) |  345.3 | 0.999 0.999 | 0.001 0.999 0.000  (417s)
+0.3  0.9  0.02 shuffled 0 |    -1 |  1267.3 ( 539) |  282.8 | 0.507 0.472 | 0.000 0.443 0.557  (175s)
+0.3  0.9  0.02 shuffled 1 |    -1 |  1283.2 ( 570) |  282.5 | 0.601 0.474 | 0.000 0.510 0.490  (189s)
