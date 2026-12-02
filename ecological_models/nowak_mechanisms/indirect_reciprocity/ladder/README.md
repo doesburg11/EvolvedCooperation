@@ -847,3 +847,20 @@ stored food (eat first; no store, no help), foraging movement, and death by star
 risk (no survivor target), with food arriving as catches of 8, and help probabilities as heritable genes (g, b) instead of fixed strategies, with offspring placed in random order. Not yet in the stack: help without a multiplier (16b screens collapsed; b / c = 3 assumed), hunting (catches are not yet chosen or worked for), learned behaviour (agreed route 2026-12-01: side check of spread from rare done (screen), foraging, energy death, catches and evolving help probabilities done; 1:1 transfer stopped at the screen (16b); lifetime
 learning by imitation (17b) not met (no improvement detected in spread from 2%; not in the stack); prey as agents (18a) stopped at the screen: in the screen, living prey did not preserve the discriminator-versus-shuffled contrast; surplus benefit (18b) failed its theory screen; the PPG port with b / c = 3 assumed (PredPreyGrass `eco_evolutionary_ir_sharing`) stopped at its screen with no reputation contrast; further steps need a new decision); each needs a proposal and the user's agreement. All results are
 maintenance from a cooperative start at the settings tested.
+
+## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
+
+The ladder stopped because b / c = 3 had to be assumed: a 1:1 transfer collapsed with real reputations (16b), and
+surplus food gave an effective b / c of only about 1.2-1.33 against a threshold of about 1.6 (18b). An untested
+ecological source of the benefit is **risk pooling**: a gift is worth more to a hungry recipient than to a fed
+donor when the value of stored energy is concave and catches arrive in large packets at different times. In this
+model the value of energy is probably S-shaped (starvation line, births need a store of 4), which may explain why
+16b and 18b fell short; this was not tested.
+
+Agreed with the user (2026-12-02): risk pooling belongs first on the **direct-reciprocity ladder**
+(`../../direct_reciprocity/ladder/README.md`, branch `dr-ladder-plan`, section "Open idea: risk pooling"), because
+food sharing that evens out luck is classically held together by repeated exchange with the same partners. The
+theory screen proposed there (estimate the value of energy V(S) and the effective b / c = V′(recipient) / V′(donor)
+for the gifts that occur) applies to this ladder as well. Here it should only be tested later, in a setting where
+repeat encounters between the same individuals are rare; otherwise reputation cannot be separated from direct
+reciprocity and kin, which carried helping in the PredPreyGrass port. Not agreed as a step.
