@@ -340,8 +340,8 @@ all findings fixed.
 - **What it shows:** keeping only the five most recently met partners left the test arm unchanged, and the
   control that redirects reads within that bounded memory again collapsed (0/100 meeting the endpoints).
   In the test arm each step's partner is kept from the previous step 90% of the time, so its record is already in
-  memory; a newly formed pair is rarely remembered (0.75% of new pairs) and starts from the default (C, C), which
-  with full memory had happened for about 95% of new pairs. The result is consistent with reciprocity resting on
+  memory; a newly formed pair is rarely remembered (0.75% of new pairs) and starts from the default (C, C); with full
+  memory the screen puts that at about 95% of new pairs (r = 0.048; rung 6a did not count re-meetings). The result is consistent with reciprocity resting on
   each individual's history with its current partner within an ongoing partnership, not on a long record of
   everyone met. As registered, it does not show that the current partner's record alone suffices (M = 5 still
   keeps up to four former partners).
