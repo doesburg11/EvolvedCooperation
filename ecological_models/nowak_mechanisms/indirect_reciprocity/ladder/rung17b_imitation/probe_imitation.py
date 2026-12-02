@@ -72,6 +72,9 @@ def kw(gens):
 
 RARE_STARTS = ((0.0, 0.05, 0.95), (0.0, 0.2, 0.8), (0.0, 0.35, 0.65))   # (ALLC, DISC, ALLD)
 RARE_PS = (0.0, 0.05, 0.2)
+if "--low" in sys.argv:   # last screen (hard stop agreed 2026-12-02: closes 17b unless P 0.2 beats P 0 at some start)
+    RARE_STARTS = ((0.0, 0.005, 0.995), (0.0, 0.01, 0.99), (0.0, 0.02, 0.98))
+    RARE_PS = (0.0, 0.2)
 
 
 def one(job):
@@ -130,7 +133,7 @@ def rare():
         lines.append(f"{r['start'][1]:<4} {r['p']:<4} {r['arm']:<8} {r['seed']} | {r['ext']:>5} | {f(gs[1000])} | "
                      f"{f(late)} | {ia:.4f} {ic:.4f} | {r['n'][1:].min()}")
     txt = "\n".join(lines) + "\n"
-    (HERE / "probe_rare_output.txt").write_text(txt)
+    (HERE / ("probe_low_output.txt" if "--low" in sys.argv else "probe_rare_output.txt")).write_text(txt)
     print(txt)
 
 
