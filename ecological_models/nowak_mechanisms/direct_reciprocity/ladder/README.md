@@ -716,8 +716,9 @@ payoff. Everything else is rung 6b, including bounded memory (M = 5) and the con
 
 ## Rung 7b: births that need energy (pre-registration)
 
-**Status: drafted 2026-12-02 at the user's request and revised the same day after a Codex review (gpt-6.1-sol,
-medium); not yet agreed. No rung-7b model or runner code has been written.**
+**Status: drafted 2026-12-02 at the user's request, revised the same day after a Codex review (gpt-6.1-sol,
+medium), and agreed by the user on 2026-12-02 as drafted (unconditional arm with mutation among all five
+strategies). Code follows.**
 
 **What it is:** the rung-7a model in which a birth costs the parent energy and only an individual that can pay
 can become a parent. Everything else is rung 7a (energy store with δ = 0.01, y = 1; bounded memory M = 5; the
