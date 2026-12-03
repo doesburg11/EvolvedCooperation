@@ -89,7 +89,9 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 ## Rules carried over from the other ladders
 
 - One ingredient per rung. Each rung has a **theory screen** before any code: a closed form or a deterministic
-  recursion, no simulation.
+  recursion, no simulation. (Amended 2026-12-03: from rung 8a on, the screens also used store-only simulations of a
+  fixed mix, reported as simulated estimates; this was not recorded as an exception when they were first used, and
+  is allowed from now on as long as the screen states what the simulation leaves out.)
 - Each rung is pre-registered (test, control, endpoints, seeds, arm pairing, what counts as no verdict, kill
   rule) and reviewed by Codex before any code is written.
 - **At most two attempts per rung.** After a failure, take a smaller step towards the same ingredient; never
@@ -1021,7 +1023,136 @@ units per step, the control, the p0 and unconditional-sharing arms).
     stand-in model, validator rejections, pre-run stop on a changed configuration); the setup check that builds a
     model at a reduced N uses N = F = 20 with the registered L = 20 (rung 8a's N = 10 would violate L | F).
 
-Rungs 9a onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 9a: starvation (pre-registration)
+
+**Status: drafted 2026-12-03 at the user's request, after rung 8b's result, and revised the same day after a Codex
+review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+
+**What it is:** the rung-8b model in which an individual dies when its store falls below a starvation line. Each
+starvation death is refilled by a birth, so N stays 2,000. Everything else is rung 8b (energy store δ = 0.01,
+births that cost κ = 100, bounded memory M = 5, F = 2,000 food units per step in catches of L = 20, the control,
+the p0 and unconditional-sharing arms, gift-store records and thinned history).
+
+- **Starvation line σ = 25** (a new key, `starvation_line`). After the step's store update (and after the history
+  entry, which the endpoints use), every individual with S < σ dies. The set is fixed at that moment: individuals
+  are not checked again later in the step.
+- **Eligibility margin: a parent needs S ≥ κ + m** (a new key, `eligibility_margin`; m = σ = 25 in the starvation
+  arms, so the bar is 125; rung 8b: m = 0). A birth then leaves the parent at or above the line, so a store can fall
+  below σ only through the store update (leak, food, gifts), never through paying for a birth. **This is a second
+  change to the model, not part of starvation itself:** it raises the bar also in steps in which nobody starves.
+  It is proposed because without it, in the screen's control, 0.84 of starvations hit an individual within 20 steps
+  after it paid for a birth (a timing association; the screen does not separate cause). To keep the two apart, the
+  rung adds two reported **margin-only arms** (below). The margin applies to every parent draw, the usual one and
+  the refills.
+- **Refill.** The starving individuals are refilled one at a time in increasing index order. For each, a parent is
+  drawn with rung 8b's restricted softmax over the individuals eligible at that moment (eligibility recomputed from
+  the current stores before each refill, since a funded refill lowers its parent's store), with one `choice` draw
+  from the main stream; then the mutation draw (and offset draw) as in the usual replacement. There is no death
+  draw (the site is the starving individual's). The parent pays κ; the newborn gets the store y / δ = κ, age 0, the
+  parent's lineage, and the dead individual's memories and pair are cleared as for a death in the usual
+  replacement. If nobody is eligible, the parent is drawn with the softmax over all individuals whose store is at
+  least σ at that moment (refilled newborns included), and the birth is unfunded. If there is no such individual,
+  the run stops and has no verdict.
+- **Weights.** Every parent draw (each refill and the usual one) uses δ × the current stores, computed at that draw,
+  not the weights computed before the refills.
+- **The usual replacement then follows**, unchanged from rung 8b except for the bar and the fresh weights (one parent
+  draw, one uniform death draw, mutation, cost). Its death draw can fall on any individual, including a refilled
+  newborn.
+- **Random numbers.** Refills use the main stream, so a step without starvation consumes exactly rung 8b's draws.
+  The food and shuffle streams are unchanged.
+- **Side effects that come with starvation, reported rather than removed:** each starvation death adds a birth, a
+  mutation draw (μ = 0.01) and a cleared record and broken pair. In the control this also removes alternatives that
+  the shuffled reads draw from. A change against rung 8b therefore combines mortality with extra turnover, mutation
+  and memory loss; the counters below give their sizes.
+- **Why σ = 25 and not the PPG anchor:** in `cooperative_hunting` a newborn predator survives about 45 steps without
+  food, which σ = 64 would match. But in this fixed population the total food equals the leak at κ: an individual
+  with no gifts and no births settles at a mean store of κ = 100, with a spread of about 32 from the catches. With
+  σ ≥ 50 the screen's control starves 5-13 individuals per step even with the margin. σ = 25 is a deliberately mild
+  line, not a calibration: a newborn without food or gifts survives 138 steps (chance of no catch in that time
+  0.001). A higher line belongs after rung 10, when the population size follows food.
+- **Explicit branch for the reproduction test:** `starvation_line` = None and `eligibility_margin` = 0 give rung
+  8b's model exactly. The model refuses a σ that is not None and not a finite number with 0 < σ < κ, a boolean, a
+  negative or non-finite margin, and a margin other than σ when σ is set.
+- **Arms:** test, shuffled-memory control, p0 (reported, no bar) and unconditional sharing (reported, no bar), as in
+  rung 8b, with new classes (subclasses of rung 8b's), all with σ = 25 and m = 25. Plus two reported arms (no bar)
+  with the margin only (σ = None, m = 25): **margin-only test** and **margin-only control**, so that a change
+  against rung 8b can be split into the part the margin gives without any starvation and the rest.
+- **Horizon:** 50,000 steps as before. The usual replacement still gives 25 turnovers; starvation deaths add to
+  them and are reported.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Counters.** The counters inherited from rungs 7a-8b (parent draws, funded and unfunded births, self-replacements,
+  fallback draws, barred shares, young parents) count the **usual replacement only**, as before. Barred shares are
+  sampled at the usual parent draw, after the step's refills, and now count S < κ + m. Refills have their own
+  counters. Reported (no bar, exploratory), besides everything rung 8b reports:
+  - starvation deaths per strategy (strategy at death) and per individual-step × N, and their share of all deaths;
+  - refill births: funded and unfunded, and by parent strategy; the number of steps with at least one starvation;
+    the starvations in the final step;
+  - mutations, in the usual replacement and in refills, and identity-changing replacements (births) in each;
+    realized turnovers (usual replacement draws plus starvation deaths, divided by N);
+  - for condition 1 of the definition (the donor's cost and its effect on survival): starvations of individuals
+    whose gift balance in that step was negative, and of individuals that executed a give in that step (both are
+    associations; neither shows that the gift caused the death);
+  - age at starvation (mean, and the share below the adjustment age of 230 steps).
+- **Frozen configuration:** rung 8b's literal (at its run commit `f6492db`) with two added keys, `starvation_line` =
+  25.0 and `eligibility_margin` = 25.0 (σ = None in the margin-only arms), and rung 8b's checks.
+- **Validation (otherwise no verdict):** as in rung 8b, with two inherited checks changed because refills can
+  happen between the turns and the usual draw: (a) present draws per strategy (sampled at the usual draw) need not
+  equal individual-steps per strategy (sampled at the turns); only their totals must, both N × steps; (b) the
+  sum of the absolute differences between the strategy counts at the end and those of the last history entry
+  may be at most 2 × (1 + starvations in the final step) (rung 8b: 2). Added: both keys in every row; starvation deaths per strategy are
+  non-negative integers adding up to the total; funded + unfunded refills = starvation deaths; refills by parent
+  strategy add up to the refills; starvation steps ≤ starvation deaths and ≤ 50,000; starvations in the final step
+  ≤ starvation deaths; starvations with a negative balance and with a give are each at most the total; mutations
+  in refills ≤ refills, and refill births = refills (a refill always changes the individual); the share of
+  starvations below the adjustment age is in [0, 1] and the mean age at starvation finite and non-negative when
+  there was a starvation, both empty otherwise; the death share of starvation equals starvation deaths / (50,000 +
+  starvation deaths) within 10⁻¹²; in the margin-only arms every starvation counter is 0.
+- **Theory screen (done 2026-12-03, `rung9a_starvation/THEORY_SCREEN_RUNG9A.md`):**
+  - As in rungs 8a and 8b, the screen uses a store-only simulation (see the amendment to the screen rule above):
+    fixed mix, no mutation or selection between types, gift balances independent across steps (no partner
+    correlation) and fitted to rung 8b's last-step moments where a Poisson fit allows (for some types it cannot
+    match both moments; the achieved moments are printed). Its σ = 0 line matches rung 8b's measured late barred
+    shares in the control (ALLD 0.547 against 0.551, TFT 0.562 against 0.567) but again not in the unconditional
+    arm. Matching barred shares near κ does not validate starvation rates near σ, so those rates are exploratory.
+  - With eligibility S ≥ κ, every σ ≥ 50 collapses the control and the unconditional arm into almost complete
+    turnover every step (about 1,950 deaths per step: a refilled newborn at κ is at once an eligible parent, pays and
+    starves next), and σ = 25 almost triples the control's deaths (2.9 per step; 0.84 of starvations within 20 steps
+    after the individual paid for a birth). With S ≥ κ + σ and σ = 25 the control has 1.45 deaths per step (0.33
+    within 20 steps after a birth); test and p0 arms 1.000 at every σ.
+  - At σ = 25 with the margin, in the control the giving types starve far more often per individual than defectors
+    (per individual-step × N: ALLC 28.0, WSLS 11.0, GTFT 3.2, TFT 0.38, ALLD 0.33), but since defectors are 83% of
+    the control, they account for most starvation deaths (about 60%). With the margin, σ = 25 needs no fallback draws in any arm. In the test arm nobody starves, and the barred
+    shares rise from below 0.003 to 0.006-0.017 because the bar is 125; in the control, with starvation and the
+    margin together, the barred shares of ALLD and TFT rise from about 0.55 to about 0.83 (the screen has no
+    margin-only case; the margin-only arms are registered for that).
+  - Expected: the test and p0 arms practically where rung 8b left them; the control fails again, with a higher
+    starvation risk for the giving types, by an amount in the final shares the screen does not predict. No
+    prediction for the unconditional arm or the margin-only arms.
+  - In the screen, at σ = 25 the test arm's stores stay far above the line (around 330, with rung 8b's positive gift
+    balances held fixed), and in rung 8b only 0.02% of test-arm gifts went to a recipient below κ. The screen does
+    not measure how much a gift is worth to its recipient; that is for rung 9b's screen (conserved transfer), which
+    can use the gift-store histograms of rungs 8b and 9a.
+- **Test:** seeds 1200-1299 (fresh), paired across the six arms. Attempt rule as before.
+- **Cost:** six arms instead of four, so about 1.5 × rung 8b's 328 min (about 8 hours); refills are rare except in
+  the control (about 0.5 per step in the screen). To be measured before the run against rung 8b on the same seed.
+- **Implementation tests** (unregistered seeds, before the run):
+  - with `starvation_line` = None and `eligibility_margin` = 0 the new classes reproduce rung 8b's scientific output
+    exactly (history, strategies, stores, ages, memory, the three streams, all counters; shortened runs);
+  - with the margin only, the run differs from rung 8b only by the bar: the same draws as long as no store at a
+    parent draw lies in [κ, κ + m);
+  - scripted starvation: which individuals die (S < σ after the store update, not before), the order of refills,
+    the eligibility and weights recomputed from the current stores before each refill and before the usual draw,
+    the cost, newborn store, age, lineage and cleared memory and pair, the fallback to individuals with S ≥ σ
+    (refilled newborns included), the stop when nobody has S ≥ σ, and the usual replacement following;
+  - the counters (strategy at death, negative balance, executed give, age, mutations, refill parent strategy) on a
+    scripted step, in both the test and the shuffled class;
+  - refusals (σ ≤ 0, σ ≥ κ, non-finite, boolean; margin negative, non-finite, or not equal to σ when σ is set);
+  - rung 8b's runner checks (frozen literal against rung 8b's at `f6492db` plus the keys, production path with a
+    stand-in model, validator rejections including the two changed checks, pre-run stop on a changed
+    configuration).
+
+Rungs 9b onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 

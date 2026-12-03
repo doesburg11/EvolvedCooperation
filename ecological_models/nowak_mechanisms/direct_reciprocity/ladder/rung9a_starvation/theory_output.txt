@@ -1,0 +1,101 @@
+1. Time without food from kappa to sigma, and the chance of no catch in that time (L = 20, K = 100)
+  sigma =   25: t* = 138 steps; P(no catch in t*) = 0.001; a parent survives paying kappa only from S_p >= kappa + sigma = 125 without food
+  sigma =   50: t* =  69 steps; P(no catch in t*) = 0.032; a parent survives paying kappa only from S_p >= kappa + sigma = 150 without food
+  sigma =   64: t* =  45 steps; P(no catch in t*) = 0.105; a parent survives paying kappa only from S_p >= kappa + sigma = 164 without food
+  sigma =   75: t* =  29 steps; P(no catch in t*) = 0.234; a parent survives paying kappa only from S_p >= kappa + sigma = 175 without food
+
+2. PPG anchor: newborn predator energy >= 2.4 (half the 4.8 threshold), death at 0, upkeep 0.053 per step plus movement: about 45 steps without food (upkeep only); sigma = 64 gives t* = 45 here
+
+4. Store-only simulation, eligibility S >= kappa as in rung 8b (30000 steps, measured after 10000; seeds (11, 12, 13); L = 20), calibrated on rung 8b's end mixes and last-step gift balances
+  test (rung 8b test end mix ALLC 0.032, ALLD 0.004, TFT 0.023, GTFT 0.831, WSLS 0.111)
+    sigma =    0: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.900  ALLD 0.348  TFT 0.874  GTFT 1.012  WSLS 0.978 | barred ALLC 0.000  ALLD 0.003  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   25: deaths per step 1.001 (starvation 0.001); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.001  ALLD 0.005  TFT 0.001  GTFT 0.001  WSLS 0.001 | births/indiv-step x N ALLC 0.910  ALLD 0.352  TFT 0.865  GTFT 1.013  WSLS 0.978 | barred ALLC 0.000  ALLD 0.002  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   50: deaths per step 1.001 (starvation 0.001); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.001  ALLD 0.000  TFT 0.000  GTFT 0.001  WSLS 0.002 | births/indiv-step x N ALLC 0.878  ALLD 0.295  TFT 0.896  GTFT 1.016  WSLS 0.966 | barred ALLC 0.000  ALLD 0.002  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   64: deaths per step 1.002 (starvation 0.002); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.005  ALLD 0.014  TFT 0.001  GTFT 0.002  WSLS 0.002 | births/indiv-step x N ALLC 0.921  ALLD 0.333  TFT 0.888  GTFT 1.016  WSLS 0.966 | barred ALLC 0.000  ALLD 0.002  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   75: deaths per step 1.002 (starvation 0.002); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.002  ALLD 0.019  TFT 0.001  GTFT 0.003  WSLS 0.002 | births/indiv-step x N ALLC 0.930  ALLD 0.267  TFT 0.889  GTFT 1.015  WSLS 0.972 | barred ALLC 0.000  ALLD 0.002  TFT 0.000  GTFT 0.000  WSLS 0.000
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.001  ALLD 0.003  TFT 0.000  GTFT 0.000  WSLS 0.000
+  p0 (rung 8b p0 end mix ALLC 0.040, ALLD 0.004, TFT 0.334, GTFT 0.370, WSLS 0.252)
+    sigma =    0: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.974  ALLD 0.321  TFT 1.002  GTFT 1.001  WSLS 1.009 | barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   25: deaths per step 1.000 (starvation 0.001); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.001  GTFT 0.000  WSLS 0.001 | births/indiv-step x N ALLC 0.954  ALLD 0.304  TFT 1.003  GTFT 1.002  WSLS 1.012 | barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   50: deaths per step 1.001 (starvation 0.001); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.001  ALLD 0.000  TFT 0.002  GTFT 0.001  WSLS 0.001 | births/indiv-step x N ALLC 0.978  ALLD 0.258  TFT 1.007  GTFT 1.013  WSLS 0.989 | barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   64: deaths per step 1.001 (starvation 0.001); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.003  ALLD 0.004  TFT 0.001  GTFT 0.001  WSLS 0.001 | births/indiv-step x N ALLC 1.003  ALLD 0.325  TFT 0.996  GTFT 1.014  WSLS 0.998 | barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+    sigma =   75: deaths per step 1.002 (starvation 0.002); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.001  ALLD 0.000  TFT 0.002  GTFT 0.002  WSLS 0.002 | births/indiv-step x N ALLC 0.977  ALLD 0.333  TFT 0.999  GTFT 1.009  WSLS 1.008 | barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+  control (rung 8b shuffled end mix ALLC 0.003, ALLD 0.825, TFT 0.166, GTFT 0.003, WSLS 0.003)
+    gift-balance moments, measured in rung 8b -> achieved by the Poisson fit (mean / variance): ALLC -1.417/0.075 -> -1.417/0.709, ALLD +0.030/0.104 -> +0.030/0.045, TFT +0.014/0.125 -> +0.014/0.125, GTFT -0.314/0.374 -> -0.314/0.374, WSLS -0.714/0.257 -> -0.714/0.357
+    sigma =    0: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.007  ALLD 1.017  TFT 0.962  GTFT 0.271  WSLS 0.078 | barred ALLC 0.998  ALLD 0.547  TFT 0.562  GTFT 0.833  WSLS 0.977
+    sigma =   25: deaths per step 2.916 (starvation 1.916); starvations within 20 steps after paying for a birth 0.84; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 28.553  ALLD 1.815  TFT 1.801  GTFT 3.995  WSLS 11.467 | births/indiv-step x N ALLC 0.540  ALLD 2.953  TFT 2.835  GTFT 1.343  WSLS 0.767 | barred ALLC 0.914  ALLD 0.581  TFT 0.593  GTFT 0.785  WSLS 0.871
+    sigma =   50: deaths per step 1946.146 (starvation 1945.146); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 12289; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1975.367  ALLD 1967.236  TFT 1898.710  GTFT 344.238  WSLS 270.917 | births/indiv-step x N ALLC 1975.913  ALLD 1968.302  TFT 1899.845  GTFT 339.371  WSLS 253.289 | barred ALLC 1.000  ALLD 1.000  TFT 0.998  GTFT 0.932  WSLS 0.895
+    sigma =   64: deaths per step 1968.731 (starvation 1967.731); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 18597; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1984.007  ALLD 1976.488  TFT 1968.423  GTFT 1038.195  WSLS 590.806 | births/indiv-step x N ALLC 1984.653  ALLD 1977.563  TFT 1969.525  GTFT 1034.724  WSLS 570.861 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 0.948  WSLS 0.835
+    sigma =   75: deaths per step 1980.466 (starvation 1979.466); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 23779; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1991.187  ALLD 1983.077  TFT 1982.980  GTFT 1726.948  WSLS 1076.772 | births/indiv-step x N ALLC 1991.773  ALLD 1984.152  TFT 1984.043  GTFT 1725.600  WSLS 1056.500 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 0.982  WSLS 0.806
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.997  ALLD 0.551  TFT 0.567  GTFT 0.854  WSLS 0.962
+  unconditional (rung 8b unconditional end mix ALLC 0.004, ALLD 0.851, TFT 0.106, GTFT 0.027, WSLS 0.012)
+    gift-balance moments, measured in rung 8b -> achieved by the Poisson fit (mean / variance): ALLC -0.788/1.336 -> -0.788/1.336, ALLD +0.083/0.183 -> +0.083/0.125, TFT +0.167/0.410 -> +0.167/0.410, GTFT +0.030/0.886 -> +0.030/0.886, WSLS -0.259/0.973 -> -0.259/0.973
+    sigma =    0: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.042  ALLD 0.990  TFT 1.215  GTFT 0.873  WSLS 0.360 | barred ALLC 0.981  ALLD 0.482  TFT 0.392  GTFT 0.541  WSLS 0.795
+    sigma =   25: deaths per step 2.268 (starvation 1.268); starvations within 20 steps after paying for a birth 0.87; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 13.112  ALLD 1.196  TFT 1.188  GTFT 1.351  WSLS 2.997 | births/indiv-step x N ALLC 0.562  ALLD 2.253  TFT 2.649  GTFT 2.020  WSLS 1.081 | barred ALLC 0.872  ALLD 0.503  TFT 0.427  GTFT 0.553  WSLS 0.748
+    sigma =   50: deaths per step 1947.190 (starvation 1946.190); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 10107; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1975.896  ALLD 1968.682  TFT 1973.579  GTFT 1801.012  WSLS 426.158 | births/indiv-step x N ALLC 1976.600  ALLD 1969.750  TFT 1974.655  GTFT 1802.054  WSLS 421.649 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 0.995  WSLS 0.932
+    sigma =   64: deaths per step 1968.500 (starvation 1967.500); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 15458; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1982.996  ALLD 1977.339  TFT 1980.577  GTFT 1977.141  WSLS 1127.518 | births/indiv-step x N ALLC 1983.737  ALLD 1978.399  TFT 1981.648  GTFT 1978.184  WSLS 1123.597 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 0.934
+    sigma =   75: deaths per step 1979.748 (starvation 1978.748); starvations within 20 steps after paying for a birth 1.00; fallback draws (measured) 20230; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 1987.513  ALLD 1983.289  TFT 1984.897  GTFT 1985.667  WSLS 1583.960 | births/indiv-step x N ALLC 1988.296  ALLD 1984.335  TFT 1985.980  GTFT 1986.749  WSLS 1580.826 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 0.942
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.915  ALLD 0.535  TFT 0.495  GTFT 0.685  WSLS 0.819
+
+5. The same with eligibility S >= kappa + sigma (a parent stays at or above the line after paying) (30000 steps, measured after 10000; seeds (11, 12, 13); L = 20), calibrated on rung 8b's end mixes and last-step gift balances
+  test (rung 8b test end mix ALLC 0.032, ALLD 0.004, TFT 0.023, GTFT 0.831, WSLS 0.111)
+    sigma =   25: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.900  ALLD 0.333  TFT 0.876  GTFT 1.012  WSLS 0.979 | barred ALLC 0.006  ALLD 0.017  TFT 0.007  GTFT 0.006  WSLS 0.006
+    sigma =   50: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.899  ALLD 0.343  TFT 0.874  GTFT 1.013  WSLS 0.978 | barred ALLC 0.013  ALLD 0.037  TFT 0.013  GTFT 0.012  WSLS 0.012
+    sigma =   64: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.899  ALLD 0.329  TFT 0.874  GTFT 1.012  WSLS 0.978 | barred ALLC 0.017  ALLD 0.056  TFT 0.017  GTFT 0.016  WSLS 0.016
+    sigma =   75: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.900  ALLD 0.300  TFT 0.876  GTFT 1.013  WSLS 0.979 | barred ALLC 0.020  ALLD 0.090  TFT 0.020  GTFT 0.019  WSLS 0.019
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.001  ALLD 0.003  TFT 0.000  GTFT 0.000  WSLS 0.000
+  p0 (rung 8b p0 end mix ALLC 0.040, ALLD 0.004, TFT 0.334, GTFT 0.370, WSLS 0.252)
+    sigma =   25: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.973  ALLD 0.325  TFT 1.002  GTFT 1.001  WSLS 1.009 | barred ALLC 0.006  ALLD 0.011  TFT 0.006  GTFT 0.006  WSLS 0.006
+    sigma =   50: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.973  ALLD 0.325  TFT 1.002  GTFT 1.001  WSLS 1.009 | barred ALLC 0.011  ALLD 0.024  TFT 0.011  GTFT 0.011  WSLS 0.011
+    sigma =   64: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.974  ALLD 0.321  TFT 1.002  GTFT 1.001  WSLS 1.009 | barred ALLC 0.015  ALLD 0.034  TFT 0.014  GTFT 0.015  WSLS 0.015
+    sigma =   75: deaths per step 1.000 (starvation 0.000); starvations within 20 steps after paying for a birth 0.00; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 0.000  ALLD 0.000  TFT 0.000  GTFT 0.000  WSLS 0.000 | births/indiv-step x N ALLC 0.973  ALLD 0.333  TFT 1.002  GTFT 1.001  WSLS 1.009 | barred ALLC 0.018  ALLD 0.046  TFT 0.017  GTFT 0.017  WSLS 0.018
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.000  ALLD 0.001  TFT 0.000  GTFT 0.000  WSLS 0.000
+  control (rung 8b shuffled end mix ALLC 0.003, ALLD 0.825, TFT 0.166, GTFT 0.003, WSLS 0.003)
+    sigma =   25: deaths per step 1.450 (starvation 0.450); starvations within 20 steps after paying for a birth 0.33; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 27.960  ALLD 0.331  TFT 0.379  GTFT 3.186  WSLS 10.967 | births/indiv-step x N ALLC 0.047  ALLD 1.471  TFT 1.406  GTFT 0.529  WSLS 0.167 | barred ALLC 0.991  ALLD 0.825  TFT 0.833  GTFT 0.940  WSLS 0.976
+    sigma =   50: deaths per step 6.323 (starvation 5.323); starvations within 20 steps after paying for a birth 0.42; fallback draws (measured) 112137; unfunded share of refills 0.246
+      starved/indiv-step x N ALLC 48.287  ALLD 5.090  TFT 5.362  GTFT 11.962  WSLS 23.750 | births/indiv-step x N ALLC 2.147  ALLD 6.382  TFT 6.199  GTFT 3.962  WSLS 2.839 | barred ALLC 1.000  ALLD 0.999  TFT 0.999  GTFT 1.000  WSLS 1.000
+    sigma =   64: deaths per step 9.243 (starvation 8.243); starvations within 20 steps after paying for a birth 0.22; fallback draws (measured) 377798; unfunded share of refills 0.647
+      starved/indiv-step x N ALLC 69.980  ALLD 7.888  TFT 8.369  GTFT 18.252  WSLS 35.922 | births/indiv-step x N ALLC 5.633  ALLD 9.281  TFT 9.204  GTFT 7.367  WSLS 5.989 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 1.000
+    sigma =   75: deaths per step 14.353 (starvation 13.353); starvations within 20 steps after paying for a birth 0.10; fallback draws (measured) 740069; unfunded share of refills 0.849
+      starved/indiv-step x N ALLC 102.627  ALLD 12.840  TFT 13.481  GTFT 29.400  WSLS 54.367 | births/indiv-step x N ALLC 10.787  ALLD 14.410  TFT 14.231  GTFT 11.619  WSLS 11.350 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 1.000
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.997  ALLD 0.551  TFT 0.567  GTFT 0.854  WSLS 0.962
+  unconditional (rung 8b unconditional end mix ALLC 0.004, ALLD 0.851, TFT 0.106, GTFT 0.027, WSLS 0.012)
+    sigma =   25: deaths per step 1.261 (starvation 0.261); starvations within 20 steps after paying for a birth 0.36; fallback draws (measured) 0; unfunded share of refills 0.000
+      starved/indiv-step x N ALLC 12.629  ALLD 0.182  TFT 0.151  GTFT 0.357  WSLS 2.490 | births/indiv-step x N ALLC 0.121  ALLD 1.241  TFT 1.607  GTFT 1.081  WSLS 0.401 | barred ALLC 0.976  ALLD 0.774  TFT 0.711  GTFT 0.802  WSLS 0.921
+    sigma =   50: deaths per step 5.561 (starvation 4.561); starvations within 20 steps after paying for a birth 0.49; fallback draws (measured) 34796; unfunded share of refills 0.079
+      starved/indiv-step x N ALLC 26.479  ALLD 4.429  TFT 3.858  GTFT 5.429  WSLS 10.910 | births/indiv-step x N ALLC 1.562  ALLD 5.511  TFT 6.490  GTFT 5.210  WSLS 3.060 | barred ALLC 1.000  ALLD 0.998  TFT 0.997  GTFT 0.998  WSLS 0.999
+    sigma =   64: deaths per step 7.981 (starvation 6.981); starvations within 20 steps after paying for a birth 0.28; fallback draws (measured) 272862; unfunded share of refills 0.524
+      starved/indiv-step x N ALLC 38.725  ALLD 6.826  TFT 5.568  GTFT 8.329  WSLS 16.804 | births/indiv-step x N ALLC 4.513  ALLD 7.935  TFT 8.852  GTFT 7.474  WSLS 5.872 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 1.000
+    sigma =   75: deaths per step 12.209 (starvation 11.209); starvations within 20 steps after paying for a birth 0.13; fallback draws (measured) 588214; unfunded share of refills 0.786
+      starved/indiv-step x N ALLC 60.029  ALLD 10.999  TFT 8.708  GTFT 13.444  WSLS 26.799 | births/indiv-step x N ALLC 8.642  ALLD 12.166  TFT 13.047  GTFT 11.749  WSLS 10.103 | barred ALLC 1.000  ALLD 1.000  TFT 1.000  GTFT 1.000  WSLS 1.000
+    rung 8b measured (sigma = 0, last 10,000 steps): barred ALLC 0.915  ALLD 0.535  TFT 0.495  GTFT 0.685  WSLS 0.819
