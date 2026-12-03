@@ -1,0 +1,30 @@
+1. Food variance and its effect on delta S
+  L =   1: K = 2000 catches per step; food variance per individual-step 1.00; added variance of delta S 0.0050 (sd 0.071 = 7 store units); common factor exp(Var / 2) 1.003
+  L =  20: K =  100 catches per step; food variance per individual-step 19.99; added variance of delta S 0.1005 (sd 0.317 = 32 store units); common factor exp(Var / 2) 1.052
+  L =  50: K =   40 catches per step; food variance per individual-step 49.98; added variance of delta S 0.2511 (sd 0.501 = 50 store units); common factor exp(Var / 2) 1.134
+
+2. PPG anchor: prey energy 1.1, predator upkeep 0.053 per step, birth threshold 4.8: a catch = 20.8 steps of upkeep, a birth = 4.4 catches; here L = 20: a catch = 20 steps of mean income, a birth = 5 catches
+
+3. Time without food (P(no catch in t steps); store after t steps without food from kappa)
+  L =   1: t=5: P 0.007, S 95.1  t=20: P 0.000, S 81.8  t=50: P 0.000, S 60.5  t=100: P 0.000, S 36.6
+  L =  20: t=5: P 0.779, S 95.1  t=20: P 0.368, S 81.8  t=50: P 0.082, S 60.5  t=100: P 0.007, S 36.6
+  L =  50: t=5: P 0.905, S 95.1  t=20: P 0.670, S 81.8  t=50: P 0.368, S 60.5  t=100: P 0.135, S 36.6
+
+4. Store-only simulation (30000 steps, measured after 10000; seeds (11, 12, 13)), calibrated on rung 8a's end mixes and last-step gift balances
+  control (rung 8a shuffled end mix ALLC 0.002, ALLD 0.913, TFT 0.079, GTFT 0.002, WSLS 0.003)
+    gift-balance moments, measured in rung 8a -> achieved by the fit (mean / variance): ALLC -1.345/0.228 -> -1.345/0.672, ALLD +0.021/0.078 -> +0.021/0.032, TFT +0.009/0.088 -> +0.009/0.088, GTFT -0.346/0.167 -> -0.346/0.173, WSLS -0.738/0.228 -> -0.738/0.369
+    L =   1: barred ALLC 1.000  ALLD 0.492  TFT 0.546  GTFT 0.997  WSLS 0.999 | births/indiv-step x N ALLC 0.000  ALLD 1.014  TFT 0.926  GTFT 0.007  WSLS 0.000 | fallback draws 0
+    L =  20: barred ALLC 0.996  ALLD 0.557  TFT 0.570  GTFT 0.859  WSLS 0.976 | births/indiv-step x N ALLC 0.000  ALLD 1.008  TFT 0.981  GTFT 0.333  WSLS 0.033 | fallback draws 0
+    L =  50: barred ALLC 0.983  ALLD 0.569  TFT 0.577  GTFT 0.781  WSLS 0.912 | births/indiv-step x N ALLC 0.053  ALLD 1.006  TFT 0.999  GTFT 0.420  WSLS 0.153 | fallback draws 0
+    rung 8a measured (L = 1, last 10,000 steps): barred ALLC 1.000  ALLD 0.537  TFT 0.578  GTFT 0.990  WSLS 0.996
+  unconditional (rung 8a unconditional end mix ALLC 0.006, ALLD 0.832, TFT 0.111, GTFT 0.035, WSLS 0.016)
+    gift-balance moments, measured in rung 8a -> achieved by the fit (mean / variance): ALLC -0.749/1.168 -> -0.749/1.168, ALLD +0.112/0.239 -> +0.112/0.168, TFT +0.207/0.433 -> +0.207/0.433, GTFT +0.079/0.814 -> +0.079/0.814, WSLS -0.199/0.825 -> -0.199/0.825
+    L =   1: barred ALLC 0.999  ALLD 0.185  TFT 0.108  GTFT 0.302  WSLS 0.969 | births/indiv-step x N ALLC 0.000  ALLD 1.004  TFT 1.190  GTFT 0.889  WSLS 0.036 | fallback draws 0
+    L =  20: barred ALLC 0.974  ALLD 0.448  TFT 0.349  GTFT 0.489  WSLS 0.749 | births/indiv-step x N ALLC 0.036  ALLD 0.995  TFT 1.194  GTFT 0.909  WSLS 0.432 | fallback draws 0
+    L =  50: barred ALLC 0.909  ALLD 0.500  TFT 0.432  GTFT 0.525  WSLS 0.696 | births/indiv-step x N ALLC 0.167  ALLD 0.990  TFT 1.192  GTFT 0.943  WSLS 0.564 | fallback draws 0
+    rung 8a measured (L = 1, last 10,000 steps): barred ALLC 0.881  ALLD 0.491  TFT 0.465  GTFT 0.779  WSLS 0.833
+  test arm (rung 8a test end mix; normal gift balances with the end means and variances)
+    L =   1: barred ALLC 0.0001  ALLD 0.0004  TFT 0.0001  GTFT 0.0000  WSLS 0.0000 | births/indiv-step x N ALLC 0.979  ALLD 0.314  TFT 0.894  GTFT 1.009  WSLS 0.977 | fallback draws 0
+    L =  20: barred ALLC 0.0001  ALLD 0.0030  TFT 0.0001  GTFT 0.0001  WSLS 0.0000 | births/indiv-step x N ALLC 0.964  ALLD 0.286  TFT 0.857  GTFT 1.009  WSLS 0.989 | fallback draws 0
+    L =  50: barred ALLC 0.0001  ALLD 0.0057  TFT 0.0001  GTFT 0.0001  WSLS 0.0001 | births/indiv-step x N ALLC 0.927  ALLD 0.343  TFT 0.898  GTFT 1.011  WSLS 0.981 | fallback draws 0
+    rung 8a measured (L = 1, last 10,000 steps): barred ALLC 0.0004  ALLD 0.0005  TFT 0.0001  GTFT 0.0001  WSLS 0.0001

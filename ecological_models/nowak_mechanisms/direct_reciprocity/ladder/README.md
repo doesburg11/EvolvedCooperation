@@ -923,7 +923,95 @@ M = 5, the control, the p0 and unconditional-sharing arms).
   - the runner checks of rung 7b (frozen literal against rung 7b's at `5322274` plus the keys, production path with
     a stand-in model, validator rejections, pre-run stop on a changed configuration).
 
-Rungs 8b onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 8b: lumpy food (pre-registration)
+
+**Status: drafted 2026-12-03 at the user's request, after rung 8a's result, and revised the same day after a Codex
+review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+
+**What it is:** the rung-8a model in which the same food arrives as rare large catches. Everything else is rung 8a
+(energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory M = 5, F = 2,000 food
+units per step, the control, the p0 and unconditional-sharing arms).
+
+- **Catches.** Each step the F = 2,000 units arrive as K = F / L catches of **L = 20** units each (a new key,
+  `catch_size`). Each catch goes to a uniformly random individual (with replacement; independent of strategy, store,
+  age and partner). food_i is L × Binomial(K, 1/N): mean 1 = y, variance L (1 − 1/N) ≈ 20 (rung 8a: about 1). The
+  model refuses an L that is not a positive integer, a boolean, or one that does not divide F.
+- **Why L = 20 (an approximate scale, not a calibration):** in the cooperative-hunting PPG model prey start with
+  about 1.1 energy (`initial_prey_energy_mean`; a predator gets the prey's current energy, which varies), a predator
+  spends 0.053 per step and needs 4.8 to reproduce, so a catch is roughly 21 steps of upkeep and a birth roughly 4.4
+  catches. With L = 20 a catch is 20 steps of mean income and a birth (κ = 100) 5 catches.
+- **Random numbers.** The catch draws use rung 8a's food stream (seed, 2): each step K integers in [0, N), drawn after
+  the turns and before the store update; individual i gets L times the number of draws that name it. With L = 1
+  this is rung 8a's draw exactly. The main and shuffle streams are unchanged.
+- **The store update, order within a step, eligibility, cost and replacement:** rung 8a's.
+- **Arms:** test, shuffled-memory control, p0 (reported, no bar) and unconditional sharing (reported, no bar), as in
+  rung 8a, with new classes (subclasses of rung 8a's).
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000). Met if the test arm meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Also reported (no bar, exploratory):** everything rung 8a reports (the food diagnostics now count units: food
+  units per strategy are multiples of L), plus:
+  - **Stores at gifts:** for every executed give, the store of the donor and of the actual recipient (not the
+    individual whose record a shuffled read used) at the start of the step, before the step's store update. In the
+    CSV: the count and the sums of S_donor, S_recipient, their squares and their product. In the per-row log: the
+    joint histogram of (S_donor, S_recipient) in bins of 25 store units, 42 × 42 bins (one below 0, 40 from 0 to
+    1,000, one at 1,000 or above). The joint histogram is kept so that a later value-curve screen (open idea on risk
+    pooling) can average a function of both stores, with the bin width as the accepted approximation inside
+    [0, 1,000). The two overflow bins have no fixed width, so the CSV also gives the number of gifts with either
+    store outside [0, 1,000) and the minimum and maximum donor and recipient store at gifts; a later screen must
+    report that share and treat those gifts explicitly. No prediction is attached.
+  - **Thinned history:** the five strategy shares after the replacement of steps 1,000, 2,000, ..., 50,000 (a
+    post-replacement convention, unlike the endpoints, which use the pre-replacement history entry), in the per-row
+    log only, so the timing of any recovery in the unconditional arm can be read off (rung 8a's addendum needed a
+    rerun for this).
+- **Frozen configuration:** rung 8a's literal (at its run commit `15fbb28`) with one added key, `catch_size` = 20,
+  and rung 8a's checks.
+- **Validation (otherwise no verdict):** as in rung 8a (with Σ food² now ≥ L × F × steps: writing food_i = L c_i
+  with integer catch counts, Σ c_i² ≥ Σ c_i = K per step), plus: `catch_size` in every row; food units per strategy
+  are multiples of L; the gift-store count is a non-negative integer equal to the executed gives summed over
+  strategies; the moment sums are finite and the sums of squares non-negative (all sums zero when there was no
+  gift); the joint histogram has 42 × 42 non-negative integer counts adding up to the gift-store count, and its
+  overflow cells add up to the reported count of gifts outside [0, 1,000) (min and max empty when there was no
+  gift); the thinned
+  history has exactly the steps 1,000, 2,000, ..., 50,000, each with five finite shares in [0, 1] adding up to 1
+  within 10⁻⁹.
+- **Theory screen (done 2026-12-03, `rung8b_lumpy_food/THEORY_SCREEN_RUNG8B.md`):**
+  - In a stationary AR(1) benchmark (independent steps, no births or costs), food adds a variance of about 0.10 to
+    δS at L = 20 (standard deviation 32 store units), against 0.005 in rung 8a. Under an independent, additive,
+    normal approximation the softmax factor this gives, exp(Var / 2), is the same for every type; real catches are
+    discrete and skewed, and eligibility and costs couple stores to births.
+  - A store-only simulation, calibrated on rung 8a's end values (close to rung 8a's measured control at L = 1, not
+    to its unconditional arm; simulated estimates without uncertainty): in the test arm almost nobody is barred (at
+    most 0.003) and birth rates per type change by at most about 0.04 at L = 20. In the control, catches occasionally lift GTFT and WSLS above κ, so they reproduce at
+    all (GTFT 0.01 → 0.33, WSLS 0.00 → 0.03 per individual-step × N), and TFT's birth rate comes close to ALLD's
+    (0.98 against 1.01).
+  - Expected: the test and p0 arms practically where rung 8a left them; the control fails again (cooperation near
+    zero), with somewhat more giving types than in rung 8a by an amount the screen does not predict. For the
+    unconditional arm the screen makes no prediction: it fixes the mix and cannot model a recovery, and its
+    calibration fails for that arm. More recoveries than in rung 8a is a conjecture, not a screen result.
+  - Lumpy food does not yet create a benefit of sharing: gifts still create energy and are not tied to the
+    recipient's state, and survival does not depend on energy (rungs 9a and 9b).
+- **Test:** seeds 1100-1199 (fresh), paired across the four arms. Attempt rule as before.
+- **Cost:** about rung 8a's (100 catch draws per step instead of 2,000 unit draws, plus the gift-store counters),
+  to be measured before the run against rung 8a on the same seed; expected about 4.5 hours for the 400 runs on 16
+  processes (rung 8a: 272 min).
+- **Implementation tests** (unregistered seeds, before the run):
+  - with `catch_size` = 1 the new classes reproduce rung 8a's scientific output exactly (history, strategies,
+    stores, ages, memory, the three streams, all counters; N = 200 with F = 200, shortened runs);
+  - with L = 20 the main stream's draws equal the L = 1 run's on the first step (same pairs and acts), and the catch
+    draws are K integers from (seed, 2);
+  - a frozen sampling test (food stream (31, 2), N = 50, F = 50, L = 5, 100,000 steps): each individual's mean food
+    within 0.05 of 1, its variance within 5% of L (1 − 1/N), and no trend with the index (absolute least-squares
+    slope of mean food on index below 2.5 × 10⁻³ per index, rung 8a's bound scaled by √L);
+  - the gift-store counters on a scripted turn (which individuals, which store, start-of-step values; in the
+    shuffled class the actual recipient, not the redirected record source) and the histogram edges (values below
+    0, exactly 0, exactly 1,000, above 1,000);
+  - the thinned history on a short run (entries at steps 1,000, 2,000, ...);
+  - refusals (L = 0, negative, non-integer, boolean, not dividing F);
+  - rung 8a's runner checks (frozen literal against rung 8a's at `15fbb28` plus the key, production path with a
+    stand-in model, validator rejections, pre-run stop on a changed configuration); the setup check that builds a
+    model at a reduced N uses N = F = 20 with the registered L = 20 (rung 8a's N = 10 would violate L | F).
+
+Rungs 9a onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
