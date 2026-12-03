@@ -926,7 +926,7 @@ M = 5, the control, the p0 and unconditional-sharing arms).
 ## Rung 8b: lumpy food (pre-registration)
 
 **Status: drafted 2026-12-03 at the user's request, after rung 8a's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03.**
 
 **What it is:** the rung-8a model in which the same food arrives as rare large catches. Everything else is rung 8a
 (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory M = 5, F = 2,000 food
@@ -993,7 +993,14 @@ units per step, the control, the p0 and unconditional-sharing arms).
 - **Test:** seeds 1100-1199 (fresh), paired across the four arms. Attempt rule as before.
 - **Cost:** about rung 8a's (100 catch draws per step instead of 2,000 unit draws, plus the gift-store counters),
   to be measured before the run against rung 8a on the same seed; expected about 4.5 hours for the 400 runs on 16
-  processes (rung 8a: 272 min).
+  processes (rung 8a: 272 min). **Measured 2026-12-03** (seed 11950, 3,000 steps at N = 2,000): 1.09 × rung 8a in
+  the test arm, 1.05 × in the shuffled control, 1.12 × in the unconditional arm; about 4.8-5 hours expected.
+- **Implementation (2026-12-03):** `rung8b_lumpy_food/model.py` (`LumpyFoodMixin` on rung 8a's classes),
+  `run.py` (outputs `data/rung8b_replicates.csv` and the per-row log `data/rung8b_row_log.jsonl`, both written only
+  for a complete, valid set) and `tests/test_rung8b.py` (77 tests). After a Codex code review (gpt-6.1-sol, medium)
+  and a targeted re-review, the gift-store validation goes beyond the registered minimum: the sums, sums of squares
+  and product sum must lie within the bounds implied by the joint histogram and the extremes, and the occupied bins
+  must span exactly the extremes' bins. Rows that fail any check give no verdict.
 - **Implementation tests** (unregistered seeds, before the run):
   - with `catch_size` = 1 the new classes reproduce rung 8a's scientific output exactly (history, strategies,
     stores, ages, memory, the three streams, all counters; N = 200 with F = 200, shortened runs);
