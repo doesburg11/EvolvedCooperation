@@ -560,3 +560,117 @@ all findings fixed.
   the unconditional arm's TFT maximum (0.0085), the birth counts (given as ranges of arm means, not as exact
   counts), "never barred" (almost never), and two causal phrasings (the cost "removes" the rest of cooperation;
   sharing "depends on memory"), now stated as what was observed.
+
+## Rung 8a: food from the environment (2026-12-03)
+
+- **Pre-registration:** `README.md`, section "Rung 8a", drafted 2026-12-02 and revised per Codex review; theory
+  screen revised with rung 7b's measured values in `82bf5a1`; agreed by the user and committed in `3eb9227` before
+  any model or runner code. Model, runner and tests in `15fbb28` (Codex code review findings fixed before that
+  commit). The run was made at `15fbb28`; the two later commits on the branch before this section (`4104109`,
+  `5e05954`) change only the README's risk-pooling note.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung8a_food.run`
+  from the repo root (272 min on 16 processes; registered estimate about 5 hours). Seeds 1000-1099, four arms
+  paired on seed, rung 7b's configuration frozen at `5322274` plus `food_per_step` = 2000 and `food_distribution` =
+  "random". Every row carries the registered model class and configuration fingerprint (test and shuffled
+  `5494452f13fbafbf`, p0 `d97b7e26be360547`, unconditional `fcf682b97f4a9fde`). Realized failure rate 0.050 in
+  every arm. First attempt.
+- **Raw output:** `rung8a_food/data/rung8a_replicates.csv`, with the per-row log `rung8a_partial.jsonl` (not
+  committed; each row records the commit).
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.831 | 0.004 | 0.035 | 0.022 | 0.829 | 0.110 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.005 | 0.913 | 0.002 | 0.079 | 0.002 | 0.003 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.878 | 0.004 | 0.038 | 0.337 | 0.364 | 0.258 |
+| Unconditional sharing (start 100% ALLC, reported) | 4/100 (no bar) | 0.065 | 0.832 | 0.006 | 0.111 | 0.035 | 0.016 |
+
+- **Details:**
+  - Test: final cooperation between 0.812 and 0.855 (endpoint 0.60), final ALLD at most 0.0095, reciprocal share
+    at least 0.900, GTFT at least 0.790. Practically rung 7b's mix (cooperation 0.832 → 0.831, GTFT 0.833 →
+    0.829).
+  - Shuffled: final ALLD between 0.849 and 0.958, final cooperation at most 0.0095. TFT held more than in rung 7b
+    (0.005 → 0.079, at most 0.144 in a run), less than in rung 7a's control (0.213); ALLD 0.987 → 0.913.
+  - p0: final cooperation at least 0.850, final ALLD at most 0.008; practically rung 7b's mix.
+  - Unconditional sharing: in every run ALLD first took over from ALLC (maximum ALLD frequency 0.948-0.994). At the end
+    ALLD was above 0.5 in 86 runs (above 0.9 in 70); in rung 7b it ended above 0.98 in all 100. In 4 runs (seeds 1032, 1047, 1084,
+    1099) reciprocators came back after the maximum (maximum ALLD 0.948-0.968) and the run ended meeting the
+    endpoints (final cooperation 0.617-0.767, ALLD 0.012-0.088, reciprocal share 0.864-0.970, mostly TFT and GTFT);
+    8 runs ended with cooperation above 0.3, and the median run at 0.006. Mean cooperation over the post-burn-in
+    history (from 20% of the run to the end) was at most 0.221 in any run, which indicates that these recoveries
+    came late (the history is not saved, so their timing
+    is not known more precisely). This arm has no bar and starts from all-ALLC; its recoveries start from a
+    defector population, which touches side rung S1's question (reciprocity spreading from rare) but is not a
+    registered result.
+- **Births (reported, no bar; means over runs):** in every run, funded births and unmutated self-replacements after an
+  eligible draw add up to the 50,000 draws (per arm 49,975.4-49,975.6 funded births and 24.4-24.6
+  self-replacements on average). No draw found nobody eligible, so there were no fallback draws and no unfunded
+  births in any run.
+- **Food (reported, no bar):** food per individual-step was 1.000 for every strategy in every arm (means over
+  runs between 0.9999 and 1.0002), so food carried no strategy bias. The pooled variance of food per
+  individual-step was 0.9992-0.9998 (0.9995 on average, against 1 − 1/N = 0.9995). The food stream is the same
+  in all four arms of a seed, so the pooled variance is identical across arms (the per-strategy rates are not,
+  since the strategy mix differs). Food units per strategy add up to
+  F × steps in every row.
+- **The barred share** (share of individuals with S < κ at a parent draw; over the run / over the last 10,000
+  steps):
+
+  | Arm | ALLC | ALLD | TFT | GTFT | WSLS | All |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 0.0006 / 0.0004 | 0.002 / 0.0005 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+  | Shuffled | 0.93 / 1.00 | 0.46 / 0.54 | 0.36 / 0.58 | 0.19 / 0.99 | 0.22 / 1.00 | 0.42 / 0.54 |
+  | p0 | 0.000 / 0.000 | 0.0004 / 0.0002 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+  | Unconditional | 0.10 / 0.88 | 0.45 / 0.49 | 0.43 / 0.47 | 0.56 / 0.78 | 0.44 / 0.83 | 0.38 / 0.48 |
+
+  In the test and p0 arms practically nobody was ever barred, as in rung 7b. In the control, late in the run,
+  TFT and ALLD individuals were now barred about equally often (0.58 and 0.54; rung 7b: 0.75 and 0.46).
+- **Donor energy (per individual-step over the run, means over runs):**
+
+  | Arm | Quantity | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | Energy given (c per executed give) | 1.43 | 0 | 1.01 | 1.25 | 1.20 |
+  | Test | Energy received (b per gift) | 3.81 | 1.19 | 3.16 | 3.73 | 3.55 |
+  | Test | Births per individual-step × N | 0.94 | 0.35 | 0.85 | 1.04 | 0.96 |
+  | Shuffled | Energy given | 1.43 | 0 | 0.16 | 0.68 | 0.73 |
+  | Shuffled | Energy received | 0.27 | 0.11 | 0.48 | 1.36 | 1.40 |
+  | Shuffled | Births per individual-step × N | 0.04 | 1.06 | 0.95 | 0.69 | 0.70 |
+  | p0 | Births per individual-step × N | 0.96 | 0.36 | 1.01 | 1.01 | 1.00 |
+  | Unconditional | Births per individual-step × N | 0.76 | 1.05 | 0.98 | 0.50 | 0.69 |
+
+  Test arm: practically rung 7b's values (every giving strategy received more than it gave; ALLD reproduced at
+  about a third of the average rate). Shuffled: TFT's birth rate rose from 0.89 in rung 7b to 0.95, still below
+  ALLD's 1.06.
+- **The store at the end (mean δS per strategy, means over runs):** test ALLC 3.3, ALLD 2.3, TFT 3.2, GTFT 3.3,
+  WSLS 3.3 (rung 7b: 2.2-3.3); shuffled ALLC −0.3, ALLD 1.0, TFT 1.0, GTFT 0.7, WSLS 0.3. Negative stores occurred
+  only in the control and the unconditional arm (0.23% and 0.16% of individuals at the end, at most 0.5% in a
+  run). Adjustment period: young individuals (11.2% of the population) were 5.8% of parents in the test arm
+  (5.5% in p0) and 10.4% in the control (10.3% in the unconditional arm; rung 7b 15.1% and 14.0%).
+- **Against the theory screen** (`rung8a_food/THEORY_SCREEN_RUNG8A.md`):
+  - Test and p0 arms "practically where rung 7b left them": met; every final share within 0.01 of rung 7b's.
+  - Control and unconditional arm "move back towards rung 7a's control (more TFT, less ALLD than in rung 7b), by
+    an amount the screen does not predict", with the control's cooperation near zero: met in direction. Control
+    TFT 0.005 → 0.079 and ALLD 0.987 → 0.913 (rung 7a's control: TFT 0.213, ALLD 0.771), cooperation 0.005.
+    Unconditional TFT 0.004 → 0.111 and ALLD 0.988 → 0.832; its mean is pulled by the runs that recovered (median
+    final cooperation 0.006).
+  - Store-only simulation, control, random income (fixed mix of rung 7b's end): barred ALLD 0.50 and TFT 0.49,
+    TFT's birth rate 0.95 against ALLD's 1.01. Simulation, last 10,000 steps: barred ALLD 0.54 and TFT 0.58; birth
+    rates over the run TFT 0.95, ALLD 1.06. The screen's main claim, that random food removes most of TFT's
+    eligibility disadvantage in the control, is consistent with the run: the gap in barred shares fell from
+    +0.29 (TFT more often barred, rung 7b) to +0.04. The levels differ by up to 0.09, and the mixes differ (the
+    screen kept rung 7b's end mix fixed).
+  - The screen did not anticipate the 4 unconditional runs that recovered from near-total ALLD.
+- **What it shows:** when the fixed income is replaced by food units dealt out at random each step (same mean,
+  variance about 1 per individual-step), reciprocity with a persistent partner still beats defection (100/100)
+  and the shuffled-memory control still fails (0/100). In the test arm the final shares, barred shares and birth rates are practically rung 7b's. In the control, TFT is no longer barred much more often than ALLD and holds 8% instead of 0.5%,
+  consistent with the screen's candidate explanation that rung 7b's κ = y / δ knife-edge held TFT down there; the
+  run does not establish that cause. In the
+  registered unconditional-sharing arm, sharing again was not maintained against mutant defectors, but in 4 of 100
+  runs reciprocators re-invaded a population of about 95% ALLD and met the endpoints. The food is still uniform in
+  space and in time (lumpy food is rung 8b), the gift is still an explicit conversion (b > c), and survival does
+  not yet depend on energy (rung 9a).
+- **Codex check of this section (2026-12-03, gpt-reserve, medium):** every number checked against the CSV, the
+  screen output, the pre-registration and the rung-7b section; the status lines checked. Fixed: the count of
+  unconditional runs still dominated by ALLD at the end (86 above 0.5, not 96), the window of the time-averaged
+  cooperation (post-burn-in history, not after step 50,000), which food values are identical across arms (only the
+  pooled variance), and two causal phrasings ("changes nothing measurable"; the knife-edge "had been suppressing"
+  TFT), now scoped to what was measured and to the screen's candidate explanation.

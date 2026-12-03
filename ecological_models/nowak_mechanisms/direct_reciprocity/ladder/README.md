@@ -11,7 +11,9 @@ and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed hel
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
 and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy store, δ = 0.01) agreed and
 **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7b (births need energy, κ = 100) agreed and
-**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported).** It is built
+**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported). Rung 8a
+(random food, F = 2,000 units per step) agreed and **met** 2026-12-03: test 100/100, shuffled control 0/100;
+unconditional-sharing arm 4/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -837,7 +839,8 @@ control).
 **Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
 same day after a Codex review (gpt-6.1-sol, medium); theory screen revised with rung 7b's measured values after
 rung 7b's result (same day, Codex review and targeted re-review); agreed by the user on 2026-12-02 as drafted,
-after rung 7b's result. Model, runner and tests written and reviewed by Codex the same day.**
+after rung 7b's result. Model, runner and tests written and reviewed by Codex the same day.** **Met** 2026-12-03
+(`RESULTS.md`).
 
 **What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
 Everything else is rung 7b (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory
