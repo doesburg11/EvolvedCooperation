@@ -674,3 +674,27 @@ all findings fixed.
   cooperation (post-burn-in history, not after step 50,000), which food values are identical across arms (only the
   pooled variance), and two causal phrasings ("changes nothing measurable"; the knife-edge "had been suppressing"
   TFT), now scoped to what was measured and to the screen's candidate explanation.
+
+### Rung 8a, exploratory addendum: how the 4 unconditional runs recovered (2026-12-03, not registered)
+
+- **What was run:** `rung8a_food/explore_recoveries.py` (run from the repo root with
+  `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung8a_food.explore_recoveries`;
+  code committed with this addendum) reran the unconditional arm with the registered configuration and code for the
+  4 recovered seeds (1032, 1047, 1084, 1099) and 2 seeds without a recovery (1000, 1001), saving strategy shares and,
+  per strategy, the mean δS and the share with S < κ every 100 steps. All 6 reruns reproduced their recorded final
+  shares exactly. Raw output: `rung8a_food/data/explore_recoveries.npz` (not committed).
+- **Course of a recovery** (the same in all 4 runs):
+  1. ALLD took over from ALLC and peaked at 0.948-0.967 between steps 16,700 and 21,700.
+  2. TFT then rose slowly from about 0.02 to about 0.13 over 10,000-15,000 steps. While TFT was between 0.02 and
+     0.10, its mean δS was only 0.007-0.017 above ALLD's and the two were barred about equally often (TFT
+     0.46-0.50, ALLD 0.51-0.52): close to neutral.
+  3. With TFT between 0.10 and 0.15, its mean δS was 0.042-0.049 above ALLD's and it was barred clearly less
+     often (0.36 against 0.49-0.50). Reciprocators passed 0.2 between steps 29,200 and 37,500 and 0.5 between steps
+     34,700 and 42,700; GTFT and WSLS followed TFT, and ALLD fell to 0.01-0.09 by the end.
+- **Without a recovery** (seeds 1000 and 1001): ALLD reached 0.95 by step 10,000-15,000 and stayed at 0.96-0.99;
+  TFT stayed at 0.00-0.03 throughout.
+- **Reading (post hoc, 4 + 2 runs):** the recoveries look like slow, nearly neutral growth of TFT in an ALLD
+  population up to roughly 0.10-0.13, after which TFT pairs meet often enough for TFT to gain an advantage that
+  grows with its share. This is consistent with rung 7b's knife-edge having blocked the first phase (in rung 7b's
+  unconditional arm TFT was barred 0.84 of the time late in the run, ALLD 0.42), but it was not tested. The
+  addendum does not change rung 8a's verdict and is not a test of spread from rare (side rung S1).
