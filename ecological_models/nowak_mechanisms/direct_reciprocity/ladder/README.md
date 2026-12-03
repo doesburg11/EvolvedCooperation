@@ -11,7 +11,9 @@ and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 4 (failed hel
 agreed and **met** 2026-12-01: test 100/100, shuffled control 0/100. Rung 6b (bounded memory, M = 5) agreed
 and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy store, δ = 0.01) agreed and
 **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7b (births need energy, κ = 100) agreed and
-**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported).** It is built
+**met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported). Rung 8a
+(random food, F = 2,000 units per step) agreed and **met** 2026-12-03: test 100/100, shuffled control 0/100;
+unconditional-sharing arm 4/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -835,9 +837,10 @@ control).
 ## Rung 8a: food from the environment (pre-registration)
 
 **Status: drafted 2026-12-02 at the user's request while rung 7b's registered run was running, and revised the
-same day after a Codex review (gpt-6.1-sol, medium); not yet agreed. It
-builds on rung 7b and is agreed and run only after rung 7b's result. No rung-8a model or runner code has been
-written.**
+same day after a Codex review (gpt-6.1-sol, medium); theory screen revised with rung 7b's measured values after
+rung 7b's result (same day, Codex review and targeted re-review); agreed by the user on 2026-12-02 as drafted,
+after rung 7b's result. Model, runner and tests written and reviewed by Codex the same day.** **Met** 2026-12-03
+(`RESULTS.md`).
 
 **What it is:** the rung-7b model in which the fixed baseline income is replaced by food from the environment.
 Everything else is rung 7b (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory
@@ -875,21 +878,32 @@ M = 5, the control, the p0 and unconditional-sharing arms).
   strategy is finite and equals units / individual-steps (empty exactly when the strategy had no individual-steps);
   Σ food² is an integer ≥ F × steps (every unit counts at least once), and the reported variance is finite,
   non-negative and equals Σ food² / (N × steps) − (F / N)².
-- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`):**
-  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly.
-  - A stationary, food-only benchmark: food adds a variance of 0.005 to δ S (standard deviation 0.07), small
-    against the within-type spreads at the end of rung 7a (0.07-0.19 in the test arm). Birth resets, eligibility
-    and costs are not represented.
-  - Without eligibility its effect on the parent weight is a factor common to every type. With rung 7b's
-    eligibility rule it is not: in the test and p0 arms every type is far above the line and the factor is still
-    common, but in the control (ALLD and TFT near the line) the illustration with rung 7a's values gives TFT a
-    relative gain of about 1.3% against ALLD.
-  - Expected: the test and p0 arms practically where rung 7b leaves them; the control changed near the eligibility
-    line, by an amount the screen does not predict. The rung's purpose is structural: income from the environment
-    in discrete random units, the form that rung 8b changes (rare large catches).
-  - Before agreement, the spreads are to be recomputed with rung 7b's measured values.
+- **Theory screen (done 2026-12-02, `rung8a_food/THEORY_SCREEN_RUNG8A.md`; revised the same day with rung 7b's
+  measured values, after rung 7b's run):**
+  - Mean incomes are unchanged, so the mean-income approximation gives rung 7b's prediction exactly. That
+    prediction matched rung 7b's test and p0 arms to within 0.01, but not its control (ALLD 0.987 against 0.80).
+  - Food adds a variance of about 0.005 to δ S (standard deviation 0.07, 7 units of S): 2-12% of the within-type
+    variance at the end of rung 7b in the test and p0 arms, 15-130% in the control.
+  - Rung 7b had a knife-edge: κ = y / δ is exactly where the store of an individual with a zero gift balance
+    settles: a newborn starts there and stays there while its gift balance is zero, and once a give or a payment
+    takes it below κ it climbs back towards κ without reaching it, so in the control's ALLD world it stays barred
+    until a gift lifts it to κ. This is a candidate, post-hoc explanation of TFT being barred more often than ALLD in
+    rung 7b's control. Random food removes the knife-edge.
+  - A store-only simulation (independent Poisson gift counts per type, both moments matched only for TFT, the
+    others by the mean; fixed mix; it reproduces the direction of rung 7b's control but underestimates its barred
+    shares by 0.2-0.4): with random food ALLD and TFT in the control are barred about equally often (0.50 and
+    0.49, against 0.19 and 0.35 with fixed income), and TFT's birth rate per individual rises close to ALLD's (0.95
+    against 1.01, from 0.82). In the test arm almost nobody is barred with either income (at most 0.0003).
+  - Expected: the test and p0 arms practically where rung 7b left them. The control and the unconditional arm
+    move back towards rung 7a's control (more TFT, less ALLD than in rung 7b), by an amount the screen does not
+    predict; cooperation in the control stays near zero, so it is still expected to fail its endpoints. The first
+    version's control illustration (TFT +1.3% relative to ALLD, from a normal approximation) is withdrawn: that
+    approximation misses rung 7b's measured eligible shares in the control (ALLD 0.43 against 0.54, TFT 0.45
+    against 0.25).
 - **Test:** seeds 1000-1099 (fresh), paired across the four arms. Attempt rule as before.
-- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step; to be measured.
+- **Cost:** about rung 7b's plus one draw of 2,000 integers and a count per step. Measured 2026-12-02 (2,000 steps
+  per arm, seed 10930, against rung 7b on the same seed): 1.01 times rung 7b's time per run; expected about 5
+  hours for the 400 runs on 16 processes (rung 7b: 288 min).
 - **Implementation tests** (unregistered seeds, before the run):
   - with `food_distribution` = "even" the new classes reproduce rung 7b's scientific output exactly (history,
     strategies, stores, ages, memory, the main and shuffle streams, all counters; N = 200 with F = 200, shortened
@@ -910,6 +924,54 @@ M = 5, the control, the p0 and unconditional-sharing arms).
     a stand-in model, validator rejections, pre-run stop on a changed configuration).
 
 Rungs 8b onward are written as pre-registrations one at a time, after the previous rung's result.
+
+## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
+
+Every rung so far assumes the benefit: a gift costs c = 0.5 and is worth b = 1.5 to the recipient (b / c = 3). The
+indirect-reciprocity ladder stopped on exactly this point. A plain 1:1 transfer collapsed even with real
+reputations (its screen 16b; it held only from about a 2× benefit), and a benefit from food above a storage limit
+gave an effective b / c of only about 1.2-1.33, below the model's threshold of about 1.6 (its rung 18b). In its
+PredPreyGrass port, helping with b / c = 3 assumed was carried by local, related recipients (relatedness 0.88 nearby
+against 0.08 global), not by reputations. See `../../indirect_reciprocity/ladder/README.md` (on `main`).
+
+**Risk pooling** is the candidate ecological source of the benefit, and it belongs on this ladder rather than the
+indirect-reciprocity one: food sharing that evens out hunting luck is classically held together by repeated
+exchange with the same partners, which is direct reciprocity. This ladder's goal (solo hunters sharing catches with
+remembered partners) already describes it, and rungs 8b (lumpy food) and 9b (conserved transfer, the benefit only
+from the recipient's state) are its planned ingredients. What is added here is a check before 9b:
+
+- **Mechanism.** A 1:1 transfer creates a benefit only if a unit of food is worth more to the recipient than to the
+  donor: effective b / c = V′(recipient's store) / V′(donor's store), where V(S) is the expected future survival and
+  reproduction of an individual with store S. That needs V to be concave over the stores where gifts happen, and
+  food that comes in large packets at different times for different individuals.
+- **Likely problem.** With a starvation line and a store needed for births, V(S) is probably S-shaped rather than
+  concave: energy just below the birth threshold is worth a lot to the donor too. This is a candidate explanation
+  for the indirect-reciprocity ladder's 16b and 18b failures; it was not tested there.
+- **The birth rule works against pooling too (added 2026-12-02).** From rung 7a on, the parent is drawn with
+  probability proportional to exp(δ S / T): S is the store, δ the leak, T the temperature. That weight is convex
+  in S, so a type with more spread in S gets more expected weight at the same mean (the factor exp(Var / 2) for a
+  normal δ S, rung 8a's screen). Lowering the spread, which is what pooling does, is then penalised by the parent
+  draw itself, not only by an S-shaped V. Rung 7b's eligibility step S ≥ κ adds a threshold on top. The shared
+  screen should therefore estimate V(S) from the model's whole birth and death rule, not from the ecology alone,
+  and a comparison may only mean something once births come at a threshold (rung 10) instead of from the softmax.
+- **Shared theory screen (before rung 9b, and useful to both ladders).** Estimate V(S) in the rung-8b/9a model
+  (for example from the realized survival and births that follow a given store), and compute the effective b / c
+  for the donor-recipient store pairs that actually occur when a gift is given. Compare it with the reciprocity
+  threshold of the current stack.
+- **If it falls short,** list what would make V concave (a storage cap, spoilage over time, rarer and larger
+  catches, a lower birth threshold) and register any such change as its own ingredient, since it is chosen rather
+  than given by the ecology.
+- **Separation from other routes.** As in rung 11b, a met result needs the shuffled-memory control to fail; kin
+  and spatial assortment are the routes that took over in the indirect-reciprocity port.
+- **Prior code (added 2026-12-02).** Collin Lysford's NetLogo vampire-bat model (2017, `bats.nlogo`, no licence
+  stated, not copied here) builds on the same argument: blood sharing with non-kin pays because food has
+  diminishing marginal utility, so trades that are equal in amount benefit both bats over time (it cites Carter
+  and Wilkinson 2015, Proc. R. Soc. B 282: 20152524). Donors there decide from the lifetime amounts shared and
+  owed with each partner, and the model has hunting luck, starvation, pregnancy costs and inheritance of the
+  sharing traits. It has no control that removes the partner history, and the diminishing utility is stated in its
+  description rather than measured, so it shows the idea can be coded in an ecology but does not test it.
+
+Not yet agreed as a rung; it needs a proposal and the user's agreement like every other step.
 
 ## What the ladder would show if it reaches the goal
 

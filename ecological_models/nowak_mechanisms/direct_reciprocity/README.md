@@ -9,8 +9,8 @@ ingredient per rung against a shuffled-memory control, is planned in [`ladder/RE
 against 0/100), rung 3 (alternating one-way acts: 100/100 against 0/100), rung 4
 (failed help: 100/100 against 0/100, GTFT takes over), rung 5 (mutation μ = 0.01: 100/100 against 0/100), rung 6a
 (N = 2,000 over 25 turnovers: 100/100 against 0/100), rung 6b (bounded memory M = 5: 100/100 against 0/100) and
-rung 7a (reproduction from an energy store: 100/100 against 0/100) and rung 7b (births that cost energy: 100/100
-against 0/100) are met;
+rung 7a (reproduction from an energy store: 100/100 against 0/100), rung 7b (births that cost energy: 100/100
+against 0/100) and rung 8a (food dealt out at random: 100/100 against 0/100) are met;
 results in [`ladder/RESULTS.md`](ladder/RESULTS.md).
 
 The mechanism is Nowak's direct reciprocity: cooperation evolves because the
