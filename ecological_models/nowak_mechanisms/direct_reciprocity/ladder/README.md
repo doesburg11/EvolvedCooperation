@@ -13,7 +13,8 @@ and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy st
 **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7b (births need energy, κ = 100) agreed and
 **met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported). Rung 8a
 (random food, F = 2,000 units per step) agreed and **met** 2026-12-03: test 100/100, shuffled control 0/100;
-unconditional-sharing arm 4/100 (reported).** It is built
+unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 20 units) agreed and **met**
+2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -926,7 +927,9 @@ M = 5, the control, the p0 and unconditional-sharing arms).
 ## Rung 8b: lumpy food (pre-registration)
 
 **Status: drafted 2026-12-03 at the user's request, after rung 8a's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03.**
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03. **Met** 2026-12-03 (run at
+`f6492db`): test 100/100, shuffled control 0/100; p0 100/100 and unconditional-sharing arm 2/100 (reported);
+results in `RESULTS.md`.**
 
 **What it is:** the rung-8a model in which the same food arrives as rare large catches. Everything else is rung 8a
 (energy store δ = 0.01, births that cost κ = 100 with eligibility S ≥ κ, bounded memory M = 5, F = 2,000 food
