@@ -1026,7 +1026,7 @@ units per step, the control, the p0 and unconditional-sharing arms).
 ## Rung 9a: starvation (pre-registration)
 
 **Status: drafted 2026-12-03 at the user's request, after rung 8b's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03.**
 
 **What it is:** the rung-8b model in which an individual dies when its store falls below a starvation line. Each
 starvation death is refilled by a birth, so N stays 2,000. Everything else is rung 8b (energy store δ = 0.01,
@@ -1136,6 +1136,16 @@ the p0 and unconditional-sharing arms, gift-store records and thinned history).
 - **Test:** seeds 1200-1299 (fresh), paired across the six arms. Attempt rule as before.
 - **Cost:** six arms instead of four, so about 1.5 × rung 8b's 328 min (about 8 hours); refills are rare except in
   the control (about 0.5 per step in the screen). To be measured before the run against rung 8b on the same seed.
+  **Measured 2026-12-03** (seed 12950, 3,000 steps at N = 2,000): 1.06 × rung 8b in the test arm, 1.03 × in the
+  shuffled control, 1.08 × in the unconditional arm; the margin-only arms cost about what their base arms cost.
+  About 9 hours expected for the 600 runs on 16 processes.
+- **Implementation (2026-12-03):** `rung9a_starvation/model.py` (`StarvationMixin` on rung 8b's classes; the usual
+  replacement is rung 7b's copied with the bar κ + m and fresh weights), `run.py` (outputs
+  `data/rung9a_replicates.csv` and `data/rung9a_row_log.jsonl`, both written only for a complete, valid set) and
+  `tests/test_rung9a.py` (74 tests). After a Codex code review (gpt-6.1-sol, medium) and a targeted re-review: the
+  young-population share is sampled at the usual parent draw, after the refills (it was sampled before them), and
+  the two new values are frozen as literals, independently of the run's constants. Rows that fail any check give
+  no verdict.
 - **Implementation tests** (unregistered seeds, before the run):
   - with `starvation_line` = None and `eligibility_margin` = 0 the new classes reproduce rung 8b's scientific output
     exactly (history, strategies, stores, ages, memory, the three streams, all counters; shortened runs);
