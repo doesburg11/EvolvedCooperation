@@ -17,7 +17,8 @@ unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 
 2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported). Rung 9a
 (starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
 unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-04, same seeds): rung 8b's model
-0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs).** It is built
+0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs). Rung 9b (conserved transfer)
+deferred 2026-12-04 after its screen; rung 10 (population size follows food) drafted.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -137,8 +138,8 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 8a | Fixed | **Food from the environment:** a fixed total inflow to random individuals replaces the baseline income; gifts come out of the store | As IR rung 7 |
 | 8b | Fixed | **Lumpy food:** the same mean inflow arrives as rare large packets ("catches") | What makes sharing worth having in PPG |
 | 9a | Fixed | **Starvation:** death when the store falls below a threshold; each starvation death is refilled by the usual birth draw, so N stays fixed | Pairs now end by death, not only by the persistence draw |
-| 9b | Fixed | **Conserved transfer:** a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
-| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). |
+| 9b | Fixed | **Conserved transfer** (deferred 2026-12-04 after its screen; to be screened again after rung 10): a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
+| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. |
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
@@ -1269,7 +1270,175 @@ three cells are paired on seed:
   function on zero discordant pairs, balanced ones, all in one direction, and swapped cell order, and Holm's
   adjustment.
 
-Rungs 9b onward are written as pre-registrations one at a time, after the previous rung's result.
+## Rung 9b: conserved transfer (deferred 2026-12-04)
+
+**Status: deferred by the user 2026-12-04 after its theory screen; not registered.** The screen
+(`rung9b_conserved_transfer/THEORY_SCREEN_RUNG9B.md`) estimated V(S), the expected future births of an individual
+with store S, in rung 9a's ecology without gifts. V is S-shaped: steep just above the starvation line, convex from
+about 75 to 150 because of the bar and the softmax parent draw. A one-to-one gift given whatever the stores (as on
+every rung so far) gives an effective b / c of 1 in the screen's small-transfer reference (donor and recipient
+stores drawn from the same distribution), which motivates a predicted failure of rung 9b as planned; it does not
+prove it, since real decisions depend on histories that may correlate with stores. Sharing a fresh catch gives
+1.015. Gifts to a partner below 50 would be worth 3.36, but a pilot of gifts on need (4
+unregistered seeds per cell) was close to neutral at the ladder's partner persistence (test like control), lost to
+ALLD at a need line of 75, and stayed below the cooperation endpoint with longer partnerships. The user chose to
+do rung 10 first and to repeat the screen afterwards, once births come at a threshold instead of from the softmax.
+
+## Rung 10: population size follows food (pre-registration)
+
+**Status: drafted 2026-12-04 at the user's request, after rung 9a's result and rung 9b's deferral, and revised the
+same day after a Codex review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+
+**What it is:** rung 9a's model in which the population size is no longer fixed. Starvation deaths are not refilled,
+the Moran replacement (one softmax parent draw and one random death per step) is removed, and every individual
+whose store reaches a threshold gives birth. A fixed upkeep per individual-step bounds the population. Everything
+else is rung 9a (energy store δ = 0.01, birth cost κ = 100, newborn store κ, starvation line σ = 25, bounded memory
+M = 5, b = 1.5, c = 0.5, failed help e = 0.05, mutation μ = 0.01 per birth, partner persistence w = 0.9, the
+control, the p0 and unconditional-sharing arms, F = 2,000 food units per step in catches of L = 20).
+
+**One ingredient, four parts: a registered exception to the one-ingredient rule.** The plan's rung 10 is
+"population size follows food". Done in this model it takes four changes. Each could change selection on its own
+(removing the random death, replacing the softmax draw by a threshold, adding an upkeep), so they are registered
+as one demographic package, and any change against rung 9a is attributed to the package, not to a variable
+population size as such or to any one part:
+1. **No refills:** an individual with S < σ after the store update dies and its place is not refilled.
+2. **Births at a threshold instead of the Moran replacement:** after the starvation deaths, every individual with
+   S ≥ R = κ + 25 = 125 (rung 9a's bar) gives birth once. There is no softmax draw and no random death; the
+   `selection_temperature` key stays in the frozen configuration but is not read.
+3. **Upkeep u = 3.0 per individual-step** (a new key, `upkeep`), subtracted in the store update:
+   S ← (1 − δ) S + food − u + π.
+4. **Fixed total food:** the K = 100 catches of a step go to the living individuals (uniform over those alive at
+   the food draw), so the food per individual falls as N grows.
+
+Why an upkeep, and why 3.0: gifts still create energy (b > c; rung 9b deferred). Each individual is donor at most
+3 times per step, so the gifts of a step create at most 3 (b − c) N = 3N units, and an upkeep of u = 3 removes
+exactly 3N. With u = 3 the total store E after a step's deaths and births therefore obeys E(t+1) ≤ 0.99 E(t) +
+2,000: food adds 2,000, the leak removes 1%, births move energy without creating it, and the individuals who die
+take positive stores with them (at least 0.99 × 25 − 3 − 1.5 = 20.25). Since E(0) = 200,000, E stays at or below
+200,000, and since every living individual has S ≥ 25 after the step, **N ≤ 8,000 at every step, whatever the
+strategies do.** This is a sufficient condition, not a necessary one: in the screen, populations at u = 2.5 also
+stayed finite over 40,000 steps, while at u ≤ 1 (and at u = 2 with full cooperation) cooperative populations
+passed 20,000 individuals within 76-4,634 steps. **Extinction cannot happen either:** all 100 catches go to living
+individuals, and one with S ≥ 25 that gets a catch ends the update at 0.99 × 25 + 20 − 3 − 1.5 = 40.25 or more, so
+N ≥ 1.
+
+- **The step, in order:**
+  1. Pairing (below) and rung 3's six turns, unchanged.
+  2. Food: K = 100 integers in [0, N) from the food stream; individual i gets L times the number of draws that name
+     it. With N = 0 there is no draw (the run has already ended, below).
+  3. Store update: S ← ((1 − δ) S + food − u) + π, with π the step's gift balance.
+  4. The history entry (shares, cooperation rate, fitness statistics, and now N before the step's deaths and
+     births, `N_before`), which the endpoints use, as in every earlier rung (shares over everyone alive at the
+     turns, including those about to starve). The cooperation rate is gives / donor acts of the step, and 0 when
+     there were no donor acts (rung 3's rule).
+  5. Starvation: every individual with S < σ dies (the set fixed at this moment). Its records are deleted from
+     every memory, its own memory is deleted, and its pair is broken.
+  6. Births: every surviving individual with S ≥ R, in increasing index order, gives birth once: the parent pays κ
+     (so it keeps at least σ), then one mutation draw (and one offset draw if it mutates) from the main stream.
+     The newborn gets store κ, age 0, the parent's lineage and (possibly mutated) strategy, an empty memory and no
+     partner. Newborns do not give birth in the step they are born (their store κ is below R anyway). A parent
+     gives birth at most once per step, whatever its store. The parent keeps its memory, pair and age.
+  7. `N_after` (after deaths and births) is recorded; the guards below are checked here, every step, including
+     step 50,000.
+- **Individuals and indices.** The living individuals are kept in a fixed order: starvation removes the dead and
+  keeps the order of the survivors; newborns are appended at the end in the order of their parents. Records,
+  pairs and memories follow individuals, not positions. (How the code stores this is an implementation choice; the
+  tests must show the rules above.)
+- **Pairing.** With w > 0: each pair of the previous step whose two members are both alive stays together with
+  probability w = 0.9 (one main-stream draw per such pair, in pair order). The free pool is, without duplicates:
+  the members of the pairs that were not kept, in pair order; then every other living individual without a
+  partner (survivors of pairs broken by a death, the previous step's unpaired individual, newborns), in index
+  order. If the pool is not empty it is shuffled with one permutation from the main stream and paired in order;
+  with an odd pool the last individual has no partner this step and makes and receives no gifts. The step's pairs
+  are the kept pairs followed by the new ones. With w = 0 (the p0 arm) every step pairs all living individuals
+  from one permutation of the whole population (rung 6b's branch: no persistence draws), the last one unpaired
+  when N is odd. Memory insertion, eviction and the re-meeting counters are rung 6b's.
+- **Guards.** By the bound above N stays between 1 and 8,000 and E at or below 200,000; both are checked every
+  step (on `N_after` and the stores after the step), and a violation stops the run with no verdict for the rung
+  (it would mean the code does not follow the rules). Extinction handling is kept defensively: a run whose
+  `N_after` were 0 would end, count as one of the 100 runs and fail the endpoints, with its termination step and
+  empty share fields recorded; under the registered rules it cannot occur, so it is tested only with a deliberately
+  altered fixture.
+- **The shuffled control:** rung 9a's (a reciprocal read uses the actor's record of a random other remembered
+  partner, candidates in current index order, one shuffle-stream draw, none when there is no candidate), on the
+  same population rules. It remains a broad ablation of the dyadic state, not of partner identity alone, and its
+  strength now depends on the demography (deaths delete records, newborns start with empty memories, population
+  size changes re-meeting); the diagnostics below report this.
+- **Arms:** test, shuffled-memory control, p0 (persistence 0; reported, no bar) and unconditional sharing (start
+  100% ALLC; reported, no bar). All start at N = 2,000 with stores κ and rung 9a's start mixes.
+- **Horizon:** 50,000 steps, as before. Turnover is no longer fixed: the screen gives about 125-245 turnovers per
+  50,000 steps in a cooperative population and about 940 in a defecting one (25 from the usual replacement in rungs
+  6a-9a, about 34 in rung 9a's control with its starvation deaths), so the evolutionary exposure per run is 5-30
+  times larger. The mutation probability per birth stays 0.01. Cumulative births, mutations, deaths and
+  individual-steps are reported.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25, from history entry
+  50,000; shares over the individuals alive at the turns of that step). A run that went extinct (not expected)
+  does not meet them. Met if the test arm
+  meets all endpoints in ≥ 80/100 runs and the shuffled control in ≤ 20/100.
+- **Reported (no bar, exploratory):** `N_before` in every history entry and `N_after` every step; their means over
+  the last 10,000 steps, minima and maxima, and the final values; secondary endpoint diagnostics that do not change
+  the verdict: the shares after the final step's deaths and births, the number of paired individuals and donor acts
+  in the final step, and the cooperation rate pooled over the last 1,000 steps; for the control's strength, over
+  the run and over the last 10,000 steps: the default-read fraction, the mean number of redirect candidates,
+  memory occupancy, the re-meeting counters, and pairs broken by a death; extinctions (expected none); births and starvation deaths per step, and per 1,000 individual-steps
+  by strategy (parent strategy before mutation for births, strategy at death for deaths); the share of individuals
+  at or above R at the birth step, per strategy; age at death and lifetime births of the individuals that died
+  (mean and distribution by strategy); the unpaired individual-steps; food per individual-step by strategy;
+  mutations; turnovers (deaths divided by mean N); gift-store histograms and the thinned share history (now with
+  N) as in rung 9a; for condition 1, starvations of individuals that executed a give, or had a negative balance, in
+  the step of death (associations, not causes).
+- **Frozen configuration:** rung 9a's test literal (at its run commit `7695196`) with one added key, `upkeep` = 3.0,
+  and rung 9a's two keys at their values (`starvation_line` = 25.0, `eligibility_margin` = 25.0, the bar R). The
+  population rules belong to the new classes; the run checks class names and a fingerprint of the configuration.
+- **Validation (otherwise no verdict):**
+  - population: 1 ≤ `N_after` ≤ 8,000 every step; `N_after` = `N_before` − deaths + births every step; the final N
+    = 2,000 − total deaths + total births; the strategy counts move exactly by deaths (strategy at death) and births
+    (strategy after mutation) every step, and mutation inflows and outflows add up;
+  - energy: every step the total store after the update equals 0.99 × the total before + food − u N + the sum of the
+    gift balances; deaths remove exactly the dead individuals' stores; births leave the total unchanged; after the
+    step every living store is at least σ, finite, and the total at most 200,000;
+  - individuals: births per strategy add up to the births and deaths per strategy to the deaths; mutations ≤
+    births; every pair has two living, distinct members and nobody is in two pairs; no memory holds a dead
+    individual or more than M partners;
+  - the run: the final history entry is step 50,000 (extinction cannot occur); the shares of every history entry
+    add up to 1; no NaN or infinite value in any row field that must be a number; food is K × L = 2,000 units every
+    step; the realized failure rate and the gift-store counts as in rung 9a.
+  - Retired (they assume a fixed N or the Moran draw): parent draws, funded and unfunded births, self-replacements,
+    fallback draws, barred shares at the usual draw, young parents at the draw, refills, the fixed-N identities
+    of individual-steps (now the sum of N over the steps) and the end-versus-last-entry count bound of rung 9a.
+- **Prediction from the screen** (`rung10_population/THEORY_SCREEN_RUNG10.md`):
+  - With u ≤ 1 the cooperative reference populations passed 20,000 within 223 steps; with u = 3.0 the screen gives
+    N ≈ 1,500 for test-arm-like gift balances, ≈ 2,200 at full cooperation and ≈ 480 with no gifts (reference
+    values for fixed balances, not predictions for the model).
+  - Selection conditional on fixed income distributions: in a 95/5 mix with rung 9a's test-arm balances held fixed
+    (reciprocators 2.5, ALLD 1.35 per step), ALLD was gone by step 173 in 6 of 6 runs. This shows that a fixed
+    income difference of that size is selected strongly under these demographic rules; it does not show that
+    reciprocity produces that difference here, nor whether ALLD is removed mainly by starvation or by fewer births.
+  - Qualitative hypothesis: the test arm meets the endpoints and the control fails. No prediction for the p0 and
+    unconditional arms or for population sizes: the screen has no partners, memory, mutation or control, and does
+    not show drift in a population of a few hundred.
+- **What it adds and what it does not:** the population size and its composition now follow energy, and every
+  death is a starvation death, as in PPG. A result is about the combined package; it does not attribute an effect
+  to a variable population size as such. Gifts still create energy, so the population size of a cooperative arm is
+  partly the product of that imposed conversion. Space, movement and local births come at rung 11.
+- **Test:** seeds 1300-1399 (fresh), paired across the four arms. Attempt rule as before.
+- **Cost:** per step about rung 9a's at N ≈ 1,500-2,200 and less at N ≈ 500, plus the cost of removing and adding
+  individuals (memory, pairs). To be measured before the run against rung 9a on the same seed. Rung 9a's four
+  corresponding arms took about 13-28 min per run.
+- **Implementation tests** (unregistered seeds, before the run): scripted steps for the order of the step (food over
+  the living, upkeep in the update, history before deaths, starvation, births in index order, parent cost, newborn
+  state, mutation and offset draws); energy accounting through leak, food, upkeep, gifts, deaths and births;
+  identity: several simultaneous deaths that shift indices, after which every surviving record keeps its owner,
+  content and recency, no newborn inherits a record, and parents keep memory, pair and age; boundary cases: stores
+  exactly at 25 and 125, a parent above 225 giving birth once, populations of 1, 2 and an odd size, unchanged
+  survivor order, no duplicates in the free pool; the pairing rule in the w > 0 and w = 0 branches; the guards and
+  the extinction path (altered fixture); the shuffled control's reads on a changing population; repeatability and
+  the separate food, shuffle and main streams in the test, control and p0 classes; the validator's rejections
+  (including NaN and infinite values and wrong count transitions); the runner's frozen literal and production path
+  with a stand-in model. With no gifts (all ALLD, no mutation), a short run must match a store-only reference
+  implementation of the same rules on the same food draws.
+
+Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
