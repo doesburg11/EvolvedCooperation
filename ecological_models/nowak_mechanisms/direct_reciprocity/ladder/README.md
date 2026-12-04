@@ -18,7 +18,7 @@ unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 
 (starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
 unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-04, same seeds): rung 8b's model
 0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs). Rung 9b (conserved transfer)
-deferred 2026-12-04 after its screen; rung 10 (population size follows food) drafted.** It is built
+deferred 2026-12-04 after its screen; rung 10 (population size follows food) agreed 2026-12-04.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1287,7 +1287,7 @@ do rung 10 first and to repeat the screen afterwards, once births come at a thre
 ## Rung 10: population size follows food (pre-registration)
 
 **Status: drafted 2026-12-04 at the user's request, after rung 9a's result and rung 9b's deferral, and revised the
-same day after a Codex review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed.**
+same day after a Codex review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04.**
 
 **What it is:** rung 9a's model in which the population size is no longer fixed. Starvation deaths are not refilled,
 the Moran replacement (one softmax parent draw and one random death per step) is removed, and every individual
@@ -1424,7 +1424,25 @@ N ≥ 1.
 - **Test:** seeds 1300-1399 (fresh), paired across the four arms. Attempt rule as before.
 - **Cost:** per step about rung 9a's at N ≈ 1,500-2,200 and less at N ≈ 500, plus the cost of removing and adding
   individuals (memory, pairs). To be measured before the run against rung 9a on the same seed. Rung 9a's four
-  corresponding arms took about 13-28 min per run.
+  corresponding arms took about 13-28 min per run. **Measured 2026-12-04** (seed 12950, 3,000 steps, the eight runs
+  in parallel, another project's run on the machine): test 1.31 × rung 9a's test arm (N 1,518 at step 3,000),
+  control 0.26 × (N 483), p0 1.13 × (N 1,699), unconditional 0.39 × (N 792 at step 3,000; it may grow later). About
+  6-9 hours expected for the 400 runs on 16 processes at the current load.
+- **Implementation (2026-12-04):** `rung10_population/model.py`, `run.py` and `tests/test_rung10.py` (59 tests).
+  The model keeps rung 6b's bounded memory with the same rules but per individual (records keyed by a unique
+  individual id, with the set of holders of each id) instead of in N × N matrices, so that individuals can be
+  removed and added cheaply; on rung 9a's classes at fixed N this layer reproduces rung 9a exactly (history,
+  strategies, stores, ages, records in memory order, counters and all three random streams; tested in all four
+  arms). The shared `last_action` / `last_payoff` matrices, written but never read since rung 6b, are replaced by
+  a write-only stand-in. Every step the model checks the food total, the history entry, the energy balance through
+  the store update, the deaths and the births, N after = N before − deaths + births, the strategy counts against
+  deaths, births and mutation flows, the stores (≥ σ, finite, total ≤ 200,000), N ≤ 8,000, and the identity of
+  arrays, pairs, records and holders; a violation stops the run with no verdict. After a Codex code review
+  (gpt-6.1-sol, medium) and a targeted re-review: energy is checked through deaths and births (not only the store
+  update), the per-step identity checks were added to the model (they were in the tests only), the validator checks
+  every count's type and sign, the ranges of the fractions and the nested logs, and the mutation flows; late
+  re-meeting counters, the age-at-death distribution and per-step birth and death rates were added; windows after an
+  early termination use observed steps; and tests were added for each.
 - **Implementation tests** (unregistered seeds, before the run): scripted steps for the order of the step (food over
   the living, upkeep in the update, history before deaths, starvation, births in index order, parent cost, newborn
   state, mutation and offset draws); energy accounting through leak, food, upkeep, gifts, deaths and births;
