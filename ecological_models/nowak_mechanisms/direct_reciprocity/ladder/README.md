@@ -14,7 +14,9 @@ and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy st
 **met** 2026-12-02: test 100/100, shuffled control 0/100; unconditional-sharing arm 0/100 (reported). Rung 8a
 (random food, F = 2,000 units per step) agreed and **met** 2026-12-03: test 100/100, shuffled control 0/100;
 unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 20 units) agreed and **met**
-2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported).** It is built
+2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported). Rung 9a
+(starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
+unconditional-sharing arm 42/100 (reported; starvation and the higher bar not separated).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1026,7 +1028,9 @@ units per step, the control, the p0 and unconditional-sharing arms).
 ## Rung 9a: starvation (pre-registration)
 
 **Status: drafted 2026-12-03 at the user's request, after rung 8b's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03.**
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-03. **Met** 2026-12-04 (run at
+`7695196`): test 100/100, shuffled control 0/100; p0 100/100, unconditional-sharing arm 42/100, margin-only test
+100/100 and margin-only control 0/100 (reported); results in `RESULTS.md`.**
 
 **What it is:** the rung-8b model in which an individual dies when its store falls below a starvation line. Each
 starvation death is refilled by a birth, so N stays 2,000. Everything else is rung 8b (energy store δ = 0.01,
