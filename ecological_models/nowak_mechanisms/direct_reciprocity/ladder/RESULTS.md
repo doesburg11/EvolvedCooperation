@@ -841,3 +841,187 @@ all findings fixed.
   different"), and the summary sentence, now scoped to shares and birth rates (the food variance itself changed
   twentyfold) and to what was measured. It also noted that the raw files were not yet in git; they are committed
   with this section.
+
+## Rung 9a: starvation (2026-12-04)
+
+- **Pre-registration:** `README.md`, section "Rung 9a", drafted 2026-12-03 with its theory screen
+  (`rung9a_starvation/THEORY_SCREEN_RUNG9A.md`), revised per Codex review and a targeted re-review, committed in
+  `6718023` and agreed by the user the same day before any model or runner code. Model, runner and tests in
+  `7695196` (Codex code review and targeted re-review findings fixed before that commit). The run was made at
+  `7695196`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung9a_starvation.run`
+  from the repo root (777 min on 16 processes; measured estimate about 9 hours. The runs of the arms scheduled
+  first took about 13 min each, those scheduled later 18-28 min; the cause was not investigated). Seeds 1200-1299,
+  six arms paired on seed, rung 8b's configuration frozen at `f6492db` plus `starvation_line` = 25 and
+  `eligibility_margin` = 25 (margin-only arms: `starvation_line` = None). Every row carries the registered model
+  class and configuration fingerprint (test and shuffled `8031a1f955056b65`, p0 `e471cc487b5f66b3`, unconditional
+  `a289aae053a8026b`, both margin-only arms `b6dd2aed45f538da`). Realized failure rate 0.050 in every arm. All 600
+  rows passed validation. First attempt.
+- **Raw output:** `rung9a_starvation/data/rung9a_replicates.csv` and the per-row log
+  `rung9a_starvation/data/rung9a_row_log.jsonl` (joint gift-store histograms and thinned share history; both
+  committed in `a92f6b0`). The run log and `rung9a_partial.jsonl` are not committed.
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | Starvation deaths per run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.832 | 0.004 | 0.032 | 0.024 | 0.831 | 0.109 | 0.9 |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.002 | 0.859 | 0.000 | 0.139 | 0.001 | 0.000 | 18,076 |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.876 | 0.004 | 0.037 | 0.339 | 0.364 | 0.256 | 0.09 |
+| Unconditional sharing (start 100% ALLC, reported) | 42/100 (no bar) | 0.377 | 0.438 | 0.017 | 0.194 | 0.267 | 0.085 | 14,859 |
+| Margin-only test (σ None, m 25, reported) | 100/100 (no bar) | 0.831 | 0.004 | 0.032 | 0.026 | 0.833 | 0.106 | 0 |
+| Margin-only control (σ None, m 25, reported) | 0/100 (no bar) | 0.006 | 0.856 | 0.003 | 0.136 | 0.003 | 0.003 | 0 |
+
+- **Details:**
+  - Test: final cooperation between 0.804 and 0.852 (endpoint 0.60), final ALLD at most 0.008, reciprocal share at
+    least 0.913. Every mean final share within 0.003 of rung 8b's (cooperation 0.831 → 0.832, GTFT 0.831 in both,
+    WSLS 0.111 → 0.109).
+  - Shuffled: final ALLD between 0.754 and 0.946, final cooperation at most 0.004.
+  - p0: final cooperation at least 0.848, final ALLD at most 0.011; every mean final share within 0.006 of
+    rung 8b's.
+  - Margin-only arms: met-counts and mean final shares as in the starvation arms of the same type (below).
+  - Unconditional sharing: 42 runs met the endpoints (final cooperation 0.605-0.830, ALLD 0.002-0.081). At the
+    end ALLD was above 0.5 in 43 runs (rung 8b: 92) and above 0.9 in 33 (rung 8b: 63); the reciprocal share was
+    above 0.5 in 57 runs (rung 8b: 8), above 0.2 in 60 (17) and above 0.1 in 67 (37). Median final cooperation 0.400
+    (rung 8b: 0.008).
+- **Starvation (reported, no bar; per run, means over runs unless pooled):**
+
+  | Arm | Deaths per run | Per step | Steps with ≥ 1 | Share of all deaths | Realized turnovers | Refills funded / unfunded |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 0.9 (0-3; 60 runs with any) | 0.00002 | 0.9 | 0.00002 | 25 | 0.9 / 0 |
+  | Shuffled | 18,076 (17,374-18,744) | 0.36 | 14,903 | 0.27 | 34 | 18,076 / 0 |
+  | p0 | 0.09 (9 runs with one) | < 0.00001 | 0.09 | < 0.00001 | 25 | 0.09 / 0 |
+  | Unconditional | 14,859 (6,734-19,009) | 0.30 | 12,048 | 0.23 | 32 | 14,859 / 0 |
+
+  - No refill was unfunded in any run: whenever someone starved, someone had S ≥ κ + σ. Refill mutations were
+    about 1% of refills (shuffled 180 per run, unconditional 150), as in the usual replacement.
+  - **By strategy** (strategy at death; pooled starvations per individual-step × N; share of the arm's
+    starvations):
+
+    | Arm | ALLC | ALLD | TFT | GTFT | WSLS |
+    | --- | --- | --- | --- | --- | --- |
+    | Shuffled, rate | 12.2 | 0.37 | 0.34 | 0.25 | 0.32 |
+    | Shuffled, share | 0.009 | 0.71 | 0.23 | 0.026 | 0.026 |
+    | Unconditional, rate | 0.16 | 0.37 | 0.14 | 0.055 | 0.20 |
+    | Unconditional, share | 0.078 | 0.86 | 0.041 | 0.009 | 0.013 |
+
+    In the control an ALLC individual starved about 33 times as often as an ALLD individual; TFT, GTFT and WSLS
+    about as often as ALLD. ALLD, the most common type, accounted for most starvation deaths in both arms.
+  - **Starvation and refills by strategy, net** (refill births by parent strategy minus starvation deaths, per
+    run; mutation ignored): shuffled ALLC −157, ALLD +1,004, TFT −13, GTFT −404, WSLS −431; unconditional ALLC
+    −1,034, ALLD +1,163, TFT +137, GTFT −102, WSLS −164. The refill parents were mostly ALLD (shuffled 0.77,
+    unconditional 0.94), TFT next (0.23 and 0.05).
+  - **Who starved (condition 1 of the definition; associations only):** in the control, 6.9% of the starving
+    individuals had executed a give in that step, and practically all of these had a negative gift balance in it
+    (123,857 of 123,986 over the arm); in the unconditional arm 10.4%. Mean age at starvation about 1,500 steps; 12-13% of the
+    starving individuals were below the adjustment age of 230 steps. In the test arm the 86 starvations (60 runs) were mostly of young individuals
+    (92% below 230 steps, median per-run mean age 41), 45% with a negative gift balance in that step. The 9 in the
+    p0 arm were all of individuals 4-15 steps old with a negative gift balance in that step. The counters do not
+    record whether a starving individual had recently paid for a birth.
+- **Comparison of each starvation arm with its margin-only arm** (paired on seed):
+  - Test against margin-only test: 40 of the 100 seeds had no starvation, and their runs are identical to the
+    margin-only runs (as registered: a step without starvation uses rung 8b's draws). Across all 100 seeds the mean
+    differences in final shares are at most 0.003 (cooperation +0.0006, GTFT −0.0016, WSLS +0.0025; largest
+    single-run difference 0.079 in GTFT, from a different trajectory after a starvation).
+  - Shuffled against margin-only control: mean final ALLD +0.004 (sd of the paired differences 0.05), TFT +0.003
+    (0.05); cooperation −0.004 (0.002), GTFT −0.002 (0.002), and ALLC, GTFT and WSLS end at 0.000-0.001 instead of
+    0.003. Starvation thinned out the residual giving types in the control without changing the ALLD/TFT split.
+  - There is no margin-only unconditional arm.
+- **Against rung 8b** (different seeds, 1100-1199; unpaired):
+  - The control's shift from rung 8b (ALLD 0.825 → 0.859, TFT 0.166 → 0.139) is matched by the margin-only control
+    (0.856, 0.136), so it is the shift the higher bar gives without starvation.
+  - Late barred shares (S < κ + m now, S < κ in rung 8b): control ALLD 0.55 → 0.84, TFT 0.57 → 0.84; margin-only
+    control 0.81 and 0.82. Test arm all types 0.0002 → 0.006 (ALLD 0.003 → 0.018), the same in margin-only test.
+- **Course of the unconditional arm (thinned history, every 1,000 steps; reported, no bar):**
+
+  | | Rung 9a | Rung 8b |
+  | --- | --- | --- |
+  | ALLC below 0.10 (median step, range) | 9,000 (7,000-13,000) | 13,000 (11,000-15,000) |
+  | ALLD peak (median step, range) | 12,000 (9,000-33,000) | 22,000 (17,000-47,000) |
+  | Runs with reciprocators above 0.1 after the peak (median step) | 67 (35,000) | 37 (43,000) |
+  | above 0.2 | 60 (36,500) | 17 (44,000) |
+  | above 0.5 | 57 (39,000) | 8 (46,000) |
+  | Mean ALLC / ALLD / reciprocal share at step 10,000 | 0.04 / 0.93 / 0.03 | 0.27 / 0.69 / 0.04 |
+  | at step 30,000 | 0.000 / 0.88 / 0.12 | 0.003 / 0.96 / 0.04 |
+  | at step 50,000 | 0.02 / 0.44 / 0.55 | 0.004 / 0.85 / 0.14 |
+
+  ALLD took over from ALLC in every run (maximum ALLD frequency 0.959-0.998), as in rung 8b, but ALLC fell below
+  0.10 about 4,000 steps earlier, and after ALLD's peak reciprocators passed 0.1, 0.2 and 0.5 in more runs and
+  earlier. Within the arm, runs that met the endpoints had fewer starvation deaths (11,278 against 17,452 per run;
+  correlation of a run's starvation deaths with its final cooperation −0.93), which is what an ALLD-dominated
+  population with stores near the bar gives and says nothing about cause. The rise from 2/100 to 42/100 comes with
+  both starvation and the margin, against different seeds; this run does not separate them (no margin-only
+  unconditional arm). Starvation removed ALLC: 1,159 ALLC starvations per run, against 125 refills with an ALLC
+  parent (mean ALLC share 0.000 from step 15,000 to 30,000).
+- **Births (reported, no bar; usual replacement only; means over runs):** funded births and unmutated
+  self-replacements after an eligible draw add up to the 50,000 draws in every run (49,974-49,976 funded births
+  per arm on average). In seeds 1213 and 1258, in every arm, the first parent draw found nobody eligible (all
+  stores start at 100, below the bar of 125, and no store reached it in the first step), giving one fallback draw
+  and one unfunded birth; there were no other fallback draws. Births per individual-step × N:
+
+  | Arm | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- |
+  | Test | 0.93 | 0.35 | 0.85 | 1.04 | 0.96 |
+  | Shuffled | 0.21 | 1.03 | 0.97 | 0.75 | 0.82 |
+  | p0 | 0.96 | 0.36 | 1.01 | 1.01 | 1.00 |
+  | Unconditional | 0.86 | 1.00 | 1.04 | 1.03 | 1.19 |
+  | Margin-only test | 0.93 | 0.35 | 0.85 | 1.04 | 0.96 |
+  | Margin-only control | 0.03 | 1.06 | 0.97 | 0.67 | 0.68 |
+
+  Test and p0: within 0.01 of rung 8b's. Young individuals (11.2% of the population) were 5.7% of parents in the
+  test arm (5.4% in p0); in the control 14.9% of the population and 12.9% of parents (margin-only control 11.2% and
+  9.3%).
+- **Food (reported, no bar):** food per individual-step 1.000 for every strategy in every arm (means over runs
+  between 0.9992 and 1.0014; single runs between 0.906 and 1.077 in the control, 0.967-1.021 elsewhere); pooled
+  variance 19.99 in every arm.
+- **The store at the end (mean δS per strategy, means over runs):** test and margin-only test ALLC 3.3, ALLD 2.3,
+  TFT 3.2, GTFT 3.3, WSLS 3.3 (rung 8b the same within 0.1); control ALLC 0.6, ALLD 1.0, TFT 0.9, GTFT 0.8, WSLS
+  0.7; margin-only control ALLC −0.3, ALLD 1.0, TFT 1.0, GTFT 0.7, WSLS 0.3; unconditional 1.5 (ALLD) to 2.5
+  (ALLC). Negative stores at the end occurred only in the margin-only control (0.26% of individuals, at most 0.55%
+  in a run); in the starvation arms every store at the end was at least 25.
+- **Stores at gifts (reported, no bar; pooled over the runs of an arm, every executed give):**
+
+  | Arm | Gifts per run | Donor store mean (sd) | Recipient store mean (sd) | Correlation | Donor < κ | Recipient < κ | Recipient < κ + m |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 2.42 × 10⁸ | 327 (52) | 327 (52) | 0.05 | 0.0002 | 0.0002 | 0.007 |
+  | Shuffled | 1.51 × 10⁷ | 187 (63) | 204 (63) | 0.27 | 0.10 | 0.047 | 0.11 |
+  | p0 | 2.61 × 10⁸ | 344 (52) | 344 (52) | 0.02 | 0.0001 | 0.0001 | 0.006 |
+  | Unconditional | 6.44 × 10⁷ | 310 (81) | 318 (81) | 0.42 | 0.016 | 0.009 | 0.026 |
+  | Margin-only test | 2.42 × 10⁸ | 327 (52) | 327 (52) | 0.05 | 0.0002 | 0.0002 | 0.007 |
+  | Margin-only control | 1.93 × 10⁷ | 166 (78) | 192 (66) | 0.39 | 0.19 | 0.082 | 0.17 |
+
+  (Shares from the joint histogram, bins of 25 store units with edges at 100 and 125.) In the starvation arms no
+  gift involved a store below 25 (smallest 25.0); every store was below 1,000 (largest 725). In the margin-only
+  arms, as in rung 8b, some gifts involved negative stores (test 2.2 × 10⁻⁹ of gifts, smallest −11.5; control
+  3.2%, smallest −136).
+- **Against the theory screen** (`rung9a_starvation/THEORY_SCREEN_RUNG9A.md`, eligibility S ≥ κ + σ, σ = 25):
+  - Test and p0 "practically where rung 8b left them (no starvation; barred shares up to about 0.02)": met; mean
+    final shares within 0.006 of rung 8b's, at most 3 starvations in a run, late barred shares 0.006 (ALLD 0.018;
+    screen 0.006-0.017). Screen: ALLD birth rate 0.348 → 0.333; measured 0.348 (rung 8b 0.35).
+  - Control "expected to fail again": the endpoint rule's control bar is met (0/100, bar ≤ 20/100). The predicted
+    higher starvation risk per individual for the giving types was only partly supported (below). Starvation deaths 0.36 per step (screen 0.45 extra deaths per
+    step); ALLD's share of them 0.71 (screen about 0.60). Pooled rates per individual-step × N: ALLD 0.37 (screen
+    0.33), TFT 0.34 (0.38), ALLC 12.2 (28.0), GTFT 0.25 (3.2), WSLS 0.32 (11.0). The screen's "much higher
+    starvation risk per individual for the giving types" held for ALLC (about 33 times ALLD's rate) but not for GTFT
+    and WSLS, which starved about as often as ALLD. The screen held the mix fixed at rung 8b's end mix and drew
+    gift balances independently each step; which of its omissions accounts for the gap was not tested. Late
+    barred shares of ALLD and TFT 0.84 and 0.84 (screen about 0.83); the margin-only control gives 0.81 and 0.82,
+    so most of the rise from rung 8b's 0.55 comes with the bar, not with starvation.
+  - Unconditional arm and margin-only arms: no prediction was made.
+- **What it shows:** with a starvation line at 25 (a quarter of a newborn's store) and a birth bar raised to
+  κ + 25, reciprocity with a persistent partner still beats defection (100/100) and the shuffled-memory control
+  still fails (0/100). In the test and p0 arms starvation practically did not occur (at most 3 deaths in a run of
+  50,000 steps), and the results closely match those of the margin-only arms (mean final shares within about 0.003); reciprocators' stores at gifts sat about
+  300 units above the line (means 327-344). In the control, starvation made up about a quarter of all deaths and fell on ALLC at
+  a much higher rate per individual; its effect on the final mix, against the paired margin-only control, was
+  to reduce the small residual ALLC, GTFT and WSLS shares further. In the registered unconditional-sharing arm the course
+  changed: ALLC was removed sooner, ALLD peaked earlier, and reciprocators recovered in more runs (42/100 met the
+  endpoints, rung 8b 2/100). Whether starvation, the higher bar, or the different seeds account for that change is
+  not separated by this run. Gifts still create energy (b > c) and are not tied to the recipient's state, so the
+  test arm does not yet show sharing that helps a recipient survive; starvation did not reach the test arm's
+  population at all. That is the subject of rung 9b (conserved transfer).
+- **Codex check of this section (2026-12-04, gpt-reserve, medium):** every number rerun from the CSV, the per-row
+  log (histograms and history timings) and rung 8b's data; the verdict and the registered criteria checked. Fixed:
+  the paired test/margin-only difference (at most 0.003 with WSLS, not 0.002), "equal" to "closely match" for the
+  test arm against the margin-only test arm, "remove" to "reduce" for the control's residual giving types, the
+  control's screen prediction split into the endpoint bar (met) and the per-type starvation risk (partly
+  supported), and the age sentence (12-13% of starving individuals below 230 steps, not a mean age).
