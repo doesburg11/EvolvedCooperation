@@ -16,7 +16,8 @@ and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy st
 unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 20 units) agreed and **met**
 2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported). Rung 9a
 (starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
-unconditional-sharing arm 42/100 (reported; starvation and the higher bar not separated).** It is built
+unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-04, same seeds): rung 8b's model
+0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1165,6 +1166,108 @@ the p0 and unconditional-sharing arms, gift-store records and thinned history).
   - rung 8b's runner checks (frozen literal against rung 8b's at `f6492db` plus the keys, production path with a
     stand-in model, validator rejections including the two changed checks, pre-run stop on a changed
     configuration).
+
+## Rung 9a addendum: what changed the unconditional arm (pre-registration)
+
+**Status: drafted 2026-12-04 at the user's request, after rung 9a's result, and revised the same day after a Codex
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04. Run 2026-12-04 at `a6673a7`:
+neither 0/100, bar only 4/100, starvation and bar 42/100; bar contrast +4 (McNemar Holm p = 0.125), starvation
+contrast given the bar +38 (Holm p = 1.5 × 10⁻¹⁰); see `RESULTS.md`.** This is a follow-up specified after an observed result: the
+starvation-and-bar cell below has already been inspected, so every comparison that uses it is exploratory, not
+independent confirmation. Rung 9a's verdict (met) does not depend on the addendum.
+
+**Question.** In rung 9a's unconditional-sharing arm (start 100% ALLC, reported, no bar) 42/100 runs met the
+endpoints, against 2/100 in rung 8b. Rung 9a changed two things at once, starvation (σ = 25) and the birth bar
+(κ + m, m = 25), and rung 8b used other seeds (1100-1199). This addendum adds two arms on rung 9a's seeds, so that
+three cells are paired on seed:
+
+| Cell | σ | m | Source |
+| --- | --- | --- | --- |
+| Neither (rung 8b's model) | None | 0 | **new arm `baseline_unconditional`** |
+| Bar only | None | 25 | **new arm `margin_only_unconditional`** |
+| Starvation and bar | 25 | 25 | rung 9a's `unconditional` rows, already run, not rerun |
+
+- **What it estimates.** A path-specific decomposition: the bar's contrast without starvation (neither → bar
+  only), then the starvation contrast with the bar fixed at 125 (bar only → both). It does not estimate starvation
+  without the bar, the bar's effect with starvation, or their interaction: the fourth cell (σ = 25, m = 0) is not
+  run, because rung 9a's model refuses m ≠ σ by its registration, and the screen showed that without the bar
+  refilled newborns at κ become parents and starve (`THEORY_SCREEN_RUNG9A.md`, point 4). With B and M the met
+  counts of the baseline and bar-only arms, the historical difference splits exactly into
+  42 − 2 = (B − 2) + (M − B) + (42 − M): seed-set variation of the baseline, the bar contrast, and the starvation
+  contrast given the bar. All three signed terms are reported.
+- **"Starvation"** here means the whole implemented mortality-and-refill package: the deaths, and the extra
+  births, birth costs, mutations, newborn stores, memory clearing, pair breaking and random draws that come with
+  the refills (rung 9a's "side effects" bullet). The addendum does not separate these, and it cannot show that
+  selective mortality, or a survival benefit of giving, is the mechanism. All contrasts concern meeting the
+  endpoints at step 50,000; they do not separate faster recovery from a higher eventual chance of recovery, and
+  say nothing about long-term stability.
+- **Model and configuration:** rung 9a's class `StarvationLumpyFoodFailedHelpAsyncModel` as at `7695196`, with
+  rung 9a's frozen unconditional configuration and `starvation_line` = None, `eligibility_margin` = 0 (baseline)
+  or 25 (bar only). With σ = None and m = 0 the class reproduces rung 8b's model exactly (rung 9a's tests), so the
+  baseline arm is rung 8b's unconditional arm on seeds 1200-1299.
+- **Seeds:** 1200-1299, all 100, the same as rung 9a. Equal seeds give the three cells the same initial conditions
+  and random streams; their trajectories need not stay aligned after the first divergence.
+- **Runner:** `rung9a_starvation/addendum.py`, with its own dispatch and two independently frozen configurations
+  (literals: rung 9a's unconditional literal with the two keys set as above). It reuses rung 9a's applicable
+  diagnostics and row checks; an addendum validator requires exactly the 200 new rows (two arms × seeds
+  1200-1299, no duplicates). Outputs `data/rung9a_addendum_replicates.csv` and
+  `data/rung9a_addendum_row_log.jsonl`, written only after all validation passes. Rung 9a's files are read, not
+  changed.
+- **The reused cell:** rung 9a's CSV and row log as committed in `a92f6b0`, from the run at `7695196`
+  (`76951966a9341b77ecd8dd50c62d74b14b74ec66`). The analysis requires exactly one unconditional CSV row and one
+  matching log entry for each seed 1200-1299, with that run commit, the registered class and fingerprint
+  `a289aae053a8026b`, and the files byte-identical to `a92f6b0`; missing, duplicate, altered or unmatched records
+  stop the analysis. The merged analysis set must hold exactly 300 unique cell/seed records.
+- **Code pinning:** before the run, the runner requires every repository source file in the transitive import
+  dependencies of the reused model, simulation, endpoint, configuration and diagnostic code (earlier-rung
+  ancestors, the well-mixed base model and its configuration modules included) to be unchanged from `7695196`
+  (`git diff`); the checked file list is recorded with the run. Rows record the run commit and the Python
+  and NumPy versions (rung 9a's rows did not record them). As a reproduction check, the runner also reruns rung
+  9a's unconditional arm for seed 1200 in full and requires its row and log entry to equal the committed ones
+  (the scientific fields and the log payload; the commit, wall time and the new version fields excluded);
+  otherwise no verdict. This substitutes for the missing version records; it does not recover them. Class names and fingerprints alone do not detect
+  changed code.
+- **Registered comparisons** (exploratory, on the endpoint indicator, all three endpoints met at history entry
+  50,000): 1. the bar: baseline against bar only; 2. starvation given the bar: bar only against rung 9a's
+  unconditional arm. For each, report the four paired counts, the signed difference in met rate (g − l)/100, with
+  g the seeds going from failure to success and l the reverse, and the exact two-sided McNemar p-value
+  p = min(1, 2 × Pr[X ≤ min(g, l)]), X ~ Binomial(g + l, 0.5) (p = 1 if g + l = 0), raw and Holm-adjusted across
+  the two comparisons. Direction and size are read apart from significance: the two contrasts may reinforce or
+  oppose each other. A non-significant contrast establishes neither equality nor the absence of a contribution.
+- **Reported (no bar, exploratory), for all three cells:** final shares; counts of runs with final reciprocal share
+  above 0.1, 0.2 and 0.5 and final ALLD above 0.5 and 0.9; the paired differences in final cooperation and
+  reciprocal share (mean, sd, sign counts); barred shares; usual funded births and refill births per
+  individual-step × N, separately, by parent strategy before mutation, with their denominators; stores at gifts;
+  and the baseline's met count against rung 8b's 2/100 on other seeds (seed-set variation, no test).
+  The course uses the saved post-replacement history at steps 1,000, ..., 50,000 (the endpoints use the
+  pre-replacement history and are not replaced by it): the first sampled step with ALLC < 0.10; the earliest
+  sampled maximum of ALLD; and the first sampled step strictly after that peak with reciprocal share strictly
+  above 0.1, 0.2 and 0.5. For each crossing, the number of runs in which it is observed and the median sampled
+  step among them; runs without it are counted as not crossing by step 50,000.
+- **Validation of the new rows (otherwise no verdict):** as for rung 9a's unconditional arm, plus: the registered
+  class and fingerprint per arm; no starvation and no refills in either new arm; a bar of κ in the baseline
+  (barred shares count S < κ) and κ + 25 in the bar-only arm.
+- **Prediction:** none. The store-only screen holds the mix fixed and cannot follow ALLC's removal.
+- **Cost:** 200 runs of the unconditional configuration. In rung 9a an unconditional run took about 13 min when
+  the machine was not loaded (28 min in the slower later part of that run), so about 3 hours on 16 processes; to
+  be measured before the run. **Measured 2026-12-04** (seed 12950, 3,000 steps at N = 2,000, three processes in
+  parallel): baseline 49.8 s, bar only 49.3 s, rung 9a's unconditional arm 49.8 s, so the new arms cost what
+  rung 9a's unconditional arm costs. About 3 hours for the 201 runs on an unloaded machine; another project's run
+  (12 processes on the same 16 cores) was using the machine at launch, so up to about 5-6 hours.
+- **Implementation (2026-12-04):** `rung9a_starvation/addendum.py` (own dispatch and literal configurations,
+  rung 9a's diagnostics and row checks, pinning of all 52 imported repository files against `7695196`, checks of
+  the reused files against `a92f6b0`, the seed-1200 reproduction, validation, analysis; outputs only after all
+  checks) and `tests/test_addendum.py` (25 tests; rung 9a's 74 still pass). After a Codex code review
+  (gpt-6.1-sol, medium) and a targeted re-review: the pinned file list is saved in the analysis file, the
+  configurations are an independent literal, the reproduction row must be seed 1200 and come exactly once, and
+  tests were added for the real dispatch, the birth summaries, pairing by seed, and a changed start.
+- **Tests before the run** (unregistered seeds, short runs): the two new configurations differ from rung 9a's
+  unconditional literal only in the two keys; the baseline reproduces rung 8b's unconditional arm exactly; the
+  bar-only arm has no starvation; the production path with stand-in models; typed CSV and log loading and the
+  exact seed join with rung 9a's rows; rejection of a changed source file, a changed reused file, missing or
+  duplicate records, a wrong start or margin, and no final outputs after a failed validation; the McNemar
+  function on zero discordant pairs, balanced ones, all in one direction, and swapped cell order, and Holm's
+  adjustment.
 
 Rungs 9b onward are written as pre-registrations one at a time, after the previous rung's result.
 
