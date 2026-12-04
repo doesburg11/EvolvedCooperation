@@ -1169,7 +1169,7 @@ the p0 and unconditional-sharing arms, gift-store records and thinned history).
 ## Rung 9a addendum: what changed the unconditional arm (pre-registration)
 
 **Status: drafted 2026-12-04 at the user's request, after rung 9a's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review. Not yet agreed.** This is a follow-up specified after an observed result: the
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04.** This is a follow-up specified after an observed result: the
 starvation-and-bar cell below has already been inspected, so every comparison that uses it is exploratory, not
 independent confirmation. Rung 9a's verdict (met) does not depend on the addendum.
 
@@ -1247,7 +1247,17 @@ three cells are paired on seed:
 - **Prediction:** none. The store-only screen holds the mix fixed and cannot follow ALLC's removal.
 - **Cost:** 200 runs of the unconditional configuration. In rung 9a an unconditional run took about 13 min when
   the machine was not loaded (28 min in the slower later part of that run), so about 3 hours on 16 processes; to
-  be measured before the run.
+  be measured before the run. **Measured 2026-12-04** (seed 12950, 3,000 steps at N = 2,000, three processes in
+  parallel): baseline 49.8 s, bar only 49.3 s, rung 9a's unconditional arm 49.8 s, so the new arms cost what
+  rung 9a's unconditional arm costs. About 3 hours for the 201 runs on an unloaded machine; another project's run
+  (12 processes on the same 16 cores) was using the machine at launch, so up to about 5-6 hours.
+- **Implementation (2026-12-04):** `rung9a_starvation/addendum.py` (own dispatch and literal configurations,
+  rung 9a's diagnostics and row checks, pinning of all 52 imported repository files against `7695196`, checks of
+  the reused files against `a92f6b0`, the seed-1200 reproduction, validation, analysis; outputs only after all
+  checks) and `tests/test_addendum.py` (25 tests; rung 9a's 74 still pass). After a Codex code review
+  (gpt-6.1-sol, medium) and a targeted re-review: the pinned file list is saved in the analysis file, the
+  configurations are an independent literal, the reproduction row must be seed 1200 and come exactly once, and
+  tests were added for the real dispatch, the birth summaries, pairing by seed, and a changed start.
 - **Tests before the run** (unregistered seeds, short runs): the two new configurations differ from rung 9a's
   unconditional literal only in the two keys; the baseline reproduces rung 8b's unconditional arm exactly; the
   bar-only arm has no starvation; the production path with stand-in models; typed CSV and log loading and the
