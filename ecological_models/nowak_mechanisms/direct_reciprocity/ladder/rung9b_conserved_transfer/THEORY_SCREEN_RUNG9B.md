@@ -94,15 +94,15 @@ partners).
 
 | Cell | Arm | Final ALLD (4 seeds) | Final reciprocal share | Cooperation, last 1,000 steps | Stores below ν |
 | --- | --- | --- | --- | --- | --- |
-| ν = 50, w = 0.9 | Test | 0.09-0.22 | 0.73-0.80 | 0.39-0.58 | 1.0-1.3% |
+| ν = 50, w = 0.9 | Test | 0.09-0.22 | 0.73-0.83 | 0.39-0.58 | 1.0-1.3% |
 | | Shuffled | 0.08-0.24 | 0.66-0.88 | 0.42-0.71 | 0.9-1.1% |
-| | Unconditional start | 0.06-0.13 | 0.10-0.20 (ALLC 0.69-0.84) | 0.57-0.71 | 0.8-0.9% |
+| | Unconditional start | 0.06-0.13 | 0.09-0.20 (ALLC 0.69-0.84) | 0.57-0.71 | 0.8-0.9% |
 | ν = 75, w = 0.9 | Test | 0.60-0.86 | 0.13-0.39 | 0.05-0.16 | 7.5-9.9% |
 | | Shuffled | 0.37-0.93 | 0.07-0.58 | 0.03-0.32 | 5.3-10.1% |
-| ν = 50, w = 0.99 | Test | 0.05-0.08 | 0.87-0.90 | 0.39-0.43 | 1.3-1.5% |
+| ν = 50, w = 0.99 | Test | 0.05-0.08 | 0.87-0.91 | 0.39-0.43 | 1.3-1.5% |
 | | Shuffled | 0.11-0.27 | 0.63-0.84 | 0.28-0.50 | 1.1-1.2% |
 | ν = 50, w = 0.999 | Test | 0.04-0.10 | 0.84-0.93 | 0.25-0.38 | 1.6-1.9% |
-| | Shuffled | 0.08-0.21 | 0.75-0.89 | 0.29-0.52 | 1.1-1.5% |
+| | Shuffled | 0.08-0.21 | 0.76-0.89 | 0.29-0.52 | 1.1-1.5% |
 
 - **At the ladder's persistence (w = 0.9) gifts on need are close to neutral at ν = 50:** test and control end
   alike, and a population of unconditional givers keeps 69-84% ALLC after 50,000 steps. Only about 1% of stores
