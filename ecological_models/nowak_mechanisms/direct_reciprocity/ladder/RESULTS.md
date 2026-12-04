@@ -1025,3 +1025,114 @@ all findings fixed.
   test arm against the margin-only test arm, "remove" to "reduce" for the control's residual giving types, the
   control's screen prediction split into the endpoint bar (met) and the per-type starvation risk (partly
   supported), and the age sentence (12-13% of starving individuals below 230 steps, not a mean age).
+
+## Rung 9a addendum: what changed the unconditional arm (2026-12-04)
+
+- **Pre-registration:** `README.md`, section "Rung 9a addendum", drafted after rung 9a's result and revised per a
+  Codex review and a targeted re-review (`bc2b57a`), agreed by the user the same day before any runner code.
+  Runner and tests in `a6673a7` (Codex code review and targeted re-review findings fixed before that commit). The
+  run was made at `a6673a7`. **Exploratory:** the starvation-and-bar cell had already been inspected; rung 9a's
+  verdict does not depend on this addendum.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung9a_starvation.addendum`
+  from the repo root (202 min for 201 runs on 16 processes, with another project's run on the same machine;
+  measured estimate 3 hours unloaded, up to 5-6 hours loaded). Seeds 1200-1299, two new arms of rung 9a's frozen
+  unconditional configuration: `baseline_unconditional` (σ None, m 0, rung 8b's model) and
+  `margin_only_unconditional` (σ None, m 25). Python 3.11.13, NumPy 2.3.3 recorded in every row. Realized failure
+  rate 0.050 in both arms. All 200 new rows passed validation (no starvation and no refills in either arm). First
+  attempt.
+- **Checks before the analysis:** all 52 imported repository files unchanged from `7695196`; rung 9a's CSV and row
+  log byte-identical to `a92f6b0`, with exactly one unconditional record per seed (run commit `7695196`,
+  fingerprint `a289aae053a8026b`); 300 unique cell/seed records. The reproduction check, a full rerun of rung 9a's
+  unconditional arm for seed 1200, gave a row and log entry identical to the committed ones.
+- **Raw output:** `rung9a_starvation/data/rung9a_addendum_replicates.csv`, the per-row log
+  `rung9a_starvation/data/rung9a_addendum_row_log.jsonl` and the analysis
+  `rung9a_starvation/data/rung9a_addendum_analysis.json` (with the pinned file list). The run log and
+  `rung9a_addendum_partial.jsonl` are not committed.
+
+| Cell (σ, m) | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Neither (None, 0), rung 8b's model | 0/100 | 0.041 | 0.846 | 0.004 | 0.116 | 0.023 | 0.010 |
+| Bar only (None, 25) | 4/100 | 0.084 | 0.778 | 0.006 | 0.143 | 0.053 | 0.021 |
+| Starvation and bar (25, 25), rung 9a | 42/100 | 0.377 | 0.438 | 0.017 | 0.194 | 0.267 | 0.085 |
+
+- **Decomposition of the historical difference** (42/100 against rung 8b's 2/100 on seeds 1100-1199):
+  42 − 2 = (0 − 2) + (4 − 0) + (42 − 4), so seed-set variation of the baseline −2, the bar contrast +4, and the
+  starvation contrast given the bar +38. The −2 compares different seeds and is not tested.
+- **Registered comparisons** (paired on seed; g = failure → success, l = success → failure; exact two-sided
+  McNemar, Holm across the two):
+
+  | Comparison | Both met | Neither | g | l | Difference in met rate | p | p (Holm) |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Bar: neither → bar only | 0 | 96 | 4 | 0 | +0.04 | 0.125 | 0.125 |
+  | Starvation given the bar: bar only → both | 3 | 57 | 39 | 1 | +0.38 | 7.5 × 10⁻¹¹ | 1.5 × 10⁻¹⁰ |
+
+  The bar-only arm met in seeds 1225, 1227, 1236 and 1258; the first three also met with starvation, 1258 did
+  not. The bar contrast is not significant, which shows neither that the bar has no effect nor that it is small;
+  its point estimate (+4 runs) is about a tenth of the starvation contrast given the bar (+38 runs).
+- **Paired differences in final shares** (mean, sd, runs positive / negative / zero):
+  - Bar: cooperation +0.043 (0.19), 51 / 49 / 0; reciprocal share +0.067 (0.30), 61 / 38 / 1.
+  - Starvation given the bar: cooperation +0.293 (0.37), 62 / 38 / 0; reciprocal share +0.329 (0.46),
+    69 / 31 / 0.
+- **Ranges:** neither: final cooperation 0.002-0.500, final ALLD 0.167-0.981; bar only: cooperation 0.002-0.727,
+  ALLD 0.025-0.986.
+- **Final-share counts (runs out of 100):**
+
+  | Cell | Reciprocal > 0.1 | > 0.2 | > 0.5 | ALLD > 0.5 | ALLD > 0.9 |
+  | --- | --- | --- | --- | --- | --- |
+  | Neither | 37 | 22 | 7 | 92 | 62 |
+  | Bar only | 46 | 29 | 19 | 81 | 52 |
+  | Starvation and bar | 67 | 60 | 57 | 43 | 33 |
+
+- **Course** (saved post-replacement history at steps 1,000, ..., 50,000; median sampled step among the runs in
+  which the crossing is observed, with that number of runs):
+
+  | Cell | ALLC < 0.10 | ALLD peak | Reciprocal > 0.1 after the peak | > 0.2 | > 0.5 |
+  | --- | --- | --- | --- | --- | --- |
+  | Neither | 13,000 (100) | 22,000 (100) | 42,000 (37) | 46,000 (22) | 47,000 (7) |
+  | Bar only | 13,000 (100) | 22,000 (100) | 43,000 (46) | 46,000 (29) | 49,000 (19) |
+  | Starvation and bar | 9,000 (100) | 12,000 (100) | 35,000 (67) | 36,500 (60) | 39,000 (57) |
+
+  The baseline matches rung 8b's course on other seeds (ALLC below 0.10 at 13,000, ALLD peak at 22,000). The bar
+  alone left both medians unchanged; the earlier removal of ALLC and the earlier ALLD peak of rung 9a's arm
+  appear only in the cell with starvation.
+- **Births per individual-step × N, by parent strategy before mutation** (usual funded births; refill births in
+  brackets, starvation cell only; denominators in the analysis file):
+
+  | Cell | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- |
+  | Neither | 0.76 | 1.05 | 1.08 | 0.74 | 0.74 |
+  | Bar only | 0.76 | 1.05 | 1.11 | 0.96 | 0.81 |
+  | Starvation and bar | 0.86 (+0.02) | 1.00 (+0.40) | 1.04 (+0.17) | 1.21 (+0.01) | 1.18 (+0.03) |
+
+  Individual-steps of ALLD: 7.85 × 10⁹, 7.80 × 10⁹ and 6.98 × 10⁹; of GTFT 6.0 × 10⁷, 8.2 × 10⁷ and 4.9 × 10⁸.
+  Most refill births had an ALLD or TFT parent; the usual funded birth rates of GTFT and WSLS were higher in the
+  starvation cell than in the bar-only cell.
+- **Barred shares, late, pooled** (S < κ in the baseline, S < κ + 25 in the other two):
+
+  | Cell | ALLC | ALLD | TFT | GTFT | WSLS | All |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Neither | 0.84 | 0.54 | 0.40 | 0.41 | 0.56 | 0.53 |
+  | Bar only | 0.68 | 0.80 | 0.54 | 0.25 | 0.33 | 0.76 |
+  | Starvation and bar | 0.02 | 0.80 | 0.23 | 0.02 | 0.01 | 0.49 |
+
+  The bars differ between the baseline and the other two cells, so its shares are not directly comparable with
+  theirs.
+- **Stores at gifts** (mean over every executed give): donor 281 / 282 / 310, recipient 310 / 310 / 318 (neither,
+  bar only, starvation and bar). Negative stores at the end occurred in both new arms (means 0.17% and 0.13% of
+  individuals, at most 0.5% in a run), as in rung 8b; in the starvation-and-bar cell every store at the end was at
+  least 25 (CSV field `end_store_min` holds δS with δ = 0.01, smallest 0.25).
+- **Baseline against rung 8b:** 0/100 here against 2/100 on seeds 1100-1199 (seed-set variation, no test).
+- **What it shows:** on rung 9a's seeds, rung 8b's model gave 0/100 and the bar alone 4/100 (not significant),
+  while the full starvation package with the bar gave 42/100 (39 seeds gained, 1 lost against the bar alone).
+  Of the jump from rung 8b's 2/100 to rung 9a's 42/100, the largest term of the path-specific decomposition is the
+  starvation contrast given the bar (+38 runs), against +4 for the bar and −2 for the change of seeds. The earlier
+  removal of ALLC and the earlier ALLD peak were observed only in the starvation-and-bar cell. The addendum does not separate the parts of that package (the deaths, the refill births
+  and their side effects), does not estimate starvation without the bar, and identifies no mechanism. The registered
+  contrasts concern only the endpoint indicator at step 50,000; the course summaries do not distinguish faster
+  recovery from a higher eventual chance of recovery. It does not show that selective mortality, or a survival benefit of giving, is the mechanism. Because
+  the starvation cell had been inspected before this follow-up was specified, the comparison is exploratory.
+- **Codex check of this section (2026-12-04, gpt-reserve, medium):** every number rechecked against the analysis
+  file, both CSVs and the run log; all consistent. Fixed: the summary now states the decomposition's terms
+  instead of saying the jump "comes with" starvation, the course timings are "observed only in the
+  starvation-and-bar cell", and the endpoint-only scope is stated for the registered contrasts. Not changed: its
+  reading of the end-store minimum (0.25) as a store of 0.25; the field holds δS, i.e. a store of 25.

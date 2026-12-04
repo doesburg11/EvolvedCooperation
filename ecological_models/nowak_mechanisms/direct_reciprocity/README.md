@@ -11,7 +11,8 @@ against 0/100), rung 3 (alternating one-way acts: 100/100 against 0/100), rung 4
 (N = 2,000 over 25 turnovers: 100/100 against 0/100), rung 6b (bounded memory M = 5: 100/100 against 0/100) and
 rung 7a (reproduction from an energy store: 100/100 against 0/100), rung 7b (births that cost energy: 100/100
 against 0/100), rung 8a (food dealt out at random: 100/100 against 0/100), rung 8b (the same food in catches
-of 20 units: 100/100 against 0/100) and rung 9a (starvation below a line of 25: 100/100 against 0/100) are met;
+of 20 units: 100/100 against 0/100) and rung 9a (starvation below a line of 25: 100/100 against 0/100; an exploratory addendum places most of the
+unconditional arm's rise from 2/100 to 42/100 in the starvation contrast, not the higher birth bar) are met;
 results in [`ladder/RESULTS.md`](ladder/RESULTS.md).
 
 The mechanism is Nowak's direct reciprocity: cooperation evolves because the

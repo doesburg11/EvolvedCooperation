@@ -1,0 +1,360 @@
+{
+ "met": {
+  "baseline_unconditional": 0,
+  "margin_only_unconditional": 4,
+  "unconditional": 42
+ },
+ "decomposition": {
+  "seed_set": -2,
+  "bar": 4,
+  "starvation_given_bar": 38,
+  "total": 40
+ },
+ "comparisons": {
+  "bar": {
+   "both": 0,
+   "neither": 96,
+   "gained": 4,
+   "lost": 0,
+   "difference": 0.04,
+   "p": 0.125,
+   "p_holm": 0.125
+  },
+  "starvation_given_bar": {
+   "both": 3,
+   "neither": 57,
+   "gained": 39,
+   "lost": 1,
+   "difference": 0.38,
+   "p": 7.457856554538012e-11,
+   "p_holm": 1.4915713109076023e-10
+  }
+ },
+ "cells": {
+  "baseline_unconditional": {
+   "final_mean_cooperation_rate": 0.041465000000000016,
+   "final_ALLD_frequency": 0.8459299999999998,
+   "final_ALLC_frequency": 0.004425000000000001,
+   "final_TFT_frequency": 0.11631000000000002,
+   "final_GTFT_frequency": 0.022934999999999997,
+   "final_WSLS_frequency": 0.010399999999999998,
+   "final_reciprocal_strategy_frequency": 0.14964500000000003,
+   "reciprocal_above_0.1": 37,
+   "reciprocal_above_0.2": 22,
+   "reciprocal_above_0.5": 7,
+   "alld_above_0.5": 92,
+   "alld_above_0.9": 62,
+   "barred_share_pooled": {
+    "ALLC": 0.1051473289393549,
+    "ALLD": 0.4830698324360376,
+    "TFT": 0.43953682537130667,
+    "GTFT": 0.5039143480671336,
+    "WSLS": 0.4230176212777725,
+    "all": 0.4175885127
+   },
+   "barred_share_late_pooled": {
+    "ALLC": 0.8407688127778693,
+    "ALLD": 0.5433212199287862,
+    "TFT": 0.396840845714696,
+    "GTFT": 0.4098821923618045,
+    "WSLS": 0.5578078480280263,
+    "all": 0.531014302
+   },
+   "individual_steps": {
+    "ALLC": 1686016923,
+    "ALLD": 7849298508,
+    "TFT": 327092873,
+    "GTFT": 60231869,
+    "WSLS": 77359827
+   },
+   "funded_births_per_individual_step_x_n": {
+    "ALLC": 0.7581193181179001,
+    "ALLD": 1.0526102417405985,
+    "TFT": 1.078452112895777,
+    "GTFT": 0.7427629383375104,
+    "WSLS": 0.7398930713741126
+   },
+   "refill_births_per_individual_step_x_n": {
+    "ALLC": 0.0,
+    "ALLD": 0.0,
+    "TFT": 0.0,
+    "GTFT": 0.0,
+    "WSLS": 0.0
+   },
+   "gift_store_mean": {
+    "donor": 280.56337904087957,
+    "recipient": 310.01779487436437
+   },
+   "course": {
+    "allc_below_0.10": {
+     "observed": 100,
+     "median_step": 13000.0
+    },
+    "alld_peak": {
+     "observed": 100,
+     "median_step": 22000.0
+    },
+    "reciprocal_above_0.1": {
+     "observed": 37,
+     "median_step": 42000
+    },
+    "reciprocal_above_0.2": {
+     "observed": 22,
+     "median_step": 46000.0
+    },
+    "reciprocal_above_0.5": {
+     "observed": 7,
+     "median_step": 47000
+    }
+   }
+  },
+  "margin_only_unconditional": {
+   "final_mean_cooperation_rate": 0.08424000000000001,
+   "final_ALLD_frequency": 0.7779199999999998,
+   "final_ALLC_frequency": 0.005615,
+   "final_TFT_frequency": 0.14302,
+   "final_GTFT_frequency": 0.05279499999999999,
+   "final_WSLS_frequency": 0.020650000000000005,
+   "final_reciprocal_strategy_frequency": 0.21646500000000002,
+   "reciprocal_above_0.1": 46,
+   "reciprocal_above_0.2": 29,
+   "reciprocal_above_0.5": 19,
+   "alld_above_0.5": 81,
+   "alld_above_0.9": 52,
+   "barred_share_pooled": {
+    "ALLC": 0.1260713248099728,
+    "ALLD": 0.7245661129950413,
+    "TFT": 0.6173096323386351,
+    "GTFT": 0.4243076717328248,
+    "WSLS": 0.423345482299904,
+    "all": 0.6147420228
+   },
+   "barred_share_late_pooled": {
+    "ALLC": 0.6807777375485798,
+    "ALLD": 0.7979236939372453,
+    "TFT": 0.5378344121533509,
+    "GTFT": 0.24738632689918286,
+    "WSLS": 0.33047906999797927,
+    "all": 0.756010973
+   },
+   "individual_steps": {
+    "ALLC": 1687669074,
+    "ALLD": 7796993022,
+    "TFT": 345277998,
+    "GTFT": 82206343,
+    "WSLS": 87853563
+   },
+   "funded_births_per_individual_step_x_n": {
+    "ALLC": 0.7590540229334083,
+    "ALLD": 1.0494032734046483,
+    "TFT": 1.1060189244957335,
+    "GTFT": 0.9602422041812516,
+    "WSLS": 0.8074800563296448
+   },
+   "refill_births_per_individual_step_x_n": {
+    "ALLC": 0.0,
+    "ALLD": 0.0,
+    "TFT": 0.0,
+    "GTFT": 0.0,
+    "WSLS": 0.0
+   },
+   "gift_store_mean": {
+    "donor": 281.77808586505853,
+    "recipient": 309.8162977484516
+   },
+   "course": {
+    "allc_below_0.10": {
+     "observed": 100,
+     "median_step": 13000.0
+    },
+    "alld_peak": {
+     "observed": 100,
+     "median_step": 22000.0
+    },
+    "reciprocal_above_0.1": {
+     "observed": 46,
+     "median_step": 43000.0
+    },
+    "reciprocal_above_0.2": {
+     "observed": 29,
+     "median_step": 46000
+    },
+    "reciprocal_above_0.5": {
+     "observed": 19,
+     "median_step": 49000
+    }
+   }
+  },
+  "unconditional": {
+   "final_mean_cooperation_rate": 0.3774016666666667,
+   "final_ALLD_frequency": 0.43762999999999996,
+   "final_ALLC_frequency": 0.016579999999999998,
+   "final_TFT_frequency": 0.19436000000000003,
+   "final_GTFT_frequency": 0.26650999999999997,
+   "final_WSLS_frequency": 0.08492000000000001,
+   "final_reciprocal_strategy_frequency": 0.5457899999999999,
+   "reciprocal_above_0.1": 67,
+   "reciprocal_above_0.2": 60,
+   "reciprocal_above_0.5": 57,
+   "alld_above_0.5": 43,
+   "alld_above_0.9": 33,
+   "barred_share_pooled": {
+    "ALLC": 0.029302746668649095,
+    "ALLD": 0.798576902612668,
+    "TFT": 0.3656669309437558,
+    "GTFT": 0.03170375728899941,
+    "WSLS": 0.03977474976784218,
+    "all": 0.5959650434
+   },
+   "barred_share_late_pooled": {
+    "ALLC": 0.021387272907094915,
+    "ALLD": 0.8032212552131849,
+    "TFT": 0.22687111775756913,
+    "GTFT": 0.015207899586504042,
+    "WSLS": 0.014217459664528254,
+    "all": 0.485911011
+   },
+   "individual_steps": {
+    "ALLC": 1465966312,
+    "ALLD": 6982744874,
+    "TFT": 867132578,
+    "GTFT": 488576111,
+    "WSLS": 195580125
+   },
+   "funded_births_per_individual_step_x_n": {
+    "ALLC": 0.8610470715919153,
+    "ALLD": 1.0042082485512844,
+    "TFT": 1.0359292486413767,
+    "GTFT": 1.209682558548181,
+    "WSLS": 1.1825843755851981
+   },
+   "refill_births_per_individual_step_x_n": {
+    "ALLC": 0.017015397827231927,
+    "ALLD": 0.39890244456323526,
+    "TFT": 0.17104420219349664,
+    "GTFT": 0.013705131809033537,
+    "WSLS": 0.03301971506562847
+   },
+   "gift_store_mean": {
+    "donor": 309.9099710454126,
+    "recipient": 318.47722643349323
+   },
+   "course": {
+    "allc_below_0.10": {
+     "observed": 100,
+     "median_step": 9000.0
+    },
+    "alld_peak": {
+     "observed": 100,
+     "median_step": 12000.0
+    },
+    "reciprocal_above_0.1": {
+     "observed": 67,
+     "median_step": 35000
+    },
+    "reciprocal_above_0.2": {
+     "observed": 60,
+     "median_step": 36500.0
+    },
+    "reciprocal_above_0.5": {
+     "observed": 57,
+     "median_step": 39000
+    }
+   }
+  }
+ },
+ "paired_differences": {
+  "bar": {
+   "final_mean_cooperation_rate": {
+    "mean": 0.04277499999999999,
+    "sd": 0.19161363103883755,
+    "positive": 51,
+    "negative": 49,
+    "zero": 0
+   },
+   "final_reciprocal_strategy_frequency": {
+    "mean": 0.06682,
+    "sd": 0.3026429499451708,
+    "positive": 61,
+    "negative": 38,
+    "zero": 1
+   }
+  },
+  "starvation_given_bar": {
+   "final_mean_cooperation_rate": {
+    "mean": 0.29316166666666665,
+    "sd": 0.3663275003556722,
+    "positive": 62,
+    "negative": 38,
+    "zero": 0
+   },
+   "final_reciprocal_strategy_frequency": {
+    "mean": 0.329325,
+    "sd": 0.4572646072963209,
+    "positive": 69,
+    "negative": 31,
+    "zero": 0
+   }
+  }
+ },
+ "rung8b_unconditional_met_other_seeds": 2,
+ "commit": "a6673a7eb9d8980a802b37ca91bda31806fbc0f1",
+ "python_version": "3.11.13",
+ "numpy_version": "2.3.3",
+ "pinned_against": "76951966a9341b77ecd8dd50c62d74b14b74ec66",
+ "pinned_files": [
+  "ecological_models/__init__.py",
+  "ecological_models/nowak_mechanisms/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung1_shuffled/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung1_shuffled/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung2_donation/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung2_donation/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung3_alternating/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung3_alternating/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung4_failed_help/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung4_failed_help/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung6b_bounded_memory/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung6b_bounded_memory/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung6b_bounded_memory/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7a_energy_store/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7a_energy_store/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7a_energy_store/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7b_birth_cost/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7b_birth_cost/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung7b_birth_cost/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8a_food/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8a_food/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8a_food/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8b_lumpy_food/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8b_lumpy_food/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung8b_lumpy_food/run.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung9a_starvation/__init__.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung9a_starvation/model.py",
+  "ecological_models/nowak_mechanisms/direct_reciprocity/ladder/rung9a_starvation/run.py",
+  "moran_models/__init__.py",
+  "moran_models/interaction_kernel/__init__.py",
+  "moran_models/interaction_kernel/config/__init__.py",
+  "moran_models/interaction_kernel/config/interaction_kernel_config.py",
+  "moran_models/interaction_kernel/core/__init__.py",
+  "moran_models/interaction_kernel/core/engine.py",
+  "moran_models/interaction_kernel/core/kernels.py",
+  "moran_models/interaction_kernel/core/mechanisms.py",
+  "moran_models/interaction_kernel/core/metrics.py",
+  "moran_models/interaction_kernel/core/selection.py",
+  "moran_models/interaction_kernel/core/space.py",
+  "moran_models/interaction_kernel/interaction_kernel_model.py",
+  "moran_models/nowak_mechanisms/__init__.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/__init__.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/__init__.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/config/__init__.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/config/direct_reciprocity_well_mixed_async_config.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/config/direct_reciprocity_well_mixed_config.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/direct_reciprocity_well_mixed_async_model.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/direct_reciprocity_well_mixed_model.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/utils/__init__.py",
+  "moran_models/nowak_mechanisms/direct_reciprocity/well_mixed/utils/proof_stability_vs_invasion.py"
+ ],
+ "reused_data_commit": "a92f6b0"
+}

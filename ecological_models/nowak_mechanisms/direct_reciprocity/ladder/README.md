@@ -16,7 +16,8 @@ and **met** 2026-12-02: test 100/100, shuffled control 0/100. Rung 7a (energy st
 unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 20 units) agreed and **met**
 2026-12-03: test 100/100, shuffled control 0/100; unconditional-sharing arm 2/100 (reported). Rung 9a
 (starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
-unconditional-sharing arm 42/100 (reported; starvation and the higher bar not separated).** It is built
+unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-04, same seeds): rung 8b's model
+0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1169,7 +1170,9 @@ the p0 and unconditional-sharing arms, gift-store records and thinned history).
 ## Rung 9a addendum: what changed the unconditional arm (pre-registration)
 
 **Status: drafted 2026-12-04 at the user's request, after rung 9a's result, and revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04.** This is a follow-up specified after an observed result: the
+review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04. Run 2026-12-04 at `a6673a7`:
+neither 0/100, bar only 4/100, starvation and bar 42/100; bar contrast +4 (McNemar Holm p = 0.125), starvation
+contrast given the bar +38 (Holm p = 1.5 × 10⁻¹⁰); see `RESULTS.md`.** This is a follow-up specified after an observed result: the
 starvation-and-bar cell below has already been inspected, so every comparison that uses it is exploratory, not
 independent confirmation. Rung 9a's verdict (met) does not depend on the addendum.
 
