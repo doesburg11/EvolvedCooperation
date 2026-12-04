@@ -1,0 +1,33 @@
+1. Donation game in energy with b = c = 0.5: T = 0.5, R = 0, P = 0, S = -0.5 (R = P: mutual giving pays no more than mutual refusal); TFT benchmark w > c / b = 1 cannot be met
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1617: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+
+2. Store-only simulation without gifts (16 seeds x 220,000 steps, measured after 20,000)
+  mean store: 94.7983 (seeds 94.7921-94.8046)
+  sd of stores: 30.2155 (seeds 30.2070-30.2275)
+  barred share (S < 125): 0.8439 (seeds 0.8438-0.8441)
+  starvations per step: 0.4119 (seeds 0.4097-0.4138)
+  usual births per step: 0.9995 (seeds 0.9994-0.9996)
+  refill births per step: 0.4119 (seeds 0.4097-0.4138)
+  store quantiles 1/10/25/50/75/90/99%: 34.0, 57.2, 73.5, 92.9, 113.7, 134.5, 174.5
+  share of start-of-step stores below 50: 0.0578; below sigma + 5: 0.00485
+
+3. V(S): expected future lifetime births (11,520,000 samples; mean 0.9970)
+  S =     0: V = -1.2558, V' x 100 = 5.6712 (bootstrap 90%: 5.6052 to 5.7686)
+  S =    25: V = 0.3707, V' x 100 = 2.5823 (bootstrap 90%: 2.5616 to 2.6059)
+  S =    50: V = 0.8743, V' x 100 = 0.4783 (bootstrap 90%: 0.4695 to 0.4861)
+  S =    75: V = 0.9533, V' x 100 = 0.1931 (bootstrap 90%: 0.1864 to 0.2013)
+  S =   100: V = 1.0027, V' x 100 = 0.2163 (bootstrap 90%: 0.2111 to 0.2215)
+  S =   125: V = 1.0729, V' x 100 = 0.3453 (bootstrap 90%: 0.3372 to 0.3548)
+  S =   150: V = 1.1865, V' x 100 = 0.4832 (bootstrap 90%: 0.4679 to 0.5021)
+  S =   175: V = 1.2999, V' x 100 = 0.4479 (bootstrap 90%: 0.4134 to 0.4679)
+  S =   200: V = 1.3998, V' x 100 = 0.3738 (bootstrap 90%: 0.3314 to 0.4097)
+  S =   225: V = 1.5028, V' x 100 = 0.4500 (bootstrap 90%: 0.2584 to 0.6296)
+  S =   250: V = 1.5739, V' x 100 = 0.3386 (bootstrap 90%: 0.0974 to 0.8053)
+  S =   275: V = 1.6716, V' x 100 = 0.6949 (bootstrap 90%: -0.3716 to 2.7163)
+
+4. Effective b / c of a small transfer, E[V'(S_recipient)] / E[V'(S_donor)] (1 = no gain; TFT benchmark at w = 0.9: > 1.11)
+  a. independent of state: 1.000 (bootstrap 90%: 1.000-1.000); donor mean store 94.7, recipient 94.7
+  b. donor caught in the previous step, recipient did not: 1.015 (bootstrap 90%: 1.010-1.022); donor mean store 114.1, recipient 93.8
+  c. recipient below 50, donor independent of state: 3.361 (bootstrap 90%: 3.308-3.400); donor mean store 94.7, recipient 41.2
+  d. donor in the top tenth, recipient in the bottom tenth: 1.671 (bootstrap 90%: 1.650-1.697); donor mean store 152.4, recipient 46.5
