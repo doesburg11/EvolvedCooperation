@@ -82,3 +82,38 @@ small; V′ changes over about 10 store units near the line, so larger transfers
 Partners, memory, strategies and selection between types are not represented: an effective b / c above the TFT
 benchmark is necessary for reciprocity to pay, not sufficient. Need is rare (5.8% of stores below 50), so a
 need-based rule gives few chances to reciprocate, which the screen also does not model.
+
+## Addendum: pilot of gifts on need (2026-12-04, after the user chose option 1)
+
+Script: `pilot_need.py`; outputs `pilot_need_output.txt` (batch 1) and `pilot_need_output_batch2.txt` (batch 2).
+Not a registered run: 4 seeds per cell (90001-90004, outside every registered range), 50,000 steps, rung 9a's
+model and test configuration (σ = 25, bar 125, b = 1.5, c = 0.5) with one change: a donor acts only if its
+partner's start-of-step store is below the need line ν; otherwise that turn has no act, draw, record or payoff.
+"Cooperation" below is gives / donor acts pooled over the last 1,000 steps (acts happen only toward needy
+partners).
+
+| Cell | Arm | Final ALLD (4 seeds) | Final reciprocal share | Cooperation, last 1,000 steps | Stores below ν |
+| --- | --- | --- | --- | --- | --- |
+| ν = 50, w = 0.9 | Test | 0.09-0.22 | 0.73-0.80 | 0.39-0.58 | 1.0-1.3% |
+| | Shuffled | 0.08-0.24 | 0.66-0.88 | 0.42-0.71 | 0.9-1.1% |
+| | Unconditional start | 0.06-0.13 | 0.10-0.20 (ALLC 0.69-0.84) | 0.57-0.71 | 0.8-0.9% |
+| ν = 75, w = 0.9 | Test | 0.60-0.86 | 0.13-0.39 | 0.05-0.16 | 7.5-9.9% |
+| | Shuffled | 0.37-0.93 | 0.07-0.58 | 0.03-0.32 | 5.3-10.1% |
+| ν = 50, w = 0.99 | Test | 0.05-0.08 | 0.87-0.90 | 0.39-0.43 | 1.3-1.5% |
+| | Shuffled | 0.11-0.27 | 0.63-0.84 | 0.28-0.50 | 1.1-1.2% |
+| ν = 50, w = 0.999 | Test | 0.04-0.10 | 0.84-0.93 | 0.25-0.38 | 1.6-1.9% |
+| | Shuffled | 0.08-0.21 | 0.75-0.89 | 0.29-0.52 | 1.1-1.5% |
+
+- **At the ladder's persistence (w = 0.9) gifts on need are close to neutral at ν = 50:** test and control end
+  alike, and a population of unconditional givers keeps 69-84% ALLC after 50,000 steps. Only about 1% of stores
+  are below the line, so within a pair's expected 10 steps a partner is rarely in need, and a gift given in need
+  rarely comes back to the giver. At ν = 75 need is common (8%) and ALLD takes over in both arms.
+- **Longer partnerships (w = 0.99, 0.999) separate the arms somewhat** (final ALLD 0.04-0.10 in the test arm
+  against 0.08-0.27 in the control, 4 seeds each), but the cooperation rate among acts toward needy partners stays
+  at 0.25-0.43 in the test arm, below the ladder's endpoint of 0.60. A likely reading (not tested): with rare acts,
+  a 5% failed help is remembered for a long time and sets off mutual refusals between reciprocators. Changing the
+  persistence would itself be an ingredient.
+- **What it means:** with gifts tied to need, the state-dependent benefit of point 4 (3.36) exists, but in this
+  fixed, well-mixed population need is too rare, and pairs too short, for reciprocity to collect it; the test and
+  control are not separated at w = 0.9, and the registered endpoints are not met at any setting tried. A 9b1
+  registered as proposed would be expected to fail. Four seeds per cell show direction, not rates.
