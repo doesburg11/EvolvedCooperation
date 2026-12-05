@@ -1594,6 +1594,18 @@ nearby. The values are pragmatic choices, not an optimization or a demonstrated 
   10-20% of the population per step at m = 0.2). To be measured before the run against rung 10 on the same seed.
   The implementation needs coordinated changes to pairing, to the compaction and appending in rung 10's
   demography, and to the identity checks, not only a new pairing method.
+  **Measured 2026-12-05** (seed 14950, 3,000 steps, the eight runs in parallel, load about 8): test 1.00 × rung
+  10's test arm (N 1,394 at step 3,000, rung 10 1,532), control 1.34 × (N 467), rematch 1.16 × rung 10's p0 arm
+  (N 1,515), unconditional 1.19 × (N 1,332). About 3-5 hours expected for the 400 runs on 16 processes.
+- **Implementation (2026-12-05):** `rung11a_grid/model.py`, `run.py` and `tests/test_rung11a.py` (44 tests).
+  `GridMixin` replaces rung 10's pairing and adds the positions to its demography; everything else is rung 10's
+  code. A test replays a grid run's pairs through rung 10's classes (test, rematch and shuffled) and reproduces it
+  exactly (strategies, stores, records, history, main and food streams), so the grid changes only who is paired
+  with whom. After a Codex code review (gpt-6.1-sol, medium) and a targeted re-review: re-pairings within the same
+  step are counted from the previous step's pairs (the inherited `immediate_repairs` counter also counts a reunion
+  after a gap and is reported as it is), assortment is sampled at steps 1,000, ..., 50,000, the maximality check
+  uses the pairs themselves and checks the partner array against them, and the validator checks every reported
+  rate against its counts and donor acts = 3 × paired individual-steps.
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
