@@ -1284,7 +1284,10 @@ prove it, since real decisions depend on histories that may correlate with store
 1.015. Gifts to a partner below 50 would be worth 3.36, but a pilot of gifts on need (4
 unregistered seeds per cell) was close to neutral at the ladder's partner persistence (test like control), lost to
 ALLD at a need line of 75, and stayed below the cooperation endpoint with longer partnerships. The user chose to
-do rung 10 first and to repeat the screen afterwards, once births come at a threshold instead of from the softmax.
+do rung 10 first and to repeat the screen afterwards, once births come at a threshold instead of from the softmax. **Re-screen on rung 10's ecology (2026-12-05;** same file, last section, reviewed by Codex): with b = c and
+threshold births, gifts given whatever the stores still have no first-order benefit (effective b / c 1 at upkeeps 0,
+1 and 3); sharing after one's own catch gives 1.08-1.24; gifts to a partner below 50 give about 1.6-2.4, and 19-23%
+of baseline stores are below 50 (about 1% in the first pilot). Not yet registered; the next step is a pilot.
 
 ## Rung 10: population size follows food (pre-registration)
 
