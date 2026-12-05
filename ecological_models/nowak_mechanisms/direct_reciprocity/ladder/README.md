@@ -18,7 +18,9 @@ unconditional-sharing arm 4/100 (reported). Rung 8b (lumpy food, catches of L = 
 (starvation below σ = 25, birth bar κ + 25) agreed and **met** 2026-12-04: test 100/100, shuffled control 0/100;
 unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-04, same seeds): rung 8b's model
 0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs). Rung 9b (conserved transfer)
-deferred 2026-12-04 after its screen; rung 10 (population size follows food) agreed 2026-12-04.** It is built
+deferred 2026-12-04 after its screen. Rung 10 (population size follows food: no refills, births at S ≥ 125, upkeep 3,
+fixed food) agreed 2026-12-04 and **met** 2026-12-05: test 100/100, shuffled control 0/100; N settles near 1,530
+(test) and 480 (control); unconditional-sharing arm 100/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -139,7 +141,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 8b | Fixed | **Lumpy food:** the same mean inflow arrives as rare large packets ("catches") | What makes sharing worth having in PPG |
 | 9a | Fixed | **Starvation:** death when the store falls below a threshold; each starvation death is refilled by the usual birth draw, so N stays fixed | Pairs now end by death, not only by the persistence draw |
 | 9b | Fixed | **Conserved transfer** (deferred 2026-12-04 after its screen; to be screened again after rung 10): a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
-| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. |
+| 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. **Met** 2026-12-05 (100/100, control 0/100). |
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
@@ -1287,7 +1289,8 @@ do rung 10 first and to repeat the screen afterwards, once births come at a thre
 ## Rung 10: population size follows food (pre-registration)
 
 **Status: drafted 2026-12-04 at the user's request, after rung 9a's result and rung 9b's deferral, and revised the
-same day after a Codex review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04.**
+same day after a Codex review (gpt-6.1-sol, medium) and a targeted re-review; agreed by the user 2026-12-04.
+**Met** 2026-12-05 (test 100/100, shuffled control 0/100; `RESULTS.md`).**
 
 **What it is:** rung 9a's model in which the population size is no longer fixed. Starvation deaths are not refilled,
 the Moran replacement (one softmax parent draw and one random death per step) is removed, and every individual
