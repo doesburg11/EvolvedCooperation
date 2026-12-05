@@ -1297,3 +1297,172 @@ all findings fixed.
   thousand steps" to "by the history entry at step 5,000"; mutation "supplies new strategies 9 times as fast" to
   "9 times as many mutation events per step"; the population table's heading now says ranges are given where
   shown.
+
+## Rung 11a: a grid with random movement (2026-12-05)
+
+- **Pre-registration:** `README.md`, section "Rung 11a", drafted 2026-12-05 with its theory screen
+  (`rung11a_grid/THEORY_SCREEN_RUNG11A.md`, committed in `02aa6c5`), revised per Codex review and a targeted
+  re-review in `c1ce90e`, and agreed by the user the same day before any model or runner code. Model, runner and
+  tests in `44482e5` (Codex code review and targeted re-review findings fixed before that commit); `3ade3a5` adds
+  only the measured cost and implementation notes to the README. The run was made at `3ade3a5`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung11a_grid.run`
+  from the repo root (406 min on 16 processes; measured estimate 3-5 hours). Seeds 1400-1499, four arms paired on
+  seed, rung 10's test literal (run commit `8f50099`) plus `grid_side` = 30 and `move_probability` = 0.2. Every row
+  carries the registered model class (test `GridTest`, shuffled `GridShuffled`, rematch `GridRematch`,
+  unconditional `GridTest`) and configuration fingerprint (test, shuffled and rematch `e2787c837f019aeb`,
+  unconditional `cf13035ffa7ebc43`). Realized failure rate 0.0496-0.0505 in every run. All 400 rows passed
+  validation, and every per-step check in the model held (pairing and maximality after every matching, positions
+  through every death and birth, energy residual at most 6.2 × 10⁻¹⁶). No run went extinct; every run reached step
+  50,000. First attempt.
+- **Raw output:** `rung11a_grid/data/rung11a_replicates.csv` and the per-row log
+  `rung11a_grid/data/rung11a_row_log.jsonl` (rung 10's histograms and histories, plus the contact-spell histogram
+  by end reason and the assortment entries every 1,000 steps). The run log and `rung11a_partial.jsonl` are not
+  committed.
+- **Result: met** (test 100/100 ≥ 80, shuffled control 0/100 ≤ 20). Under the registered spatial encounter package
+  the result is **consistent with** direct reciprocity. The measured neighbourhood assortment is near zero (below),
+  but no registered control closes a joint contribution from spatial assortment.
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | N, last 10,000 steps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.844 | 0.001 | 0.060 | 0.010 | 0.836 | 0.093 | 1,389 (1,377-1,399) |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.013 | 0.965 | 0.003 | 0.018 | 0.008 | 0.006 | 482 (481-483) |
+| Rematch (no pair kept, reported) | 100/100 (no bar) | 0.879 | 0.001 | 0.052 | 0.046 | 0.743 | 0.158 | 1,551 (1,537-1,563) |
+| Unconditional sharing (start 100% ALLC, reported) | 100/100 (no bar) | 0.843 | 0.001 | 0.056 | 0.010 | 0.840 | 0.093 | 1,389 (1,383-1,400) |
+
+(N: mean of `N_before` over the last 10,000 steps; mean over runs, range of the run means.)
+
+- **Details:**
+  - Test: final cooperation 0.816-0.869 (endpoint 0.60), final ALLD at most 0.006, reciprocal share at least 0.880.
+    Against rung 10 (seeds 1300-1399, unpaired): cooperation 0.846 → 0.844, GTFT 0.845 → 0.836, WSLS 0.090 →
+    0.093, ALLC 0.056 → 0.060.
+  - Shuffled: final ALLD 0.916-0.986 (rung 10 0.970 on average), final cooperation at most 0.036.
+  - Rematch: final cooperation at least 0.856, final ALLD at most 0.004. Its reciprocal mix is closer to the test
+    arm's than rung 10's p0 arm was (GTFT 0.743 against p0's 0.466; TFT 0.046 against 0.273; WSLS 0.158 against
+    0.225); in this arm 22% of new pairs are two individuals who remember each other (below), against 0.3% in p0.
+    The run does not test whether that re-meeting is the cause.
+  - Unconditional sharing: all 100 runs met the endpoints (rung 10 100/100), final cooperation 0.818-0.870, ALLD
+    at most 0.004, mean final shares within 0.005 of the test arm's.
+  - Cooperation pooled over the last 1,000 steps: test 0.845, control 0.014, rematch 0.879, unconditional 0.845.
+    The cooperation endpoint is gives per donor act, which leaves out unpaired individuals. Per individual-step
+    (unpaired individuals included): donor acts test 2.86, control 2.62, rematch 2.89, unconditional 2.86 (rung 10:
+    about 3); gives 2.42, 0.055, 2.54 and 2.39.
+- **Encounters (reported, no bar; pooled over all steps and runs of an arm):**
+
+  | Arm | Retention | Unpaired share | New pairs per individual-step | New pairs where both remember each other | Mean completed spell (steps) | Spells ended by a death |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 0.886 | 0.045 | 0.059 | 0.041 | 8.16 | 0.079 |
+  | Shuffled | 0.885 | 0.127 | 0.065 | 0.077 | 6.75 | 0.251 |
+  | Rematch | 0 (by construction) | 0.037 | 0.48 | 0.217 | 1.06 | 0.008 |
+  | Unconditional | 0.886 | 0.046 | 0.059 | 0.041 | 8.14 | 0.081 |
+
+  - Retention: kept pairs over previous pairs whose members are both alive, 0.884-0.886 in every run of the
+    keeping arms, and the same over the last 10,000 steps (screen 0.881-0.886).
+  - Unpaired: as screened for these densities (screen at L = 30: about 4% at N = 1,530 and 13% at N = 480). Per
+    strategy in the test arm 0.045-0.046 for ALLC, TFT, GTFT and WSLS and 0.056 for ALLD (mostly fresh mutants);
+    in the control 0.10-0.12 for the giving strategies and 0.128 for ALLD; in the rematch arm 0.037 for every
+    strategy. These are associations; the run does not say why ALLD is unpaired slightly more often.
+  - Same-dyad contact spells (a spell continues while the same two individuals are paired on consecutive steps):
+    in the test arm 13% of completed spells lasted 1 step, 25% 6-10 steps, 20% 11-20 and 7% 21-50; 0.2% lasted
+    51-100 and almost none longer. Spells ended by a move: test 3.74 million per run (mean length 8.1), by a death
+    0.32 million (8.7). Spells still running at the end (censored): about 660 per run in the test arm.
+  - Rematch: 94% of its spells last 1 step; 5.9% of its new pairs are the previous step's pair formed again by the
+    matching (2.18 million same-step re-pairings per run).
+  - Re-meeting against rung 10 (both remember): test 0.041 (rung 10 0.007), control 0.077 (0.014), rematch 0.217
+    (p0 0.003); screen 0.037 (N = 1,530), 0.085 (N = 480) and 0.22 (rematch, N = 1,530). The inherited
+    `immediate_repairs` counter (which also counts a reunion after a gap) is test 21,317, control 30,475 and
+    rematch 2,256,027 per run.
+  - Individuals per cell: mean 1.54 (test), 0.54 (control), 1.72 (rematch); the largest cell held 14-15
+    individuals in the cooperative arms and 13 in the control.
+- **Assortment (reported, no bar):** every 1,000th step after movement, the share of reciprocators among each
+  focal's neighbours within distance 1 (focal excluded), against the population share of reciprocators excluding
+  the focal; pooled over entries and runs, weighted by non-isolated focals:
+
+  | Arm | Reciprocator focals: neighbours / population | ALLD focals: neighbours / population | ALLD entries unavailable (no ALLD present) |
+  | --- | --- | --- | --- |
+  | Test | 0.9466 / 0.9466 | 0.9453 / 0.9457 | 1,232 of 5,000 |
+  | Shuffled | 0.0359 / 0.0355 | 0.0321 / 0.0320 | 0 of 5,000 |
+  | Rematch | 0.9516 / 0.9516 | 0.9501 / 0.9503 | 1,038 of 5,000 |
+  | Unconditional | 0.9440 / 0.9440 | 0.2325 / 0.2330 | 1,179 of 5,000 |
+
+  In every arm the neighbourhood shares lie within 0.0005 of the population shares (no assortment detected at this
+  resolution). In the test and rematch arms ALLD focals are rare (about 7,400-8,100 focal observations over 100
+  runs), so the ALLD comparison there rests on few individuals. This measure looks only at neighbours within
+  distance 1 at the sampled steps; it does not measure assortment of partners over time or exclude every spatial
+  route.
+- **Population size (reported, no bar; means over runs, with ranges over runs where given):**
+
+  | Arm | N final | N min | N max | Births per step | Deaths per step | Turnovers per run | Mutations per run |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 1,390 (1,351-1,426) | 1,178 (1,148-1,208) | 2,083-2,119 | 7.68 | 7.69 | 277 | 3,832 |
+  | Shuffled | 481 (464-497) | 454 (447-458) | 2,150-2,198 | 9.01 | 9.04 | 932 | 4,499 |
+  | Rematch | 1,552 (1,505-1,595) | 1,434 (1,415-1,451) | 2,106-2,141 | 7.11 | 7.12 | 231 | 3,560 |
+  | Unconditional | 1,389 (1,351-1,436) | 465 (454-498) | 2,284-2,351 | 7.75 | 7.76 | 285 | 3,875 |
+
+  - The test arm's population is 9% below rung 10's (1,389 against 1,532), the rematch arm's 10% below rung 10's
+    p0 arm (1,551 against 1,726); the control is unchanged (482). The screen predicted a slightly lower N in the
+    test arm, because unpaired individuals receive no gifts; it gave no number.
+  - Every death is a starvation death. Mean age at death: test 180, control 54, rematch 216, unconditional 175
+    steps (rung 10: 207, 54, 259 (p0), 200).
+- **Course of the unconditional arm (share history every 1,000 steps; reported, no bar):**
+
+  | Step | ALLC | ALLD | Reciprocal | N (range) |
+  | --- | --- | --- | --- | --- |
+  | 1,000 | 0.007 | 0.903 | 0.090 | 486 (464-572) |
+  | 2,000 | 0.021 | 0.435 | 0.544 | 737 (471-1,326) |
+  | 3,000 | 0.033 | 0.055 | 0.912 | 1,239 (484-1,405) |
+  | 5,000 | 0.037 | 0.001 | 0.962 | 1,377 (1,326-1,418) |
+  | 10,000 | 0.053 | 0.001 | 0.946 | 1,388 (1,354-1,455) |
+  | 50,000 | 0.056 | 0.001 | 0.942 | 1,388 (1,353-1,431) |
+
+  As in rung 10, ALLD first took over from ALLC (maximum ALLD frequency median 0.95, range 0.79-0.99) and the
+  population was reciprocal in every run by step 5,000.
+- **Births and deaths by strategy (reported, no bar; pooled over the runs of an arm, per 1,000 individual-steps;
+  births by parent strategy before mutation, deaths by strategy at death):**
+
+  | Arm | | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | births | 5.98 | 3.02 | 5.03 | 5.51 | 5.64 |
+  | | deaths | 6.15 | 16.4 | 6.89 | 5.45 | 5.78 |
+  | Shuffled | births | 13.0 | 18.8 | 15.1 | 12.8 | 12.6 |
+  | | deaths | 26.9 | 18.6 | 18.3 | 19.0 | 19.5 |
+  | Rematch | births | 4.54 | 2.44 | 4.57 | 4.62 | 4.60 |
+  | | deaths | 4.70 | 13.7 | 4.80 | 4.57 | 4.63 |
+  | Unconditional | births | 5.55 | 16.3 | 7.18 | 5.53 | 5.74 |
+  | | deaths | 6.13 | 17.3 | 8.14 | 5.46 | 5.80 |
+
+  The pattern is rung 10's: in the test and rematch arms an ALLD individual had about half a reciprocator's birth
+  rate and 2.4-3 times its death rate; in the control ALLC starved at about 1.4 times ALLD's rate.
+- **Who starved (associations only):** in the test arm 69% of the starving individuals had executed a give in the
+  step of death (rung 10 83%; rematch 75%, unconditional 67%, control 2.6%); 7.3% had a negative gift balance in
+  it (rematch 5.8%, unconditional 7.9%, control 2.3%).
+- **Stores (reported, no bar):** every store at the end and at every gift lay between 25 and 125 in every arm. At
+  gifts (pooled, every executed give): donor and recipient mean 72.7 (sd 23.4) in the test arm, correlation 0.003
+  (rung 10 72.4, 0.005); control donor 75.4, recipient 78.0, correlation 0.050; rematch 72.1, correlation 0.000.
+- **The control's strength (reported, no bar):** default reads (no other remembered partner) 0.20 of the
+  control's reciprocal reads (last 10,000 steps 0.22; rung 10 0.198 and 0.214); mean redirect candidates 1.95
+  (1.81; rung 10 2.00 and 1.91). Memory occupancy (of M = 5): test 4.30, control 2.80, rematch 4.94, unconditional
+  4.24 (rung 10: 4.36, 2.97, 4.96 (p0), 4.31). Re-meeting is about 5.5 times rung 10's in the control, and the
+  control still failed in every run.
+- **Against the theory screen and the prediction:**
+  - Qualitative hypothesis "the test arm meets the endpoints and the control fails": supported (100/100 and
+    0/100).
+  - Retention about 0.88: measured 0.885-0.886. Unpaired about 4% (test) and 13% (control): measured 4.5% and
+    12.7%. Mean completed partnership about 8.1 steps (L = 30, N = 1,530): measured 8.16 in the test arm.
+  - Re-meeting 3.7-8.5% (keeping rule): measured 4.1% (test) and 7.7% (control).
+  - "N may be a little lower in the test arm": 9% lower.
+  - No prediction was made for the rematch and unconditional arms or for assortment.
+- **What it shows:** with partners found by proximity on a 30 × 30 torus and pairs kept while the two stay near
+  each other (instead of a persistence draw), the test arm still meets the endpoints (100/100) and the
+  shuffled-memory control still fails (0/100). The keeping arms retain 0.886 of surviving pairs per step, about 4.5% (test) and
+  12.7% (control) of individual-steps are unpaired, and former partners meet again about five to six times as often as in
+  rung 10. The test arm's population settles about 9% below rung 10's. Without kept pairs (rematch) the population
+  also stays reciprocal, with a mix closer to the test arm's than rung 10's p0 arm had. No assortment of
+  reciprocators was detected among neighbours within distance 1. The result is about the spatial encounter package
+  as registered, not about proximity, movement, partnership duration or re-meeting separately; gifts still create
+  energy (b > c), and births are still global. Local births come at rung 11b.
+- **Codex check of this section (2026-12-05, gpt-reserve, medium):** every aggregate recomputed from the CSV and
+  the per-row log (all 400 rows), the rung 10 comparisons and the verdict against the registered criteria checked;
+  no wrong number or verdict found. Fixed: energy residual "at most 6 × 10⁻¹⁶" to "6.2 × 10⁻¹⁶"; the
+  "consistent with" sentence now says the measured assortment is near zero but no registered control closes that
+  route; "reciprocity still beats defection" to "the test arm still meets the endpoints" (the control is shuffled
+  memory, not pure defection); one grammar fix.
