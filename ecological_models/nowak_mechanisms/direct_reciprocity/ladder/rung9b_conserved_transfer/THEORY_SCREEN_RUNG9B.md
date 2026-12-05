@@ -117,3 +117,127 @@ partners).
   fixed, well-mixed population need is too rare, and pairs too short, for reciprocity to collect it; the test and
   control are not separated at w = 0.9, and the registered endpoints are not met at any setting tried. A 9b1
   registered as proposed would be expected to fail. Four seeds per cell show direction, not rates.
+
+## Re-screen on rung 10's ecology (2026-12-05, after rung 10 was met)
+
+Script: `theory_rung10.py` in this folder; output: `theory_rung10_output.txt`. Run from the repo root with
+`./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung9b_conserved_transfer.theory_rung10`
+(7 min on 16 processes). The user chose on 2026-12-04 to repeat this screen once births come at a threshold; rung 10
+(births at S ≥ 125, no refills, upkeep u per individual-step, fixed food 2,000 per step) was met on 2026-12-05.
+Revised the same day after a Codex review (gpt-6.1-sol, medium; summary at the end of this section).
+
+**What was run:** rung 10's store dynamics without gifts: S ← (1 − δ) S + food − u, starvation below 25 not
+refilled, then every survivor with S ≥ 125 gives birth once (pays 100, newborn at 100). 16 seeds × 120,000 steps per
+upkeep, measured after 20,000. V(S) = expected future births of an individual with start-of-step store S
+(local-linear slope, bandwidth 5, also 2.5 and 10; bootstrap over seeds, 20 resamples). With b = c a gift creates
+no energy, but it can still change who starves and who gives birth, and through that N, the food per individual
+and the store distribution: the no-gift run is a **baseline**, not the distribution a population with conserved
+gifts would settle at. **Why several upkeeps:** rung 10's u = 3 was chosen to cancel the most energy gifts can
+create (3 (b − c) per individual-step). With b = c gifts create nothing, so rung 10's energy bound (total store
+≤ 200,000, so N ≤ 8,000) holds for any u ≥ 0, and its no-extinction argument (a catch recipient at 25 that gives
+1.5 ends at 0.99 × 25 + 20 − u − 1.5 ≥ 25) for u ≤ 18.25; u = 0, 1 and 3 were screened.
+
+### Points
+
+1. **The baseline ecology** (means over 16 seeds; seeds differ by at most 2 in N):
+
+   | u | N | Mean store (sd) | Births = starvations per step | Turnovers per 50,000 steps |
+   | --- | --- | --- | --- | --- |
+   | 0 | 2,805 | 67.7 (21.4) | 4.10 | 73 |
+   | 1 | 1,037 | 73.6 (23.6) | 8.20 | 395 |
+   | 3 | 478 | 74.9 (24.5) | 8.98 | 940 |
+
+   These match the no-gift rows of rung 10's screen. Under conserved gifts N and the store distribution can differ
+   from these values (for example, a gift that keeps a recipient above the line also keeps its upkeep and its
+   share of the food in the population); by how much is not estimated.
+2. **V′ mostly decreases over the stores the population holds** (100 × V′, bandwidth 5; rung 9a's values from point
+   3 above, bandwidth 10, for comparison):
+
+   | S | 25 | 37.5 | 50 | 62.5 | 75 | 87.5 | 100 | 112.5 | 125 |
+   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+   | u = 0 | 4.62 | 2.10 | 0.85 | 0.53 | 0.45 | 0.47 | 0.57 | 0.86 | 1.20 |
+   | u = 1 | 2.83 | 2.08 | 1.33 | 0.98 | 0.77 | 0.67 | 0.68 | 0.65 | 0.99 |
+   | u = 3 | 2.07 | 1.82 | 1.39 | 1.11 | 0.92 | 0.80 | 0.75 | 0.66 | 0.87 |
+   | Rung 9a | 2.58 | | 0.48 | | 0.19 | | 0.22 | | 0.35 |
+
+   With u = 1 and u = 3 the smoothed V′ falls from the starvation line to about 110 (V mostly concave there; at
+   u = 1 the small rise from 87.5 to 100 is within the bootstrap intervals) and rises just below the birth bar.
+   99% of stores are at or below 120. With u = 0, V′ falls to about 75 and rises from there to 125. These are
+   pointwise smoothed slopes, not a test of curvature. The comparison with rung 9a is descriptive: threshold
+   births, the end of refills and random deaths, the population size and the upkeep all changed together, and the
+   bandwidth differs, so the screen does not attribute the change in shape to any one of them.
+3. **Need is common in the baseline:** the share of start-of-step stores below a need line ν, and the share of
+   individuals below 50 in at least one of 10 consecutive start-of-step stores (10 steps is a pair's expected
+   duration from the persistence draw alone, w = 0.9; deaths shorten partnerships, most at u = 3):
+
+   | u | Below 35 | Below 50 | Below 75 | Below 50 within 10 steps |
+   | --- | --- | --- | --- | --- |
+   | 0 | 0.064 | 0.229 | 0.630 | 0.301 |
+   | 1 | 0.065 | 0.190 | 0.499 | 0.357 |
+   | 3 | 0.069 | 0.193 | 0.474 | 0.491 |
+
+   (An individual that starves always starts its last step below 35 at these upkeeps, so deaths within the
+   window do not hide need.) This measures one individual's need, not an opportunity to reciprocate, which needs
+   both partners to be in need, in turn, before the pair ends; that is not measured. The first screen's no-gift
+   reference had 5.8% of stores below 50, and its pilot (gifts with b > c, stores near 330) about 1%.
+4. **Effective b / c of a small transfer** (E[V′(S_recipient)] / E[V′(S_donor)] at bandwidth 5, with the range over
+   bandwidths 2.5-10 where it differs by more than 0.02; 1 = no gain; reference value from the two-strategy TFT
+   benchmark at w = 0.9: 1.11):
+
+   | Who gives to whom | u = 0 | u = 1 | u = 3 | Rung 9a |
+   | --- | --- | --- | --- | --- |
+   | a. Independent of state (every rung so far) | 1.000 | 1.000 | 1.000 | 1.000 |
+   | b. Donor caught in the previous step, recipient did not | 1.24 | 1.11 (1.09-1.12) | 1.09 | 1.015 |
+   | b2. Donor caught in the previous step, any recipient (the donor sees only its own catch) | 1.23 | 1.10 (1.08-1.11) | 1.08 | |
+   | c. Recipient below 35 | 4.05 (2.86-4.81) | 2.52 (2.12-2.69) | 1.89 (1.73-1.93) | |
+   | c. Recipient below 50 | 2.28 (1.98-2.40) | 1.95 (1.79-2.00) | 1.66 (1.57-1.67) | 3.36 |
+   | c. Recipient below 75 | 1.24 | 1.33 (1.30-1.34) | 1.29 (1.27-1.29) | |
+   | d. Donor in the top tenth, recipient in the bottom tenth | 4.52 (3.45-5.13) | 3.55 (3.02-3.77) | 2.77 (2.48-2.84) | 1.67 |
+
+   The bootstrap intervals over seeds (at most ± 0.07) are narrower than the bandwidth ranges, so the bandwidth
+   is the larger uncertainty, mostly for recipients near the line.
+
+### What it means
+
+- **Rung 9b as planned has no first-order benefit here** (case a = 1 at every upkeep): when a reciprocator gives on
+  its turn whatever the stores, donor and recipient stores come from the same baseline distribution, so a small
+  conserved gift has no expected fitness gain (R = P to first order), as in the first screen. This is a baseline
+  null, not a proof of failure once strategies reshape the stores.
+- **Sharing after one's own catch is now a small benefit** (1.08-1.24, against 1.015 in rung 9a): the first sign
+  of risk pooling on this ladder. At u = 1 and 3 it is at or below the TFT reference value of 1.11; at u = 0 it is
+  above it. The reference value is not a derived threshold for this five-strategy model with failed help and
+  mutation.
+- **Gifts on need are worth about 1.6-2.4 at ν = 50**, and individual need is far more common in the baseline than
+  in the first pilot (19-23% of stores below 50, against about 1%). Whether that gives partners enough chances to
+  return gifts before the pair ends is not measured. The ratio at ν = 50 is lower than rung 9a's 3.36 because the
+  recipients' mean V′ is now smaller relative to the donors' (in rung 9a V′ at the mean store, about 95, was only
+  0.2 per 100; here V′ at the mean store is 0.45-0.92).
+- **The upkeep can now be chosen more freely**: u = 3 keeps rung 10 as registered (N ≈ 480 in the baseline, cheap
+  runs; need within 10 steps most common); u = 0 removes rung 10's artificial ingredient and gives the largest
+  ratios (catch 1.23-1.24, need about 2.3), but N ≈ 2,800 (runs about twice as long as rung 10's test arm).
+  Changing u is itself a change against rung 10.
+- **Both state-dependent rules are new ingredients** (the donor sees its own last catch, or the partner's need), not
+  part of "conserved transfer" itself, as the first screen concluded.
+
+### What the re-screen does not show
+
+V(S) is estimated without gifts: gifts would change starvations, births, N and the store distribution, and
+need-based gifts would remove low stores and with them part of the benefit. Transfers are treated as small (0.5 per
+give, at most 1.5 per step; V′ changes over about 10 store units near the line); finite 0.5-unit perturbations were
+not simulated. Partners, memory, strategies, failed help and mutation are not represented. The first pilot found
+that with rare acts a failed help can set off long runs of mutual refusal; how often acts and returns happen under
+each rule here is not simulated.
+
+### Codex review of the re-screen (2026-12-05, gpt-6.1-sol, medium)
+
+The simulation was checked against rung 10's production model (identical stores and ids over 500 steps at each
+upkeep) and the tables against the output; no simulation or number error. Fixed: conserved gifts do not leave N or
+the store distribution unchanged (they change starvations and births), so the no-gift run is now called a baseline
+and the claim that need stays at 19-23% was removed; the need window measures one individual's need, not
+opportunities to reciprocate, and its "undercount" remark was wrong (a starving individual always started below
+35); the TFT value is a reference, not a necessary condition; case a is a first-order baseline null; "concave over
+almost every store" softened and the rung 9a comparison marked descriptive; the explanation of the lower need ratio
+corrected (recipients' V′ relative to donors'); bandwidth sensitivity (2.5-10) added, which is larger than the
+bootstrap intervals; a donor-catch-only case (b2) added; the no-extinction claim limited to u ≤ 18.25.
+Codex's recommendation: pilot gifts on need at ν = 50 and u = 3 first, measuring within-pair returns, partnership
+ends and the resulting need and N; catch sharing at u = 0 as a secondary pilot.

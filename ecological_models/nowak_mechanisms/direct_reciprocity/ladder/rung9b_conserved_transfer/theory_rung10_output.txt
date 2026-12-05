@@ -1,0 +1,94 @@
+Donation game in energy with b = c = 0.5: T = 0.5, R = 0, P = 0, S = -0.5 (R = P)
+
+=== u = 0.0 (16 seeds x 120,000 steps, measured after 20,000) ===
+  mean N: 2805.207 (seeds 2804.205-2806.054)
+  mean store: 67.660 (seeds 67.640-67.681)
+  sd of stores: 21.364 (seeds 21.353-21.375)
+  births per step: 4.101 (seeds 4.091-4.112)
+  starvations per step: 4.101 (seeds 4.091-4.112)
+  turnovers per 50,000 steps: 73.088 (seeds 72.904-73.285)
+  start-of-step store quantiles 1/10/25/50/75/90/99%: 26.7, 39.4, 51.4, 67.0, 83.3, 96.8, 114.8
+  need line 35: share of stores below 0.0638; below in at least one of 10 consecutive steps 0.0970
+  need line 50: share of stores below 0.2294; below in at least one of 10 consecutive steps 0.3010
+  need line 75: share of stores below 0.6296; below in at least one of 10 consecutive steps 0.7295
+  V(S), expected future births (16,157,815 samples; mean 0.8124):
+    S =   25.0: V = 0.0851, V' x 100 = 4.6228 (bootstrap 90%: 4.5984 to 4.6370)
+    S =   37.5: V = 0.5563, V' x 100 = 2.0959 (bootstrap 90%: 2.0904 to 2.1074)
+    S =   50.0: V = 0.7356, V' x 100 = 0.8541 (bootstrap 90%: 0.8474 to 0.8592)
+    S =   62.5: V = 0.8194, V' x 100 = 0.5275 (bootstrap 90%: 0.5160 to 0.5399)
+    S =   75.0: V = 0.8792, V' x 100 = 0.4485 (bootstrap 90%: 0.4373 to 0.4541)
+    S =   87.5: V = 0.9357, V' x 100 = 0.4675 (bootstrap 90%: 0.4590 to 0.4773)
+    S =  100.0: V = 1.0005, V' x 100 = 0.5650 (bootstrap 90%: 0.5507 to 0.5927)
+    S =  112.5: V = 1.0899, V' x 100 = 0.8583 (bootstrap 90%: 0.8341 to 0.8880)
+    S =  125.0: V = 1.2363, V' x 100 = 1.2016 (bootstrap 90%: 1.0769 to 1.3246)
+    S =  137.5: V = 1.3862, V' x 100 = 1.1971 (bootstrap 90%: 0.6855 to 1.7054)
+  Effective b / c, E[V'(S_recipient)] / E[V'(S_donor)] (1 = no gain; TFT benchmark at w = 0.9: > 1.11):
+    a. independent of state: 1.000 (bootstrap 90%: 1.000-1.000; bw 2.5: 1.000, bw 10.0: 1.000); donor mean store 67.7, recipient 67.7
+    b. donor caught in the previous step, recipient did not: 1.241 (bootstrap 90%: 1.233-1.250; bw 2.5: 1.234, bw 10.0: 1.242); donor mean store 83.2, recipient 67.1
+    b2. donor caught in the previous step, recipient independent of state: 1.232 (bootstrap 90%: 1.225-1.241; bw 2.5: 1.226, bw 10.0: 1.234); donor mean store 83.2, recipient 67.7
+    c. recipient below 35, donor independent of state: 4.049 (bootstrap 90%: 4.035-4.068; bw 2.5: 4.810, bw 10.0: 2.856); donor mean store 67.7, recipient 30.2
+    c. recipient below 50, donor independent of state: 2.279 (bootstrap 90%: 2.277-2.285; bw 2.5: 2.403, bw 10.0: 1.982); donor mean store 67.7, recipient 39.7
+    c. recipient below 75, donor independent of state: 1.239 (bootstrap 90%: 1.238-1.241; bw 2.5: 1.254, bw 10.0: 1.212); donor mean store 67.7, recipient 54.3
+    d. donor in the top tenth, recipient in the bottom tenth: 4.517 (bootstrap 90%: 4.423-4.571; bw 2.5: 5.134, bw 10.0: 3.446); donor mean store 105.1, recipient 32.7
+
+=== u = 1.0 (16 seeds x 120,000 steps, measured after 20,000) ===
+  mean N: 1036.789 (seeds 1036.587-1037.004)
+  mean store: 73.631 (seeds 73.609-73.649)
+  sd of stores: 23.562 (seeds 23.553-23.573)
+  births per step: 8.196 (seeds 8.185-8.208)
+  starvations per step: 8.196 (seeds 8.185-8.208)
+  turnovers per 50,000 steps: 395.276 (seeds 394.643-395.872)
+  start-of-step store quantiles 1/10/25/50/75/90/99%: 26.5, 40.1, 55.6, 75.1, 92.1, 103.8, 118.5
+  need line 35: share of stores below 0.0648; below in at least one of 10 consecutive steps 0.1841
+  need line 50: share of stores below 0.1900; below in at least one of 10 consecutive steps 0.3567
+  need line 75: share of stores below 0.4987; below in at least one of 10 consecutive steps 0.7120
+  V(S), expected future births (5,973,216 samples; mean 0.7731):
+    S =   25.0: V = 0.0384, V' x 100 = 2.8328 (bootstrap 90%: 2.8087 to 2.8611)
+    S =   37.5: V = 0.3627, V' x 100 = 2.0844 (bootstrap 90%: 2.0683 to 2.0930)
+    S =   50.0: V = 0.5758, V' x 100 = 1.3315 (bootstrap 90%: 1.3246 to 1.3383)
+    S =   62.5: V = 0.7188, V' x 100 = 0.9761 (bootstrap 90%: 0.9625 to 0.9916)
+    S =   75.0: V = 0.8274, V' x 100 = 0.7716 (bootstrap 90%: 0.7609 to 0.7851)
+    S =   87.5: V = 0.9178, V' x 100 = 0.6677 (bootstrap 90%: 0.6566 to 0.6753)
+    S =  100.0: V = 1.0009, V' x 100 = 0.6847 (bootstrap 90%: 0.6745 to 0.6993)
+    S =  112.5: V = 1.0797, V' x 100 = 0.6500 (bootstrap 90%: 0.6300 to 0.6638)
+    S =  125.0: V = 1.1960, V' x 100 = 0.9894 (bootstrap 90%: 0.9218 to 1.0498)
+    S =  137.5: V = 1.3493, V' x 100 = 1.1704 (bootstrap 90%: 0.8540 to 1.4036)
+  Effective b / c, E[V'(S_recipient)] / E[V'(S_donor)] (1 = no gain; TFT benchmark at w = 0.9: > 1.11):
+    a. independent of state: 1.000 (bootstrap 90%: 1.000-1.000; bw 2.5: 1.000, bw 10.0: 1.000); donor mean store 73.6, recipient 73.6
+    b. donor caught in the previous step, recipient did not: 1.108 (bootstrap 90%: 1.104-1.111; bw 2.5: 1.091, bw 10.0: 1.123); donor mean store 84.3, recipient 72.5
+    b2. donor caught in the previous step, recipient independent of state: 1.098 (bootstrap 90%: 1.094-1.101; bw 2.5: 1.083, bw 10.0: 1.111); donor mean store 84.3, recipient 73.6
+    c. recipient below 35, donor independent of state: 2.520 (bootstrap 90%: 2.508-2.531; bw 2.5: 2.692, bw 10.0: 2.118); donor mean store 73.6, recipient 29.9
+    c. recipient below 50, donor independent of state: 1.952 (bootstrap 90%: 1.948-1.958; bw 2.5: 1.996, bw 10.0: 1.786); donor mean store 73.6, recipient 38.6
+    c. recipient below 75, donor independent of state: 1.334 (bootstrap 90%: 1.331-1.338; bw 2.5: 1.339, bw 10.0: 1.302); donor mean store 73.6, recipient 53.8
+    d. donor in the top tenth, recipient in the bottom tenth: 3.553 (bootstrap 90%: 3.522-3.585; bw 2.5: 3.770, bw 10.0: 3.019); donor mean store 111.1, recipient 32.6
+
+=== u = 3.0 (16 seeds x 120,000 steps, measured after 20,000) ===
+  mean N: 477.500 (seeds 477.430-477.572)
+  mean store: 74.877 (seeds 74.860-74.895)
+  sd of stores: 24.520 (seeds 24.512-24.530)
+  births per step: 8.977 (seeds 8.965-8.988)
+  starvations per step: 8.977 (seeds 8.965-8.988)
+  turnovers per 50,000 steps: 940.044 (seeds 938.602-941.299)
+  start-of-step store quantiles 1/10/25/50/75/90/99%: 26.4, 39.3, 55.8, 76.8, 95.0, 106.2, 120.0
+  need line 35: share of stores below 0.0688; below in at least one of 10 consecutive steps 0.3092
+  need line 50: share of stores below 0.1926; below in at least one of 10 consecutive steps 0.4908
+  need line 75: share of stores below 0.4744; below in at least one of 10 consecutive steps 0.8106
+  V(S), expected future births (2,750,686 samples; mean 0.7519):
+    S =   25.0: V = 0.0594, V' x 100 = 2.0674 (bootstrap 90%: 2.0304 to 2.0915)
+    S =   37.5: V = 0.3093, V' x 100 = 1.8171 (bootstrap 90%: 1.7969 to 1.8513)
+    S =   50.0: V = 0.5116, V' x 100 = 1.3938 (bootstrap 90%: 1.3754 to 1.4126)
+    S =   62.5: V = 0.6672, V' x 100 = 1.1053 (bootstrap 90%: 1.0786 to 1.1247)
+    S =   75.0: V = 0.7932, V' x 100 = 0.9226 (bootstrap 90%: 0.9113 to 0.9362)
+    S =   87.5: V = 0.9021, V' x 100 = 0.8015 (bootstrap 90%: 0.7863 to 0.8154)
+    S =  100.0: V = 0.9986, V' x 100 = 0.7489 (bootstrap 90%: 0.7297 to 0.7742)
+    S =  112.5: V = 1.0836, V' x 100 = 0.6642 (bootstrap 90%: 0.6482 to 0.6835)
+    S =  125.0: V = 1.1867, V' x 100 = 0.8678 (bootstrap 90%: 0.8200 to 0.9213)
+    S =  137.5: V = 1.2991, V' x 100 = 0.8921 (bootstrap 90%: 0.5984 to 1.1616)
+  Effective b / c, E[V'(S_recipient)] / E[V'(S_donor)] (1 = no gain; TFT benchmark at w = 0.9: > 1.11):
+    a. independent of state: 1.000 (bootstrap 90%: 1.000-1.000; bw 2.5: 1.000, bw 10.0: 1.000); donor mean store 74.9, recipient 74.9
+    b. donor caught in the previous step, recipient did not: 1.094 (bootstrap 90%: 1.090-1.098; bw 2.5: 1.088, bw 10.0: 1.096); donor mean store 83.3, recipient 72.9
+    b2. donor caught in the previous step, recipient independent of state: 1.077 (bootstrap 90%: 1.073-1.080; bw 2.5: 1.072, bw 10.0: 1.078); donor mean store 83.3, recipient 74.9
+    c. recipient below 35, donor independent of state: 1.887 (bootstrap 90%: 1.866-1.900; bw 2.5: 1.927, bw 10.0: 1.725); donor mean store 74.9, recipient 29.9
+    c. recipient below 50, donor independent of state: 1.659 (bootstrap 90%: 1.648-1.668; bw 2.5: 1.674, bw 10.0: 1.567); donor mean store 74.9, recipient 38.3
+    c. recipient below 75, donor independent of state: 1.291 (bootstrap 90%: 1.284-1.298; bw 2.5: 1.292, bw 10.0: 1.268); donor mean store 74.9, recipient 53.1
+    d. donor in the top tenth, recipient in the bottom tenth: 2.771 (bootstrap 90%: 2.712-2.842; bw 2.5: 2.843, bw 10.0: 2.484); donor mean store 113.1, recipient 32.2
