@@ -1287,7 +1287,10 @@ ALLD at a need line of 75, and stayed below the cooperation endpoint with longer
 do rung 10 first and to repeat the screen afterwards, once births come at a threshold instead of from the softmax. **Re-screen on rung 10's ecology (2026-12-05;** same file, last section, reviewed by Codex): with b = c and
 threshold births, gifts given whatever the stores still have no first-order benefit (effective b / c 1 at upkeeps 0,
 1 and 3); sharing after one's own catch gives 1.08-1.24; gifts to a partner below 50 give about 1.6-2.4, and 19-23%
-of baseline stores are below 50 (about 1% in the first pilot). Not yet registered; the next step is a pilot.
+of baseline stores are below 50 (about 1% in the first pilot). **Pilot on rung 10's model (2026-12-05;** 4
+unregistered seeds per cell, conserved gifts, decision rules unchanged): gifts whatever the stores, gifts on need
+(below 50) and gifts after one's own catch (u = 3, and u = 0 for the catch rule) all failed: ALLD took over in all 32
+runs (final 0.73-0.99), test and control separated only slightly. Rung 9b stays deferred.
 
 ## Rung 10: population size follows food (pre-registration)
 

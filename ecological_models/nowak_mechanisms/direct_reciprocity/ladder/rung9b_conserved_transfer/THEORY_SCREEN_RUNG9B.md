@@ -241,3 +241,54 @@ corrected (recipients' V′ relative to donors'); bandwidth sensitivity (2.5-10)
 bootstrap intervals; a donor-catch-only case (b2) added; the no-extinction claim limited to u ≤ 18.25.
 Codex's recommendation: pilot gifts on need at ν = 50 and u = 3 first, measuring within-pair returns, partnership
 ends and the resulting need and N; catch sharing at u = 0 as a secondary pilot.
+
+## Addendum: pilot on rung 10's model (2026-12-05, after the re-screen)
+
+Script: `pilot_rung10.py`; outputs `pilot_rung10_output.txt` (log and summary) and `pilot_rung10_output.jsonl`
+(one row per run). Not a registered run: 4 seeds per cell (90101-90104, outside every registered range), 50,000
+steps, rung 10's model and test configuration with **conserved gifts**: a give takes 0.5 from the donor and adds
+0.5 to the recipient. The strategies' decision rules are unchanged from rungs 3-10 (WSLS still scores a cycle as
+1.5 × the partner's act − 0.5 × its own, against 1.0; in energy R = P, so energy payoffs could not tell mutual
+giving from mutual refusal). A gate decides whether a donor turn happens at all; a closed gate means no act, draw,
+record or payoff. Check before the run: with the recipient getting 1.5 instead of 0.5 and no gate, the pilot's loop
+reproduced rung 10 exactly over 400 steps (strategies, stores, history, random stream) in the test and shuffled
+classes; the energy balance held in every step of every run (largest residual below 10⁻¹⁵).
+
+| Cell | Arm | Met | Final ALLD | Final reciprocal | Cooperation, last 1,000 steps | Donor acts per individual-step, last 10,000 steps | N |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Any (no gate), u = 3 | Test | 0/4 | 0.73-0.92 | 0.08-0.26 | 0.01-0.04 | 3.00 | 477-478 |
+| | Shuffled | 0/4 | 0.97-0.99 | 0.01-0.03 | 0.01 | 3.00 | 477-478 |
+| Need (recipient below 50), u = 3 | Test | 0/4 | 0.87-0.93 | 0.05-0.11 | 0.05-0.09 | 0.58-0.59 | 479 |
+| | Shuffled | 0/4 | 0.94-0.97 | 0.02-0.06 | 0.05-0.07 | 0.58-0.59 | 479 |
+| Catch (donor caught last step), u = 3 | Test | 0/4 | 0.87-0.92 | 0.07-0.11 | 0.06-0.11 | 0.57 | 477-478 |
+| | Shuffled | 0/4 | 0.87-0.92 | 0.07-0.11 | 0.06-0.08 | 0.57 | 477-478 |
+| Catch, u = 0 | Test | 0/4 | 0.95-0.96 | 0.03-0.04 | 0.03-0.04 | 0.11 | 2,803-2,806 |
+| | Shuffled | 0/4 | 0.94-0.96 | 0.03-0.05 | 0.03-0.04 | 0.10-0.11 | 2,804-2,809 |
+
+(Ranges over the 4 seeds. N: mean over the last 10,000 steps; share of stores below 50 there 0.19-0.20 at u = 3 and
+0.23 at u = 0, close to the no-gift baseline. The script also counts pairs with gifts in both directions, but that
+count merges a pair that splits and immediately re-pairs into one partnership (found in the Codex review), so it is
+not reported.)
+
+- **No rule kept reciprocity.** ALLD took over in all 32 runs (final 0.73-0.99), the endpoints were met in none,
+  and cooperation among the acts that happened was 0.01-0.11 over the last 1,000 steps.
+- **Test and control separated only slightly**, most with no gate (final ALLD 0.73-0.92 against 0.97-0.99, TFT up
+  to 0.25 in one test run), a little under need, and not at all under the catch rules.
+- **Population size and need were close to the no-gift baseline** (N 477-479 at u = 3 and 2,803-2,809 at u = 0;
+  19-23% of stores below 50).
+- **Partnerships and acts:** at u = 3, pairs broken by a death were about 28% of the pairs formed (3% at u = 0).
+  Under the catch rule at u = 0 a donor turn happened at only 0.11 per individual-step, because few individuals get a catch in a
+  given step at N ≈ 2,800 (100 catches per step).
+- **What it means:** in this well-mixed model with conserved gifts, none of the three rules let reciprocity hold
+  against defectors at the ladder's partner persistence, although the baseline screen gave the need and catch rules
+  an effective b / c of 1.08-1.66 for the piloted gates (catch 1.08 at u = 3 and 1.23 at u = 0, need below 50 1.66
+  at u = 3). Which omission of the screen accounts for the gap (ALLD's gain on
+  every first meeting, short partnerships, rare returns, failed help, mutation) was not tested. Four seeds per cell
+  show direction, not rates. On this pilot, as with the first one, a rung 9b registered with any of these rules
+  would be expected to fail.
+- **Codex review (2026-12-05, gpt-6.1-sol, medium):** the replaced turn loop reproduces every skipped prefix of
+  rungs 10, 9a, 7b and 3 and the shuffled control's per-turn hooks; the catch gate (previous step's catches, by
+  individual, newborns excluded) and the need gate (start-of-step store < 50) are correct; every reported number
+  checked against the per-run output. Fixed: the "both ways" pair count dropped (it merges immediate re-pairs),
+  ranges instead of single values for acts and N, the screen's ratios limited to the piloted gates, and wording
+  ("close to" the baseline, no causal reading of N and need, cooperation over the last 1,000 steps).
