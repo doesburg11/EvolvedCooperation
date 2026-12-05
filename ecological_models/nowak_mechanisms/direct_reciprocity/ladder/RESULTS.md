@@ -1136,3 +1136,164 @@ all findings fixed.
   instead of saying the jump "comes with" starvation, the course timings are "observed only in the
   starvation-and-bar cell", and the endpoint-only scope is stated for the registered contrasts. Not changed: its
   reading of the end-store minimum (0.25) as a store of 0.25; the field holds δS, i.e. a store of 25.
+
+## Rung 10: population size follows food (2026-12-05)
+
+- **Pre-registration:** `README.md`, section "Rung 10", drafted 2026-12-04 with its theory screen
+  (`rung10_population/THEORY_SCREEN_RUNG10.md`), revised per Codex review and a targeted re-review, committed in
+  `fee1a51` and agreed by the user the same day before any model or runner code. Model, runner and tests in
+  `40f3741` (Codex code review and targeted re-review findings fixed before that commit); `8f50099` only adds the
+  data folder's `.gitignore`. The run was made at `8f50099`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung10_population.run`
+  from the repo root (496 min on 16 processes, with another project's run on the machine; measured estimate 6-9
+  hours). Seeds 1300-1399, four arms paired on seed, rung 9a's test literal frozen at `7695196` plus `upkeep` = 3.0.
+  Every row carries the registered model class and configuration fingerprint (test and shuffled
+  `4bcefbc0b388d1a9`, p0 `5b8a29fdd10d1543`, unconditional `b42b872846b23554`). Realized failure rate 0.049-0.051
+  in every run. All 400 rows passed validation, and every per-step check in the model held (energy residual 0 in
+  every run; food 2,000 units in every step). No run went extinct; every run reached step 50,000. First attempt.
+- **Raw output:** `rung10_population/data/rung10_replicates.csv` and the per-row log
+  `rung10_population/data/rung10_row_log.jsonl` (gift-store histograms, share history with N every 1,000 steps,
+  N after every 100th step, age-at-death and lifetime-births histograms). The run log and `rung10_partial.jsonl`
+  are not committed.
+- **Result: met.**
+
+| Arm | Runs meeting endpoints | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | N, last 10,000 steps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test | **100/100** (bar ≥ 80) | 0.846 | 0.001 | 0.056 | 0.008 | 0.845 | 0.090 | 1,532 (1,523-1,544) |
+| Shuffled-memory control | **0/100** (bar ≤ 20) | 0.011 | 0.970 | 0.003 | 0.015 | 0.008 | 0.005 | 482 (481-483) |
+| p0 (persistence 0, reported) | 100/100 (no bar) | 0.883 | 0.001 | 0.036 | 0.273 | 0.466 | 0.225 | 1,726 (1,691-1,758) |
+| Unconditional sharing (start 100% ALLC, reported) | 100/100 (no bar) | 0.845 | 0.001 | 0.052 | 0.008 | 0.851 | 0.089 | 1,531 (1,518-1,541) |
+
+(N: mean of `N_before` over the last 10,000 steps; mean over runs, range of the run means.)
+
+- **Details:**
+  - Test: final cooperation 0.823-0.867 (endpoint 0.60), final ALLD at most 0.005, reciprocal share at least 0.888.
+    Against rung 9a (seeds 1200-1299, unpaired): cooperation 0.832 → 0.846, GTFT 0.831 → 0.845, WSLS 0.109 →
+    0.090, ALLC 0.032 → 0.056.
+  - Shuffled: final ALLD 0.928-0.992 (rung 9a 0.859), final cooperation at most 0.025.
+  - p0: final cooperation at least 0.867, final ALLD at most 0.004; the reciprocal mix stays split (TFT 0.15-0.48,
+    GTFT 0.24-0.62, WSLS 0.16-0.29), as in rungs 8b and 9a.
+  - Unconditional sharing: all 100 runs met the endpoints (rung 9a 42/100): final cooperation 0.827-0.868, ALLD at
+    most 0.004, and mean final shares within 0.006 of the test arm's.
+  - Secondary endpoint diagnostics (no effect on the verdict): the shares after the final step's deaths and births
+    agree with the history-entry shares to the third decimal (means over runs) in every arm; cooperation pooled over the last 1,000 steps
+    test 0.844, control 0.012, p0 0.883, unconditional 0.844; in the final step about 1 individual was unpaired
+    (paired: test 1,533 of 1,533, control 481 of 482) and donor acts were 3 per paired individual.
+- **Population size (reported, no bar; means over runs, with ranges over runs where given):**
+
+  | Arm | N final | N min | N max | Births per step | Deaths per step | Turnovers per run | Mutations per run |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test | 1,533 (1,499-1,574) | 1,284 (1,247-1,323) | 2,108 | 7.34 | 7.35 | 240 | 3,668 |
+  | Shuffled | 482 (467-504) | 454 | 2,189 | 9.01 | 9.04 | 932 | 4,519 |
+  | p0 | 1,724 (1,668-1,769) | 1,658 | 2,142 | 6.61 | 6.61 | 192 | 3,296 |
+  | Unconditional | 1,531 (1,489-1,591) | 471 (454-826) | 2,398 | 7.43 | 7.44 | 249 | 3,711 |
+
+  - Every death is a starvation death (no other death exists in the rules). Deaths per run: test 367,442, control
+    452,143, p0 330,658, unconditional 371,923; turnovers are deaths divided by mean N. At least one individual
+    starved in 49,900-49,997 of the 50,000 steps of every run.
+  - Every arm first rises above its start of 2,000 (maxima 2,091-2,432; N recorded every 100 steps is already
+    falling at step 100) and then falls. The test arm dips to its minimum (1,247-1,323) around step 200 and is back
+    at 1,479 by step 1,000; control and p0 are already near their later levels by step 1,000 (483 and 1,701,
+    against final means of 482 and 1,724). Afterwards the
+    three drift by at most 55. The unconditional arm reaches its minimum (median 471) around step 1,100.
+  - Against the theory screen's reference values for fixed gift balances at u = 3: test 1,532 (screen
+    "cooperative" 1,489), p0 1,726 (between "cooperative" and "full cooperation", 2,192), control 482 (screen
+    "defecting" 478). The screen did not predict N for the model (it held the balances fixed); the closeness is
+    reported, not a test.
+- **Course of the unconditional arm (share history every 1,000 steps; reported, no bar):**
+
+  | Step | ALLC | ALLD | Reciprocal | N (range) |
+  | --- | --- | --- | --- | --- |
+  | 1,000 | 0.005 | 0.892 | 0.102 | 492 (457-851) |
+  | 2,000 | 0.027 | 0.433 | 0.540 | 830 (468-1,511) |
+  | 3,000 | 0.028 | 0.078 | 0.893 | 1,341 (470-1,597) |
+  | 5,000 | 0.037 | 0.001 | 0.963 | 1,519 (1,389-1,563) |
+  | 10,000 | 0.053 | 0.001 | 0.945 | 1,532 (1,492-1,573) |
+  | 50,000 | 0.052 | 0.001 | 0.947 | 1,531 (1,489-1,591) |
+
+  ALLC fell below 0.10 by step 1,000 in every run (rung 9a: median 9,000). ALLD peaked at the first recorded
+  entry in most runs (median step 1,000, range 1,000-3,000; maximum ALLD frequency over all steps median 0.95,
+  0.17-0.99), with N near the defecting level (median 484 at the peak). After the peak the reciprocal share passed
+  0.1 and 0.5 in all 100 runs (median step 2,000 for both, latest 4,000 and 5,000); rung 9a: 67 and 57 runs, median
+  35,000 and 39,000. From step 5,000 on, the arm's sampled shares and N are close to the test arm's (no equivalence test
+  was registered or made). With history every 1,000 steps the first phase is coarsely resolved. In an ALLD-dominated population there
+  are about 9 births per step here against 1 in rung 9a, so at the same mutation probability (0.01 per birth) there are
+  about 9 times as many mutation events per step; this run does not test whether that faster turnover, the threshold births, the population size
+  or another part of the package accounts for the change.
+- **Births and deaths by strategy (reported, no bar; pooled over the runs of an arm, per 1,000 individual-steps;
+  births by parent strategy before mutation, deaths by strategy at death):**
+
+  | Arm | | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test | births | 5.30 | 2.58 | 4.36 | 4.77 | 4.93 |
+  | | deaths | 5.45 | 16.6 | 6.31 | 4.71 | 5.06 |
+  | Shuffled | births | 12.2 | 18.8 | 14.7 | 12.2 | 11.9 |
+  | | deaths | 27.8 | 18.6 | 18.1 | 18.9 | 19.6 |
+  | p0 | births | 3.75 | 1.84 | 3.85 | 3.84 | 3.84 |
+  | | deaths | 3.97 | 15.0 | 3.84 | 3.81 | 3.84 |
+  | Unconditional | births | 4.96 | 16.4 | 6.69 | 4.79 | 5.04 |
+  | | deaths | 5.50 | 17.3 | 7.66 | 4.72 | 5.10 |
+
+  - In the test and p0 arms an ALLD individual (mostly a fresh mutant: ALLD's share of individual-steps 0.001) had
+    about half the birth rate of a reciprocator and 2.6-4 times the death rate; mean age at death 60 steps
+    (reciprocators 158-260), mean lifetime births 0.12-0.16 (reciprocators 0.69-1.01). In the control ALLC
+    starved at 1.5 times ALLD's rate and had two thirds of its birth rate; TFT, GTFT and WSLS had lower birth rates than ALLD at about the
+    same death rate. In the unconditional arm ALLD's rates are dominated by the early phase, when ALLD was common.
+  - Mean age at death: test 207, control 54, p0 259, unconditional 200 steps. The share of deaths below 230 steps
+    (rung 9a's adjustment age): test 0.67, control 0.99, p0 0.58, unconditional 0.68.
+  - The share of individuals at or above the bar at the birth step was 0.002-0.005 per strategy in test and p0 and
+    0.012-0.019 in the control.
+- **Who starved (condition 1 of the definition; associations only):** in the test arm 83% of the starving
+  individuals had executed a give in the step of death (p0 90%, unconditional 80%, control 2.6%), but only 8.8%
+  had a negative gift balance in it (p0 6.9%, unconditional 9.3%, control 2.4%).
+- **Food (reported, no bar):** with the food total fixed, food per individual-step is 2,000 / N: test 1.30, p0
+  1.16, control 4.1 for ALLC and ALLD, 3.3-3.7 for TFT, GTFT and WSLS (the giving types, at that share, are
+  mostly fresh mutants or their recent descendants; the difference was not investigated further); unconditional
+  1.26-1.32 for the reciprocal types and ALLC, 3.48 for ALLD (pooled over the run, so weighted to the early phase).
+- **Stores (reported, no bar):** every store at the end and at every gift lay between 25 and 125 in every arm
+  (births bring any store at 125 or above back below the bar). Mean stores at the end 64-77 per strategy in every
+  arm (screen: 67-75). Stores at gifts (pooled over the runs of an arm, every executed give):
+
+  | Arm | Gifts per run | Donor store mean (sd) | Recipient store mean (sd) | Correlation |
+  | --- | --- | --- | --- | --- |
+  | Test | 1.93 × 10⁸ | 72.4 (23.3) | 72.4 (23.3) | 0.005 |
+  | Shuffled | 1.37 × 10⁶ | 75.7 (23.9) | 78.4 (26.2) | 0.056 |
+  | p0 | 2.28 × 10⁸ | 71.5 (22.8) | 71.5 (22.8) | 0.000 |
+  | Unconditional | 1.87 × 10⁸ | 72.4 (23.3) | 72.4 (23.3) | 0.005 |
+
+  Against rung 9a (test donor store 327): reciprocators now give from stores about 47 units above the starvation
+  line instead of about 300.
+- **The control's strength (reported, no bar):** default reads (no other remembered partner) 0.198 of the
+  control's reciprocal reads (last 10,000 steps 0.214); mean number of redirect candidates 2.00 (1.91). Memory
+  occupancy (partners remembered, of M = 5): test 4.36, control 2.97, p0 4.96, unconditional 4.31. Pairs broken by
+  a death per run: test 365,323, control 447,469, p0 328,936, unconditional 369,727, close to the number of deaths
+  (in each arm about 99%), against 0.9-18,076 starvations per run in rung 9a. Re-meetings of a remembered partner
+  per new pair (both remember): test 0.007, control 0.014, p0 0.003.
+- **Against the theory screen** (`rung10_population/THEORY_SCREEN_RUNG10.md`):
+  - Qualitative hypothesis "the test arm meets the endpoints and the control fails": supported (100/100 and
+    0/100).
+  - Turnover "about 125-245 turnovers per 50,000 steps in a cooperative population and about 940 in a defecting
+    one": measured 192 (p0), 240 (test), 249 (unconditional) and 932 (control).
+  - Mean stores 67-75: measured 64-77 per strategy.
+  - Selection on a fixed income difference "strong": consistent with ALLD's death rate of 15-17 per 1,000
+    individual-steps against about 4-6 for reciprocators in the test and p0 arms, and with the unconditional arm's
+    course; the run does not separate starvation from fewer births as the cause.
+  - No prediction was made for the p0 and unconditional arms.
+- **What it shows:** with the population size set by food (no refills, births at a store of 125, an upkeep of 3
+  per individual-step, a fixed food total of 2,000 per step), reciprocity with a persistent partner still beats
+  defection (100/100) and the shuffled-memory control still fails (0/100). The test arm's population settles near
+  1,530, the control's near 480 (the screen's no-gift level), the p0 arm's near 1,730. Every death is now a
+  starvation death; turnover is about 10 times rung 9a's in the test arm and about 27 times in the control, and
+  reciprocators give from stores about 47 units above the line. In the registered unconditional-sharing arm ALLD
+  still took over from ALLC, but by the history entry at step 5,000 the population was reciprocal in every run
+  (100/100, rung 9a 42/100). These results are about the demographic package as registered; they do not attribute
+  an effect to a variable population size as such or to any one of its four parts. Gifts still create energy
+  (b > c), so the cooperative arms' larger populations partly reflect that imposed conversion. Space, movement and
+  local births come at rung 11.
+- **Codex check of this section (2026-12-05, gpt-reserve, medium):** every number rerun from the CSV and the
+  per-row log (all 400 rows), the rung 9a comparisons and the verdict against the registered criteria checked; no
+  wrong number or verdict found. Fixed: "at their final level" to "near their later levels" for the control and
+  p0 at step 1,000; "practically indistinguishable" to "close to" (no equivalence test); "within the first few
+  thousand steps" to "by the history entry at step 5,000"; mutation "supplies new strategies 9 times as fast" to
+  "9 times as many mutation events per step"; the population table's heading now says ranges are given where
+  shown.

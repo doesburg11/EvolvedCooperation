@@ -1,0 +1,57 @@
+Store-only screen, variable N (threshold births at S >= 125, starvation below 25 not refilled, F = 2,000 in catches of 20); 40,000 steps from N = 2,000, measured over the last 20,000; seeds (31, 32, 33)
+
+cooperative (gift balance mean 2.5, variance 0.95)
+  u = 0.0, d = 0.0000: seed 31: over the cap of 20,000 at step 91; seed 32: over the cap of 20,000 at step 91; seed 33: over the cap of 20,000 at step 91
+  u = 0.0, d = 0.0005: seed 31: over the cap of 20,000 at step 92; seed 32: over the cap of 20,000 at step 93; seed 33: over the cap of 20,000 at step 93
+  u = 1.0, d = 0.0000: seed 31: over the cap of 20,000 at step 211; seed 32: over the cap of 20,000 at step 211; seed 33: over the cap of 20,000 at step 211
+  u = 1.0, d = 0.0005: seed 31: over the cap of 20,000 at step 223; seed 32: over the cap of 20,000 at step 223; seed 33: over the cap of 20,000 at step 221
+  u = 2.0, d = 0.0000: seed 31: over the cap of 20,000 at step 39,093; seed 32: over the cap of 20,000 at step 38,671; seed 33: over the cap of 20,000 at step 39,075
+  u = 2.0, d = 0.0005: N     7030 (seeds 7019-7040), mean store   74.5, births/step   4.20, starved/step   0.69, background/step  3.51, turnovers per 50,000 steps   29.9
+  u = 2.5, d = 0.0000: N     2713 (seeds 2711-2715), mean store   69.3, births/step   4.92, starved/step   4.92, background/step  0.00, turnovers per 50,000 steps   90.6
+  u = 2.5, d = 0.0005: N     2526 (seeds 2525-2528), mean store   71.2, births/step   5.88, starved/step   4.63, background/step  1.26, turnovers per 50,000 steps  116.5
+  u = 3.0, d = 0.0000: N     1489 (seeds 1488-1490), mean store   72.5, births/step   7.30, starved/step   7.30, background/step  0.00, turnovers per 50,000 steps  245.1
+  u = 3.0, d = 0.0005: N     1441 (seeds 1440-1441), mean store   73.2, births/step   7.83, starved/step   7.12, background/step  0.71, turnovers per 50,000 steps  271.9
+  u = 3.5, d = 0.0000: N     1037 (seeds 1037-1037), mean store   73.6, births/step   8.31, starved/step   8.31, background/step  0.00, turnovers per 50,000 steps  400.6
+  u = 3.5, d = 0.0005: N     1014 (seeds 1013-1014), mean store   74.2, births/step   8.67, starved/step   8.17, background/step  0.51, turnovers per 50,000 steps  427.8
+  u = 4.0, d = 0.0000: N      798 (seeds 798-798), mean store   74.2, births/step   8.82, starved/step   8.82, background/step  0.00, turnovers per 50,000 steps  552.8
+  u = 4.0, d = 0.0005: N      785 (seeds 785-785), mean store   74.6, births/step   9.09, starved/step   8.70, background/step  0.39, turnovers per 50,000 steps  579.3
+
+full cooperation (gift balance mean 2.85, variance 0.356)
+  u = 0.0, d = 0.0000: seed 31: over the cap of 20,000 at step 76; seed 32: over the cap of 20,000 at step 76; seed 33: over the cap of 20,000 at step 76
+  u = 0.0, d = 0.0005: seed 31: over the cap of 20,000 at step 77; seed 32: over the cap of 20,000 at step 77; seed 33: over the cap of 20,000 at step 77
+  u = 1.0, d = 0.0000: seed 31: over the cap of 20,000 at step 143; seed 32: over the cap of 20,000 at step 143; seed 33: over the cap of 20,000 at step 142
+  u = 1.0, d = 0.0005: seed 31: over the cap of 20,000 at step 147; seed 32: over the cap of 20,000 at step 147; seed 33: over the cap of 20,000 at step 147
+  u = 2.0, d = 0.0000: seed 31: over the cap of 20,000 at step 1,142; seed 32: over the cap of 20,000 at step 1,143; seed 33: over the cap of 20,000 at step 1,135
+  u = 2.0, d = 0.0005: seed 31: over the cap of 20,000 at step 4,072; seed 32: over the cap of 20,000 at step 4,634; seed 33: over the cap of 20,000 at step 4,218
+  u = 2.5, d = 0.0000: N     9943 (seeds 9937-9949), mean store   55.0, births/step   0.30, starved/step   0.30, background/step  0.00, turnovers per 50,000 steps    1.5
+  u = 2.5, d = 0.0005: N     5270 (seeds 5264-5276), mean store   69.3, births/step   3.08, starved/step   0.46, background/step  2.62, turnovers per 50,000 steps   29.2
+  u = 3.0, d = 0.0000: N     2192 (seeds 2191-2193), mean store   70.1, births/step   5.52, starved/step   5.52, background/step  0.00, turnovers per 50,000 steps  125.8
+  u = 3.0, d = 0.0005: N     2078 (seeds 2077-2079), mean store   71.5, births/step   6.29, starved/step   5.26, background/step  1.03, turnovers per 50,000 steps  151.5
+  u = 3.5, d = 0.0000: N     1318 (seeds 1317-1318), mean store   72.8, births/step   7.56, starved/step   7.56, background/step  0.00, turnovers per 50,000 steps  286.9
+  u = 3.5, d = 0.0005: N     1281 (seeds 1280-1282), mean store   73.5, births/step   7.99, starved/step   7.36, background/step  0.64, turnovers per 50,000 steps  312.1
+  u = 4.0, d = 0.0000: N      951 (seeds 951-952), mean store   73.8, births/step   8.42, starved/step   8.42, background/step  0.00, turnovers per 50,000 steps  442.7
+  u = 4.0, d = 0.0005: N      932 (seeds 932-933), mean store   74.3, births/step   8.74, starved/step   8.27, background/step  0.46, turnovers per 50,000 steps  468.6
+
+defecting (gift balance mean 0.0, variance 0.0)
+  u = 0.0, d = 0.0000: N     2804 (seeds 2804-2805), mean store   67.7, births/step   4.10, starved/step   4.10, background/step  0.00, turnovers per 50,000 steps   73.1
+  u = 0.0, d = 0.0005: N     2595 (seeds 2594-2596), mean store   69.9, births/step   5.11, starved/step   3.82, background/step  1.30, turnovers per 50,000 steps   98.5
+  u = 1.0, d = 0.0000: N     1037 (seeds 1037-1037), mean store   73.6, births/step   8.19, starved/step   8.19, background/step  0.00, turnovers per 50,000 steps  395.2
+  u = 1.0, d = 0.0005: N     1014 (seeds 1014-1014), mean store   74.1, births/step   8.58, starved/step   8.08, background/step  0.50, turnovers per 50,000 steps  423.1
+  u = 2.0, d = 0.0000: N      651 (seeds 650-651), mean store   74.6, births/step   8.95, starved/step   8.95, background/step  0.00, turnovers per 50,000 steps  687.6
+  u = 2.0, d = 0.0005: N      642 (seeds 642-642), mean store   74.9, births/step   9.15, starved/step   8.83, background/step  0.32, turnovers per 50,000 steps  712.2
+  u = 2.5, d = 0.0000: N      549 (seeds 549-549), mean store   74.8, births/step   9.14, starved/step   9.14, background/step  0.00, turnovers per 50,000 steps  832.3
+  u = 2.5, d = 0.0005: N      543 (seeds 543-543), mean store   75.0, births/step   9.32, starved/step   9.06, background/step  0.27, turnovers per 50,000 steps  858.2
+  u = 3.0, d = 0.0000: N      478 (seeds 477-478), mean store   74.9, births/step   8.98, starved/step   8.98, background/step  0.00, turnovers per 50,000 steps  940.0
+  u = 3.0, d = 0.0005: N      473 (seeds 473-473), mean store   75.0, births/step   9.11, starved/step   8.88, background/step  0.23, turnovers per 50,000 steps  962.7
+  u = 3.5, d = 0.0000: N      421 (seeds 421-421), mean store   74.9, births/step   9.14, starved/step   9.14, background/step  0.00, turnovers per 50,000 steps 1086.0
+  u = 3.5, d = 0.0005: N      418 (seeds 417-418), mean store   75.1, births/step   9.27, starved/step   9.07, background/step  0.21, turnovers per 50,000 steps 1110.4
+  u = 4.0, d = 0.0000: N      379 (seeds 379-379), mean store   74.8, births/step   8.86, starved/step   8.86, background/step  0.00, turnovers per 50,000 steps 1169.7
+  u = 4.0, d = 0.0005: N      376 (seeds 376-376), mean store   74.9, births/step   8.96, starved/step   8.77, background/step  0.18, turnovers per 50,000 steps 1190.4
+
+Mixed check: 95% reciprocators (balance mean 2.5) and 5% ALLD (balance mean 1.346), fixed types, d = 0; ALLD share at steps 1,000 / 5,000 / 10,000 / 20,000 / 40,000
+  u = 3.0, seed 31: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1496
+  u = 3.0, seed 32: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1487
+  u = 3.0, seed 33: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1483
+  u = 3.5, seed 31: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1038
+  u = 3.5, seed 32: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1039
+  u = 3.5, seed 33: 0.000 / 0.000 / 0.000 / 0.000 / 0.000; final N 1036
