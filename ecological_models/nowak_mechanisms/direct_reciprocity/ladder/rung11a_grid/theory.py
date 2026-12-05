@@ -16,13 +16,14 @@ Candidate rules:
   random order and each picks a random free, still unpaired individual within distance 1 (none: unpaired);
   "rematch": no pair is kept; everyone is free (the spatial counterpart of rung 10's p0 arm);
 - turnover: rung 10's populations lose and gain about 7-9 individuals per step at N = 480-1,730 (deaths = births),
-  so each step d = 8 / N of the individuals, chosen at random, die and are replaced by newborns at a random cell
-  (N fixed in the screen; empty memory, no partner);
+  so each step every individual dies independently with probability d = 8 / N (expected count 8) and is replaced by
+  a newborn at a random cell (N fixed in the screen; empty memory, no partner);
 - memory: rung 6b's rule (records of at most M = 5 partners, the least recently met forgotten first; a kept pair
   refreshes its record; records of the dead are deleted).
 
 Measured per setting (after a burn-in): the share of pairs whose members are both alive that are kept (the
-realized persistence, to compare with rung 10's w = 0.9), the mean partnership length, the share of individuals
+realized persistence, to compare with rung 10's w = 0.9), the mean algorithmic pairing-episode length (in the
+rematch variant every episode ends at the next matching, even if the same two pair again), the share of individuals
 unpaired, new pairs per individual-step, and the share of new pairs whose members both remember each other (rung
 6b's re-meeting counter; rung 10: 0.007 in the test arm, 0.003 in the p0 arm).
 
@@ -175,8 +176,8 @@ def main() -> None:
     tasks = [(s, n, m, mode) for s in SIDES for n in POPULATIONS for m in MOVES for mode in MODES]
     with Pool(16) as pool:
         rows = pool.map(sim, tasks)
-    print(f"Grid pairing screen: {STEPS:,} steps, measured after {BURN:,}; turnover {DEATHS_PER_STEP:.0f} random deaths"
-          f" per step replaced at random cells; memory {CAPACITY} partners; seed {SEED}")
+    print(f"Grid pairing screen: {STEPS:,} steps, measured after {BURN:,}; turnover: independent deaths, expected"
+          f" {DEATHS_PER_STEP:.0f} per step, replaced at random cells; memory {CAPACITY} partners; seed {SEED}")
     print("kept = share of pairs (both alive) kept; length = mean partnership length in steps (pairs ended by a move or"
           " a death); unpaired = share of individual-steps unpaired; new = new pairs per individual-step; remeet ="
           " share of new pairs whose members both remember each other")

@@ -99,7 +99,8 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 - One ingredient per rung. Each rung has a **theory screen** before any code: a closed form or a deterministic
   recursion, no simulation. (Amended 2026-12-03: from rung 8a on, the screens also used store-only simulations of a
   fixed mix, reported as simulated estimates; this was not recorded as an exception when they were first used, and
-  is allowed from now on as long as the screen states what the simulation leaves out.)
+  is allowed from now on as long as the screen states what the simulation leaves out. Extended 2026-12-05 to
+  encounter-and-memory simulations without strategies or selection, first used for rung 11a.)
 - Each rung is pre-registered (test, control, endpoints, seeds, arm pairing, what counts as no verdict, kill
   rule) and reviewed by Codex before any code is written.
 - **At most two attempts per rung.** After a failure, take a smaller step towards the same ingredient; never
@@ -1470,7 +1471,8 @@ N ≥ 1.
 ## Rung 11a: a grid with random movement (pre-registration)
 
 **Status: draft 2026-12-05 at the user's request, after rung 10's result and rung 9b's re-screen and pilot (rung 9b
-stays deferred, so gifts still create energy); not yet reviewed or agreed.**
+stays deferred, so gifts still create energy); revised the same day after a Codex review (gpt-6.1-sol, medium);
+not yet agreed.**
 
 **What it is:** rung 10's model with space. Individuals live on a grid, move at random, and pair with someone near
 them; a pair lasts as long as the two stay near each other and alive. The partner persistence draw (w = 0.9) is
@@ -1479,71 +1481,119 @@ removed. Newborns are placed on a random cell (global births). Food is still dea
 birth, memory M = 5, store leak 0.01, upkeep 3, starvation below 25 not refilled, births at S ≥ 125 paying 100,
 food 2,000 per step in catches of 20).
 
+**A spatial encounter package: a registered exception to the one-ingredient rule.** The change combines positions,
+strategy-independent random movement, matching restricted to nearby individuals, and partner retention that comes
+from staying near each other instead of a draw. Each part can change selection (how long partnerships last, how
+often former partners meet again, how many individuals go unpaired), so changes against rung 10 are attributed to
+the package, not separately to proximity, movement, partnership duration or re-meeting.
+
 **The new rules** (theory screen: `rung11a_grid/THEORY_SCREEN_RUNG11A.md`):
-1. **Grid:** a torus of L × L = 30 × 30 cells (new key `grid_side` = 30); any number of individuals per cell. At
-   step 0 the 2,000 individuals are placed uniformly at random.
+1. **Grid:** a torus of L × L = 30 × 30 cells (new key `grid_side` = 30); any number of individuals per cell.
 2. **Movement:** at the start of every step, each individual, with probability m = 0.2 (new key
    `move_probability`), moves one cell to one of its 4 von Neumann neighbours (uniform), independently of its
    partner.
-3. **Pairing after movement:** a pair of the previous step whose members are both alive and within Chebyshev
-   distance 1 of each other (the same cell or one of the 8 around it) stays together. Every other living individual
-   is free. The free individuals are visited in a random order; each that is still unpaired picks uniformly one
-   free, unpaired individual within distance 1, if there is one; otherwise it is unpaired this step and makes and
-   receives no gifts. The step's pairs are the kept pairs followed by the new ones in the order formed. Memory
-   insertion, eviction and the re-meeting counters are rung 6b's, applied to these kept and new pairs.
+3. **Pairing after movement:** a pair of the previous step whose members are both alive and within wrapped
+   Chebyshev distance 1 of each other (the same cell or one of the 8 around it) stays together. Every other living
+   individual is free. The free individuals are visited in a random order; each that is still unpaired picks
+   uniformly one free, unpaired individual within distance 1, if there is one; otherwise it is unpaired this step
+   and makes and receives no gifts. Memory insertion, eviction and the re-meeting counters are rung 6b's, applied
+   to these kept and new pairs.
 4. **Births:** a newborn is placed on a uniformly random cell (and, as in rung 10, starts with store 100, no
-   partner and an empty memory).
-5. **Random numbers:** movement, the visiting order, the partner choice and newborn placement use a new space
-   stream, `default_rng([seed, 3])`; the main stream keeps the first-donor draws, failed help, GTFT's forgiveness and
-   mutation; the food stream and the shuffled control's stream are unchanged.
+   partner and an empty memory). Parents keep their positions.
+5. **Random numbers and order (frozen):** a new space stream `space_rng = default_rng([seed, 3])`.
+   - After rung 10's initialization, draw all initial x coordinates, then all y coordinates, uniformly in
+     [0, 30).
+   - Each step: one movement uniform per living individual in index order; then, for the movers in increasing
+     index order, one direction index each, directions ordered [(1, 0), (−1, 0), (0, 1), (0, −1)]; positions
+     modulo 30.
+   - Previous pairs are inspected in their list order and kept with their orientation. The free individuals, in
+     increasing index order, get one space-stream permutation; each visited individual that is still unmatched
+     lists every other free, unmatched individual within distance 1 in increasing index order and, if the list is
+     not empty, picks one with one integer draw; the new pair is (visitor, chosen). The step's pairs are the kept
+     pairs followed by the new ones in the order formed.
+   - At starvation, survivors' coordinates are compacted with their other arrays (rung 10's order). After rung 10's
+     births and mutation draws, the newborns' x coordinates and then their y coordinates are drawn in append order.
+   - The main stream keeps the first-donor draws, failed help, GTFT's forgiveness and mutation; the food stream and
+     the shuffled control's stream are unchanged.
+   (The screen enumerated candidates by cell lists; the order above gives the same sampling distribution.)
 
-**Why these values:** in the screen (positions and memory only, rung 10's turnover) the share of pairs kept per step
-depended on m alone: 0.886 at m = 0.2 at every grid size and population screened, close to rung 10's w = 0.9. So
-partnerships last about as long as in rung 10, and the main change is that encounters now come from proximity.
-At L = 30 about 4% of a test-like population (N ≈ 1,530) and 13% of a control-like one (N ≈ 480) are unpaired in a
-step (larger grids: more). Former partners meet again much more often than in rung 10 (3.7-8.5% of new pairs,
-against 0.7-1.4%), because space keeps them nearby.
+**Why these values:** in the screen (positions and memory only, independent deaths with an expected count of 8 per
+step) movement probability 0.2 kept 0.881-0.886 of the surviving pairs per step across the settings screened,
+comparable to rung 10's draw w = 0.9. At L = 30 and N = 1,530 the screen's mean completed partnership lasted 8.1
+steps; rung 10's test data give about 9.2 pair-steps per new pair. These are comparable, not matched: partnerships
+are about 12% shorter here. L = 30 is the smallest grid screened and leaves the fewest individuals unpaired (about
+4% of a test-like population, N ≈ 1,530, and 13% of a control-like one, N ≈ 480; larger grids leave more). Former
+partners meet again more often than in rung 10 (3.7-8.5% of new pairs, against 0.7-1.4%), because space keeps them
+nearby. The values are pragmatic choices, not an optimization or a demonstrated equivalence to rung 10.
 
 - **The step, in order:** movement; pairing (rule 3); rung 3's six turns; food; store update; history entry (with
-  `N_before`); starvation; births (placed at random); guards. Rung 10's energy bound (N ≤ 8,000, total store
-  ≤ 200,000) and its no-extinction argument are unchanged: space moves no energy, and an unpaired individual is
-  treated like the odd one out of rung 10.
+  `N_before`); starvation; births (placed at random); guards. Newborns first move and interact in the next step.
+  Rung 10's energy bound (N ≤ 8,000, total store ≤ 200,000) and its no-extinction argument are unchanged: space
+  moves no energy, and an unpaired individual is treated like the odd one out of rung 10.
 - **The shuffled control:** rung 10's (a reciprocal read uses the actor's record of a random other remembered
-  partner, one shuffle-stream draw), unchanged. Because former partners now meet again more often, a larger share
-  of the test arm's reads concern a partner remembered from an earlier partnership; the control redirects those
-  reads too.
-- **Arms:** test; shuffled-memory control; "rematch" (no pair kept: every step all living individuals are free and
-  paired by rule 3's matching; the spatial counterpart of rung 10's p0 arm; reported, no bar); unconditional sharing
-  (start 100% ALLC; reported, no bar). All start at N = 2,000 with stores 100 and rung 10's start mixes.
+  partner, one shuffle-stream draw), unchanged. Former partners now meet again more often, so memory occupancy,
+  default reads and the set of redirect candidates may change; the screen has no actions and cannot say whether the
+  control becomes stronger or weaker. These diagnostics are reported, as in rung 10.
+- **Arms:** test; shuffled-memory control; "rematch" (no pair is kept: every step all living individuals are free
+  and are matched by rule 3; immediate re-pairing with the previous partner is allowed; memory is kept; the spatial
+  counterpart of rung 10's p0 arm; reported, no bar); unconditional sharing (start 100% ALLC; reported, no bar).
+  All start at N = 2,000 with stores 100 and rung 10's start mixes.
 - **Horizon:** 50,000 steps, as in rung 10.
 - **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25 from history entry
-  50,000; met if the test arm meets all three in ≥ 80/100 runs and the shuffled control in ≤ 20/100).
-- **Reported (no bar, exploratory):** everything rung 10 reports, plus: the share of pairs kept per step (pairs
-  whose members are both alive) and its late value; partnership lengths (mean and distribution; ended by a move or
-  a death); the share of individual-steps unpaired, overall and by strategy; the re-meeting counters (as rung 6b);
-  **assortment**: the mean share of reciprocators among the individuals within distance 1 of a reciprocator, and
-  among those within distance 1 of an ALLD individual, against the population share (every 1,000 steps); the
-  number of individuals per cell (mean and maximum).
+  50,000; met if the test arm meets all three in ≥ 80/100 runs and the shuffled control in ≤ 20/100). The
+  cooperation endpoint is gives per donor act, which leaves out unpaired individuals; gives and donor acts per
+  individual-step are reported next to it.
+- **Reported (no bar, exploratory):** everything rung 10 reports, plus:
+  - retention: kept pairs divided by surviving previous pairs (members both alive), pooled over the run and over
+    the last 10,000 steps (0 by construction in the rematch arm);
+  - same-dyad contact spells: a spell continues while the same two individuals are paired on consecutive steps
+    (also through immediate re-pairing); completed spell lengths (mean and distribution), spells still running at
+    the end counted separately; spells ended by a death, by a move, or (rematch) by the matching; immediate
+    re-pairings reported apart from re-meetings after a separation;
+  - unpaired share: unpaired individual-steps divided by individual-steps, overall and per strategy (that
+    strategy's individual-steps);
+  - the re-meeting counters (as rung 6b), memory occupancy, default-read fraction and redirect candidates;
+  - **assortment**, every 1,000th step after movement and before pairing: for each reciprocator and each ALLD
+    individual with at least one other individual within distance 1, the share of reciprocators among those others
+    (focal excluded); the means for reciprocator and ALLD focals, the counts of focals and of isolated focals, and
+    the population share of reciprocators excluding the focal; an empty category is marked unavailable;
+  - individuals per cell (mean and maximum).
 - **Frozen configuration:** rung 10's test literal (at its run commit `8f50099`) with `grid_side` = 30 and
   `move_probability` = 0.2 added; `partner_persistence_probability` stays in the literal but is not read (the
-  rematch arm is a separate class flag, not p = 0). The run checks class names and a configuration fingerprint.
-- **Validation (otherwise no verdict):** rung 10's checks (energy, counts, identity, guards), plus every step:
-  every position on the grid; every pair within distance 1 after movement; nobody in two pairs; the kept pairs are
-  exactly the previous pairs whose members are both alive and within distance 1 (none in the rematch arm); after
-  matching, no two unpaired individuals are within distance 1 of each other (the matching is maximal); newborns
-  are placed on the grid.
-- **Prediction from the screen:** pairs kept at about 0.886 per step; unpaired about 4% in the test arm and 13% in
-  the control if their populations stay near rung 10's (the test arm's gift income falls with the unpaired share,
-  so its N may be a little lower). Qualitative hypothesis: the test arm meets the endpoints and the control fails.
-  No prediction for the rematch and unconditional arms or for assortment.
+  rematch arm is a separate class, not p = 0). The run checks class names and a configuration fingerprint.
+- **Validation (otherwise no verdict):** rung 10's checks (energy, counts, identity, guards), plus:
+  - immediately after matching and before the turns, from a snapshot of the previous surviving pairs and the
+    positions after movement: every position an integer pair in [0, 30); every pair within distance 1; nobody in two
+    pairs; the kept pairs are exactly the previous pairs whose members are both alive and within distance 1 (none
+    kept in the rematch arm, although previous pairs may form again by matching); no two unpaired individuals within
+    distance 1 of each other (the matching is maximal);
+  - after deaths and births: the position arrays aligned with the other arrays, survivors' coordinates unchanged,
+    newborns' coordinates on the grid and appended in parent order.
+- **Implementation tests** (unregistered seeds, before the run): torus wrapping, several individuals in a cell,
+  isolated individuals, maximal matching, immediate re-pairing in the rematch arm, simultaneous deaths that shift
+  indices (positions follow individuals), newborn placement and timing, memory eviction and deletion, the frozen
+  draw schedule, and repeatability of all four streams.
+- **Prediction from the screen:** retention about 0.88 per step; unpaired about 4% in the test arm and 13% in the
+  control if their populations stay near rung 10's (the test arm's gift income falls with the unpaired share, so its
+  N may be a little lower). Qualitative hypothesis: the test arm meets the endpoints and the control fails. No
+  prediction for the rematch and unconditional arms or for assortment.
+- **How to read a result:** the arms differ in population size and so in density, which changes who is unpaired
+  and how often partners meet; population size, density, exposure and memory can feed back on each other. A result
+  is read as an effect of the complete spatial encounter rules. Global births remove parent-local placement of
+  offspring, but local interactions and store-dependent survival can still produce spatial assortment. A passing
+  test/shuffled contrast would show dependence on intact dyadic state under these spatial rules; it would not
+  exclude a joint contribution from spatial assortment. Unless a registered control closes that route, the result
+  is reported as **consistent with** direct reciprocity under condition 2 of the definition. Strategy-dependent
+  movement (mobile defectors) is excluded here; whether random movement allows exploitation before retaliation is
+  not tested by the screen.
 - **What it adds and what it does not:** encounters now come from proximity and movement instead of a persistence
-  parameter, and remembered former partners are met again more often. Births stay global and movement does not
-  depend on strategy, so neither kin selection nor network reciprocity has a direct route here; assortment is
-  reported to check this. Local births come at rung 11b, local food at rung 12. Strategy-dependent movement (mobile
-  defectors) is not part of this rung.
+  parameter, and remembered former partners are met again more often. Local births come at rung 11b, local food at
+  rung 12.
 - **Test:** seeds 1400-1499 (fresh), paired across the four arms. Attempt rule as before.
 - **Cost:** about rung 10's per step plus the movement and matching (a loop over the free individuals, about
   10-20% of the population per step at m = 0.2). To be measured before the run against rung 10 on the same seed.
+  The implementation needs coordinated changes to pairing, to the compaction and appending in rung 10's
+  demography, and to the identity checks, not only a new pairing method.
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
