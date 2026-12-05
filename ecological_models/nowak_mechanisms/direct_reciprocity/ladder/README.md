@@ -21,7 +21,7 @@ unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-0
 deferred 2026-12-04 after its screen. Rung 10 (population size follows food: no refills, births at S ≥ 125, upkeep 3,
 fixed food) agreed 2026-12-04 and **met** 2026-12-05: test 100/100, shuffled control 0/100; N settles near 1,530
 (test) and 480 (control); unconditional-sharing arm 100/100 (reported). Rung 9b re-screened and piloted on rung 10's
-model 2026-12-05 (no gift rule kept reciprocity; stays deferred); rung 11a (grid with random movement) drafted
+model 2026-12-05 (no gift rule kept reciprocity; stays deferred); rung 11a (grid with random movement) agreed
 2026-12-05.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
@@ -1471,8 +1471,8 @@ N ≥ 1.
 ## Rung 11a: a grid with random movement (pre-registration)
 
 **Status: draft 2026-12-05 at the user's request, after rung 10's result and rung 9b's re-screen and pilot (rung 9b
-stays deferred, so gifts still create energy); revised the same day after a Codex review (gpt-6.1-sol, medium);
-not yet agreed.**
+stays deferred, so gifts still create energy); revised the same day after a Codex review (gpt-6.1-sol, medium)
+and a targeted re-review; agreed by the user 2026-12-05.**
 
 **What it is:** rung 10's model with space. Individuals live on a grid, move at random, and pair with someone near
 them; a pair lasts as long as the two stay near each other and alive. The partner persistence draw (w = 0.9) is
