@@ -20,7 +20,9 @@ unconditional-sharing arm 42/100 (reported). Its exploratory addendum (2026-12-0
 0/100, the higher bar alone 4/100, so most of the rise sits in the starvation contrast given the bar (+38 runs). Rung 9b (conserved transfer)
 deferred 2026-12-04 after its screen. Rung 10 (population size follows food: no refills, births at S ≥ 125, upkeep 3,
 fixed food) agreed 2026-12-04 and **met** 2026-12-05: test 100/100, shuffled control 0/100; N settles near 1,530
-(test) and 480 (control); unconditional-sharing arm 100/100 (reported).** It is built
+(test) and 480 (control); unconditional-sharing arm 100/100 (reported). Rung 9b re-screened and piloted on rung 10's
+model 2026-12-05 (no gift rule kept reciprocity; stays deferred); rung 11a (grid with random movement) drafted
+2026-12-05.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1464,6 +1466,84 @@ N ≥ 1.
   (including NaN and infinite values and wrong count transitions); the runner's frozen literal and production path
   with a stand-in model. With no gifts (all ALLD, no mutation), a short run must match a store-only reference
   implementation of the same rules on the same food draws.
+
+## Rung 11a: a grid with random movement (pre-registration)
+
+**Status: draft 2026-12-05 at the user's request, after rung 10's result and rung 9b's re-screen and pilot (rung 9b
+stays deferred, so gifts still create energy); not yet reviewed or agreed.**
+
+**What it is:** rung 10's model with space. Individuals live on a grid, move at random, and pair with someone near
+them; a pair lasts as long as the two stay near each other and alive. The partner persistence draw (w = 0.9) is
+removed. Newborns are placed on a random cell (global births). Food is still dealt to random living individuals
+(local food is rung 12). Everything else is rung 10 (b = 1.5, c = 0.5, failed help e = 0.05, mutation 0.01 per
+birth, memory M = 5, store leak 0.01, upkeep 3, starvation below 25 not refilled, births at S ≥ 125 paying 100,
+food 2,000 per step in catches of 20).
+
+**The new rules** (theory screen: `rung11a_grid/THEORY_SCREEN_RUNG11A.md`):
+1. **Grid:** a torus of L × L = 30 × 30 cells (new key `grid_side` = 30); any number of individuals per cell. At
+   step 0 the 2,000 individuals are placed uniformly at random.
+2. **Movement:** at the start of every step, each individual, with probability m = 0.2 (new key
+   `move_probability`), moves one cell to one of its 4 von Neumann neighbours (uniform), independently of its
+   partner.
+3. **Pairing after movement:** a pair of the previous step whose members are both alive and within Chebyshev
+   distance 1 of each other (the same cell or one of the 8 around it) stays together. Every other living individual
+   is free. The free individuals are visited in a random order; each that is still unpaired picks uniformly one
+   free, unpaired individual within distance 1, if there is one; otherwise it is unpaired this step and makes and
+   receives no gifts. The step's pairs are the kept pairs followed by the new ones in the order formed. Memory
+   insertion, eviction and the re-meeting counters are rung 6b's, applied to these kept and new pairs.
+4. **Births:** a newborn is placed on a uniformly random cell (and, as in rung 10, starts with store 100, no
+   partner and an empty memory).
+5. **Random numbers:** movement, the visiting order, the partner choice and newborn placement use a new space
+   stream, `default_rng([seed, 3])`; the main stream keeps the first-donor draws, failed help, GTFT's forgiveness and
+   mutation; the food stream and the shuffled control's stream are unchanged.
+
+**Why these values:** in the screen (positions and memory only, rung 10's turnover) the share of pairs kept per step
+depended on m alone: 0.886 at m = 0.2 at every grid size and population screened, close to rung 10's w = 0.9. So
+partnerships last about as long as in rung 10, and the main change is that encounters now come from proximity.
+At L = 30 about 4% of a test-like population (N ≈ 1,530) and 13% of a control-like one (N ≈ 480) are unpaired in a
+step (larger grids: more). Former partners meet again much more often than in rung 10 (3.7-8.5% of new pairs,
+against 0.7-1.4%), because space keeps them nearby.
+
+- **The step, in order:** movement; pairing (rule 3); rung 3's six turns; food; store update; history entry (with
+  `N_before`); starvation; births (placed at random); guards. Rung 10's energy bound (N ≤ 8,000, total store
+  ≤ 200,000) and its no-extinction argument are unchanged: space moves no energy, and an unpaired individual is
+  treated like the odd one out of rung 10.
+- **The shuffled control:** rung 10's (a reciprocal read uses the actor's record of a random other remembered
+  partner, one shuffle-stream draw), unchanged. Because former partners now meet again more often, a larger share
+  of the test arm's reads concern a partner remembered from an earlier partnership; the control redirects those
+  reads too.
+- **Arms:** test; shuffled-memory control; "rematch" (no pair kept: every step all living individuals are free and
+  paired by rule 3's matching; the spatial counterpart of rung 10's p0 arm; reported, no bar); unconditional sharing
+  (start 100% ALLC; reported, no bar). All start at N = 2,000 with stores 100 and rung 10's start mixes.
+- **Horizon:** 50,000 steps, as in rung 10.
+- **Endpoints and pass rule:** unchanged (cooperation ≥ 0.60, reciprocal ≥ 0.50, ALLD ≤ 0.25 from history entry
+  50,000; met if the test arm meets all three in ≥ 80/100 runs and the shuffled control in ≤ 20/100).
+- **Reported (no bar, exploratory):** everything rung 10 reports, plus: the share of pairs kept per step (pairs
+  whose members are both alive) and its late value; partnership lengths (mean and distribution; ended by a move or
+  a death); the share of individual-steps unpaired, overall and by strategy; the re-meeting counters (as rung 6b);
+  **assortment**: the mean share of reciprocators among the individuals within distance 1 of a reciprocator, and
+  among those within distance 1 of an ALLD individual, against the population share (every 1,000 steps); the
+  number of individuals per cell (mean and maximum).
+- **Frozen configuration:** rung 10's test literal (at its run commit `8f50099`) with `grid_side` = 30 and
+  `move_probability` = 0.2 added; `partner_persistence_probability` stays in the literal but is not read (the
+  rematch arm is a separate class flag, not p = 0). The run checks class names and a configuration fingerprint.
+- **Validation (otherwise no verdict):** rung 10's checks (energy, counts, identity, guards), plus every step:
+  every position on the grid; every pair within distance 1 after movement; nobody in two pairs; the kept pairs are
+  exactly the previous pairs whose members are both alive and within distance 1 (none in the rematch arm); after
+  matching, no two unpaired individuals are within distance 1 of each other (the matching is maximal); newborns
+  are placed on the grid.
+- **Prediction from the screen:** pairs kept at about 0.886 per step; unpaired about 4% in the test arm and 13% in
+  the control if their populations stay near rung 10's (the test arm's gift income falls with the unpaired share,
+  so its N may be a little lower). Qualitative hypothesis: the test arm meets the endpoints and the control fails.
+  No prediction for the rematch and unconditional arms or for assortment.
+- **What it adds and what it does not:** encounters now come from proximity and movement instead of a persistence
+  parameter, and remembered former partners are met again more often. Births stay global and movement does not
+  depend on strategy, so neither kin selection nor network reciprocity has a direct route here; assortment is
+  reported to check this. Local births come at rung 11b, local food at rung 12. Strategy-dependent movement (mobile
+  defectors) is not part of this rung.
+- **Test:** seeds 1400-1499 (fresh), paired across the four arms. Attempt rule as before.
+- **Cost:** about rung 10's per step plus the movement and matching (a loop over the free individuals, about
+  10-20% of the population per step at m = 0.2). To be measured before the run against rung 10 on the same seed.
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 

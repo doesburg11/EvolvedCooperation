@@ -1,0 +1,218 @@
+Grid pairing screen: 6,000 steps, measured after 1,000; turnover 8 random deaths per step replaced at random cells; memory 5 partners; seed 7
+kept = share of pairs (both alive) kept; length = mean partnership length in steps (pairs ended by a move or a death); unpaired = share of individual-steps unpaired; new = new pairs per individual-step; remeet = share of new pairs whose members both remember each other
+
+L = 30, N = 480 (density 0.53 per cell, 4.8 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    30.1, unpaired 0.123, new 0.015, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    25.8, unpaired 0.124, new 0.017, remeet 0.003
+  keep    m = 0.02: kept 0.988, length    22.3, unpaired 0.125, new 0.020, remeet 0.010
+  keep    m = 0.05: kept 0.970, length    16.0, unpaired 0.127, new 0.027, remeet 0.028
+  keep    m = 0.10: kept 0.941, length    11.0, unpaired 0.129, new 0.040, remeet 0.054
+  keep    m = 0.20: kept 0.885, length     6.9, unpaired 0.128, new 0.063, remeet 0.085
+  keep    m = 0.50: kept 0.737, length     3.5, unpaired 0.129, new 0.125, remeet 0.107
+  keep    m = 1.00: kept 0.564, length     2.2, unpaired 0.127, new 0.198, remeet 0.100
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.119, new 0.440, remeet 0.763
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.743
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.726
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.681
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.624
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.119, new 0.440, remeet 0.539
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.397
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.120, new 0.440, remeet 0.282
+
+L = 30, N = 1000 (density 1.11 per cell, 10.0 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    62.5, unpaired 0.059, new 0.008, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    45.3, unpaired 0.060, new 0.010, remeet 0.005
+  keep    m = 0.02: kept 0.988, length    35.7, unpaired 0.061, new 0.013, remeet 0.012
+  keep    m = 0.05: kept 0.970, length    22.0, unpaired 0.062, new 0.021, remeet 0.031
+  keep    m = 0.10: kept 0.941, length    13.5, unpaired 0.063, new 0.035, remeet 0.045
+  keep    m = 0.20: kept 0.886, length     7.8, unpaired 0.063, new 0.060, remeet 0.054
+  keep    m = 0.50: kept 0.739, length     3.7, unpaired 0.062, new 0.128, remeet 0.056
+  keep    m = 1.00: kept 0.563, length     2.2, unpaired 0.060, new 0.209, remeet 0.051
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.477
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.464
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.452
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.420
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.379
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.321
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.226
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.057, new 0.471, remeet 0.155
+
+L = 30, N = 1530 (density 1.70 per cell, 15.3 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    95.8, unpaired 0.038, new 0.005, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    60.2, unpaired 0.040, new 0.008, remeet 0.006
+  keep    m = 0.02: kept 0.988, length    44.8, unpaired 0.040, new 0.011, remeet 0.013
+  keep    m = 0.05: kept 0.970, length    25.2, unpaired 0.041, new 0.019, remeet 0.026
+  keep    m = 0.10: kept 0.942, length    14.6, unpaired 0.041, new 0.033, remeet 0.034
+  keep    m = 0.20: kept 0.886, length     8.1, unpaired 0.041, new 0.059, remeet 0.037
+  keep    m = 0.50: kept 0.739, length     3.7, unpaired 0.040, new 0.129, remeet 0.037
+  keep    m = 1.00: kept 0.563, length     2.3, unpaired 0.039, new 0.213, remeet 0.034
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.316
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.308
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.301
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.283
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.256
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.218
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.154
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.037, new 0.481, remeet 0.106
+
+L = 30, N = 2000 (density 2.22 per cell, 20.0 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length   125.0, unpaired 0.029, new 0.004, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    71.7, unpaired 0.031, new 0.007, remeet 0.005
+  keep    m = 0.02: kept 0.988, length    50.2, unpaired 0.031, new 0.010, remeet 0.013
+  keep    m = 0.05: kept 0.970, length    26.7, unpaired 0.032, new 0.018, remeet 0.023
+  keep    m = 0.10: kept 0.941, length    15.1, unpaired 0.032, new 0.032, remeet 0.027
+  keep    m = 0.20: kept 0.886, length     8.3, unpaired 0.031, new 0.059, remeet 0.029
+  keep    m = 0.50: kept 0.738, length     3.7, unpaired 0.030, new 0.130, remeet 0.028
+  keep    m = 1.00: kept 0.563, length     2.3, unpaired 0.029, new 0.214, remeet 0.026
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.242
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.236
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.231
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.218
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.198
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.170
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.120
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.029, new 0.486, remeet 0.082
+
+L = 40, N = 480 (density 0.30 per cell, 2.7 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    30.1, unpaired 0.212, new 0.013, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    25.4, unpaired 0.216, new 0.015, remeet 0.005
+  keep    m = 0.02: kept 0.988, length    22.2, unpaired 0.216, new 0.018, remeet 0.014
+  keep    m = 0.05: kept 0.970, length    15.9, unpaired 0.215, new 0.025, remeet 0.048
+  keep    m = 0.10: kept 0.940, length    11.0, unpaired 0.218, new 0.036, remeet 0.092
+  keep    m = 0.20: kept 0.883, length     6.8, unpaired 0.220, new 0.057, remeet 0.140
+  keep    m = 0.50: kept 0.736, length     3.5, unpaired 0.219, new 0.113, remeet 0.181
+  keep    m = 1.00: kept 0.562, length     2.2, unpaired 0.219, new 0.178, remeet 0.171
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.209, new 0.395, remeet 0.885
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.209, new 0.395, remeet 0.869
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.209, new 0.396, remeet 0.853
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.210, new 0.395, remeet 0.819
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.210, new 0.395, remeet 0.773
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.210, new 0.395, remeet 0.699
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.210, new 0.395, remeet 0.556
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.210, new 0.395, remeet 0.418
+
+L = 40, N = 1000 (density 0.62 per cell, 5.6 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    63.1, unpaired 0.105, new 0.007, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    45.1, unpaired 0.106, new 0.010, remeet 0.009
+  keep    m = 0.02: kept 0.988, length    35.9, unpaired 0.108, new 0.012, remeet 0.022
+  keep    m = 0.05: kept 0.970, length    21.9, unpaired 0.110, new 0.020, remeet 0.055
+  keep    m = 0.10: kept 0.941, length    13.5, unpaired 0.111, new 0.033, remeet 0.081
+  keep    m = 0.20: kept 0.885, length     7.8, unpaired 0.111, new 0.057, remeet 0.100
+  keep    m = 0.50: kept 0.739, length     3.7, unpaired 0.111, new 0.121, remeet 0.106
+  keep    m = 1.00: kept 0.564, length     2.2, unpaired 0.108, new 0.198, remeet 0.094
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.751
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.728
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.708
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.658
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.596
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.511
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.369
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.102, new 0.449, remeet 0.258
+
+L = 40, N = 1530 (density 0.96 per cell, 8.6 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    95.5, unpaired 0.068, new 0.005, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    60.7, unpaired 0.071, new 0.008, remeet 0.010
+  keep    m = 0.02: kept 0.988, length    44.5, unpaired 0.072, new 0.010, remeet 0.023
+  keep    m = 0.05: kept 0.970, length    24.9, unpaired 0.073, new 0.019, remeet 0.048
+  keep    m = 0.10: kept 0.941, length    14.6, unpaired 0.073, new 0.032, remeet 0.064
+  keep    m = 0.20: kept 0.886, length     8.1, unpaired 0.074, new 0.057, remeet 0.072
+  keep    m = 0.50: kept 0.739, length     3.7, unpaired 0.072, new 0.125, remeet 0.070
+  keep    m = 1.00: kept 0.564, length     2.3, unpaired 0.070, new 0.205, remeet 0.062
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.558
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.541
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.527
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.488
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.439
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.372
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.066, new 0.467, remeet 0.263
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.067, new 0.467, remeet 0.180
+
+L = 40, N = 2000 (density 1.25 per cell, 11.2 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length   126.7, unpaired 0.052, new 0.004, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    71.1, unpaired 0.055, new 0.007, remeet 0.011
+  keep    m = 0.02: kept 0.988, length    49.9, unpaired 0.055, new 0.009, remeet 0.023
+  keep    m = 0.05: kept 0.970, length    26.5, unpaired 0.056, new 0.018, remeet 0.042
+  keep    m = 0.10: kept 0.941, length    15.1, unpaired 0.056, new 0.031, remeet 0.052
+  keep    m = 0.20: kept 0.886, length     8.3, unpaired 0.056, new 0.057, remeet 0.056
+  keep    m = 0.50: kept 0.739, length     3.8, unpaired 0.055, new 0.126, remeet 0.053
+  keep    m = 1.00: kept 0.564, length     2.3, unpaired 0.053, new 0.209, remeet 0.047
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.435
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.423
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.413
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.385
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.347
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.294
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.207
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.051, new 0.475, remeet 0.141
+
+L = 60, N = 480 (density 0.13 per cell, 1.2 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    30.2, unpaired 0.410, new 0.010, remeet 0.000
+  keep    m = 0.01: kept 0.993, length    25.3, unpaired 0.411, new 0.012, remeet 0.009
+  keep    m = 0.02: kept 0.987, length    22.1, unpaired 0.411, new 0.013, remeet 0.027
+  keep    m = 0.05: kept 0.968, length    15.8, unpaired 0.412, new 0.019, remeet 0.084
+  keep    m = 0.10: kept 0.939, length    10.8, unpaired 0.412, new 0.027, remeet 0.147
+  keep    m = 0.20: kept 0.881, length     6.8, unpaired 0.411, new 0.043, remeet 0.227
+  keep    m = 0.50: kept 0.732, length     3.4, unpaired 0.412, new 0.086, remeet 0.301
+  keep    m = 1.00: kept 0.561, length     2.2, unpaired 0.412, new 0.135, remeet 0.297
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.407, new 0.297, remeet 0.936
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.408, new 0.296, remeet 0.926
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.409, new 0.295, remeet 0.918
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.405, new 0.297, remeet 0.895
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.405, new 0.297, remeet 0.867
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.409, new 0.296, remeet 0.821
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.408, new 0.296, remeet 0.714
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.407, new 0.296, remeet 0.589
+
+L = 60, N = 1000 (density 0.28 per cell, 2.5 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    63.1, unpaired 0.227, new 0.006, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    45.0, unpaired 0.231, new 0.009, remeet 0.018
+  keep    m = 0.02: kept 0.988, length    35.3, unpaired 0.232, new 0.011, remeet 0.043
+  keep    m = 0.05: kept 0.969, length    21.6, unpaired 0.232, new 0.018, remeet 0.108
+  keep    m = 0.10: kept 0.940, length    13.3, unpaired 0.233, new 0.029, remeet 0.162
+  keep    m = 0.20: kept 0.884, length     7.7, unpaired 0.235, new 0.050, remeet 0.208
+  keep    m = 0.50: kept 0.735, length     3.6, unpaired 0.235, new 0.106, remeet 0.228
+  keep    m = 1.00: kept 0.564, length     2.2, unpaired 0.234, new 0.171, remeet 0.204
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.226, new 0.387, remeet 0.937
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.225, new 0.388, remeet 0.921
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.225, new 0.387, remeet 0.908
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.225, new 0.388, remeet 0.873
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.225, new 0.387, remeet 0.825
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.225, new 0.388, remeet 0.751
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.225, new 0.387, remeet 0.602
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.225, new 0.387, remeet 0.456
+
+L = 60, N = 1530 (density 0.42 per cell, 3.8 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length    95.7, unpaired 0.152, new 0.004, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    60.1, unpaired 0.157, new 0.007, remeet 0.023
+  keep    m = 0.02: kept 0.988, length    44.1, unpaired 0.158, new 0.010, remeet 0.051
+  keep    m = 0.05: kept 0.970, length    24.8, unpaired 0.159, new 0.017, remeet 0.103
+  keep    m = 0.10: kept 0.940, length    14.3, unpaired 0.161, new 0.029, remeet 0.141
+  keep    m = 0.20: kept 0.885, length     8.0, unpaired 0.161, new 0.052, remeet 0.165
+  keep    m = 0.50: kept 0.738, length     3.7, unpaired 0.161, new 0.113, remeet 0.166
+  keep    m = 1.00: kept 0.564, length     2.3, unpaired 0.159, new 0.186, remeet 0.144
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.892
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.869
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.149, new 0.425, remeet 0.850
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.802
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.738
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.649
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.490
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.150, new 0.425, remeet 0.353
+
+L = 60, N = 2000 (density 0.56 per cell, 5.0 per neighbourhood)
+  keep    m = 0.00: kept 1.000, length   125.9, unpaired 0.117, new 0.004, remeet 0.000
+  keep    m = 0.01: kept 0.994, length    71.4, unpaired 0.121, new 0.006, remeet 0.024
+  keep    m = 0.02: kept 0.988, length    49.9, unpaired 0.122, new 0.009, remeet 0.051
+  keep    m = 0.05: kept 0.970, length    26.4, unpaired 0.124, new 0.017, remeet 0.096
+  keep    m = 0.10: kept 0.941, length    14.9, unpaired 0.124, new 0.029, remeet 0.123
+  keep    m = 0.20: kept 0.885, length     8.2, unpaired 0.125, new 0.053, remeet 0.134
+  keep    m = 0.50: kept 0.738, length     3.7, unpaired 0.124, new 0.117, remeet 0.130
+  keep    m = 1.00: kept 0.564, length     2.3, unpaired 0.122, new 0.193, remeet 0.111
+  rematch m = 0.00: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.820
+  rematch m = 0.01: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.797
+  rematch m = 0.02: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.773
+  rematch m = 0.05: kept 0.000, length     1.0, unpaired 0.115, new 0.442, remeet 0.721
+  rematch m = 0.10: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.656
+  rematch m = 0.20: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.564
+  rematch m = 0.50: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.411
+  rematch m = 1.00: kept 0.000, length     1.0, unpaired 0.115, new 0.443, remeet 0.289
