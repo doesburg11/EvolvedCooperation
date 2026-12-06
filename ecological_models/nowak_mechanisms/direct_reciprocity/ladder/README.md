@@ -1725,6 +1725,14 @@ draw. Movement stays at 0.2 (one change per rung); at m = 0.05 the control-like 
   work per pair). Five arms of 100 runs: about 8-9 hours on 16 processes by rung 11a's 406 minutes for four arms.
   To be measured with the diagnostics before the run.
 
+  **Measured 2026-12-06** (unregistered seeds 14950-14952, 5,000 steps, the five arms and rung 11a's test,
+  shuffled and unconditional arms side by side, 24 runs in parallel, diagnostics on, every row passing the body and
+  family validators): per run, random-birth test 1.04 × rung 11a's test arm, parent-cell test 1.03 ×, ALLC start
+  1.02 ×; random-birth shuffled 0.92 × rung 11a's shuffled arm, parent-cell shuffled 0.91 ×. With rung 11a's
+  recorded run times (test 992 s, shuffled 259 s per run) that is about 6 hours for the 500 runs on 16 processes
+  (the earlier 8-9 hours counted rung 11a's slow rematch arm, which is not repeated here). On these seeds the
+  random-birth arms reproduced rung 11a's population and cooperation exactly.
+
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
