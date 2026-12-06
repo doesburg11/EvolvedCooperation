@@ -1466,3 +1466,183 @@ all findings fixed.
   "consistent with" sentence now says the measured assortment is near zero but no registered control closes that
   route; "reciprocity still beats defection" to "the test arm still meets the endpoints" (the control is shuffled
   memory, not pure defection); one grammar fix.
+
+## Rung 11b: local births (2026-12-06)
+
+- **Pre-registration:** `README.md`, section "Rung 11b", drafted 2026-12-06 with its theory screen
+  (`rung11b_local_births/THEORY_SCREEN_RUNG11B.md`), revised per Codex review and a targeted re-review in
+  `b0851bc`, and agreed by the user the same day. Model, runner and tests in `0ec406e` (Codex code review and
+  targeted re-review findings fixed before that commit); `3d052da` adds only the measured cost to the README. The
+  run was made at `3d052da`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung11b_local_births.run`
+  from the repo root (328 min on 16 processes; measured estimate about 6 hours). Seeds 1500-1599, five arms paired
+  on seed, rung 11a's literal (run commit `3ade3a5`) plus `birth_placement`. Every row carries the registered model
+  class (`GridTest`, `GridShuffled`, `LocalTest`, `LocalShuffled`, and `LocalTest` for the ALLC start) and
+  configuration fingerprint (random-birth arms `d18be875c4a7bb37`, parent-cell test and shuffled
+  `6d91305dec13e633`, ALLC start `aa0850e29a8415c6`). Realized failure rate 0.0496-0.0505 in every run. All 500
+  rows passed validation, and every per-step check in the model held (rung 11a's checks, every newborn on its
+  parent's cell in the parent-cell arms, energy residual at most 6.2 × 10⁻¹⁶). No run went extinct; every run
+  reached step 50,000. The first launch stopped at the runner's clean-tree check before any simulation (its log
+  file had been created inside the run's input folder); the run reported here is the first that simulated.
+- **Raw output:** `rung11b_local_births/data/rung11b_replicates.csv` and the per-row log
+  `rung11b_local_births/data/rung11b_row_log.jsonl` (rung 11a's entries plus the family log every 1,000 steps).
+  The run log and `rung11b_partial.jsonl` are not committed.
+- **Result: met.** Both test arms meet E1 in 100/100 runs (bar ≥ 80) and both shuffled arms meet E1 and E2 in
+  0/100 (bar ≤ 20 each). By the registered outcome table the result is **consistent with** direct reciprocity
+  under both birth rules. The design does not separate kin from network effects and does not exclude a joint
+  contribution of intact memory and spatial structure.
+
+| Arm | E1 | E2 | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | N, last 10,000 steps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test, random births | **100/100** (bar ≥ 80) | 100/100 | 0.845 | 0.001 | 0.054 | 0.009 | 0.842 | 0.094 | 1,389 (1,378-1,398) |
+| Shuffled, random births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.013 | 0.965 | 0.003 | 0.017 | 0.008 | 0.007 | 482 (481-483) |
+| Test, parent-cell births | **100/100** (bar ≥ 80) | 100/100 | 0.848 | 0.001 | 0.082 | 0.009 | 0.817 | 0.091 | 1,402 (1,388-1,420) |
+| Shuffled, parent-cell births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.029 | 0.922 | 0.005 | 0.049 | 0.015 | 0.009 | 487 (485-491) |
+| ALLC start, parent-cell births (reported) | 100/100 (no bar) | 100/100 | 0.848 | 0.001 | 0.081 | 0.009 | 0.817 | 0.093 | 1,402 (1,387-1,417) |
+
+(N: mean of `N_before` over the last 10,000 steps; mean over runs, range of the run means.)
+
+- **Details:**
+  - Test, random births: final cooperation 0.822-0.867, final ALLD at most 0.004, reciprocal share at least 0.906.
+    This arm is rung 11a's test arm on fresh seeds and repeats it (rung 11a: cooperation 0.844, GTFT 0.836, ALLC
+    0.060, N 1,389).
+  - Test, parent-cell births: final cooperation 0.825-0.871, final ALLD at most 0.005, reciprocal share at least
+    0.862.
+  - Shuffled, random births: final cooperation at most 0.032, final ALLD 0.917-0.987 (rung 11a: 0.013 and 0.965
+    on average).
+  - Shuffled, parent-cell births: final cooperation at most 0.082 (endpoint 0.60), final ALLD 0.824-0.977,
+    reciprocal share at most 0.176.
+  - ALLC start: final cooperation 0.819-0.867, ALLD at most 0.004. ALLD first rose (maximum ALLD frequency median
+    0.75, range 0.35-0.96; rung 11a's unconditional arm with random births: median 0.95) and the population fell
+    to a minimum of 541 on average (463-708) before it became reciprocal. The run does not test why the ALLD peak
+    is lower than in rung 11a (different seeds as well as a different birth rule).
+  - Cooperation pooled over the last 1,000 steps: 0.844, 0.014, 0.848, 0.028 and 0.848 (arms in the table's
+    order). Gives per individual-step (unpaired individuals included): 2.42, 0.055, 2.43, 0.099 and 2.42.
+- **Birth rule, paired on seed (reported, no bar; exploratory, many comparisons, no correction):**
+
+  | Quantity | Test: parent-cell − random | Runs higher / lower | Shuffled: parent-cell − random | Runs higher / lower |
+  | --- | --- | --- | --- | --- |
+  | Final cooperation | +0.003 | 60 / 40 | +0.016 | 85 / 15 |
+  | Cooperation, last 1,000 steps | +0.004 | 81 / 19 | +0.015 | 97 / 3 |
+  | Final reciprocal share | −0.028 | 19 / 81 | +0.041 | 89 / 11 |
+  | Final ALLC share | +0.028 | 81 / 19 | | |
+  | Final ALLD share | | | −0.043 | 10 / 90 |
+  | N, last 10,000 steps | +13 | 98 / 2 | +5 | 100 / 0 |
+
+  With parent-cell births the test arm held slightly more ALLC and fewer reciprocators (GTFT 0.842 → 0.817), at
+  nearly the same cooperation and a population about 1% larger. The shuffled arm cooperated slightly more (0.013 →
+  0.029) and held more reciprocators, mostly TFT (0.017 → 0.049); it stayed far below both endpoints in every
+  run. These are differences between birth rules in this setting, not effects of relatedness as such.
+- **Family-identity assortment (reported, no bar):** r = (P − Q) / (1 − Q), P the share of pairs whose two members
+  share a family and Q the chance that two distinct random living individuals do; pooled over the runs of an arm
+  (range of the run values in brackets).
+
+  | Arm | r, pair-steps | r, pair-steps, last 10,000 steps | r, new pairs | P / Q (pair-steps) | Parent-offspring share of pair-steps | r, all pairs within distance 1 | Families at the end |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.000 | 0.000 | 0.000 | 0.063 / 0.063 | 0.0004 | 0.000 | 68 (53-82) |
+  | Shuffled, random | 0.000 (−0.002 to 0.001) | −0.001 | 0.002 | 0.454 / 0.454 | 0.0010 | 0.000 | 14 (7-25) |
+  | Test, parent-cell | 0.014 (0.014-0.015) | 0.014 | 0.016 | 0.077 / 0.064 | 0.011 | 0.013 | 71 (51-90) |
+  | Shuffled, parent-cell | 0.109 (0.096-0.114) | 0.109 | 0.120 | 0.488 / 0.425 | 0.059 | 0.085 | 17 (7-28) |
+  | ALLC start, parent-cell | 0.014 (0.009-0.015) | 0.013 | 0.016 | 0.315 / 0.306 | 0.011 | 0.012 | 65 (47-85) |
+
+  - A family is a line without a strategy mutation, so families are few and large: two random individuals share a
+    family with probability 0.06 in the test arms and 0.43-0.45 in the shuffled arms (0.58-0.67 over the last
+    10,000 steps). r measures the excess over that background, not relatedness by recent descent. The entries
+    shown as 0.000 for the random-birth arms are slightly negative (−0.0001 to −0.0004).
+  - Per focal strategy, the share of partners of the focal's own family (parent-cell arms): test GTFT 0.089, ALLC
+    0.028, WSLS 0.021, TFT 0.009, ALLD 0.004; shuffled ALLD 0.53, TFT 0.13, ALLC, GTFT and WSLS 0.08. The common
+    strategy's value mostly reflects the size of its families.
+- **Partner strategy assortment (reported, no bar; share of a focal strategy's partners over pair-steps against
+  the population share at those steps, pooled over runs):**
+
+  | Arm | Focal | Reciprocator partners / population | ALLC partners / population | ALLD partners / population |
+  | --- | --- | --- | --- | --- |
+  | Test, random | ALLC, ALLD, TFT, GTFT | within 0.002 of the population shares | | |
+  | | WSLS | 0.953 / 0.947 | 0.046 / 0.051 | 0.001 / 0.001 |
+  | Shuffled, random | all five | within 0.003 of the population shares | | |
+  | Test, parent-cell | ALLC | 0.895 / 0.911 | 0.104 / 0.088 | 0.001 / 0.001 |
+  | | GTFT | 0.922 / 0.921 | 0.077 / 0.078 | 0.001 / 0.001 |
+  | | WSLS | 0.933 / 0.923 | 0.066 / 0.076 | 0.001 / 0.001 |
+  | | ALLD | 0.919 / 0.922 | 0.075 / 0.075 | 0.007 / 0.003 |
+  | Shuffled, parent-cell | ALLC | 0.085 / 0.086 | 0.087 / 0.007 | 0.828 / 0.907 |
+  | | TFT | 0.262 / 0.165 | 0.004 / 0.004 | 0.734 / 0.831 |
+  | | GTFT | 0.342 / 0.271 | 0.004 / 0.004 | 0.654 / 0.725 |
+  | | WSLS | 0.382 / 0.315 | 0.004 / 0.004 | 0.614 / 0.681 |
+  | | ALLD | 0.072 / 0.080 | 0.004 / 0.004 | 0.924 / 0.916 |
+
+  With random births partner shares followed the population shares, except that WSLS had somewhat fewer ALLC
+  partners in the test arm; the same gap appears with parent-cell births (0.066 / 0.076), so it is not a birth-rule
+  difference. With parent-cell births the rare strategies met their own kind more often than the population share:
+  in the test arm an ALLC's partner was an ALLC 1.6 points more often; in the shuffled arm a reciprocator's partner
+  was a reciprocator 7-10 points more often and an ALLC's partner an ALLC 8 points more often. In the shuffled arm
+  this went with slightly more cooperation (above) and did not maintain it.
+- **Encounters (reported, no bar; pooled over all steps and runs of an arm):**
+
+  | Arm | Retention | Unpaired share | New pairs per individual-step | New pairs where both remember each other | Mean completed spell (steps) | Spells ended by a death |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.886 | 0.045 | 0.059 | 0.041 | 8.16 | 0.079 |
+  | Shuffled, random | 0.885 | 0.127 | 0.065 | 0.077 | 6.75 | 0.251 |
+  | Test, parent-cell | 0.886 | 0.045 | 0.059 | 0.041 | 8.16 | 0.079 |
+  | Shuffled, parent-cell | 0.886 | 0.123 | 0.065 | 0.073 | 6.75 | 0.257 |
+  | ALLC start, parent-cell | 0.886 | 0.045 | 0.059 | 0.040 | 8.15 | 0.080 |
+
+  The birth rule left retention, the unpaired share, re-meeting and spell lengths almost unchanged; the
+  random-birth arms repeat rung 11a's values.
+- **Population (reported, no bar; means over runs):**
+
+  | Arm | N final | N min | Births per step | Deaths per step | Turnovers per run | Mutations per run | Mean age at death |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 1,389 (1,355-1,426) | 1,179 | 7.68 | 7.69 | 277 | 3,839 | 180 |
+  | Shuffled, random | 482 (464-499) | 453 | 9.01 | 9.04 | 932 | 4,500 | 54 |
+  | Test, parent-cell | 1,400 (1,365-1,436) | 1,177 | 7.68 | 7.69 | 275 | 3,837 | 181 |
+  | Shuffled, parent-cell | 487 (467-514) | 456 | 9.01 | 9.04 | 920 | 4,507 | 54 |
+  | ALLC start, parent-cell | 1,399 (1,347-1,437) | 541 | 7.73 | 7.74 | 278 | 3,867 | 179 |
+
+  Every death is a starvation death.
+- **Births and deaths by strategy (reported, no bar; pooled over the runs of an arm, per 1,000 individual-steps;
+  births by parent strategy before mutation, deaths by strategy at death):**
+
+  | Arm | | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, parent-cell | births | 5.91 | 3.22 | 4.99 | 5.44 | 5.65 |
+  | | deaths | 5.99 | 16.0 | 6.94 | 5.38 | 5.79 |
+  | Shuffled, random | births | 13.0 | 18.8 | 15.1 | 12.8 | 12.6 |
+  | | deaths | 26.8 | 18.6 | 18.2 | 19.0 | 19.5 |
+  | Shuffled, parent-cell | births | 14.4 | 18.6 | 16.3 | 14.1 | 14.0 |
+  | | deaths | 24.8 | 18.4 | 17.3 | 18.0 | 18.5 |
+
+  In the parent-cell test arm an ALLD individual had about 0.6 times a reciprocator's birth rate and about 3 times
+  its death rate, as in rung 11a. In the parent-cell shuffled arm the giving strategies had somewhat more births
+  and fewer deaths than with random births, and ALLD still out-reproduced each of them (ALLC starved at 1.3 times
+  ALLD's rate).
+- **The shuffled control (reported, no bar):** default reads (no other remembered partner) 0.200 of the
+  reciprocal reads with random births and 0.195 with parent-cell births; mean redirect candidates 1.95 and 1.98.
+  At the redirected reads, the source partner was of the current partner's family in 0.317 (random) and 0.322
+  (parent-cell) of reads; where the actor also held its own record of the current partner (every redirected read
+  in this run), the redirected record equalled it in 0.487 and 0.476, and the source partner's remembered act
+  equalled the current partner's in 0.846 and 0.802. So about half the redirected reads carried a different
+  record from the true one under both birth rules, and parent-cell births did not make the redirected records
+  more like the true ones.
+- **Against the theory screen and the prediction:**
+  - Qualitative hypothesis "both test arms meet E1, and both shuffled arms fail E1 and E2": supported (100/100,
+    100/100, 0/100 and 0/100 on both endpoints).
+  - Family-identity assortment among partners "about 0.03" (parent-cell test) and "about 0.2" (parent-cell
+    shuffled, N near 480), "0 with random births": measured 0.014 and 0.109, about half the screened values, and
+    0.000 with random births. Populations were as assumed (1,402 and 487). The screen had neutral demography and
+    no strategies; the run does not say which difference lowers the value.
+  - No prediction was made for the ALLC-start arm.
+- **What it shows:** with offspring placed on the parent's cell instead of a random cell, the test arm still
+  meets the endpoints (100/100) and the shuffled-memory control still fails both the reciprocal endpoint and the
+  cooperation-only endpoint (0/100), as with random births. Parent-cell births produced a small measured
+  family-identity assortment among partners (0.014 with intact memory, 0.109 with shuffled memory) and some
+  assortment of the rare strategies with their own kind. With shuffled memory this went with slightly more giving
+  (final cooperation 0.029 against 0.013) and did not maintain cooperation in any run. The result was observed
+  under this spatial setting (30 × 30 torus, movement 0.2, global food, gifts that create energy with b = 1.5 and
+  c = 0.5) and at the measured assortment levels; the relatedness benchmark c / b = 1/3 was not approached (at movement 0.05 the
+  screen gave 0.48), so the rung does not show what happens when relatives stay together longer.
+- **Codex check of this section (2026-12-06, gpt-reserve, medium):** every aggregate recomputed from the CSV and
+  the per-row log (all 500 rows) and the verdict checked against the registered pass rule and outcome table; the
+  verdict and all but one number confirmed. Fixed: gives per individual-step in the parent-cell shuffled arm 0.100
+  to 0.099 (pooled value); a note that the 0.000 assortment entries are slightly negative; "the result holds for
+  this spatial setting and for assortment of this size" narrowed to "was observed under this spatial setting and
+  at the measured assortment levels".
