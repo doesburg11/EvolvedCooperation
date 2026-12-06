@@ -28,7 +28,7 @@ reciprocity; retention 0.886, no neighbour assortment detected; rematch and unco
 under random and under parent-cell births, shuffled control 0/100 under both on the reciprocal endpoint and on
 cooperation alone, consistent with direct reciprocity under both birth rules; family-identity assortment among
 partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start arm 100/100 (reported). Rung 11c
-(side rung: rung 11b's 2 × 2 at movement 0.05) drafted 2026-12-06 with a pilot screen, **not yet agreed**.** It is built
+(side rung: rung 11b's 2 × 2 at movement 0.05) drafted with a pilot screen and agreed 2026-12-06.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1740,10 +1740,11 @@ draw. Movement stays at 0.2 (one change per rung); at m = 0.05 the control-like 
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
-## Rung 11c: slower movement, a side rung (pre-registration, draft)
+## Rung 11c: slower movement, a side rung (pre-registration)
 
-**Status: draft 2026-12-06, written at the user's request after rung 11b's result; not yet agreed. No model or
-runner code is written. A pilot screen with rung 11b's model was run first
+**Status: agreed by the user 2026-12-06 (drafted the same day at the user's request, after rung 11b's result;
+the user chose to run the rung rather than record the pilot as a note; runner and tests written after the
+agreement). A pilot screen with rung 11b's model was run first
 (`rung11c_slow_movement/SCREEN_RUNG11C.md`); the prediction below is informed by it. Revised the same day after
 a Codex review (gpt-6.1-sol, medium): E2 no longer called memory-independent; the outcome rows and the partial
 case stated with counts instead of "maintained"; a not-met result read as no specific attribution to intact
@@ -1836,6 +1837,17 @@ three runs per arm; exploratory):
 - **Cost:** not measured. Roughly rung 11b's four registered arms (about 4 hours on 16 processes), plus a
   slower parent-cell shuffled arm, whose population is about twice the collapsed control's: about 4.5-5 hours. To be
   measured before the run.
+
+  **Measured 2026-12-06** (unregistered seeds 14970-14972, 5,000 steps, this rung's four arms and rung 11b's side
+  by side, 24 runs in parallel, every row passing the body and family validators): per run, random-birth test
+  0.94 × rung 11b's, parent-cell test 0.98 ×, random-birth shuffled 0.97 ×, parent-cell shuffled 1.81 × (its
+  population was 864-1,047 at step 5,000 against 471-493). With rung 11b's recorded run times that is about 4
+  hours for the 400 runs on 16 processes.
+- **Implementation (2026-12-06, after the agreement):** `rung11c_slow_movement/run.py` and
+  `tests/test_rung11c.py` (38 tests); no model code (rung 11b's classes). After a Codex code review (gpt-6.1-sol,
+  medium) and a targeted re-review: the setup check pins the seed list, arms, horizon, start size and pass counts
+  and checks that every registered configuration carries its own seed; a run stops if its configuration's seed is
+  not the row's seed; a test that an invalid or incomplete batch writes no final output.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
