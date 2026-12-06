@@ -1,0 +1,24 @@
+Local-births relatedness screen: L = 30, 60,000 steps, measured after 20,000; neutral demography at fixed N; mutation 0.01 founds a new family; seeds (11, 12)
+r_* = (P(same family) - Q) / (1 - Q) over pair-steps (partner), new pairs (new) and pairs within distance 1 (neighbour, every 100 steps); Q = random-pair IBD; po = parent-offspring share of pair-steps
+
+N = 1390, deaths 7.7 per step
+  global m = 0.05: r_partner 0.000/-0.001, r_new 0.000/-0.000, r_neighbour 0.000/-0.000, Q 0.056/0.056, families 61/59, po 0.001/0.001, unpaired 0.045/0.045, retention 0.970/0.970
+  global m = 0.20: r_partner -0.000/-0.000, r_new -0.000/-0.000, r_neighbour 0.000/-0.000, Q 0.065/0.074, families 71/66, po 0.001/0.001, unpaired 0.045/0.045, retention 0.886/0.886
+  global m = 0.50: r_partner -0.000/-0.000, r_new -0.000/-0.000, r_neighbour 0.000/0.000, Q 0.068/0.058, families 69/57, po 0.001/0.001, unpaired 0.044/0.044, retention 0.739/0.739
+  cell   m = 0.05: r_partner 0.101/0.100, r_new 0.094/0.092, r_neighbour 0.083/0.081, Q 0.058/0.055, families 67/73, po 0.044/0.045, unpaired 0.045/0.045, retention 0.970/0.970
+  cell   m = 0.20: r_partner 0.027/0.028, r_new 0.026/0.026, r_neighbour 0.022/0.023, Q 0.079/0.069, families 67/65, po 0.018/0.018, unpaired 0.045/0.045, retention 0.886/0.886
+  cell   m = 0.50: r_partner 0.010/0.011, r_new 0.010/0.010, r_neighbour 0.009/0.009, Q 0.060/0.054, families 64/67, po 0.009/0.009, unpaired 0.044/0.044, retention 0.739/0.739
+  block  m = 0.05: r_partner 0.074/0.074, r_new 0.073/0.073, r_neighbour 0.064/0.066, Q 0.110/0.077, families 62/61, po 0.032/0.032, unpaired 0.045/0.045, retention 0.970/0.970
+  block  m = 0.20: r_partner 0.022/0.022, r_new 0.022/0.022, r_neighbour 0.019/0.020, Q 0.055/0.068, families 68/71, po 0.014/0.015, unpaired 0.045/0.045, retention 0.886/0.886
+  block  m = 0.50: r_partner 0.009/0.009, r_new 0.009/0.008, r_neighbour 0.008/0.008, Q 0.066/0.097, families 74/48, po 0.007/0.008, unpaired 0.044/0.044, retention 0.739/0.739
+
+N = 482, deaths 9.0 per step
+  global m = 0.05: r_partner -0.001/-0.001, r_new 0.000/0.000, r_neighbour 0.000/-0.001, Q 0.175/0.192, families 20/22, po 0.002/0.002, unpaired 0.126/0.126, retention 0.970/0.970
+  global m = 0.20: r_partner 0.000/0.000, r_new -0.000/-0.000, r_neighbour -0.001/-0.001, Q 0.158/0.169, families 24/23, po 0.002/0.002, unpaired 0.128/0.128, retention 0.885/0.885
+  global m = 0.50: r_partner -0.000/-0.001, r_new -0.001/-0.000, r_neighbour 0.000/-0.001, Q 0.182/0.188, families 23/25, po 0.002/0.002, unpaired 0.128/0.128, retention 0.738/0.738
+  cell   m = 0.05: r_partner 0.476/0.480, r_new 0.459/0.464, r_neighbour 0.398/0.414, Q 0.204/0.182, families 24/21, po 0.142/0.142, unpaired 0.099/0.099, retention 0.971/0.971
+  cell   m = 0.20: r_partner 0.208/0.207, r_new 0.198/0.197, r_neighbour 0.178/0.173, Q 0.158/0.190, families 32/24, po 0.100/0.100, unpaired 0.124/0.124, retention 0.886/0.886
+  cell   m = 0.50: r_partner 0.092/0.092, r_new 0.089/0.089, r_neighbour 0.080/0.078, Q 0.152/0.139, families 25/22, po 0.056/0.057, unpaired 0.127/0.127, retention 0.738/0.739
+  block  m = 0.05: r_partner 0.361/0.365, r_new 0.359/0.363, r_neighbour 0.320/0.323, Q 0.143/0.169, families 23/24, po 0.121/0.119, unpaired 0.111/0.110, retention 0.970/0.970
+  block  m = 0.20: r_partner 0.168/0.165, r_new 0.166/0.164, r_neighbour 0.149/0.146, Q 0.139/0.153, families 21/21, po 0.078/0.077, unpaired 0.124/0.124, retention 0.885/0.885
+  block  m = 0.50: r_partner 0.077/0.075, r_new 0.076/0.074, r_neighbour 0.070/0.068, Q 0.150/0.161, families 29/25, po 0.046/0.045, unpaired 0.127/0.127, retention 0.738/0.738
