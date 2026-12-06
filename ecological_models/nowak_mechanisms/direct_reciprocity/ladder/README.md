@@ -24,7 +24,10 @@ fixed food) agreed 2026-12-04 and **met** 2026-12-05: test 100/100, shuffled con
 model 2026-12-05 (no gift rule kept reciprocity; stays deferred); rung 11a (grid with random movement, spatial
 encounter package) agreed and **met** 2026-12-05: test 100/100, shuffled control 0/100, consistent with direct
 reciprocity; retention 0.886, no neighbour assortment detected; rematch and unconditional-sharing arms 100/100
-(reported).** It is built
+(reported). Rung 11b (local births, 2 × 2 with the shuffled control) agreed and **met** 2026-12-06: test 100/100
+under random and under parent-cell births, shuffled control 0/100 under both on the reciprocal endpoint and on
+cooperation alone, consistent with direct reciprocity under both birth rules; family-identity assortment among
+partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start arm 100/100 (reported).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -148,7 +151,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 9b | Fixed | **Conserved transfer** (deferred 2026-12-04 after its screen; to be screened again after rung 10): a gift moves energy one-to-one (b = c in energy). Any benefit to the recipient now comes only from its state (starvation risk, the birth threshold). The theory screen must show that giving is still costly to the donor and still a dilemma. | Removes the last imposed payoff; the dilemma must now come from the ecology. If giving turns out to be free, this rung shows by-product sharing, not reciprocity (condition 1). |
 | 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. **Met** 2026-12-05 (100/100, control 0/100). |
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. **Met** 2026-12-05 (100/100, control 0/100; consistent with direct reciprocity). |
-| 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. |
+| 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting |
 | 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
@@ -1609,6 +1612,130 @@ nearby. The values are pragmatic choices, not an optimization or a demonstrated 
   after a gap and is reported as it is), assortment is sampled at steps 1,000, ..., 50,000, the maximality check
   uses the pairs themselves and checks the partner array against them, and the validator checks every reported
   rate against its counts and donor acts = 3 × paired individual-steps.
+
+## Rung 11b: local births (pre-registration)
+
+**Status: agreed by the user 2026-12-06 after review (drafted the same day at the user's request, after rung 11a's result, and revised after
+a Codex review (gpt-6.1-sol, medium) and a targeted re-review). Changes after the review: c / b = 1/3
+treated as a benchmark only; endpoint E2 (cooperation alone) added for the shuffled arms; full outcome table;
+the design described as a test of sensitivity to memory shuffling, not a separation of kin and network routes;
+matching draws named in the frozen schedule; diagnostic timing, partner assortment and shuffled-source diagnostics
+specified; tests extended. Result 2026-12-06: **met** (both test arms 100/100, both shuffled arms 0/100 on E1 and
+E2; reported as consistent with direct reciprocity under both birth rules); see `RESULTS.md`, section "Rung 11b".**
+
+**What it is:** rung 11a's model with offspring placed on the parent's cell instead of a random cell, run as a
+2 × 2: memory intact / shuffled × random / parent-cell births. Everything else is rung 11a (30 × 30 torus, movement
+probability 0.2, pairs kept while within distance 1, random-neighbour matching, food dealt to random living
+individuals, gifts that create energy with b = 1.5 and c = 0.5, rung 10's demography).
+
+**What the 2 × 2 tests:** maintenance of cooperation and its sensitivity to memory shuffling under two birth rules.
+Local births let relatives live next to each other, which can open kin and network routes (Hamilton; clustering of
+givers). The shuffled-memory control asks whether cooperation survives when records are read against the wrong
+partner; it is required to fail under both birth rules, and the test arm to pass under both. The design does not
+separate kin from network effects, and it does not exclude a joint contribution (cooperation that needs both
+intact memory and spatial structure would still fail when memory is shuffled). A result is therefore reported as
+consistent with direct reciprocity, not as independence from relatedness or clustering.
+
+**The new rule** (theory screen: `rung11b_local_births/THEORY_SCREEN_RUNG11B.md`):
+1. **Birth placement** (new key `birth_placement`, values `"random"` and `"parent_cell"`): with `"random"`, rung
+   11a's rule unchanged; with `"parent_cell"`, each newborn takes its parent's coordinates after the starvation
+   compaction (parents keep their positions), and no newborn-position draw is made. Newborns are appended in
+   parent order (rung 10: eligible survivors in compacted index order), so newborn k sits on the cell of the k-th
+   parent. Nothing else about births changes (store 100, no partner, empty memory; the newborn first moves and
+   interacts in the next step). The implementation snapshots the eligible parents' coordinates (and family, uid
+   and strategy) with rung 10's survivor and eligibility masks before the birth costs are deducted, and does not
+   call rung 11a's position draws.
+2. **Family labels (diagnostic only):** each individual carries a family; a newborn inherits its parent's family
+   unless its strategy mutated (in this model a mutation always changes the strategy), in which case it founds a
+   new family. Initial individuals each found their own family. Families are never read by the dynamics and
+   consume no random draws.
+
+**Why these values:** in the screen (positions, pairing and families only, neutral demography at rung 11a's
+measured densities and turnovers) placement on the parent's cell gave a family-identity assortment among partners
+of 0.027-0.028 at the test-like setting (N = 1,390) and 0.21 at the control-like one (N = 482, also 3.4 times the
+per-capita death rate), at m = 0.2; a random cell of the parent's 3 × 3 block gave 0.022 and 0.17; random placement
+gave none. For reference, in an additive donation game with fitness effects proportional to payoffs, giving that
+ignores the partner pays through relatedness when r > c / b = 1/3. This model is not such a game (c and b are
+energy, which reaches survival and births through leaks and thresholds), so 1/3 is a benchmark, not a threshold
+established for this model. The parent's cell is the stronger of the two local rules screened and needs no random
+draw. Movement stays at 0.2 (one change per rung); at m = 0.05 the control-like values reached 0.48 (cell) and 0.36
+(block), so the result will be conditional on rung 11a's movement.
+
+- **Arms** (all on seeds 1500-1599, paired across arms; N = 2,000 at the start with stores 100 and rung 10's start
+  mixes; classes frozen in the runner):
+  - registered: test, random births (`GridTest`, rung 11a's model on fresh seeds); shuffled, random births
+    (`GridShuffled`); test, parent-cell births (`LocalTest`); shuffled, parent-cell births (`LocalShuffled`);
+  - reported, no bar: an ALLC start with parent-cell births (`LocalTest`, start 100% ALLC; it evolves with
+    mutation and is not a permanently unconditional population). Rung 11a's rematch arm is not repeated.
+- **Horizon:** 50,000 steps.
+- **Endpoints** (from history entry 50,000):
+  - E1, reciprocal maintenance (as on every rung): cooperation ≥ 0.60, reciprocal ≥ 0.50 and ALLD ≤ 0.25;
+  - E2, memory-independent cooperation (new, applied to the shuffled arms): cooperation ≥ 0.60, whatever the
+    strategy mix (it catches an ALLC-rich cooperative population, which fails E1).
+- **Pass rule:** met if both test arms meet E1 in ≥ 80/100 runs **and** both shuffled arms meet E1 in ≤ 20/100
+  and E2 in ≤ 20/100. The counts per arm are reported as they are (up to 20/100 shuffled runs may still cooperate).
+- **Outcomes:**
+
+  | Test arms (E1 ≥ 80) | Shuffled arms (E1 and E2 ≤ 20) | Verdict and reading |
+  | --- | --- | --- |
+  | both | both | met: consistent with direct reciprocity under both birth rules |
+  | both | random only (parent-cell above) | not met: maintenance enabled by parent-cell births under shuffled memory; mechanism unresolved (kin, network or encounter changes) |
+  | both | parent-cell only (random above) | not met: shuffled maintenance under random births, against rungs 1-11a; reported as an unexpected result to investigate |
+  | both | neither | not met: cooperation maintained without intact memory under both birth rules |
+  | one or none | any | not met; the birth rule(s) under which a test arm failed are reported, with the shuffled counts |
+- **Reported (no bar, exploratory):** everything rung 11a reports (encounters, spells, unpaired share, re-meeting,
+  neighbour assortment every 1,000 steps, population, births and deaths by strategy, stores, control diagnostics),
+  plus, all measured immediately after matching and before the turns:
+  - family-identity assortment r = (P(same family) − Q) / (1 − Q), Q the probability that two distinct random
+    living individuals share a family at that step (undefined if Q = 1 or N < 2; negative values valid): over
+    pair-steps (pooled over the run and over the last 10,000 steps) and over newly formed pairs, with the raw
+    counts and Q-sums saved; over all pairs within distance 1 every 1,000 steps; Q and the number of families
+    every 1,000 steps;
+  - the share of pair-steps that are parent and offspring;
+  - partner strategy assortment: per focal strategy, the share of its partners (pair-steps) that are
+    reciprocators, ALLC and ALLD, against the population shares at those steps; per focal strategy, the share of
+    its partners of its own family;
+  - in the shuffled arms (measured at each actual redirected read during the turns, not after matching, from the
+    source chosen by rung 10's existing draw and the records at that instant, with no extra draws): the share whose
+    source partner is of the current partner's family, and the share whose redirected record equals the actor's own
+    record of the current partner where one exists.
+- **Frozen configuration:** rung 11a's literal (at its run commit `3ade3a5`) with `birth_placement` added; the
+  random-birth arms use `"random"`, the parent-cell arms `"parent_cell"`. Class names and configuration
+  fingerprints are checked by the runner.
+- **Random numbers (frozen):** rung 11a's streams and order. In the parent-cell arms the space stream draws the
+  initial positions, movement and the matching (permutation and neighbour choice), with the newborn-position draws
+  omitted. The random-birth arms are rung 11a's model and draw schedule unchanged.
+- **Validation (otherwise no verdict):** rung 11a's checks; in the parent-cell arms, every newborn's coordinates
+  equal its parent's after compaction; family labels aligned with the other arrays through compaction and births,
+  a newborn's family equal to its parent's exactly when its strategy equals its parent's; every reported ratio
+  checked against its saved counts.
+- **Implementation tests** (unregistered seeds): placement with several parents in a step, deaths shifting
+  indices, and a newborn whose strategy mutated; no newborn-position draw in the parent-cell arms; the random-birth
+  arms identical to rung 11a on the same seed in every stream; family diagnostics consuming no draws; family
+  inheritance and new families at mutation; the relatedness, partner-assortment and shuffled-source estimators on
+  hand-built populations; the verdict function on every row of the outcome table, including an ALLC-rich
+  cooperative shuffled arm; repeatability.
+- **Prediction (heuristic):** family-identity assortment among partners about 0.03 in the test arms with
+  parent-cell births and about 0.2 in the shuffled arm with parent-cell births if its population stays near 480 (0
+  with random births). Qualitative hypothesis: both test arms meet E1, and both shuffled arms fail E1 and E2. The
+  screen has no strategies, energy or store-dependent births, so a shuffled parent-cell pass would not contradict
+  it. No prediction for the ALLC-start arm.
+- **How to read a result:** the test-arm contrast between birth rules shows what parent-cell births change when
+  memory is intact; the shuffled arms show whether cooperation is maintained without intact memory under each
+  rule. Arms differ in density, which changes relatedness, unpaired exposure and re-meeting together; differences
+  between birth rules are attributed to the birth rule in this spatial setting (m = 0.2, L = 30, global food), not
+  to relatedness as such.
+- **Cost:** about rung 11a's per arm (parent-cell placement removes two draws per newborn; the diagnostics add
+  work per pair). Five arms of 100 runs: about 8-9 hours on 16 processes by rung 11a's 406 minutes for four arms.
+  To be measured with the diagnostics before the run.
+
+  **Measured 2026-12-06** (unregistered seeds 14950-14952, 5,000 steps, the five arms and rung 11a's test,
+  shuffled and unconditional arms side by side, 24 runs in parallel, diagnostics on, every row passing the body and
+  family validators): per run, random-birth test 1.04 × rung 11a's test arm, parent-cell test 1.03 ×, ALLC start
+  1.02 ×; random-birth shuffled 0.92 × rung 11a's shuffled arm, parent-cell shuffled 0.91 ×. With rung 11a's
+  recorded run times (test 992 s, shuffled 259 s per run) that is about 6 hours for the 500 runs on 16 processes
+  (the earlier 8-9 hours counted rung 11a's slow rematch arm, which is not repeated here). On these seeds the
+  random-birth arms reproduced rung 11a's population and cooperation exactly.
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
 
