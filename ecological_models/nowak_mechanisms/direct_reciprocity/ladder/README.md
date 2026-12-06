@@ -24,7 +24,7 @@ fixed food) agreed 2026-12-04 and **met** 2026-12-05: test 100/100, shuffled con
 model 2026-12-05 (no gift rule kept reciprocity; stays deferred); rung 11a (grid with random movement, spatial
 encounter package) agreed and **met** 2026-12-05: test 100/100, shuffled control 0/100, consistent with direct
 reciprocity; retention 0.886, no neighbour assortment detected; rematch and unconditional-sharing arms 100/100
-(reported). Rung 11b (local births, 2 × 2 with the shuffled control) drafted 2026-12-06.** It is built
+(reported). Rung 11b (local births, 2 × 2 with the shuffled control) drafted and agreed 2026-12-06.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1612,8 +1612,8 @@ nearby. The values are pragmatic choices, not an optimization or a demonstrated 
 
 ## Rung 11b: local births (pre-registration)
 
-**Status: draft 2026-12-06 at the user's request, after rung 11a's result; revised the same day after a Codex
-review (gpt-6.1-sol, medium) and a targeted re-review; not yet agreed. Changes after the review: c / b = 1/3
+**Status: agreed by the user 2026-12-06 after review (drafted the same day at the user's request, after rung 11a's result, and revised after
+a Codex review (gpt-6.1-sol, medium) and a targeted re-review). Changes after the review: c / b = 1/3
 treated as a benchmark only; endpoint E2 (cooperation alone) added for the shuffled arms; full outcome table;
 the design described as a test of sensitivity to memory shuffling, not a separation of kin and network routes;
 matching draws named in the frozen schedule; diagnostic timing, partner assortment and shuffled-source diagnostics

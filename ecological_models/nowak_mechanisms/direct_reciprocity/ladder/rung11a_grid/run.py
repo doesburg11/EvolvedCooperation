@@ -278,12 +278,17 @@ def control_diagnostics(model) -> dict[str, Any]:
 
 def run_arm(arm: str, seed: int, steps: int = STEPS, n_sites: int = N_START) -> dict[str, Any]:
     cfg = model_config(arm, seed, steps, n_sites)
-    cls = ARM_CLASS[arm]
-    model = cls(cfg)
+    model = ARM_CLASS[arm](cfg)
     for _ in range(int(cfg["simulation_steps"])):
         model.step()
         if model.extinct_step is not None:
             break
+    return build_row(model, arm, seed, cfg)
+
+
+def build_row(model, arm: str, seed: int, cfg: dict[str, Any]) -> dict[str, Any]:
+    """The row of a finished run (split from `run_arm` on 2026-12-06 for rung 11b; behaviour unchanged)."""
+    cls = type(model)
     steps_run = len(model.history)
 
     final = model.history[-1]  # before the step's deaths and births, as the history entries of rungs 0-9a
@@ -516,6 +521,11 @@ def validate_row(r: dict[str, Any], steps: int | None = None) -> None:
         expected = steps if key == "simulation_steps" else value
         if r[key] != expected or type(r[key]) is not type(expected):
             raise RuntimeError(f"{key}={r[key]!r} differs from the registered {expected!r} in {where}: no verdict")
+    validate_row_body(r, where, steps)
+
+
+def validate_row_body(r: dict[str, Any], where: str, steps: int) -> None:
+    """Every check after the registered-key check (split from `validate_row` on 2026-12-06 for rung 11b)."""
     for key, value in r.items():
         if isinstance(value, float) and not math.isfinite(value) and key != "realized_failure_rate":
             raise RuntimeError(f"{key}={value!r} is not finite in {where}: no verdict")
