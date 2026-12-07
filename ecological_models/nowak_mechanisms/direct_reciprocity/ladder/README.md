@@ -28,7 +28,10 @@ reciprocity; retention 0.886, no neighbour assortment detected; rematch and unco
 under random and under parent-cell births, shuffled control 0/100 under both on the reciprocal endpoint and on
 cooperation alone, consistent with direct reciprocity under both birth rules; family-identity assortment among
 partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start arm 100/100 (reported). Rung 11c
-(side rung: rung 11b's 2 × 2 at movement 0.05) drafted with a pilot screen and agreed 2026-12-06.** It is built
+(side rung: rung 11b's 2 × 2 at movement 0.05) agreed 2026-12-06 and **not met** 2026-12-07, as predicted from its
+pilot: test 100/100 under both birth rules, shuffled control 0/100 with random births but 92/100 (cooperation
+alone 96/100) with parent-cell births, so at that movement rate with parent-cell births the test cannot attribute
+the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1742,7 +1745,9 @@ Rungs 11 onward are written as pre-registrations one at a time, after the previo
 
 ## Rung 11c: slower movement, a side rung (pre-registration)
 
-**Status: agreed by the user 2026-12-06 (drafted the same day at the user's request, after rung 11b's result;
+**Status: run 2026-12-07, not met (second row of the outcome table, as predicted: test arms 100/100, shuffled
+arm 0/100 with random births and E1 92/100, E2 96/100 with parent-cell births); see `RESULTS.md`, section
+"Rung 11c". Agreed by the user 2026-12-06 (drafted the same day at the user's request, after rung 11b's result;
 the user chose to run the rung rather than record the pilot as a note; runner and tests written after the
 agreement). A pilot screen with rung 11b's model was run first
 (`rung11c_slow_movement/SCREEN_RUNG11C.md`); the prediction below is informed by it. Revised the same day after
@@ -1842,7 +1847,7 @@ three runs per arm; exploratory):
   by side, 24 runs in parallel, every row passing the body and family validators): per run, random-birth test
   0.94 × rung 11b's, parent-cell test 0.98 ×, random-birth shuffled 0.97 ×, parent-cell shuffled 1.81 × (its
   population was 864-1,047 at step 5,000 against 471-493). With rung 11b's recorded run times that is about 4
-  hours for the 400 runs on 16 processes.
+  hours for the 400 runs on 16 processes. (The registered run took 326 min.)
 - **Implementation (2026-12-06, after the agreement):** `rung11c_slow_movement/run.py` and
   `tests/test_rung11c.py` (38 tests); no model code (rung 11b's classes). After a Codex code review (gpt-6.1-sol,
   medium) and a targeted re-review: the setup check pins the seed list, arms, horizon, start size and pass counts
