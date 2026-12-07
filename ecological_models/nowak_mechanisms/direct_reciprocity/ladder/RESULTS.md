@@ -2024,3 +2024,204 @@ all findings fixed.
   claim about spread. Its one numerical point (the rung 11b reference values) was not applied: it had read rung
   11c's population table; the values here are rung 11b's (7.68 births per step, 275-277 turnovers, 3,837-3,839
   mutations, age 180-181).
+
+## Rung 13a: prey as food (2026-12-07)
+
+- **Pre-registration:** `README.md`, section "Rung 13a". Drafted 2026-12-07 after rung 12's result (commit
+  `87c9840`; a targeted Codex review of the draft found no material defects) and agreed by the user the same day
+  as drafted. Its rule is the "packets" rule of rung 12's pilot (`rung12_grass/SCREEN_RUNG12.md`). Model, runner
+  and tests in `7f42918` (Codex code review and targeted re-review findings fixed before that commit). The run
+  was made at `7f42918`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung13a_prey.run`
+  from the repo root (283 min on 16 processes; the measured estimate was about 4 hours, up to about 5.5). Seeds
+  1800-1899, four arms paired on seed, rung 11b's literal plus `food_source` = "prey" (100 prey per step, 20
+  units per prey). Every row carries the registered model class (`PreyGridTest`, `PreyGridShuffled`,
+  `PreyLocalTest`, `PreyLocalShuffled`) and configuration fingerprint (random-birth arms `d54f2f7f37fd55c5`,
+  parent-cell arms `ad3bd1bfa5e2b905`). Realized failure rate 0.0495-0.0504 in every run. All 400 rows passed
+  validation, and every per-step check in the model held (energy residual at most 6.4 × 10⁻¹⁶; prey appeared =
+  prey caught + prey standing; no prey left on a cell with a predator; units handed out = 20 × prey caught). No
+  run went extinct; every run reached step 50,000. This is the first and only launch.
+- **Raw output:** `rung13a_prey/data/rung13a_replicates.csv` and the per-row log
+  `rung13a_prey/data/rung13a_row_log.jsonl`. The run log and `rung13a_partial.jsonl` are not committed.
+- **Result: met, as predicted from the pilot.** Both test arms meet E1 in 100/100 runs (bar ≥ 80) and both
+  shuffled arms meet E1 and E2 in 0/100 (bar ≤ 20 each). By the registered outcome table the result is
+  **consistent with** direct reciprocity under both birth rules with prey as food. The design does not separate
+  kin from network effects and does not exclude a joint contribution of intact memory and spatial structure.
+
+| Arm | E1 | E2 | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | N, last 10,000 steps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test, random births | **100/100** (bar ≥ 80) | 100/100 | 0.844 | 0.001 | 0.059 | 0.010 | 0.836 | 0.094 | 1,395 (1,383-1,404) |
+| Shuffled, random births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.017 | 0.964 | 0.004 | 0.016 | 0.009 | 0.007 | 471 (470-472) |
+| Test, parent-cell births | **100/100** (bar ≥ 80) | 100/100 | 0.849 | 0.001 | 0.079 | 0.009 | 0.821 | 0.090 | 1,400 (1,388-1,411) |
+| Shuffled, parent-cell births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.040 | 0.918 | 0.009 | 0.042 | 0.016 | 0.015 | 481 (477-485) |
+
+(N: mean of `N_before` over the last 10,000 steps; mean over runs, range of the run means.)
+
+- **Details:**
+  - Test, random births: final cooperation 0.808-0.867, final ALLD at most 0.004, reciprocal share at least 0.887.
+  - Test, parent-cell births: final cooperation 0.825-0.872, final ALLD at most 0.005, reciprocal share at least
+    0.856.
+  - Shuffled, random births: final cooperation at most 0.052, final ALLD 0.916-0.991.
+  - Shuffled, parent-cell births: final cooperation 0.009-0.130 (median 0.037), final ALLD 0.773-0.975 (median
+    0.925), reciprocal share 0.025-0.219 (median 0.062). It fails E1 on cooperation, on the reciprocal share and
+    on ALLD in every run.
+  - Cooperation pooled over the last 1,000 steps: 0.845, 0.017, 0.847 and 0.040 (arms in the table's order).
+    Gives per individual-step (unpaired individuals included): 2.42, 0.064, 2.43 and 0.129.
+- **Food (reported, no bar; means over runs, range of the run values in brackets):**
+
+  | Arm | Units caught per step, whole run | Units caught per step, last 10,000 steps | Prey standing after the food phase, whole run | Prey standing after the food phase, last 10,000 steps | Share of individual-steps with a catch | Units caught per individual per step, last 10,000 steps | Predators on the cell per prey caught |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 2,000.0 | 2,000.0 (1,999.9-2,000.1) | 86 (85-87) | 86 (84-88) | 0.065 | 1.43 | 1.79 |
+  | Shuffled, random | 1,999.8 | 2,000.0 (1,999.6-2,000.4) | 629 (627-632) | 632 (627-637) | 0.138 | 4.25 | 1.15 |
+  | Test, parent-cell | 2,000.0 | 2,000.0 (1,999.9-2,000.1) | 84 (83-85) | 83 (81-85) | 0.065 | 1.43 | 1.79 |
+  | Shuffled, parent-cell | 1,999.7 | 2,000.0 (1,999.5-2,000.5) | 689 (685-693) | 693 (684-701) | 0.132 | 4.16 | 1.16 |
+
+  (Units caught per individual: units caught per step over the last 10,000 steps divided by N over those steps,
+  from the arm means. Predators on the cell per prey caught: the number of predators on the catcher's cell,
+  weighted by prey, whole run. The whole-run catch is just below 2,000 because some prey still stood at the end.)
+
+  Food per individual-step by strategy, whole run, pooled over the runs of an arm:
+
+  | Arm | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- |
+  | Test, random | 1.43 | 1.47 | 1.45 | 1.44 | 1.44 |
+  | Shuffled, random | 4.36 | 4.24 | 3.83 | 3.59 | 3.63 |
+  | Test, parent-cell | 1.41 | 1.49 | 1.45 | 1.43 | 1.44 |
+  | Shuffled, parent-cell | 3.87 | 4.17 | 3.79 | 3.55 | 3.56 |
+
+  Every arm caught the 2,000 units that appeared per step: the amount of food eaten did not depend on the
+  population here. In rung 12's runs the collapsed controls ate about half (other seeds and another food rule, so
+  a description). What differed was the wait: about
+  85 prey stood uncaught in the test arms and 630-690 in the collapsed controls. The controls held about a third
+  of the test arms' population on the same food, so an individual there caught about three times as much per
+  step. Income is lumpy: an individual had a catch in 6.5% of its steps in the test arms. The by-strategy figures
+  are whole-run averages: a strategy that was common early, when the population was still dense, has a lower
+  figure for that reason (GTFT and WSLS in the shuffled arms), so they are not a measure of how well a strategy
+  finds food.
+- **Stability over the run (reported, no bar):** per run, the number of the 41 share-history entries from step
+  10,000 to 50,000 with reciprocal ≥ 0.50 and ALLD ≤ 0.25 (not counts of E1 over time; see rung 11c).
+
+  | Arm | Mean entries of 41 | Range | Runs with all 41 |
+  | --- | --- | --- | --- |
+  | Test, random births | 41.0 | 41-41 | 100 |
+  | Shuffled, random births | 0.0 | 0-0 | 0 |
+  | Test, parent-cell births | 41.0 | 41-41 | 100 |
+  | Shuffled, parent-cell births | 0.0 | 0-0 | 0 |
+
+  Among a run's 41 entries the ALLD share was at most 0.007 in the test arms (reciprocal share at least 0.83 with
+  random and 0.79 with parent-cell births), at least 0.87 in the random-birth shuffled arm and at least 0.71 in
+  the parent-cell shuffled arm (where the reciprocal share reached at most 0.29).
+- **Family-identity assortment (reported, no bar):** r = (P − Q) / (1 − Q), as in rung 11b; pooled over the runs
+  of an arm (range of the run values in brackets).
+
+  | Arm | r, pair-steps | r, pair-steps, last 10,000 steps | r, new pairs | P / Q (pair-steps) | Parent-offspring share of pair-steps | r, all pairs within distance 1 | Families at the end |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.000 (−0.001 to 0.000) | −0.001 | 0.000 | 0.091 / 0.092 | 0.0004 | 0.000 | 58 (43-73) |
+  | Shuffled, random | −0.001 (−0.004 to 0.003) | −0.003 | 0.008 | 0.761 / 0.761 | 0.0019 | −0.004 | 9 (3-17) |
+  | Test, parent-cell | 0.021 (0.020-0.022) | 0.021 | 0.022 | 0.100 / 0.080 | 0.015 | 0.016 | 64 (51-87) |
+  | Shuffled, parent-cell | 0.241 (0.227-0.249) | 0.243 (0.207-0.263) | 0.240 | 0.687 / 0.588 | 0.124 | 0.188 | 13 (6-25) |
+
+  - In the parent-cell shuffled arm no run reached the benchmark c / b = 1/3 over the last 10,000 steps (highest
+    run value 0.263). As in rung 11b, a family is a line without a strategy mutation, so r measures the excess
+    over a background and the benchmark is a reference point, not a test of Hamilton's rule.
+  - The parent-cell shuffled arm's 0.241 is about twice rung 11b's 0.109 and above rung 11c's 0.215, where the
+    shuffled control no longer failed (other seeds and other rules, so a description). Here the arm still failed
+    both endpoints in every run (highest final cooperation 0.130).
+  - Per focal strategy, the share of partners of the focal's own family in the parent-cell shuffled arm: ALLD
+    0.74, TFT 0.25, ALLC 0.22, WSLS 0.21, GTFT 0.20 (the ALLD figure is high mostly because most of the
+    population was one ALLD family: Q = 0.59). In the parent-cell test arm: GTFT 0.116, ALLC 0.035, WSLS 0.027,
+    TFT 0.015, ALLD 0.008.
+- **Partner strategy assortment (reported, no bar; share of a focal strategy's partners over pair-steps against
+  the population share at those steps, pooled over runs):**
+
+  | Arm | Focal | Reciprocator partners / population | ALLC partners / population | ALLD partners / population |
+  | --- | --- | --- | --- | --- |
+  | Test, random | all five | within 0.007 of the population shares | | |
+  | Shuffled, random | all five | within 0.006 of the population shares | | |
+  | Test, parent-cell | ALLC | 0.888 / 0.910 | 0.111 / 0.089 | 0.001 / 0.001 |
+  | | ALLD | 0.914 / 0.921 | 0.075 / 0.076 | 0.012 / 0.003 |
+  | | TFT, GTFT | within 0.002 of the population shares | | |
+  | | WSLS | 0.933 / 0.922 | 0.065 / 0.077 | 0.002 / 0.002 |
+  | Shuffled, parent-cell | ALLC | 0.068 / 0.080 | 0.227 / 0.015 | 0.705 / 0.905 |
+  | | TFT | 0.377 / 0.172 | 0.006 / 0.007 | 0.618 / 0.821 |
+  | | GTFT | 0.409 / 0.236 | 0.005 / 0.006 | 0.586 / 0.758 |
+  | | WSLS | 0.415 / 0.243 | 0.006 / 0.006 | 0.579 / 0.751 |
+  | | ALLD | 0.060 / 0.077 | 0.006 / 0.007 | 0.935 / 0.916 |
+
+  In the parent-cell shuffled arm a TFT's partner was a reciprocator in 0.38 of its pair-steps against a
+  population share of 0.17, and an ALLC's partner an ALLC in 0.23 against 0.015: strategies were paired with
+  their own kind clearly more often than by chance. The arm still failed both endpoints in every run.
+- **Encounters (reported, no bar; pooled over all steps and runs of an arm):**
+
+  | Arm | Retention | Unpaired share | New pairs per individual-step | New pairs where both remember each other | Mean completed spell (steps) | Spells ended by a death |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.886 | 0.045 | 0.059 | 0.040 | 8.1 | 0.087 |
+  | Shuffled, random | 0.884 | 0.130 | 0.070 | 0.061 | 6.2 | 0.317 |
+  | Test, parent-cell | 0.886 | 0.045 | 0.059 | 0.039 | 8.1 | 0.088 |
+  | Shuffled, parent-cell | 0.886 | 0.126 | 0.069 | 0.061 | 6.4 | 0.311 |
+
+  Retention is as in rung 11b (0.886). The grid holds 1.55 individuals per cell in the test arms and 0.53 in the
+  shuffled arms.
+- **Population (reported, no bar; means over runs):**
+
+  | Arm | N final | N min | Births per step | Deaths per step | Turnovers per run | Mutations per run | Mean age at death |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 1,399 (1,355-1,435) | 1,180 | 8.54 | 8.55 | 307 | 4,273 | 162 |
+  | Shuffled, random | 472 (447-507) | 418 | 11.99 | 12.02 | 1,268 | 5,990 | 39 |
+  | Test, parent-cell | 1,397 (1,355-1,448) | 1,170 | 8.64 | 8.65 | 310 | 4,322 | 161 |
+  | Shuffled, parent-cell | 482 (439-515) | 422 | 11.48 | 11.51 | 1,187 | 5,743 | 42 |
+
+  The slow turnover of rung 12's test arms (about 20 turnovers, mean age at death about 2,300) did not appear
+  in these runs (other seeds and another food rule): the test arms turned over about 307-310 times in the 50,000 steps with a mean age at death of about 160
+  steps, close to rung 11b's (about 275 turnovers, age 180; other seeds, so a description). The endpoint in the
+  test arms is read after about 4,300 mutations per run, about 1,070 of them to ALLD.
+- **Births and deaths by strategy (reported, no bar; pooled over the runs of an arm, per 1,000 individual-steps;
+  births by parent strategy before mutation, deaths by strategy at death):**
+
+  | Arm | | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | births | 6.46 | 4.57 | 5.86 | 6.10 | 6.24 |
+  | | deaths | 6.64 | 17.6 | 7.67 | 6.04 | 6.38 |
+  | Test, parent-cell | births | 6.43 | 4.65 | 5.89 | 6.15 | 6.37 |
+  | | deaths | 6.52 | 16.9 | 7.84 | 6.08 | 6.52 |
+  | Shuffled, random | births | 25.5 | 25.5 | 21.9 | 20.2 | 20.7 |
+  | | deaths | 39.2 | 25.2 | 26.3 | 27.5 | 28.2 |
+  | Shuffled, parent-cell | births | 22.1 | 24.0 | 21.4 | 19.6 | 20.0 |
+  | | deaths | 30.2 | 23.7 | 22.9 | 23.6 | 23.9 |
+
+  In the test arms an ALLD died about three times as fast as a GTFT (17-18 against 6.0-6.1 per 1,000
+  individual-steps) and had fewer births (4.6 against 6.1). In the shuffled arms ALLD was the only strategy with
+  births at or above its deaths.
+- **The shuffled control (reported, no bar):** default reads (no other remembered partner) 0.270 of the reciprocal
+  reads with random births and 0.262 with parent-cell births (rung 11b: 0.200 and 0.195, other seeds); mean redirect candidates
+  1.56 and 1.58. At the redirected reads, the source partner was of the current partner's family in 0.534
+  (random) and 0.380 (parent-cell) of reads; the redirected record equalled the actor's own record of the current
+  partner in 0.423 and 0.362, and the source partner's remembered act equalled the current partner's in 0.836 and
+  0.707.
+- **Against the pilot and the prediction:**
+  - "Met: both test arms meet E1 and both shuffled arms fail E1 and E2": observed (100/100, 100/100, 0/100,
+    0/100). The prediction came from the pilot's three runs per arm, so this is a replication on fresh seeds, not
+    a blind prediction.
+  - Populations "about 1,390 (test) and 470-485 (shuffled)": measured 1,395 and 1,400; 471 and 481.
+  - "2,000 units caught per step in every arm": measured 2,000.0 in every arm (last 10,000 steps).
+  - Family-identity assortment among partners "about 0.02 (parent-cell test) and about 0.24 (parent-cell
+    shuffled)": measured 0.021 and 0.241.
+  - The part held with least confidence (the parent-cell shuffled arm, because of its high family assortment):
+    it failed in 100/100 runs.
+  - Turnover (no prediction): about 307-310 turnovers per run in the test arms.
+- **What it shows:** with food that appears as prey on the grid and is caught by a predator on the same cell,
+  the endpoint counts are as in rung 11b: with intact partner-indexed memory cooperation is maintained under
+  both birth rules (100/100 each), and with reads redirected to other partners' records it is not (0/100 on E1
+  and E2 under both). This is consistent with direct reciprocity when food comes as prey that must be found on
+  the grid. It is a statement about the whole prey mechanism (lumpy income, a standing stock of uncaught prey,
+  competition on a cell), not about locality alone. The arms differ in more than memory at the endpoint: the
+  collapsed controls hold about a third of the test arms' population on the same total food, catch about three
+  times as much per head, and turn over about four times as often. Gifts still create energy (b = 1.5, c = 0.5),
+  prey appear at a fixed rate whatever the predators do (they do not move, breed, eat or die), and movement is
+  random (predators do not search for prey). The result is conditional on L = 30, movement 0.2, 100 prey per step
+  and 20 units per prey, read at step 50,000 only. It does not separate kin from network effects.
+- **Codex check of this section (2026-12-07, gpt-reserve, medium):** every number recomputed from the CSV and the
+  per-row log (all 400 rows) and the verdict checked against the registered pass rule; no numerical mismatch, and
+  the verdict confirmed. Reworded per the check: the comparisons with rungs 11b and 12 say that they are across
+  other seeds (and for rung 12 another food rule), and the summary states the endpoint counts instead of "the
+  pattern holds".

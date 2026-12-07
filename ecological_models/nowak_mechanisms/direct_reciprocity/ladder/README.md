@@ -36,7 +36,10 @@ grass) drafted with a pilot screen, agreed and **met** 2026-12-07, as predicted 
 both birth rules, shuffled control 0/100 under both on the reciprocal endpoint and on cooperation alone, consistent
 with direct reciprocity under both birth rules with food from grass; N about 1,520 (test) and 260-290 (control);
 the test arms turned over slowly (about 20 turnovers in the run). Rung 13a (prey as food) drafted and agreed
-2026-12-07.** It is built
+2026-12-07 and **met** the same day, as predicted from its pilot: test 100/100 under both birth rules, shuffled
+control 0/100 under both on the reciprocal endpoint and on cooperation alone, consistent with direct reciprocity
+under both birth rules with prey as food; N about 1,400 (test) and 470-480 (control), all arms catch the 2,000
+units per step; about 310 turnovers in the test arms. The next rung (13b, prey dynamics) is not drafted.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -162,7 +165,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. **Met** 2026-12-05 (100/100, control 0/100; consistent with direct reciprocity). |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
-| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed 2026-12-07. |
+| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
@@ -1969,8 +1972,9 @@ as food) is unchanged by this rung.
 
 ## Rung 13a: prey as food (pre-registration)
 
-**Status: agreed by the user 2026-12-07 as drafted (commit `87c9840`; a targeted Codex review of the draft found
-no material defects). Model, runner and tests were written after the agreement. Drafted at the user's request
+**Status: run 2026-12-07 at `7f42918` and met (test 100/100 under both birth rules; shuffled control 0/100 under
+both on E1 and E2; 283 min on 16 processes); see `RESULTS.md`. Agreed by the user 2026-12-07 as drafted (commit
+`87c9840`; a targeted Codex review of the draft found no material defects). Model, runner and tests were written after the agreement. Drafted at the user's request
 after rung 12's result. Its pilot screen
 already exists: the "packets" rule of rung 12's pilot (`rung12_grass/SCREEN_RUNG12.md`, three runs per arm) is
 this rung's rule under another name, and the prediction below is informed by it. The text follows the first draft
