@@ -37,3 +37,7 @@ What it suggests:
 - With packets and parent-cell births the family-identity assortment among partners in the shuffled arm was
   0.23-0.25, about twice rung 11b's 0.109 and about rung 11c's 0.215, and the arm still collapsed in 3/3. The
   pilot does not say why assortment is higher.
+
+Decision (2026-12-07): the first draft pre-registration proposed the packets rule; the user chose grass, as the
+ladder plan has it. Rung 12 is registered with the grass rule exactly as piloted here (regrowth 2000 / 900 per
+cell, cap 20, cells start empty, equal split).

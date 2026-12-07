@@ -31,8 +31,8 @@ partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start a
 (side rung: rung 11b's 2 × 2 at movement 0.05) agreed 2026-12-06 and **not met** 2026-12-07, as predicted from its
 pilot: test 100/100 under both birth rules, shuffled control 0/100 with random births but 92/100 (cooperation
 alone 96/100) with parent-cell births, so at that movement rate with parent-cell births the test cannot attribute
-the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand. Rung 12 (local food: catches land on
-cells) drafted 2026-12-07 with a pilot screen; not yet agreed.** It is built
+the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand. Rung 12 (food from local renewable
+grass) drafted with a pilot screen and agreed 2026-12-07.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -157,7 +157,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. **Met** 2026-12-05 (100/100, control 0/100). |
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. **Met** 2026-12-05 (100/100, control 0/100; consistent with direct reciprocity). |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
-| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level |
+| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed 2026-12-07. |
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting |
 | 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
@@ -1855,46 +1855,50 @@ three runs per arm; exploratory):
   and checks that every registered configuration carries its own seed; a run stops if its configuration's seed is
   not the row's seed; a test that an invalid or incomplete batch writes no final output.
 
-## Rung 12: food on the ground (draft pre-registration)
+## Rung 12: food from local renewable grass (pre-registration)
 
-**Status: draft 2026-12-07, not yet agreed. A pilot screen with rung 11b's model was run first
-(`rung12_grass/SCREEN_RUNG12.md`); the prediction below is informed by it. Revised the same day after a Codex
-review (gpt-6.1-sol, medium): the change described as one replacement food mechanism, not as a change of location
-only; both inherited food checks replaced explicitly; the hard stop limited to this criterion at this setting and
-separated from "no verdict"; outcome readings adjusted; cell index and diagnostic estimators defined.**
+**Status: agreed by the user 2026-12-07, with grass. A pilot screen with rung 11b's model was run first
+(`rung12_grass/SCREEN_RUNG12.md`) with two candidate food rules, grass and catches that land on cells. The first
+draft (2026-12-07, commit `899f711`, reviewed by Codex) proposed the catches; the user chose grass, as the ladder
+plan has it, after seeing the pilot. This section is that draft rewritten for the grass rule, with the review's
+points kept; model, runner and tests were written after the agreement. The prediction is informed by the pilot.**
 
 **What it is:** rung 11b's model and 2 × 2 (memory intact / shuffled × random / parent-cell births, movement 0.2)
-with one rule changed: the 100 catches of 20 units per step land on uniformly random **cells** instead of on
-random living individuals, and stay on the cell until an individual there eats them. Nothing else changes (30 × 30
-torus, pairs kept while within distance 1, gifts that create energy with b = 1.5 and c = 0.5, rung 10's
-demography). This is one replacement food mechanism, and it carries more than a change of location: packets wait
-on empty cells (a standing stock, eaten later), and an individual's chance of a packet depends on how many share
-its cell (local competition for food) instead of being the same for everyone.
+with one rule replaced: food no longer arrives as 100 catches of 20 units dealt to random living individuals; it
+grows as grass on the cells of the grid and is eaten by the individuals standing on it. Nothing else changes
+(30 × 30 torus, pairs kept while within distance 1, gifts that create energy with b = 1.5 and c = 0.5, rung 10's
+demography).
 
-**A change of plan for the user to decide.** The plan's rung 12 was "local renewable grass (grazing on the
-current cell, regrowth)". The pilot ran both forms. The piloted grass form (fixed regrowth per cell up to a cap,
-eaten whole and split equally) also makes income smooth instead of lumpy (undoing rung 8b), and what is actually
-eaten falls with density (a collapsed population ate about half the possible regrowth, the rest being lost at the
-cap). Catches on cells keep the lumpy catches and the total inflow. They are also what the plan's rung
-13a describes for prey ("appear on the grid at a fixed rate and are caught by moving onto them"), and the plan
-drops grass for the reciprocators at 13a anyway. This draft therefore proposes catches on cells as rung 12 and
-no separate grass rung for the reciprocators; rung 13 would then start at prey that move, breed and eat grass.
-The alternative is to register the grass form as planned; the pilot gave the same pattern for it (3/3 and 0/3).
+**What the replacement carries with it** (one food mechanism, more than a change of location):
+- income becomes smooth: every living individual eats a little in every step (regrowth is positive), where rung 8b's catches fed an
+  individual in a few per cent of its steps;
+- food eaten depends on density: grass on a cell without individuals grows only to the cap and the rest is lost,
+  so a small population eats less than the possible regrowth (in the pilot the collapsed control ate about half);
+- individuals sharing a cell share its grass (local competition, also between a parent and its newborn under
+  parent-cell births);
+- a standing stock: an individual that moves onto a rested cell gets up to the cap at once.
+A pass or a fail is a statement about this whole mechanism, not about locality alone. The plan's rung 13a (prey
+as food) is unchanged by this rung.
 
 **The new rule (frozen):**
-- Each cell holds a whole number of packets, zero at the start. No cap. A cell's index is x × 30 + y.
-- In the step's food phase (rung 10's place: after the turns, with the positions of that step): first 100 cell
-  indices are drawn uniformly with replacement from the food stream (one call, as rung 8b's draw but over the 900
-  cells) and added to the cells' packets. Then, for every cell that has packets and at least one occupant, in
-  increasing cell index: one food-stream call draws, for each packet, a uniformly random occupant (with
-  replacement; occupants in index order); each draw gives that occupant 20 units; the cell's packets become zero.
-  Cells without occupants keep their packets.
-- The model checks every step that packets landed so far × 20 = units eaten so far + units standing, and stops
-  with no verdict otherwise. This replaces rung 10's per-step check "exactly 2,000 units". The runner's batch
-  check inherited from rung 11a (food units = 2,000 × steps) becomes: units landed = 2,000 × steps, units landed =
-  units eaten + units standing at the end, and the food units by strategy sum to the units eaten. The inherited
-  food counters (`food_by_strategy`, `food_squared_sum`) are kept up to date by the new rule; the pilot did not
-  do this, so the tests cover them separately.
+- Every cell holds an amount of grass, 0 at the start. A cell's index is x × 30 + y.
+- In the step's food phase (rung 10's place: after the turns, with the positions of that step, before the store
+  update): first every cell regrows g = F / 900 = 2000 / 900 units, up to the cap G = 20 (`grass_cap`; what
+  exceeds the cap is lost). Then, on every cell with at least one individual, all of the cell's grass is eaten,
+  split equally among the individuals on it, and the cell's grass becomes 0. Cells without individuals keep
+  their grass.
+- No random draws; the food stream is not used.
+- The possible regrowth per step equals rung 11b's inflow (2,000 units). The cap equals rung 8b's catch size.
+  Both values are those of the pilot and are not tuned.
+- Checks. Every step the model checks: grass before + regrowth − eaten = grass after (residual at most 10⁻⁶),
+  every cell within [0, G] before regrowth and after grazing, food handed out = grass removed, and every living
+  individual eats a positive amount; otherwise it stops with no verdict. This
+  replaces rung 10's per-step check "exactly 2,000 units" (which is satisfied by setting the step's expected
+  inflow to the amount eaten). The runner's batch check inherited from rung 11a (food units = 2,000 × steps, in
+  whole units) is replaced by: regrowth kept after capping + regrowth lost at the cap = 2,000 × steps; regrowth
+  kept = eaten + standing at the end; eaten by strategy sums to eaten; every individual-step was fed; and the
+  amount eaten is at least one cell's regrowth per step (also within the last 10,000 steps). The inherited whole-unit food counters are not used (the run stops
+  if they are); float counters replace them.
 
 - **Arms** (seeds 1700-1799, paired across arms; N = 2,000 at the start with stores 100 and rung 10's start
   mixes): test and shuffled, each with random and with parent-cell births. All four registered. No ALLC-start arm
@@ -1906,41 +1910,57 @@ The alternative is to register the grass form as planned; the pilot gave the sam
 - **Pass rule** (rung 11b's): met if both test arms meet E1 in ≥ 80/100 runs **and** both shuffled arms meet E1
   in ≤ 20/100 and E2 in ≤ 20/100.
 - **Outcomes:** rung 11c's table and counts-based readings (endpoint at step 50,000 only; a count between 21 and
-  79 reported as endpoint success in part of the runs), with "with food on the ground" in place of "at m = 0.05",
+  79 reported as endpoint success in part of the runs), with "with food from grass" in place of "at m = 0.05",
   and with the third row's "an unexpected result to investigate" dropped: this rung changes access to food, so
   shuffled cooperation under random births would be read like the other rows (this test cannot attribute the
   cooperation specifically to intact partner-indexed records as opposed to redirected reads). A met result is
-  reported as consistent with direct reciprocity under both birth rules with food on the ground.
+  reported as consistent with direct reciprocity under both birth rules with food from grass.
 - **Hard stop (agreed in advance):** a valid not-met result is recorded as a failure of this registered criterion
   at this setting, whichever part failed (a test arm, a shuffled arm or both); it is not claimed as a general
-  limit. The food rule is then not tuned (no other packet size, cap, movement rate or grid size) to obtain a
-  pass, and any next step needs the user. A validation failure gives no verdict; it is fixed and the run repeated
-  on the same seeds, and that is reported.
+  limit. The food rule is then not tuned (no other regrowth, cap, movement rate or grid size) to obtain a pass,
+  and any next step needs the user. A validation failure gives no verdict; it is fixed and the run repeated on
+  the same seeds, and that is reported.
 - **Reported (no bar, exploratory):** everything rung 11b reports, rung 11c's stability count, and for food:
-  units eaten per step and units standing after the food phase (means over the whole run and over the last 10,000
-  steps), the share of individual-steps with food and food per individual-step by strategy (whole run), and the
-  mean number of occupants of the cell per packet eaten (whole run, weighted by packets).
-- **Frozen configuration:** rung 11b's literal per arm plus the food rule; new classes and fingerprints pinned in
-  the runner, which also checks that rung 11b's configuration and fingerprints are unchanged.
-- **Random numbers (frozen):** rung 11b's streams. The food stream is used as described above; the other streams
-  and their order are unchanged.
-- **Validation (otherwise no verdict):** rung 11b's checks, with the food balance above in place of the
-  2,000-per-step check.
-- **Implementation tests** (unregistered seeds): the food balance; a packet on an empty cell waits and is eaten
-  by the first arrival; every packet on an occupied cell is eaten in that step; with one occupant per packet cell
-  the food draw reproduces a hand-computed example; a run reproduces the pilot's row for the same seed; rung
-  11b's runner and results unchanged; the verdict function on every row of the outcome table; repeatability.
+  units eaten per step and grass standing after the food phase (means over the whole run and over the last 10,000
+  steps), regrowth lost at the cap, food per individual-step by strategy (whole run; every individual-step is
+  fed, which the validation checks), and the mean number of individuals on the cell per unit eaten (whole run).
+- **Frozen configuration:** rung 11b's literal per arm plus `food_source` = "grass" and `grass_cap` = 20.0; new
+  classes (`GrassGridTest`, `GrassGridShuffled`, `GrassLocalTest`, `GrassLocalShuffled`: the grass rule on rung
+  11b's classes) and fingerprints (random-birth arms `8543389aa8bafc39`, parent-cell arms `02d4b3eeefc05230`)
+  pinned in the runner, which also checks that rung 11b's configuration and fingerprints are unchanged.
+- **Random numbers (frozen):** rung 11b's streams and order; the food stream makes no draws.
+- **Validation (otherwise no verdict):** rung 11b's checks, with the grass balance above in place of the fixed
+  inflow.
+- **Implementation tests** (unregistered seeds): the rule on hand-built states (equal split, the cap, an empty
+  cell that fills and is eaten by the first arrival, no random draws); the balance; a run reproduces the pilot's
+  grass run for the same seed; the arms differ from rung 11b's only in the food rule and rung 11b's runner is
+  unchanged; the verdict function on every row of the outcome table; the validator rejects altered food fields;
+  an invalid or incomplete batch writes no final output; repeatability.
 - **Prediction (from the pilot, three runs per arm, so not blind):** met. Both test arms meet E1 and both
-  shuffled arms fail E1 and E2. Populations about 1,390 (test) and 470-485 (shuffled). Family-identity assortment
-  among partners about 0.02 (parent-cell test) and about 0.24 (parent-cell shuffled).
+  shuffled arms fail E1 and E2. Populations about 1,520 (test) and 260-290 (shuffled); eaten per step about 1,970
+  (test) and 1,030-1,090 (shuffled). Family-identity assortment among partners about 0.002 (parent-cell test) and
+  about 0.09 (parent-cell shuffled).
 - **How to read a result:** as rung 11b, with rung 11c's wording for the control (intact partner-indexed records
-  against reads redirected to other partners' records). A met result is consistent with direct reciprocity when food must be
-  found on the ground; it does not separate kin from network effects. Gifts still create energy, the catches
-  still arrive at a fixed rate whatever the population does, and movement is still random (individuals do not
-  search for food). The result is conditional on L = 30 and movement 0.2.
-- **Cost:** not measured. The pilot's 24 runs (12 of them with the grass rule) took 19 minutes on 24 processes
-  (wall clock noted at the run, not in its output). Roughly rung 11c's four arms
-  (about 5.5 hours on 16 processes); to be measured before the run.
+  against reads redirected to other partners' records). A met result is consistent with direct reciprocity when
+  food grows locally and is depleted by those who eat it; it does not separate kin from network effects. Gifts
+  still create energy, and movement is still random (individuals do not search for grass). If the shuffled
+  arm's population is again much smaller, as in the pilot, the arms differ in density and food per head as well as in
+  memory. The result is conditional on L = 30, movement 0.2, regrowth 2.22 per cell and cap 20.
+- **Cost:** not measured. The pilot's 24 runs (12 with this rule) took 19 minutes on 24 processes (wall clock
+  noted at the run). Roughly rung 11b's four registered arms (about 4-5 hours on 16 processes); to be measured
+  before the run.
+
+  **Measured 2026-12-07** (unregistered seeds 14990-14992, 5,000 steps, this rung's four arms and rung 11b's side
+  by side, 24 runs in parallel): per run, random-birth test 1.19 × rung 11b's, parent-cell test 1.11 ×,
+  random-birth shuffled 0.54 ×, parent-cell shuffled 0.62 × (populations at step 5,000: about 1,500-1,540 in the
+  test arms and 250-290 in the shuffled arms). With rung 11b's recorded run times that is about 4 hours for the
+  400 runs on 16 processes; rung 11c's estimate made the same way was a third too low, so up to about 5.5 hours.
+- **Implementation (2026-12-07, after the agreement):** `rung12_grass/model.py`, `run.py` and
+  `tests/test_rung12.py` (67 tests). After a Codex code review (gpt-6.1-sol, medium) and a targeted re-review:
+  the grass state is checked before regrowth as well as after grazing; the batch validation also requires that
+  every individual-step was fed and that the amount eaten lies within its possible range (whole run and last
+  10,000 steps); tests for invalid grass states, a broken balance, the order move, food, births and deaths, and
+  the late-window boundary.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
