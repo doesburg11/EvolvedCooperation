@@ -32,7 +32,10 @@ partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start a
 pilot: test 100/100 under both birth rules, shuffled control 0/100 with random births but 92/100 (cooperation
 alone 96/100) with parent-cell births, so at that movement rate with parent-cell births the test cannot attribute
 the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand. Rung 12 (food from local renewable
-grass) drafted with a pilot screen and agreed 2026-12-07.** It is built
+grass) drafted with a pilot screen, agreed and **met** 2026-12-07, as predicted from its pilot: test 100/100 under
+both birth rules, shuffled control 0/100 under both on the reciprocal endpoint and on cooperation alone, consistent
+with direct reciprocity under both birth rules with food from grass; N about 1,520 (test) and 260-290 (control);
+the test arms turned over slowly (about 20 turnovers in the run).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -157,7 +160,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 10 | Not fixed (well mixed) | **Population size follows food:** starvation deaths are no longer refilled; births are limited only by energy. Total food inflow is fixed (not per capita), with a maintenance cost per step, so the carrying capacity is finite. | Where the kin ladder stalled. Done without space here (see "Lessons"). Built on rung 9a (2026-12-04): births at a threshold replace the softmax draw, and the upkeep must exceed the gift surplus while gifts still create energy. **Met** 2026-12-05 (100/100, control 0/100). |
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. **Met** 2026-12-05 (100/100, control 0/100; consistent with direct reciprocity). |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
-| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed 2026-12-07. |
+| 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting |
 | 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
@@ -1857,7 +1860,8 @@ three runs per arm; exploratory):
 
 ## Rung 12: food from local renewable grass (pre-registration)
 
-**Status: agreed by the user 2026-12-07, with grass. A pilot screen with rung 11b's model was run first
+**Status: run 2026-12-07 at `534cd35`, result met (`RESULTS.md`, section "Rung 12"; 305 min on 16 processes).
+Agreed by the user 2026-12-07, with grass. A pilot screen with rung 11b's model was run first
 (`rung12_grass/SCREEN_RUNG12.md`) with two candidate food rules, grass and catches that land on cells. The first
 draft (2026-12-07, commit `899f711`, reviewed by Codex) proposed the catches; the user chose grass, as the ladder
 plan has it, after seeing the pilot. This section is that draft rewritten for the grass rule, with the review's
