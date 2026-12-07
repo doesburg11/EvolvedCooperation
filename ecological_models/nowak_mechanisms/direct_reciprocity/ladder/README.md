@@ -27,7 +27,11 @@ reciprocity; retention 0.886, no neighbour assortment detected; rematch and unco
 (reported). Rung 11b (local births, 2 × 2 with the shuffled control) agreed and **met** 2026-12-06: test 100/100
 under random and under parent-cell births, shuffled control 0/100 under both on the reciprocal endpoint and on
 cooperation alone, consistent with direct reciprocity under both birth rules; family-identity assortment among
-partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start arm 100/100 (reported).** It is built
+partners 0.014 (test) and 0.109 (shuffled) with parent-cell births; ALLC-start arm 100/100 (reported). Rung 11c
+(side rung: rung 11b's 2 × 2 at movement 0.05) agreed 2026-12-06 and **not met** 2026-12-07, as predicted from its
+pilot: test 100/100 under both birth rules, shuffled control 0/100 with random births but 92/100 (cooperation
+alone 96/100) with parent-cell births, so at that movement rate with parent-cell births the test cannot attribute
+the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1738,6 +1742,117 @@ draw. Movement stays at 0.2 (one change per rung); at m = 0.05 the control-like 
   random-birth arms reproduced rung 11a's population and cooperation exactly.
 
 Rungs 11 onward are written as pre-registrations one at a time, after the previous rung's result.
+
+## Rung 11c: slower movement, a side rung (pre-registration)
+
+**Status: run 2026-12-07, not met (second row of the outcome table, as predicted: test arms 100/100, shuffled
+arm 0/100 with random births and E1 92/100, E2 96/100 with parent-cell births); see `RESULTS.md`, section
+"Rung 11c". Agreed by the user 2026-12-06 (drafted the same day at the user's request, after rung 11b's result;
+the user chose to run the rung rather than record the pilot as a note; runner and tests written after the
+agreement). A pilot screen with rung 11b's model was run first
+(`rung11c_slow_movement/SCREEN_RUNG11C.md`); the prediction below is informed by it. Revised the same day after
+a Codex review (gpt-6.1-sol, medium): E2 no longer called memory-independent; the outcome rows and the partial
+case stated with counts instead of "maintained"; a not-met result read as no specific attribution to intact
+partner-indexed memory, not as absence of direct reciprocity; the share-history counts distinguished from E1;
+the pilot's role in choosing m = 0.05 stated; minimum 0.759.**
+
+**What it is:** rung 11b's model and 2 × 2 (memory intact / shuffled × random / parent-cell births) with the
+movement probability lowered from 0.2 to 0.05. Nothing else changes (30 × 30 torus, pairs kept while within
+distance 1, random-neighbour matching, food dealt to random living individuals, gifts that create energy with
+b = 1.5 and c = 0.5, rung 10's demography). The model code is rung 11b's; only the configuration value differs.
+
+**Why a side rung:** rung 11b's result is conditional on movement 0.2, where relatives mix quickly (family-identity
+assortment among partners 0.014 with intact memory and 0.109 with shuffled memory). This rung asks whether the
+shuffled-memory control still fails when relatives stay together longer. It adds no ingredient on the way to the
+predator-prey-grass ecology; it marks how far rung 11b's conclusion reaches. Whatever the outcome, rungs 0-11b
+stand, and the next ingredient rung (12, grass) is planned on rung 11b at movement 0.2 unless the user decides
+otherwise.
+
+**What the pilot screen showed** (rung 11b's model at m = 0.05, unregistered seeds 14960-14962, 50,000 steps,
+three runs per arm; exploratory):
+- with parent-cell births the shuffled arm met E1 in 3/3 runs (cooperation 0.72-0.74, ALLD 0.11-0.13, N about
+  1,000), with large fluctuations on the way;
+- with random births the shuffled arm collapsed in 3/3 (cooperation at most 0.02);
+- both test arms met E1 in 3/3, with more ALLC than at m = 0.2 (0.11-0.24) and a reciprocal share of at least
+  0.76 (minimum 0.759);
+- family-identity assortment among partners in the parent-cell shuffled arm was about 0.21, below the benchmark
+  c / b = 1/3 (the neutral screen's 0.48 assumed a population of 482; here it about doubled);
+- at m ≤ 0.02 (10,000 steps) the test arm's reciprocal share came near or below E1's 0.50, so those rates are not
+  proposed.
+
+- **Arms** (seeds 1600-1699, paired across arms; N = 2,000 at the start with stores 100 and rung 10's start
+  mixes; rung 11b's classes): test, random births (`GridTest`); shuffled, random births (`GridShuffled`); test,
+  parent-cell births (`LocalTest`); shuffled, parent-cell births (`LocalShuffled`). All four registered. Rung
+  11b's ALLC-start arm is not repeated (it had no bar and adds about a quarter to the cost).
+- **Horizon:** 50,000 steps.
+- **Endpoints** (rung 11b's, from history entry 50,000): E1, reciprocal maintenance (cooperation ≥ 0.60,
+  reciprocal ≥ 0.50 and ALLD ≤ 0.25); E2, cooperation ≥ 0.60 whatever the strategy mix, applied to the shuffled
+  arms (rung 11b called it memory-independent cooperation; shuffled individuals still read records, so it shows
+  cooperation under this redirection of reads, not independence from memory).
+- **Pass rule** (rung 11b's): met if both test arms meet E1 in ≥ 80/100 runs **and** both shuffled arms meet E1
+  in ≤ 20/100 and E2 in ≤ 20/100. The counts per arm are reported as they are.
+- **Outcomes** (rung 11b's table, at m = 0.05):
+
+  | Test arms (E1 ≥ 80) | Shuffled arms (E1 and E2 ≤ 20) | Verdict and reading |
+  | --- | --- | --- |
+  | both | both | met: consistent with direct reciprocity under both birth rules at m = 0.05 as well |
+  | both | random only (parent-cell above) | not met: at m = 0.05 with parent-cell births, more shuffled runs than the control allows end cooperative (counts reported); in that setting this test cannot attribute the maintenance specifically to intact partner-indexed memory; mechanism unresolved (kin, network, encounter changes or information left in the redirected records) |
+  | both | parent-cell only (random above) | not met: more shuffled runs than the control allows end cooperative under random births at m = 0.05 (counts reported); an unexpected result to investigate |
+  | both | neither | not met: more shuffled runs than the control allows end cooperative under both birth rules at m = 0.05 (counts reported) |
+  | one or none | any | not met; the birth rule(s) under which a test arm failed are reported, with the shuffled counts |
+
+  E1 implies E2, so a shuffled arm is "above" exactly when its E2 count is 21 or more. "Above" means the
+  control limit is exceeded, not that every run cooperates: the reading is stated with the actual E1 and E2
+  counts, and a count between 21 and 79 is reported as endpoint success in part of the runs. The endpoints are
+  read at step 50,000 only; no persistence over time is part of the verdict.
+- **Reported (no bar, exploratory):** everything rung 11b reports (family-identity assortment over pair-steps, new
+  pairs and near pairs, parent-offspring share, partner strategy assortment, shuffled-source diagnostics,
+  encounters, population, births and deaths by strategy), plus, because the pilot's shuffled parent-cell arm
+  fluctuated: per run, the number of the 41 share-history entries from step 10,000 to 50,000 with reciprocal
+  ≥ 0.50 and ALLD ≤ 0.25, and cooperation pooled over the last 1,000 steps. The share history is recorded after
+  births and deaths and has no cooperation rate, whereas E1 uses the shares before them, so these counts are not
+  counts of E1 success over time.
+- **Frozen configuration:** rung 11b's literal per arm with `move_probability` = 0.05; class names and new
+  configuration fingerprints pinned in the runner, which also checks that rung 11b's own configuration and
+  fingerprints are unchanged.
+- **Random numbers (frozen):** rung 11b's streams and order, unchanged.
+- **Validation (otherwise no verdict):** rung 11b's checks, with `move_probability` = 0.05 in every row.
+- **Implementation tests** (unregistered seeds): the runner's arms differ from rung 11b's only in
+  `move_probability`; rung 11b's runner and results are unchanged; a run at m = 0.05 reproduces the pilot screen's
+  row for the same seed; the verdict function on every row of the outcome table, including a partial shuffled
+  count; repeatability.
+- **Prediction (from the pilot, three runs per arm; m = 0.05 was kept after seeing the pilot's outcomes, so the
+  registered run is a replication of this setting on fresh seeds, not a test of a prediction made blind):** both test arms meet E1; the shuffled arm fails E1 and E2
+  with random births and meets E1 with parent-cell births in most runs. Expected verdict: **not met**, second row
+  of the table. Family-identity assortment among partners about 0.21 in the parent-cell shuffled arm and about
+  0.025 in the parent-cell test arm.
+- **How to read a result:** a not-met result in the second row would not be evidence against a contribution of
+  direct reciprocity in the test arm, and the test and shuffled arms may still differ; it would show that at this
+  movement rate the shuffled control no longer fails, so maintenance in that setting cannot be attributed
+  specifically or exclusively to intact partner-indexed memory by this ladder's test. There are no arms at m = 0.2
+  on these seeds, so the comparison with faster movement rests on rung 11b. The 2 × 2
+  does not say which route keeps cooperation under shuffled memory (help reaching relatives, clusters of givers,
+  or records that still carry local information when read against the wrong partner). Arms differ in density,
+  which changes relatedness, unpaired exposure and re-meeting together. The result is conditional on L = 30,
+  global food and parent-cell placement.
+- **Why run it when the pilot already points one way:** the pilot is three runs per arm on unregistered seeds
+  with a fluctuating state; the registered run gives the counts out of 100 and the diagnostics. If the user
+  judges the pilot sufficient, the alternative is to record the pilot as an exploratory boundary note and not
+  run the rung.
+- **Cost:** not measured. Roughly rung 11b's four registered arms (about 4 hours on 16 processes), plus a
+  slower parent-cell shuffled arm, whose population is about twice the collapsed control's: about 4.5-5 hours. To be
+  measured before the run.
+
+  **Measured 2026-12-06** (unregistered seeds 14970-14972, 5,000 steps, this rung's four arms and rung 11b's side
+  by side, 24 runs in parallel, every row passing the body and family validators): per run, random-birth test
+  0.94 × rung 11b's, parent-cell test 0.98 ×, random-birth shuffled 0.97 ×, parent-cell shuffled 1.81 × (its
+  population was 864-1,047 at step 5,000 against 471-493). With rung 11b's recorded run times that is about 4
+  hours for the 400 runs on 16 processes. (The registered run took 326 min.)
+- **Implementation (2026-12-06, after the agreement):** `rung11c_slow_movement/run.py` and
+  `tests/test_rung11c.py` (38 tests); no model code (rung 11b's classes). After a Codex code review (gpt-6.1-sol,
+  medium) and a targeted re-review: the setup check pins the seed list, arms, horizon, start size and pass counts
+  and checks that every registered configuration carries its own seed; a run stops if its configuration's seed is
+  not the row's seed; a test that an invalid or incomplete batch writes no final output.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
