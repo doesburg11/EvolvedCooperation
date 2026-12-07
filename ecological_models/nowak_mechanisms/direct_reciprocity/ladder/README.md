@@ -39,7 +39,7 @@ the test arms turned over slowly (about 20 turnovers in the run). Rung 13a (prey
 2026-12-07 and **met** the same day, as predicted from its pilot: test 100/100 under both birth rules, shuffled
 control 0/100 under both on the reciprocal endpoint and on cooperation alone, consistent with direct reciprocity
 under both birth rules with prey as food; N about 1,400 (test) and 470-480 (control), all arms catch the 2,000
-units per step; about 310 turnovers in the test arms. Rung 13b (prey that breed) drafted 2026-12-07 with a pilot screen; not yet agreed.** It is built
+units per step; about 310 turnovers in the test arms. Rung 13b (prey that breed) drafted with a pilot screen and agreed 2026-12-07.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -166,7 +166,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
-| 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Drafted 2026-12-07, not yet agreed. |
+| 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07. |
 | 13c+ | Not fixed, space | **The rest of prey dynamics:** prey move; prey eat grass and starve (PPG dynamics) | PPG's full two-level ecology. Not drafted. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
@@ -2087,10 +2087,11 @@ a move in the same step was not piloted and is not proposed.
   standing prey from below (the stock grows by at most 100 per step) and requires at least one fed
   individual-step per strategy that ate; no finding on the rule or the verdict.
 
-## Rung 13b: prey that breed (pre-registration, draft)
+## Rung 13b: prey that breed (pre-registration)
 
-**Status: draft 2026-12-07, written at the user's request after rung 13a's result; not yet agreed. No registered
-code exists; the pilot screen is `rung13b_prey_births/SCREEN_RUNG13B.md` (`screen.py`, three runs per arm), and
+**Status: agreed by the user 2026-12-07 as drafted (commit `6889f12`, with ρ = 0.3; the draft was reviewed by
+Codex and revised before the agreement). Model, runner and tests were written after the agreement. Drafted at the
+user's request after rung 13a's result; the pilot screen is `rung13b_prey_births/SCREEN_RUNG13B.md` (`screen.py`, three runs per arm), and
 the prediction below is informed by it.**
 
 **What it is:** rung 13a's model and 2 × 2 (memory intact / shuffled × random / parent-cell births, movement 0.2)
@@ -2167,8 +2168,10 @@ still do not move, eat or starve (later rungs, not drafted).
   no prey stood and the number of steps with none, and the lowest N. Which prey descend from immigrants is not
   tracked (prey are not individuals).
 - **Frozen configuration:** rung 13a's literal per arm with `food_source` = "prey_births", `prey_birth_rate` =
-  0.3, `prey_immigrants` = 5 and `prey_start` = 100; new classes and fingerprints, pinned in the runner at
-  implementation, which also checks that rung 13a's and rung 11b's configurations and fingerprints are unchanged.
+  0.3, `prey_immigrants` = 5 and `prey_start` = 100; new classes (`PreyBirthsGridTest`, `PreyBirthsGridShuffled`,
+  `PreyBirthsLocalTest`, `PreyBirthsLocalShuffled`: the prey rule on rung 11b's classes) and fingerprints
+  (random-birth arms `138ef204ba09838c`, parent-cell arms `ee0f4cebc63a7f41`) pinned in the runner, which also
+  checks that rung 13a's and rung 11b's configurations and fingerprints are unchanged.
 - **Random numbers (frozen):** rung 11b's streams. The food stream is used as described above; the other streams
   and their order are unchanged.
 - **Validation (otherwise no verdict):** rung 13a's checks, with the prey balance above (including prey lost) in
@@ -2196,6 +2199,20 @@ still do not move, eat or starve (later rungs, not drafted).
   by hand, not in the saved output). Populations are smaller than rung 13a's (about 590 against 1,395 in the test
   arms, 345 against 471 in the shuffled arms), so the 400 runs should take less than rung 13a's 283 minutes on 16
   processes; to be measured before the run.
+
+  **Measured 2026-12-07** (unregistered seeds 14990-14993, 10,000 steps, this rung's four arms, 16 runs in
+  parallel): 86 s per run in the test arms and 51-58 s in the shuffled arms, which scales to about 2.5 hours for
+  the 400 runs on 16 processes; the same kind of estimate was about 30% too low for rungs 11c and 12 and about 20%
+  for rung 13a, so up to about 3.25 hours. In these runs the total store never rose above its starting 200,000
+  and N not above 2,009.
+- **Implementation (2026-12-07, after the agreement):** `rung13b_prey_births/model.py`, `run.py` and
+  `tests/test_rung13b.py` (95 tests; 367 tests across rungs 11a-13b passed before the review fixes). The model
+  reproduces the pilot's runs for the same seed. Rung 10's and rung 11a's bounds are module constants; they are
+  swapped for this rung's bounds only during the demography call and the validation call, and restored. The
+  pilot script lifted rung 10's bounds when imported; that was moved into its worker function (no change to
+  what it computes). After a Codex code review (gpt-6.1-sol, medium) and a targeted re-review: validation also
+  requires that a run is marked extinct exactly when no predator is left, and bounds the number of steps without
+  prey by the steps after the first such step; no finding on the rule, the bounds or the verdict.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 

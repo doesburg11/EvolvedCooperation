@@ -28,9 +28,6 @@ import numpy as np
 from ..rung11b_local_births import run as r11b
 from ..rung10_population import model as m10
 
-m10.ENERGY_MAX = 1e9  # pilot only: rung 10's bound assumes a fixed inflow of 2,000 units per step
-m10.N_MAX = 10**7
-
 PREY_VALUE = 20.0
 P0 = 100
 N_STRATEGIES = 5
@@ -109,6 +106,9 @@ for _arm in ARMS:
 
 def job(task):
     arm, rho, m, seed, steps = task
+    # Pilot only: rung 10's bounds assume a fixed inflow of 2,000 units per step. Lifted here, in the worker
+    # process (moved from import time after the pilot was run, so that importing this module changes nothing).
+    m10.ENERGY_MAX, m10.N_MAX = 1e9, 10**7
     cfg = r11b.model_config(arm, seed, steps)
     model = CLASSES[arm, rho, m](cfg)
     for _ in range(steps):
