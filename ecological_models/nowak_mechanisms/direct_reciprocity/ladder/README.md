@@ -35,8 +35,8 @@ the cooperation specifically to intact partner-indexed memory; rungs 0-11b stand
 grass) drafted with a pilot screen, agreed and **met** 2026-12-07, as predicted from its pilot: test 100/100 under
 both birth rules, shuffled control 0/100 under both on the reciprocal endpoint and on cooperation alone, consistent
 with direct reciprocity under both birth rules with food from grass; N about 1,520 (test) and 260-290 (control);
-the test arms turned over slowly (about 20 turnovers in the run). Rung 13a (prey as food) drafted 2026-12-07, not
-yet agreed.** It is built
+the test arms turned over slowly (about 20 turnovers in the run). Rung 13a (prey as food) drafted and agreed
+2026-12-07.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -162,7 +162,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 11a | Not fixed, space | **Grid and random movement:** individuals meet whoever is near; partner persistence is no longer a parameter. The realized re-encounter rate is measured. Offspring are placed at random (global births). | Re-encounter now comes from the ecology. Known risk: mobile defectors who move on before retaliation (Dugatkin & Wilson 1991; Enquist & Leimar 1993). Global births do not close network reciprocity, so the shuffled control carries the definition and cooperator-neighbour assortment is reported. **Met** 2026-12-05 (100/100, control 0/100; consistent with direct reciprocity). |
 | 11b | Not fixed, space | **Local births** (offspring next to the parent). Registered as a 2 × 2: memory intact / shuffled × global / local births. | Opens the kin and network routes. Direct reciprocity requires that the test fails when memory is shuffled, under both birth rules. **Met** 2026-12-06 (test 100/100 and shuffled 0/100 under both birth rules; consistent with direct reciprocity). |
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
-| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Drafted 2026-12-07, not yet agreed. |
+| 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed 2026-12-07. |
 | 13b | Not fixed, space | **Prey dynamics:** prey eat grass, move, breed and starve (PPG dynamics), so predator food follows prey numbers | PPG's full two-level ecology. May need to split further if the one-ingredient rule binds. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
@@ -1967,9 +1967,11 @@ as food) is unchanged by this rung.
   10,000 steps); tests for invalid grass states, a broken balance, the order move, food, births and deaths, and
   the late-window boundary.
 
-## Rung 13a: prey as food (draft pre-registration)
+## Rung 13a: prey as food (pre-registration)
 
-**Status: draft 2026-12-07, not yet agreed. Drafted at the user's request after rung 12's result. Its pilot screen
+**Status: agreed by the user 2026-12-07 as drafted (commit `87c9840`; a targeted Codex review of the draft found
+no material defects). Model, runner and tests were written after the agreement. Drafted at the user's request
+after rung 12's result. Its pilot screen
 already exists: the "packets" rule of rung 12's pilot (`rung12_grass/SCREEN_RUNG12.md`, three runs per arm) is
 this rung's rule under another name, and the prediction below is informed by it. The text follows the first draft
 of rung 12 (commit `899f711`, which proposed this rule and was reviewed by Codex then), with the points of that
@@ -2040,8 +2042,10 @@ a move in the same step was not piloted and is not proposed.
   run), and the mean number of predators on the cell per prey caught (whole run, weighted by prey). Turnovers,
   births and deaths per step and mean age at death are in rung 11b's report; they are named here because of rung
   12's slow turnover.
-- **Frozen configuration:** rung 11b's literal per arm plus `food_source` = "prey"; new classes and fingerprints
-  pinned in the runner, which also checks that rung 11b's configuration and fingerprints are unchanged.
+- **Frozen configuration:** rung 11b's literal per arm plus `food_source` = "prey"; new classes (`PreyGridTest`,
+  `PreyGridShuffled`, `PreyLocalTest`, `PreyLocalShuffled`: the prey rule on rung 11b's classes) and fingerprints
+  (random-birth arms `d54f2f7f37fd55c5`, parent-cell arms `ad3bd1bfa5e2b905`) pinned in the runner, which also
+  checks that rung 11b's configuration and fingerprints are unchanged.
 - **Random numbers (frozen):** rung 11b's streams. The food stream is used as described above; the other streams
   and their order are unchanged.
 - **Validation (otherwise no verdict):** rung 11b's checks, with the prey balance above in place of the
@@ -2066,6 +2070,17 @@ a move in the same step was not piloted and is not proposed.
   units per prey.
 - **Cost:** not measured. The pilot's 24 runs (12 with this rule) took 19 minutes on 24 processes. Roughly rung
   11b's four registered arms (about 4-5.5 hours on 16 processes); to be measured before the run.
+
+  **Measured 2026-12-07** (unregistered seeds 14990-14992, 5,000 steps, this rung's four arms and rung 11b's side
+  by side, 24 runs in parallel): per run 0.98-1.04 × rung 11b's in every arm (populations at step 5,000 about
+  1,380-1,420 in the test arms and 460-475 in the shuffled arms). With rung 11b's recorded run times that is
+  about 4 hours for the 400 runs on 16 processes; the same estimate was about 30% too low for rungs 11c and 12,
+  so up to about 5.5 hours.
+- **Implementation (2026-12-07, after the agreement):** `rung13a_prey/model.py`, `run.py` and
+  `tests/test_rung13a.py` (75 tests). The model reproduces the pilot's packets runs for the same seed. After a
+  Codex code review (gpt-6.1-sol, medium) and a targeted re-review: the batch validation also bounds the summed
+  standing prey from below (the stock grows by at most 100 per step) and requires at least one fed
+  individual-step per strategy that ate; no finding on the rule or the verdict.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
