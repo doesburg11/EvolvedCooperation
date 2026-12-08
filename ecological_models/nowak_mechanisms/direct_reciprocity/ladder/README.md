@@ -49,7 +49,7 @@ from its pilot: test 100/100 under both birth rules, shuffled control 0/100 unde
 and on cooperation alone, consistent with direct reciprocity under both birth rules with prey that breed and
 move (prey movement rate 0.2); N about 430-435 (test) and 235-250 (control), prey standing about 145 and 320,
 prey caught per step about 37 and 49; about 360-380 turnovers in the test arms. Rung 13d (prey that eat grass
-and starve) drafted with a pilot screen 2026-12-08, not yet agreed.** It is built
+and starve) agreed 2026-12-08 after a pilot screen; model, runner and tests written, registered run pending.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -178,7 +178,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
 | 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
-| 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". Drafted 2026-12-08, not yet agreed. |
+| 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". Agreed 2026-12-08; registered run pending. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
 Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
@@ -2352,9 +2352,10 @@ uniformly random cell, and they do not eat or starve (later rungs, not drafted).
 
 ## Rung 13d: prey that eat grass and starve (pre-registration)
 
-**Status: draft, not yet agreed (2026-12-08). Drafted at the user's request after rung 13c's result; the pilot
-screen is `rung13d_prey_grass/SCREEN_RUNG13D.md` (`screen.py`, three runs per arm), and the prediction below is
-informed by it. No model, runner or tests are written before the agreement.**
+**Status: agreed 2026-12-08 (need m = g, as proposed). Drafted at the user's request after rung 13c's result;
+the pilot screen is `rung13d_prey_grass/SCREEN_RUNG13D.md` (`screen.py`, three runs per arm), and the prediction
+below is informed by it. Model, runner and tests (`rung13d_prey_grass/`) were written after the agreement; the
+registered run is pending.**
 
 **What it is:** rung 13c's model and 2 × 2 (memory intact / shuffled × random / parent-cell births, predator
 movement 0.2, prey movement 0.2) with one rule replaced: what holds the prey down. In rungs 13b and 13c a cell
@@ -2473,7 +2474,8 @@ arrive from outside per step. Predators move at random. Gifts still create energ
 - **Frozen configuration:** rung 13c's literal per arm with `food_source` = "prey_grass", `grass_cap` = 20,
   `prey_store_cap` = 20 and `prey_need_cells` = 1 (m = `prey_need_cells` × g); new classes
   (`PreyGrassGridTest`, `PreyGrassGridShuffled`, `PreyGrassLocalTest`, `PreyGrassLocalShuffled`) and
-  fingerprints (to be added with the implementation) pinned in the runner, which also checks that the
+  fingerprints (`18d7d55846f63d2c` for the random-birth arms, `ee0db5d88f9a16b1` for the parent-cell arms; added
+  with the implementation, 2026-12-08; `grass_cap` and `prey_store_cap` are the floats 20.0) pinned in the runner, which also checks that the
   configurations and fingerprints of rungs 13c, 13b, 13a and 11b are unchanged.
 - **Random numbers (frozen):** rung 11b's streams. The food stream is used as described above; the other
   streams and their order are unchanged. Grazing and starvation use no random draws.
@@ -2507,7 +2509,10 @@ arrive from outside per step. Predators move at random. Gifts still create energ
   complete in its simplest form; what remains before the goal is listed above under "What is still left out".
 - **Cost:** not measured. The whole pilot (24 runs of 50,000 steps at g and 2 g and 12 runs at 4 g that ended
   within 200 steps) took about 7 minutes on 16 processes (alongside other jobs). Populations at m = g are close to rung 13b's (about 555 against 590 in the test arms), so the 400
-  runs should take about rung 13b's 140 minutes on 16 processes; to be measured before the run.
+  runs should take about rung 13b's 140 minutes on 16 processes; to be measured before the run. Measured
+  2026-12-08 with the registered model (16 runs at once, four per arm, 6,000 steps each, unregistered seeds, other
+  jobs on the machine): about 240-390 s per run of 50,000 steps by extrapolation, so about 2.3 hours for the 400
+  runs on 16 processes.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
