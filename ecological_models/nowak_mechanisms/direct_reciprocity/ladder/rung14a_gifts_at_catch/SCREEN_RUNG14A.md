@@ -76,3 +76,32 @@ size or gate is piloted without the user.
 **Codex review of the pilot code (2026-12-08, gpt-6.1-sol, medium), during the run:** no verdict-changing defect;
 the gate, the timing of "latest food phase", the matching of catchers across births and deaths, the endpoints and
 the rule are as stated.
+
+## Second attempt: a looser tie between a gift and a catch (stated 2026-12-08, before the run; unregistered)
+
+The user chose to go on (2026-12-08). This is rung 14a's **second and last attempt** (the ladder allows two): a
+smaller step towards the same ingredient. The first attempt allowed a donor turn only in the step after the donor's
+own catch. Here the predator may give while it still has food from a catch, or while it has food at all:
+
+| Variant | A donor turn takes place only if | Why this value |
+| --- | --- | --- |
+| W3 | the donor caught a prey in one of the last 3 food phases | a short window |
+| W7 | the donor caught a prey in one of the last 7 food phases | a catch of 20 covers the upkeep of 3 per step for about 7 steps |
+| S50 | the donor's store at the start of the step is at least 50 | twice the starvation line of 25; no tie to a catch, only to having food |
+
+A window of 1 is the first attempt. Gift size ×1 only (cost 0.5, worth 1.5, as in every met rung; the first attempt
+did worse with larger gifts). A closed gate means no act, as before. Everything else is rung 13d's registered model
+and its four arms; 50,000 steps; seeds 17990 to 17992; 3 variants × 4 arms × 3 seeds = 36 runs. `screen2.py`.
+
+**Checks before the run:** with a window of 1 the loop reproduces the first attempt's model exactly over 300 steps
+in all four arms, and with the gate off it reproduces rung 13d's.
+
+**Rule written before the run.** The pilot points to a registered rung 14a only if at least one variant gives E1 in
+3 of 3 runs in both test arms and neither E1 nor E2 in any run of both shuffled arms. If several do, the one with
+the tightest tie to a catch is registered (W3 before W7 before S50), and the registration says plainly how far its
+gate is from "only at a catch". If none does, rung 14a has had its two attempts: hard stop, and the user decides.
+
+**What a pass would and would not mean.** S50 is open most of the time (in rung 13d's collapsed arms about four in
+five predators are above 50), so a pass there alone would show little beyond rung 13d. W3 and W7 keep a real tie to
+hunting success.
+
