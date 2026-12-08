@@ -108,9 +108,10 @@ No group ever had to be filled with sons from outside, in any run.
 
 - **Arm D was still moving when it ended.** In all 10 seeds mean p and mean f were rising at generation
   145,000, and the ranks had switched to provisioning from the weakest upward: between 0 and 9 of the 16
-  ranks had p above 0.5 at the end, never a strong rank before a weaker block. Example, seed 203: mean p
-  0.03, 0.08, 0.14, 0.34, 0.54 at generations 29,000, 58,000, 87,000, 116,000 and 145,000; p by rank at the
-  end 1.0 for the five weakest, 0 for the six strongest. The paper's single run had reached p 0.65 and
+  ranks had p above 0.5 at the end, all of them among the ten weakest ranks, though not in strict order
+  (in seed 201 the sixth weakest was at 1.0 and the fifth at 0.4). Example, seed 203: mean p 0.03, 0.08,
+  0.14, 0.34, 0.54 at generations 29,000, 58,000, 87,000, 116,000 and 145,000; p by rank at the end 1.0 for
+  the five weakest, 0.0 for the five strongest. The paper's single run had reached p 0.65 and
   f 0.70 by then. So in arm D the process the paper describes is seen under way, but slower than in the
   paper, and its end state was not reached and not tested.
 - **The same slowness was seen in the engine check** (section 1): from a start without any variation our
