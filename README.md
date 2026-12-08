@@ -110,6 +110,7 @@ independent code review before the registered runs.
 | [`ecological_models/spatial_prisoners_dilemma/`](ecological_models/spatial_prisoners_dilemma/) | Spatial PD with movement, energy and inherited strategies | website-backed |
 | [`ecological_models/cooperative_hunting/`](ecological_models/cooperative_hunting/) | Predator-prey-grass with a heritable hunt-investment trait | website-backed |
 | [`ecological_models/retained_benefit/`](ecological_models/retained_benefit/) | Abstract lattice: how much benefit must return to cooperators | website-backed |
+| [`pair_bonding/gavrilets2012/`](pair_bonding/gavrilets2012/) | Rebuild of Gavrilets (2012): male provisioning, female faithfulness and choice | engine check not met 2026-12-08, pair-bonding runs not started |
 | [`moran_models/interaction_kernel/`](moran_models/interaction_kernel/) | Shared Moran engine with positive/negative routing kernels | engine |
 | [`moran_models/nowak_mechanisms/`](moran_models/nowak_mechanisms/) | Five Nowak mechanisms on the Moran engine, plus direct-reciprocity scaffolds | done |
 | [`threshold_models/direct_reciprocity_tft/`](threshold_models/direct_reciprocity_tft/) | Minimal threshold model: TFT against ALLD in a repeated donation game, against `w > c/b` | reproduced 2026-11-26 (maintenance holds above `w*`; rare TFT never spreads) |

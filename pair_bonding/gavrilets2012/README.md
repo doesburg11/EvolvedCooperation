@@ -1,6 +1,8 @@
 # Gavrilets (2012): from promiscuity to pair-bonding, a toy check
 
-**Status (2026-12-08): pre-registered below, before any registered run.** Results will go in
+**Status (2026-12-08): step 0 (engine check) not met as registered, so step 1 (the pair-bonding model) was
+not run.** Runs that start near the paper's values match them (0.84 and 0.57); runs that start low had not
+arrived after 4,000 generations. No amendment yet; the next step is the user's decision. Details in
 [RESULTS.md](RESULTS.md).
 
 ## Why
