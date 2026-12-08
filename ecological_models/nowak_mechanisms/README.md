@@ -21,7 +21,7 @@ conditions.
 | --- | --- | --- | --- |
 | Kin selection | **No** | Costly help to own offspring and to other relatives spread in abstract and island models (steps 1 to 5 of its table). | No model with agents that move in search of food. In PredPreyGrass, help to parents and children ended higher than in the controls, but it cost the helper about no births, so it does not meet the definition. |
 | Indirect reciprocity | **No** | Reputation-based helping was maintained against shuffled reputations through rung 17a2 (grid, energy, food, starvation, movement), with a threefold benefit assumed. | With living prey and in the PredPreyGrass port, helping was maintained with shuffled reputations too; it is consistent with help to nearby relatives or spatial assortment. Closed 2026-12-02. |
-| Direct reciprocity | **No** | Cooperation was maintained against shuffled partner memory through rung 13d (grid, prey that breed, move, eat grass and starve), with a threefold benefit assumed. | Gifts that only move food failed in three pilots; gifts only in the step after a catch failed in a pilot (a 7-step window held in a pilot); the PredPreyGrass port stopped at its first screen. |
+| Direct reciprocity | **No** | Cooperation was maintained against shuffled partner memory through rung 13d (grid, prey that breed, move, eat grass and starve), with a threefold benefit assumed. | Gifts that only move food failed in three pilots; gifts only in the step after a catch failed in a pilot (a 7-step window held in a pilot; not run as a registered rung); the PredPreyGrass port stopped at its first screen. Ended 2026-12-08. |
 
 **What stood in the way on the two reciprocity lines:**
 

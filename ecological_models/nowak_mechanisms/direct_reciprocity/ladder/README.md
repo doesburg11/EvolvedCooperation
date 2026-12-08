@@ -9,12 +9,15 @@
 - **Three things a PredPreyGrass world asks for, and what happened to each:**
   1. *Gifts that only move food* (rung 9b): failed in three pilots. The benefit of a gift is still assumed.
   2. *Gifts tied to a catch* (rung 14a): gifts allowed only in the step after a catch failed in a pilot at three
-     gift sizes; a window of 3 food phases failed with random births; a window of 7 held in a pilot and is to be
-     run as a registered rung.
+     gift sizes; a window of 3 food phases failed with random births; a window of 7 held in a pilot (3 of 3
+     runs per arm). The registered run was drafted and not made: a pass was predictable and would not have
+     brought the goal closer.
   3. *The PredPreyGrass world itself* (goal row, tried as one port): stopped at its first screen. Births on a
      random cell were not viable there, and with births next to the parent about half of the gift turns went to
      close relatives, so reciprocity could not be told apart from help to relatives.
 - **Side rung 11c is not met; the side rungs on spread from rare and on partner choice were never run.**
+- **The ladder ends here (2026-12-08).** Not tried: predators that search, prey that flee, predators that learn
+  to share. Any of these would be a new line with its own agreement.
 
 Details: "Closing decision" and its addenda below; `RESULTS.md`.
 
@@ -81,8 +84,9 @@ its encounter screen in the PredPreyGrass world was not passed, so the goal rung
 stands. See "Closing decision" below. Then continued from rung 13d one ingredient at a time, at the user's request: the pilot of
 rung 14a (gifts only at a catch) stopped under its rule (with random births defectors took over at all three gift
 sizes); its second attempt, a looser tie, found that a gift allowed within 7 food phases of a catch held the
-pattern in a pilot (3 of 3 runs in both test arms, 0 of 3 in both shuffled arms), and that variant is to be run as
-registered rung 14a.** It is built
+pattern in a pilot (3 of 3 runs in both test arms, 0 of 3 in both shuffled arms), and that variant's
+registered run was drafted and then not made, by decision. THE LADDER ENDS HERE (2026-12-08): rungs 0 to 13d met,
+rung 14a piloted only, direct reciprocity not established in the PredPreyGrass world.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -212,7 +216,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
 | 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
 | 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". **Met** 2026-12-08: test 100/100 under both birth rules, shuffled control 0/100 under both (E1 and E2); starvation rare in the test arms (about 3 prey per step against 45 caught). |
-| 14a | Not fixed, space | **Gifts tied to a catch:** a donor turn takes place only if the donor caught a prey recently, instead of 6 turns per pair every step. | The core of "share part of a catch". Pilots 2026-12-08 (`rung14a_gifts_at_catch/SCREEN_RUNG14A.md`): only in the step after a catch, not held at three gift sizes; within 3 food phases, not held; **within 7 food phases, held in the pilot**; to be run as a registered rung. |
+| 14a | Not fixed, space | **Gifts tied to a catch:** a donor turn takes place only if the donor caught a prey recently, instead of 6 turns per pair every step. | The core of "share part of a catch". Pilots 2026-12-08 (`rung14a_gifts_at_catch/SCREEN_RUNG14A.md`): only in the step after a catch, not held at three gift sizes; within 3 food phases, not held; **within 7 food phases, held in the pilot** (3/3 per arm). Pilot only: the registered run was drafted and not made (decision 2026-12-08). |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | Not built. The ladder was closed 2026-12-08 after rung 9b's third pilot; reopened the same day for this rung with the 3 : 1 gift kept, and **stopped at its encounter screen** (random-cell births not viable, 0 of 12 runs; with births next to the parent about half the donor turns were between close relatives). See "Closing decision". |
 
 Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
@@ -2635,7 +2639,11 @@ cell with an energy cap), then re-implement the result in PredPreyGrass. Rung 14
 
 ## Rung 14a: gifts while a recent catch lasts (pre-registration)
 
-**Status: DRAFT (2026-12-08), not yet agreed; no model, runner or tests written; nothing run.** Drafted after the
+**Status: DRAFT (2026-12-08), NOT RUN, by decision (2026-12-08): no model, runner or tests written; nothing
+run. Reason: the second pilot made a pass predictable (test 3/3 with cooperation 0.77 to 0.83, shuffled 0/3 with
+cooperation below 0.05), the run would have cost about an hour of building and two to two and a half hours of
+compute, and it would not have brought the goal closer, since the ladder was to stop after this rung whatever the
+result. The text is kept so that the design is on record. Rung 14a stands as piloted only.** Drafted after the
 two pilots in `rung14a_gifts_at_catch/SCREEN_RUNG14A.md` (`screen.py`, `screen2.py`, three runs per arm), and the
 prediction below is informed by them. The user agreed in advance (2026-12-08) that, if a window of 3 or 7 food
 phases held in the second pilot, that one variant would be run as a registered rung and the ladder would then

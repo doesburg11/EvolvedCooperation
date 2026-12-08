@@ -3032,3 +3032,11 @@ last 3 (W3) or 7 (W7) food phases, or has a store of at least 50 (S50); 4 arms Ã
 - S50: test arms 3/3, shuffled arms 0/3. Held.
 - Rule applied: W7, the tightest tie to a catch that held, is the variant for the registered run of rung 14a.
 
+## End of the ladder (2026-12-08)
+
+Rung 14a's pre-registration (7-phase window) was drafted and reviewed (`README.md`, "Rung 14a", `4def1e7`) and
+then **not run, by decision**: the pilot made a pass predictable, and the run would not have brought the goal
+closer. Final state: rungs 0 to 13d met (side rung 11c not met); rung 9b failed in three pilots; the goal row's
+port stopped at its encounter screen; rung 14a piloted only (strict tie and 3-phase window not held, 7-phase
+window held in 3/3 runs per arm). **Direct reciprocity is not established in the PredPreyGrass world.**
+

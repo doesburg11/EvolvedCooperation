@@ -133,7 +133,9 @@ it was lost at windows of 1 and 3 food phases and kept at 7. Under W7 a predator
 steps in the test arms, so this is "gifts while a recent catch lasts", not "gifts only at a catch". Three runs per
 cell show direction, not rates; why the short windows fail was not tested.
 
-**Next:** the registered run of rung 14a with W7, on fresh seeds, 100 runs per arm (`README.md`, "Rung 14a").
+**Next (as planned at the time):** the registered run of rung 14a with W7, on fresh seeds, 100 runs per arm
+(`README.md`, "Rung 14a"). **Decision 2026-12-08: drafted, not run.** A pass was predictable from this pilot and
+would not have brought the goal closer; rung 14a stands as piloted only and the ladder ends here.
 
 **Codex review of the second attempt's code (2026-12-08, gpt-6.1-sol, medium), during the run:** no
 verdict-changing defect (the window's bounds, the forgetting of dead predators, the store gate and the rule's
