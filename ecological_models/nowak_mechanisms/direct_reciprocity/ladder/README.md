@@ -54,7 +54,8 @@ under both birth rules, shuffled control 0/100 under both on the reciprocal endp
 consistent with direct reciprocity under both birth rules with prey that breed, move, eat grass and starve (need
 of one cell's regrowth per step); N about 555 (test) and 400-405 (control), prey standing about 145 and 350,
 prey caught per step about 45 and 84, prey starved per step about 3 and 25-27; about 365-370 turnovers in the
-test arms. With it the plan's "prey dynamics" is complete in its simplest form; no further rung is drafted.** It is built
+test arms. With it the plan's "prey dynamics" is complete in its simplest form. Rung 9b (conserved transfer) piloted a third time 2026-12-08, on
+rung 13d's model: no gift rule kept reciprocity (kill rule applied; stays deferred, the next step needs the user).** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -1327,7 +1328,13 @@ threshold births, gifts given whatever the stores still have no first-order bene
 of baseline stores are below 50 (about 1% in the first pilot). **Pilot on rung 10's model (2026-12-05;** 4
 unregistered seeds per cell, conserved gifts, decision rules unchanged): gifts whatever the stores, gifts on need
 (below 50) and gifts after one's own catch (u = 3, and u = 0 for the catch rule) all failed: ALLD took over in all 32
-runs (final 0.73-0.99), test and control separated only slightly. Rung 9b stays deferred.
+runs (final 0.73-0.99), test and control separated only slightly. Rung 9b stays deferred. **Pilot on rung 13d's
+model (2026-12-08;** 3 unregistered seeds per cell, rung 13d's four arms, conserved gifts; kill rule written before
+the run): gifts whatever the stores (0.5), a catch shared with a partner below 50 (3.0 per give) and gifts from the
+fuller to the emptier store (0.5) all failed: no run met an endpoint, ALLD ended at 0.82-0.99, test and shuffled
+arms' ranges overlapped, and in 2 of 36 runs the predators died out in the crash after the start. By the kill rule
+no further gift rule is tried; rung 9b stays deferred and the next step needs the user. In the met rungs gifts
+create energy; the pilots do not show that this is necessary.
 
 ## Rung 10: population size follows food (pre-registration)
 
