@@ -64,8 +64,8 @@ Final values at history entry 50,000, ranges over the three seeds. E2 counts equ
   about 80 to 84 prey caught per step. Donor turns were 0.41 to 0.46 per predator per step, against about 2.5 in
   rung 13d's collapsed arms (the rung 9b pilot's ungated cell on the same model), so about one sixth.
 
-**What it shows, and what not.** In rung 13d's model, tying a donor turn to the donor's own latest catch removed
-the maintenance of cooperation with random births, at all three gift sizes. Why was not tested. Two candidates,
+**What it shows, and what not.** In rung 13d's model, with a donor turn tied to the donor's own latest catch,
+cooperation was not maintained with random births, at any of the three gift sizes (three runs per cell). Why was not tested. Two candidates,
 neither measured: a refusal can be answered only when the wronged partner next catches something while the pair is
 still together; and whether a predator may give now depends on its own luck, so the two partners' turns no longer
 alternate. Three runs per cell show direction, not rates.

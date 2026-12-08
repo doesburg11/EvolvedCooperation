@@ -3014,7 +3014,8 @@ Not a registered run. Statement, table and reading: `rung14a_gifts_at_catch/SCRE
 `274a802`). On rung 13d's model a donor turn takes place only if the donor caught a prey in the latest food phase;
 gift sizes ×1, ×2, ×4; 4 arms × 3 seeds each, 50,000 steps.
 
-- No size held the pattern (E1 in 3/3 runs of both test arms, neither endpoint in any shuffled run).
+- No size held the pattern: none reached E1 in 3/3 runs of both test arms (neither endpoint occurred in any
+  shuffled run).
 - Random births: 0/3 in every test arm; ALLD 0.83 to 0.98.
 - Births on the parent's cell: test arm 1/3 at ×1, 0/3 at ×2 and ×4; shuffled arms 0/3 at every size.
 - Rule applied: rung 14a is not registered; the next step needs the user.
