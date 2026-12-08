@@ -2984,3 +2984,12 @@ all findings fixed.
   "the grass limited the prey little" and "held down mainly by predation" in "What it shows" were causal claims
   without a counterfactual; reworded per the check to the counts and "consistent with predation being the main
   proximate pressure".
+
+## Closing of the ladder (2026-12-08)
+
+The ladder is closed (the user's decision; `README.md`, section "Closing decision"). Rungs 0 to 13d are met, each
+against a shuffled-memory control on fresh seeds (rung 0 reproduces the base); side rung 11c is not met. Every met
+rung uses a gift that costs 0.5 and is worth 1.5 to the recipient. Rung 9b (gifts that only move energy) was never
+registered: it was screened twice and piloted three times, last on rung 13d's model on 2026-12-08
+(`rung9b_conserved_transfer/THEORY_SCREEN_RUNG9B.md`), and no gift rule kept reciprocity (0 of 36 runs met an
+endpoint in the last pilot; 2 of the 36 ended early because the predators died out). The goal row, a PredPreyGrass implementation, is not built.
