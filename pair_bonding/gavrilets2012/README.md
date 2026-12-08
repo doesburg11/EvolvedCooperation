@@ -1,9 +1,11 @@
 # Gavrilets (2012): from promiscuity to pair-bonding, a toy check
 
-**Status (2026-12-08): step 0 (engine check) not met as registered, so step 1 (the pair-bonding model) was
-not run.** Runs that start near the paper's values match them (0.84 and 0.57); runs that start low had not
-arrived after 4,000 generations. No amendment yet; the next step is the user's decision. Details in
-[RESULTS.md](RESULTS.md).
+**Status (2026-12-08): replication not met in full; hard stop.** The amended engine check was met (12 of 12
+runs). In the pair-bonding model three of the paper's four outcomes were reproduced in all 10 seeds (N = 8
+shift: p 0.78, f 0.85 against the paper's 0.80, 0.85); the N = 16 shift was under way but unfinished at the
+paper's number of generations (2 of 10 seeds counted, 8 needed). Our own test of choice was met: without the
+pairing preference faithfulness stays near 0 and only the weakest ranks provision. Details in
+[RESULTS.md](RESULTS.md). The next step is the user's decision.
 
 ## Why
 

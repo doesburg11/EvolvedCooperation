@@ -72,7 +72,7 @@ Reported, not tested:
 - The low-start runs arrived between generations 4,000 and 12,000 (γ = 0.6, seed 100: 0.397, 0.477, 0.550,
   0.566, 0.571 at generations 4,000, 8,000, 12,000, 16,000 and 20,000).
 - **The split into two types at γ = 0.6 appeared in all six runs.** At generation 20,000 the gene values
-  sit in two clusters, below 0.1 (about 44%) and above 0.9 (about 56%), with nothing in between; in section 1,
+  sit in two clusters, below 0.1 (about 44%) and above 0.9 (about 56%), with 0 to 2 of 6,400 gene copies in between; in section 1,
   at generation 4,000, there was one cluster. At γ = 0.8 there is one cluster around 0.85 in every run, as
   the paper describes. The second difference from the paper noted in section 1 is gone.
 
@@ -81,3 +81,59 @@ the first check would have been. The paper's runs reached these values within 4,
 needed longer from the low start; the paper's starting values are not stated, and the difference is not
 explained here. Agreement on the simple model does not show that the pair-bonding rules are rebuilt
 correctly; that is what step 1 tests.
+
+## 3. Step 1, the pair-bonding model (2026-12-08): R1 not met (three of four arms reproduced; arm D unfinished), R2 not met, H_choice met
+
+Pre-registration: commit 5cb0642 (step 1 unchanged by the amendment 5e9d159). Same run command; 50 runs,
+about 40 minutes. Raw output: [data/main/](data/main/), verdict in
+[data/verdict_main.json](data/verdict_main.json). Means over the last 10% of each run, then over 10 seeds.
+
+| Arm | Setting | Paper (one run): p, f | Here: mean p (range over seeds) | Here: mean f (range) | Seeds that count | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | N = 8, ε = 0.05, σ = 0.25 | 0.01, 0.08, no shift | 0.003 (0.002-0.004) | 0.13 (0.08-0.23) | 10 of 10 | met |
+| B | N = 8, ε = 0.05, σ = 1 | 0.80, 0.85, shift | 0.78 (0.78-0.79) | 0.85 (0.79-0.88) | 10 of 10 | met |
+| C | N = 16, ε = 0.10, σ = 0.25 | 0.01, 0.07, no shift | 0.002 (0.002-0.002) | 0.09 (0.06-0.14) | 10 of 10 | met |
+| D | N = 16, ε = 0.10, σ = 1 | 0.65, 0.70, shift | 0.27 (0.05-0.51) | 0.49 (0.20-0.69) | 2 of 10 | **not met** (8 needed) |
+| E (ours) | arm B with ω = 0 | not in the paper | 0.34 (0.26-0.38) | 0.06 (0.04-0.10) | f low in 10 of 10 | see H_choice |
+
+- **R1, replication: not met.** Arms A, B and C are met in all 10 seeds; arm D in 2 of 10.
+- **R2, rank pattern at the end: not met**, because it needs arm D. In arm B it holds in 10 of 10 seeds: the
+  weaker half of the ranks has mean p 0.99, the top rank 0.08 to 0.26.
+- **H_choice, our addition: met.** Without the pairing preference faithfulness stays low in 10 of 10 seeds
+  (mean 0.06 against 0.85 in arm B), and mean p is 0.44 lower than in arm B (0.34 against 0.78; bar 0.20).
+
+No group ever had to be filled with sons from outside, in any run.
+
+### What the runs show (looked at after the verdict, not registered)
+
+- **Arm D was still moving when it ended.** In all 10 seeds mean p and mean f were rising at generation
+  145,000, and the ranks had switched to provisioning from the weakest upward: between 0 and 9 of the 16
+  ranks had p above 0.5 at the end, never a strong rank before a weaker block. Example, seed 203: mean p
+  0.03, 0.08, 0.14, 0.34, 0.54 at generations 29,000, 58,000, 87,000, 116,000 and 145,000; p by rank at the
+  end 1.0 for the five weakest, 0 for the six strongest. The paper's single run had reached p 0.65 and
+  f 0.70 by then. So in arm D the process the paper describes is seen under way, but slower than in the
+  paper, and its end state was not reached and not tested.
+- **The same slowness was seen in the engine check** (section 1): from a start without any variation our
+  populations need more generations than the paper's figures show. The cause is not known; the paper does
+  not state its starting values.
+- **Arm B, order of switching** (reported as registered): the ranks pass p = 0.5 from the weakest upward,
+  the first at about generation 30,000 to 45,000 and the sixth at about 70,000 to 90,000; the two strongest
+  ranks never do (seeds 200 and 201; in seed 202 the second strongest switched and the third strongest did
+  not). At the end the paired male fathers about 0.9 of his female's offspring.
+- **Arm E, what "no choice" does:** the three weakest of eight ranks still switch fully to provisioning
+  (p about 1.0) and the five stronger ranks stay at 0, where arm B has six ranks providing. Faithfulness
+  stays near 0 and the paired male fathers about 0.2 of the offspring. So in this model weak males
+  provision even without choice, because fighting gains them almost nothing; the pairing preference is what
+  lets faithfulness rise and what carries provisioning up the ranks.
+
+### Reading, with its limits
+
+The registered verdict stands: the replication (R1) is not met, because the paper's N = 16 shift was not
+reached within the paper's number of generations. Three of the paper's four published outcomes were
+reproduced in every seed, the N = 8 shift to within 0.02 of the paper's values, and the fourth shows the
+same direction and the same rank order, unfinished. The arms differ from the paper in speed, consistently.
+The open choices were not tuned and arm D was not run longer; that would be a second amendment and is the
+user's decision. H_choice is our own test, in a rebuild whose replication was not met in full, and holds for
+these settings only (N = 8, one value of each parameter). Nothing here says anything yet about PredPreyGrass.
+
+**Hard stop reached.** No further run without the user.
