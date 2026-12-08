@@ -50,3 +50,34 @@ found no error in the model code. Four points were taken over before the runs: r
 before a verdict; R2 became an end-state test with a 0.10 gap; the wording of H_choice was narrowed; direct
 tests of pair drawing and of independent inheritance were added. A targeted re-review of those changes
 found no defect.
+
+## 2. Step 0, amended engine check (2026-12-08): met
+
+Amendment: commit 5e9d159 (written after section 1's data, agreed with the user before the run; Codex's
+check of the amendment found no defect). Same run command; 12 runs to 20,000 generations. Raw output:
+[data/engine_amended/](data/engine_amended/), verdict in
+[data/verdict_engine_amended.json](data/verdict_engine_amended.json).
+
+Mean provisioning effort p over generations 18,500 to 20,000:
+
+| Arm | Paper | Band | Start p = 0.2 (seeds 100, 101, 102) | Start p = 0.8 (seeds 100, 101, 102) | In band | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| S3_gamma08 (γ = 0.8) | 0.84 | 0.78-0.90 | 0.841, 0.844, 0.847 | 0.840, 0.843, 0.842 | 6 of 6 | met |
+| S3_gamma06 (γ = 0.6) | 0.57 | 0.45-0.70 | 0.559, 0.561, 0.558 | 0.558, 0.559, 0.560 | 6 of 6 | met |
+
+**Verdict: the amended step 0 is met**, so step 1 runs as registered.
+
+Reported, not tested:
+
+- The low-start runs arrived between generations 4,000 and 12,000 (γ = 0.6, seed 100: 0.397, 0.477, 0.550,
+  0.566, 0.571 at generations 4,000, 8,000, 12,000, 16,000 and 20,000).
+- **The split into two types at γ = 0.6 appeared in all six runs.** At generation 20,000 the gene values
+  sit in two clusters, below 0.1 (about 44%) and above 0.9 (about 56%), with nothing in between; in section 1,
+  at generation 4,000, there was one cluster. At γ = 0.8 there is one cluster around 0.85 in every run, as
+  the paper describes. The second difference from the paper noted in section 1 is gone.
+
+**Limits.** The amendment came after the first check's data, so this pass is weaker evidence than a pass of
+the first check would have been. The paper's runs reached these values within 4,000 generations and ours
+needed longer from the low start; the paper's starting values are not stated, and the difference is not
+explained here. Agreement on the simple model does not show that the pair-bonding rules are rebuilt
+correctly; that is what step 1 tests.
