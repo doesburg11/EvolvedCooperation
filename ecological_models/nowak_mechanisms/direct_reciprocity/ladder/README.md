@@ -49,7 +49,12 @@ from its pilot: test 100/100 under both birth rules, shuffled control 0/100 unde
 and on cooperation alone, consistent with direct reciprocity under both birth rules with prey that breed and
 move (prey movement rate 0.2); N about 430-435 (test) and 235-250 (control), prey standing about 145 and 320,
 prey caught per step about 37 and 49; about 360-380 turnovers in the test arms. Rung 13d (prey that eat grass
-and starve) agreed 2026-12-08 after a pilot screen; model, runner and tests written, registered run pending.** It is built
+and starve) drafted with a pilot screen, agreed and **met** 2026-12-08, as predicted from its pilot: test 100/100
+under both birth rules, shuffled control 0/100 under both on the reciprocal endpoint and on cooperation alone,
+consistent with direct reciprocity under both birth rules with prey that breed, move, eat grass and starve (need
+of one cell's regrowth per step); N about 555 (test) and 400-405 (control), prey standing about 145 and 350,
+prey caught per step about 45 and 84, prey starved per step about 3 and 25-27; about 365-370 turnovers in the
+test arms. With it the plan's "prey dynamics" is complete in its simplest form; no further rung is drafted.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -178,7 +183,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
 | 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
-| 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". Agreed 2026-12-08; registered run pending. |
+| 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". **Met** 2026-12-08: test 100/100 under both birth rules, shuffled control 0/100 under both (E1 and E2); starvation rare in the test arms (about 3 prey per step against 45 caught). |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
 Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
@@ -2354,8 +2359,9 @@ uniformly random cell, and they do not eat or starve (later rungs, not drafted).
 
 **Status: agreed 2026-12-08 (need m = g, as proposed). Drafted at the user's request after rung 13c's result;
 the pilot screen is `rung13d_prey_grass/SCREEN_RUNG13D.md` (`screen.py`, three runs per arm), and the prediction
-below is informed by it. Model, runner and tests (`rung13d_prey_grass/`) were written after the agreement; the
-registered run is pending.**
+below is informed by it. Model, runner and tests (`rung13d_prey_grass/`) were written after the agreement.
+Run 2026-12-08: met (test 100/100 under both birth rules, shuffled control 0/100 under both on E1 and E2); see
+`RESULTS.md`, section "Rung 13d".**
 
 **What it is:** rung 13c's model and 2 × 2 (memory intact / shuffled × random / parent-cell births, predator
 movement 0.2, prey movement 0.2) with one rule replaced: what holds the prey down. In rungs 13b and 13c a cell

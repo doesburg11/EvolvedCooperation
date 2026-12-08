@@ -2702,3 +2702,285 @@ all findings fixed.
   per-row log (all 400 rows) and the verdict checked against the registered pass rule; no numerical mismatch, the
   verdict confirmed, and no causal overstatement found. Reworded per the check: the comparison of the parent-cell
   shuffled arm with rung 13b in "What it shows" now says that rung 13b's prey did not move.
+
+## Rung 13d: prey that eat grass and starve (2026-12-08)
+
+- **Pre-registration:** `README.md`, section "Rung 13d". Drafted 2026-12-08 after rung 13c's result with a pilot
+  screen (`rung13d_prey_grass/SCREEN_RUNG13D.md`; commit `a7f0cd8`, revised per a Codex review of the draft) and
+  agreed by the user the same day as drafted (need m = g, one cell's regrowth). Model, runner and tests in
+  `c924ffa` (Codex code review findings fixed before that commit). The run was made at `c924ffa`.
+- **Run:** `./.conda/bin/python -m ecological_models.nowak_mechanisms.direct_reciprocity.ladder.rung13d_prey_grass.run`
+  from the repo root (146 min on 16 processes, started 2026-12-08; the measured estimate was about 2.3 hours).
+  Seeds 2100-2199, four arms paired on seed, rung 13c's literal with `food_source` = "prey_grass", `grass_cap`
+  20, `prey_store_cap` 20 and `prey_need_cells` 1 (`prey_birth_rate` 0.3, `prey_move_probability` 0.2,
+  `prey_immigrants` 5, `prey_start` 100, 20 units per prey). Every row carries the registered model class
+  (`PreyGrassGridTest`, `PreyGrassGridShuffled`, `PreyGrassLocalTest`, `PreyGrassLocalShuffled`) and
+  configuration fingerprint (random-birth arms `18d7d55846f63d2c`, parent-cell arms `ee0db5d88f9a16b1`).
+  Realized failure rate 0.0493-0.0505 in every run. All 400 rows passed validation, and every per-step check in
+  the model held (energy residual at most 6.3 × 10⁻¹⁶; grass balance residual at most 7.3 × 10⁻¹²; prey store
+  balance residual at most 4.5 × 10⁻¹²; birth residual at most 1.8 × 10⁻¹²; the correction at the starvation
+  threshold summed to at most 2.4 × 10⁻¹² units per run and the grass floor to at most 1.2 × 10⁻¹²; movement left
+  the number of prey unchanged; every mover ended at distance 1 from its cell). The prey never stood above
+  1,209 (bound 81,450) and their stores never summed above 9,020 (bound 162,900); the predators' total store
+  never rose above its starting 200,000 and N not above 2,015 (bounds 325,810,000 and 13,032,400). No predator
+  population died out; every run reached step 50,000. This is the first and only launch.
+- **Raw output:** `rung13d_prey_grass/data/rung13d_replicates.csv` and the per-row log
+  `rung13d_prey_grass/data/rung13d_row_log.jsonl`. The run log and `rung13d_partial.jsonl` are not committed.
+- **Result: met, as predicted from the pilot.** Both test arms meet E1 in 100/100 runs (bar ≥ 80) and both
+  shuffled arms meet E1 and E2 in 0/100 (bar ≤ 20 each). By the registered outcome table the result is
+  **consistent with** direct reciprocity under both birth rules with prey that breed, move, eat grass and
+  starve. The design does not separate kin from network effects and does not exclude a joint contribution of
+  intact memory and spatial structure. The need m = g was chosen after seeing the pilot, so this is a
+  replication of the pilot on fresh seeds and 100 runs per arm, not a blind test.
+
+| Arm | E1 | E2 | Mean final cooperation | Mean ALLD | Mean ALLC | Mean TFT | Mean GTFT | Mean WSLS | N, last 10,000 steps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Test, random births | **100/100** (bar ≥ 80) | 100/100 | 0.844 | 0.002 | 0.053 | 0.012 | 0.833 | 0.101 | 555 (552-557) |
+| Shuffled, random births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.015 | 0.965 | 0.003 | 0.016 | 0.009 | 0.007 | 399 (398-400) |
+| Test, parent-cell births | **100/100** (bar ≥ 80) | 100/100 | 0.854 | 0.002 | 0.141 | 0.011 | 0.761 | 0.084 | 557 (554-560) |
+| Shuffled, parent-cell births | **0/100** (bar ≤ 20) | **0/100** (bar ≤ 20) | 0.032 | 0.923 | 0.004 | 0.046 | 0.014 | 0.013 | 405 (403-407) |
+
+(N: mean of `N_before` over the last 10,000 steps; mean over runs, range of the run means.)
+
+- **Details:**
+  - Test, random births: final cooperation 0.795-0.882, final ALLD at most 0.011, reciprocal share at least 0.817.
+  - Test, parent-cell births: final cooperation 0.815-0.897, final ALLD at most 0.006, reciprocal share at least
+    0.638 (bar 0.50). Final ALLC 0.024-0.360 (mean 0.141, against 0.053 with random births).
+  - Shuffled, random births: final cooperation at most 0.036, final ALLD 0.916-0.993.
+  - Shuffled, parent-cell births: final cooperation 0.003-0.082 (median 0.030), final ALLD 0.802-0.982 (median
+    0.928), reciprocal share 0.017-0.183 (median 0.067). It fails E1 on cooperation, on the reciprocal share and
+    on ALLD in every run. These margins are wider than in rung 13c's runs (other seeds and another prey rule),
+    where the highest values were 0.221 (cooperation) and 0.452 (reciprocal share) and the lowest ALLD 0.529.
+  - Cooperation pooled over the last 1,000 steps: 0.843, 0.015, 0.854 and 0.035 (arms in the table's order).
+    Gives per individual-step (unpaired individuals included): 2.25, 0.053, 2.27 and 0.111.
+- **Prey (reported, no bar; per step, means over runs, range of the run values in brackets; "late" is the last
+  10,000 steps):**
+
+  | Arm | Prey born, whole run / late | Immigrants | Prey caught, whole run / late | Prey starved, whole run / late | Prey standing after the food phase, whole run / late | Highest prey standing in a run |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 43.8 / 43.7 (43.2-44.2) | 5 | 45.6 / 45.5 (45.1-46.0) | 3.23 / 3.19 (3.08-3.27) | 146 / 146 (144-147) | 942 (700-1,209) |
+  | Shuffled, random | 103.6 / 103.8 (103.3-104.1) | 5 | 83.6 / 83.7 (83.6-83.9) | 25.0 / 25.0 (24.7-25.3) | 345 / 346 (345-347) | 896 (720-1,081) |
+  | Test, parent-cell | 43.1 / 43.0 (42.3-43.7) | 5 | 45.0 / 44.9 (44.3-45.5) | 3.15 / 3.09 (2.91-3.20) | 144 / 143 (141-146) | 986 (821-1,135) |
+  | Shuffled, parent-cell | 105.4 / 105.8 (104.9-106.6) | 5 | 83.8 / 84.0 (83.6-84.3) | 26.6 / 26.8 (26.2-27.3) | 351 / 353 (350-355) | 967 (772-1,111) |
+
+  | Arm | Share of all prey that were caught | Share that starved | Share of individual-steps with a catch | Units caught per individual per step, late | Predators on the cell per prey caught | Predators per cell |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.934 | 0.066 | 0.076 | 1.64 | 1.25 | 0.62 |
+  | Shuffled, random | 0.770 | 0.230 | 0.179 | 4.20 | 1.17 | 0.44 |
+  | Test, parent-cell | 0.934 | 0.066 | 0.075 | 1.61 | 1.26 | 0.62 |
+  | Shuffled, parent-cell | 0.759 | 0.241 | 0.178 | 4.15 | 1.19 | 0.45 |
+
+  (Shares of all prey that appeared in the arm's 100 runs: the 100 at the start, births and immigrants; the rest
+  still stood at the end. Units caught per individual: 20 × prey caught per step over the last 10,000 steps
+  divided by N over those steps, from the arm means. Predators on the cell per prey caught: weighted by prey,
+  whole run.)
+
+  Grass and stores (new in this rung; means over runs, whole run; the figures for the last 10,000 steps differ
+  by at most 0.6%; stores pooled over the runs of an arm):
+
+  | Arm | Grass standing (per cell) | Grass eaten per step (share of the 2,000 regrown) | Grass lost at the cap per step | Mean prey store | Mean store of the prey caught | Mean store of the prey starved | Grazing prey that share their cell |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 14,316 (15.9) | 645 (0.32) | 1,355 | 12.1 | 9.1 | 1.57 | 0.284 |
+  | Shuffled, random | 9,712 (10.8) | 1,263 (0.63) | 737 | 8.9 | 6.7 | 1.54 | 0.460 |
+  | Test, parent-cell | 14,379 (16.0) | 635 (0.32) | 1,364 | 12.2 | 9.1 | 1.57 | 0.282 |
+  | Shuffled, parent-cell | 9,611 (10.7) | 1,272 (0.64) | 728 | 8.8 | 6.6 | 1.54 | 0.465 |
+
+  (Grass standing and the mean prey store after the food phase; the store of a prey caught at its capture; the
+  store of a prey starved after grazing and before the need, so below m = 2.22; the last column is the share of
+  the prey that graze in a step, those left after capture, on a cell with at least one other grazing prey.)
+  In the test arms the prey ate about a third of the grass that grew and two thirds were lost at the cap (the
+  cells stood at about 16 of 20 units on average); in the shuffled arms they ate about 63% and the cells stood
+  at about 11. Starvation was rare in the test arms (about 3 prey per step against 45 caught, 6.6% of all prey
+  that appeared) and took about a quarter of the prey in the shuffled arms. As the pre-registration says, this is
+  not a test under strong food limitation of the prey. The food chain is not closed in energy: the prey caught
+  held 9.1 (test) and 6.6-6.7 (shuffled) units on average and gave the predator 20 each.
+
+  Prey movement (pooled over the runs of an arm, whole run; the figures for the last 10,000 steps differ by at
+  most 0.001):
+
+  | Arm | Share of prey-steps with a move | Moves in which the prey was caught in the same step | Share of all prey caught that had moved in that step |
+  | --- | --- | --- | --- |
+  | Test, random | 0.200 | 0.390 | 0.250 |
+  | Shuffled, random | 0.200 | 0.315 | 0.260 |
+  | Test, parent-cell | 0.200 | 0.396 | 0.253 |
+  | Shuffled, parent-cell | 0.200 | 0.317 | 0.266 |
+
+  (A prey-step is a prey standing at the start of a step's food phase. Per run the share of prey-steps with a
+  move was 0.1995-0.2004.)
+
+  Food per individual-step by strategy, whole run, pooled over the runs of an arm:
+
+  | Arm | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- |
+  | Test, random | 1.63 | 1.65 | 1.57 | 1.64 | 1.64 |
+  | Shuffled, random | 4.19 | 4.19 | 3.78 | 3.47 | 3.50 |
+  | Test, parent-cell | 1.58 | 1.67 | 1.55 | 1.62 | 1.62 |
+  | Shuffled, parent-cell | 3.91 | 4.15 | 3.88 | 3.56 | 3.54 |
+
+  As in rungs 13b and 13c, the amount of food differs between the arms. The test arms held about 555 predators,
+  kept the prey down at about 145 standing, and caught about 45 prey per step (about 905 units). The collapsed
+  controls held about 400-405 predators, left about 350 prey standing, and caught about 84 per step (about 1,675
+  units): fewer predators with more prey and a larger total catch, about 2.6 times as much per head. In the test
+  arms more than nine in ten prey that appeared were caught; in the controls about three in four. Births
+  supplied 90-95% of the prey that appeared and the immigrants the rest. Against rung 13c's runs (other seeds
+  and a crowding limit in place of grass, so a description): more predators (about 555 against 430 in the test
+  arms, about 400 against 235-250 in the controls), about as many prey standing (145 in the test arms in both;
+  350 against 320 in the controls) and more prey caught per step (45 against 37; 84 against 49). The
+  by-strategy figures are whole-run averages and not a measure of how well a strategy finds food.
+- **The start and steps without prey (reported, no bar):** in every arm the 2,000 starting predators first ate
+  the prey down and their own numbers then fell: the lowest N of a run was 154-167 on average in every arm
+  (range 98-241 over all 400 runs), and by history entry 1,000 the populations were near their later levels
+  (554, 400, 553 and 411 on average). No prey stood after the food phase at some step in 96, 97, 99 and 99 of
+  the 100 runs (arms in the table's order); the first such step was step 2-46 (medians 9-10; within the first
+  30 steps in 94, 93, 96 and 99 of these runs), and a run had at most 23 such steps (median 7 among all runs).
+  The prey then returned, which without immigrants they could not have done after a step with none standing.
+  When the later steps without prey fell is not recorded. With few predators left, the prey then rose to the
+  highest number of the run, 700-1,209 standing, at step 83-92 in every run, and fell back.
+- **Stability over the run (reported, no bar):** per run, the number of the 41 share-history entries from step
+  10,000 to 50,000 with reciprocal ≥ 0.50 and ALLD ≤ 0.25 (not counts of E1 over time; see rung 11c).
+
+  | Arm | Mean entries of 41 | Range | Runs with all 41 |
+  | --- | --- | --- | --- |
+  | Test, random births | 41.0 | 41-41 | 100 |
+  | Shuffled, random births | 0.0 | 0-0 | 0 |
+  | Test, parent-cell births | 41.0 | 41-41 | 100 |
+  | Shuffled, parent-cell births | 0.0 | 0-0 | 0 |
+
+  Among a run's 41 entries the ALLD share was at most 0.013 (random) and 0.014 (parent-cell) in the test arms
+  (reciprocal share at least 0.75 and 0.62; the ALLC share reached 0.25 and 0.38), and at least 0.89 in the
+  random-birth shuffled arm. In the parent-cell shuffled arm the ALLD share was at least 0.74 and the reciprocal
+  share reached at most 0.25, so no run had an entry with a reciprocal share of 0.50 or more (in rung 13c's
+  runs 22 of 100 had one; other seeds and another prey rule).
+- **Family-identity assortment (reported, no bar):** r = (P − Q) / (1 − Q), as in rung 11b; pooled over the runs
+  of an arm (range of the run values in brackets).
+
+  | Arm | r, pair-steps | r, pair-steps, last 10,000 steps | r, new pairs | P / Q (pair-steps) | Parent-offspring share of pair-steps | r, all pairs within distance 1 | Families at the end |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | −0.001 (−0.004 to 0.000) | −0.001 | 0.000 | 0.205 / 0.206 | 0.0011 | 0.000 | 25 (14-35) |
+  | Shuffled, random | −0.001 (−0.004 to 0.002) | −0.002 | 0.004 | 0.638 / 0.638 | 0.0017 | −0.002 | 10 (3-17) |
+  | Test, parent-cell | 0.056 (0.053-0.057) | 0.055 (0.047-0.059) | 0.058 | 0.209 / 0.163 | 0.041 | 0.044 | 30 (19-42) |
+  | Shuffled, parent-cell | 0.169 (0.164-0.175) | 0.170 (0.155-0.188) | 0.184 | 0.533 / 0.438 | 0.104 | 0.128 | 14 (7-21) |
+
+  - In the parent-cell shuffled arm no run reached the benchmark c / b = 1/3 over the last 10,000 steps (highest
+    run value 0.188). As in rung 11b, a family is a line without a strategy mutation, so r measures the excess
+    over a background and the benchmark is a reference point, not a test of Hamilton's rule.
+  - Both parent-cell values are below rung 13c's (0.056 against 0.063 in the test arm, 0.169 against 0.223 in
+    the shuffled arm; other seeds and another prey rule, so a description).
+  - Per focal strategy, the share of partners of the focal's own family in the parent-cell shuffled arm: ALLD
+    0.57, TFT 0.20, GTFT 0.16, WSLS 0.16, ALLC 0.15 (Q = 0.44). In the parent-cell test arm: GTFT 0.249, ALLC
+    0.104, WSLS 0.064, TFT 0.038, ALLD 0.025.
+- **Partner strategy assortment (reported, no bar; share of a focal strategy's partners over pair-steps against
+  the population share at those steps, pooled over runs):**
+
+  | Arm | Focal | Reciprocator partners / population | ALLC partners / population | ALLD partners / population |
+  | --- | --- | --- | --- | --- |
+  | Test, random | all five | within 0.007 of the population shares | | |
+  | Shuffled, random | all five | within 0.004 of the population shares | | |
+  | Test, parent-cell | ALLC | 0.782 / 0.835 | 0.217 / 0.163 | 0.002 / 0.002 |
+  | | ALLD | 0.839 / 0.860 | 0.131 / 0.135 | 0.030 / 0.005 |
+  | | TFT, GTFT | within 0.007 of the population shares | | |
+  | | WSLS | 0.894 / 0.868 | 0.104 / 0.130 | 0.002 / 0.002 |
+  | Shuffled, parent-cell | ALLC | 0.078 / 0.086 | 0.156 / 0.009 | 0.766 / 0.905 |
+  | | TFT | 0.310 / 0.148 | 0.005 / 0.005 | 0.685 / 0.846 |
+  | | GTFT | 0.355 / 0.223 | 0.005 / 0.005 | 0.641 / 0.772 |
+  | | WSLS | 0.373 / 0.245 | 0.005 / 0.005 | 0.622 / 0.750 |
+  | | ALLD | 0.068 / 0.082 | 0.005 / 0.005 | 0.927 / 0.913 |
+
+  In the parent-cell shuffled arm a TFT's partner was a reciprocator in 0.31 of its pair-steps against a
+  population share of 0.15, and an ALLC's partner an ALLC in 0.16 against 0.009: strategies were paired with
+  their own kind clearly more often than by chance. The arm still failed both endpoints in every run. In the
+  parent-cell test arm an ALLC's partner was an ALLC in 0.22 of its pair-steps against 0.16.
+- **Encounters (reported, no bar; pooled over all steps and runs of an arm):**
+
+  | Arm | Retention | Unpaired share | New pairs per individual-step | New pairs where both remember each other | Mean completed spell (steps) | Spells ended by a death |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 0.885 | 0.111 | 0.055 | 0.103 | 8.0 | 0.088 |
+  | Shuffled, random | 0.884 | 0.153 | 0.065 | 0.084 | 6.5 | 0.280 |
+  | Test, parent-cell | 0.886 | 0.111 | 0.055 | 0.103 | 8.0 | 0.091 |
+  | Shuffled, parent-cell | 0.885 | 0.149 | 0.066 | 0.080 | 6.5 | 0.291 |
+
+  Retention is as in rungs 11b to 13c. The grid is denser than in rung 13c's runs (0.62 against 0.48
+  individuals per cell in the test arms) and close to rung 13b's (0.65); about one individual-step in nine is
+  unpaired in the test arms (one in seven in rung 13c), and about 10% of new pairs are between two who remember
+  each other (13% in rung 13c). These comparisons are across other seeds and another prey rule.
+- **Population (reported, no bar; means over runs):**
+
+  | Arm | N final | N min | Births per step | Deaths per step | Turnovers per run | Mutations per run | Mean age at death |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | 555 (471-611) | 155 | 4.07 | 4.10 | 369 | 2,035 | 135 |
+  | Shuffled, random | 399 (372-426) | 167 | 8.58 | 8.61 | 1,074 | 4,288 | 47 |
+  | Test, parent-cell | 558 (487-614) | 154 | 4.03 | 4.06 | 364 | 2,016 | 137 |
+  | Shuffled, parent-cell | 406 (376-429) | 160 | 8.59 | 8.62 | 1,059 | 4,291 | 47 |
+
+  The lowest N is the trough after the start (see above), not a later low. The endpoint in the test arms is read
+  after about 365-370 turnovers and about 2,000 mutations per run, about 500 of them to ALLD.
+- **Births and deaths by strategy (reported, no bar; pooled over the runs of an arm, per 1,000 individual-steps;
+  births by parent strategy before mutation, deaths by strategy at death):**
+
+  | Arm | | ALLC | ALLD | TFT | GTFT | WSLS |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Test, random | births | 7.59 | 5.61 | 6.80 | 7.31 | 7.43 |
+  | | deaths | 7.80 | 18.3 | 9.35 | 7.25 | 7.69 |
+  | Test, parent-cell | births | 7.27 | 6.10 | 6.74 | 7.18 | 7.55 |
+  | | deaths | 7.29 | 16.7 | 9.69 | 7.13 | 7.86 |
+  | Shuffled, random | births | 18.2 | 21.6 | 18.1 | 16.0 | 16.3 |
+  | | deaths | 32.1 | 21.4 | 22.5 | 23.9 | 24.8 |
+  | Shuffled, parent-cell | births | 17.1 | 21.5 | 18.3 | 16.3 | 16.4 |
+  | | deaths | 26.6 | 21.3 | 19.6 | 20.8 | 21.2 |
+
+  In the test arms an ALLD died more than twice as fast as a GTFT (16.7-18.3 against 7.1-7.3 per 1,000
+  individual-steps) and had fewer births (5.6-6.1 against 7.2-7.3). In the shuffled arms ALLD was the only
+  strategy with births above its deaths.
+- **The shuffled control (reported, no bar):** default reads (no other remembered partner) 0.249 of the reciprocal
+  reads with random births and 0.238 with parent-cell births; mean redirect candidates 1.64 and 1.70. At the
+  redirected reads, the source partner was of the current partner's family in 0.487 (random) and 0.331
+  (parent-cell) of reads; the redirected record equalled the actor's own record of the current partner in 0.479
+  and 0.422, and the source partner's remembered act equalled the current partner's in 0.876 and 0.762.
+- **Against the pilot and the prediction:**
+  - "Met: both test arms meet E1 and both shuffled arms fail E1 and E2": observed (100/100, 100/100, 0/100,
+    0/100). The prediction came from the pilot's three runs per arm, so this is a replication on fresh seeds, not
+    a blind prediction.
+  - Populations "about 555 (test) and 400-405 (shuffled)": measured 555 and 557; 399 and 405.
+  - Prey standing "about 145 (test) and 345-355 (shuffled)": measured 146 and 143; 346 and 353.
+  - Prey caught per step "about 45 (test) and 84 (shuffled)": measured 45.5 and 44.9; 83.7 and 84.0.
+  - Prey starved per step "about 3 (test) and 25-27 (shuffled)": measured 3.2 and 3.1; 25.0 and 26.8.
+  - Family-identity assortment among partners "about 0.056 (parent-cell test) and about 0.17 (parent-cell
+    shuffled)": measured 0.056 and 0.169.
+  - "About 365-370 turnovers in the test arms": measured 369 (random) and 364 (parent-cell).
+  - "The prey stand at zero at some step in the first 30 or so steps of most runs and return through
+    immigration": 96-99 of 100 runs per arm had a step without prey, the first at step 2-46 (within the first
+    30 steps in 93-99 runs per arm).
+  - "[The prey] reach their highest number of the run, about 900-1,200, early on (at step 84-91 in the pilot's
+    runs)": the highest number was 896-986 on average per arm, at step 83-92 in every run. Over single runs it
+    ranged from 700 to 1,209, so below the stated 900 in part of the runs: 100 runs spread wider than the
+    pilot's three per arm.
+  - "No predator population dies out": none did.
+  - The part held with least confidence (the parent-cell arms): the test arm met E1 in 100/100 runs, with a
+    final ALLC share of 0.141 on average and at most 0.360 (reciprocal share at least 0.638); the shuffled arm
+    failed E1 and E2 in 100/100 runs, with final cooperation of 0.032 on average and at most 0.082.
+- **What it shows:** with prey that breed, move at random, eat grass and can starve, the endpoint counts are as
+  in rungs 11b to 13c (other seeds and other food rules, so a description): with intact partner-indexed memory
+  cooperation is maintained under both birth rules (100/100 each), and with reads redirected to other partners'
+  records it is not (0/100 on E1 and E2 under both). This is consistent with direct reciprocity when the food is
+  a prey population that breeds, moves at random, lives on grass and can starve. As in rungs 13b and 13c the
+  arms differ in more than memory at the endpoint: the collapsed controls hold about 0.72-0.73 of the test arms'
+  predators, leave about 2.4-2.5 times as many prey standing, catch about 1.8-1.9 times as much food in total,
+  eat about twice as much grass, and turn over about 2.9 times as often. The run does not say which of these
+  follows from which. At m = g few prey starved where predators were many: in the test arms about 3 prey
+  starved per step against 45 caught and two thirds of the grass that grew were lost at the cap, which is
+  consistent with predation being the main proximate pressure on the test arms' prey (no arm without predators
+  was run); in the controls about a quarter of the prey starved.
+  The result says nothing about a higher need (at 2 g the pilot's parent-cell shuffled arm came close to the
+  cooperation bar, and at 4 g its predators died out). Gifts still create energy (b = 1.5, c = 0.5); a prey is
+  worth 20 units whatever its store, prey do not flee, their birth rate does not depend on their store, their
+  offspring land anywhere on the grid, and 5 prey arrive from outside per step; predators move at random (they
+  do not search for prey). The result is conditional on L = 30, predator movement 0.2, prey movement 0.2,
+  ρ = 0.3, 5 immigrants per step, m = g, the grass and store values of the pre-registration and 20 units per
+  prey, read at step 50,000 only. It does not separate kin from network effects. With this rung the plan's
+  "prey dynamics" (prey that eat grass, move, breed and starve) is complete in its simplest form.
+- **Codex check of this section (2026-12-08, gpt-reserve, medium):** every number recomputed from the CSV and the
+  per-row log (all 400 rows), the verdict checked against the registered pass rule and the comparisons with
+  rung 13c checked against that section; no numerical mismatch and the verdict confirmed. One wording finding:
+  "the grass limited the prey little" and "held down mainly by predation" in "What it shows" were causal claims
+  without a counterfactual; reworded per the check to the counts and "consistent with predation being the main
+  proximate pressure".
