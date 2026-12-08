@@ -2633,6 +2633,105 @@ cell with an energy cap), then re-implement the result in PredPreyGrass. Rung 14
   to register. Under W7 a predator may give in about 58% of its steps in the test arms: gifts while a recent catch
   lasts, not gifts only at a catch.
 
+## Rung 14a: gifts while a recent catch lasts (pre-registration)
+
+**Status: DRAFT (2026-12-08), not yet agreed; no model, runner or tests written; nothing run.** Drafted after the
+two pilots in `rung14a_gifts_at_catch/SCREEN_RUNG14A.md` (`screen.py`, `screen2.py`, three runs per arm), and the
+prediction below is informed by them. The user agreed in advance (2026-12-08) that, if a window of 3 or 7 food
+phases held in the second pilot, that one variant would be run as a registered rung and the ladder would then
+stop.
+
+**What it is:** rung 13d's model and 2 × 2 (memory intact / shuffled × random / parent-cell births) with one rule
+added: **a gate on every donor turn.** In rungs 3 to 13d every pair near each other exchanges 6 donor turns every
+step. Here a donor turn takes place only if the donor caught a prey in one of the last 7 food phases. Nothing else
+changes (a give costs 0.5 and is worth 1.5; 30 × 30 torus; predator and prey movement 0.2; pairs kept while within
+distance 1; rung 13d's prey, grass and demography).
+
+**What this is and is not.** It is "a predator may give while a recent catch lasts": a catch of 20 units covers
+the upkeep of 3 per step for about 7 steps, which is where the window comes from. It is **not** "gifts only at a
+catch": in the pilot's test arms a predator could give in about 58% of its steps. The strict form (only in the
+step after a catch) and a window of 3 food phases did not hold in the pilots with random births; these pilot
+results are reported next to this rung's result whatever it is.
+
+**The new rule (frozen):**
+- A predator **catches** in a food phase if it receives at least one prey in that phase's capture (rung 13a's
+  rule). The model keeps, for every living predator, the step index of its latest catch (none at birth and at
+  the start).
+- Within a step the pair games come before the food phase (rung 10's order). In the games of step t a predator is
+  **eligible** if its latest catch was in the food phase of one of the steps t − 7, ..., t − 1. Eligibility is
+  fixed for the whole step.
+- Pairs are sampled and kept, and the first donor of each pair is drawn, exactly as in rung 13d. In each of the 6
+  turns the pair's donor for that turn acts only if it is eligible. **If it is not, the turn has no act:** no
+  decision, no random draw of any kind for that turn (no GTFT draw, no failed-help draw, no shuffled read), no
+  record written, no payoff. The turn still passes, so the roles keep alternating.
+- A newborn has no catch and is not eligible until it catches. A predator that dies takes its record with it.
+- Consequences: no donor acts in the first step of a run; a record of what a partner did changes only in steps in
+  which that partner is eligible; the two partners no longer have the same number of acts.
+- Cooperation (the endpoint's measure) is, as before, the share of the donor acts that take place which give; a
+  step without any act counts as cooperation 0.
+- Checks, every step (otherwise the run stops with no verdict): every act of the step has an eligible donor; the
+  number of acts equals 3 × the number of eligible predators that are in a pair (each is donor in 3 of the 6
+  turns); eligibility matches the
+  catch records recomputed from the kept history of the last 7 food phases.
+
+- **Arms** (seeds 2200-2299, paired across arms; start as rung 13d): test and shuffled, each with random and with
+  parent-cell births. All four registered.
+- **Horizon:** 50,000 steps.
+- **Endpoints** (rung 11b's, from history entry 50,000): E1, reciprocal maintenance (cooperation ≥ 0.60,
+  reciprocal ≥ 0.50 and ALLD ≤ 0.25); E2, cooperation ≥ 0.60 whatever the strategy mix, applied to the shuffled
+  arms. A run in which the predators die out meets neither endpoint, stays among the 100 runs of its arm, and is
+  reported separately.
+- **Pass rule** (rung 11b's): met if both test arms meet E1 in ≥ 80/100 runs **and** both shuffled arms meet E1
+  in ≤ 20/100 and E2 in ≤ 20/100.
+- **Outcomes:** rung 13b's table and counts-based readings. A met result is reported as consistent with direct
+  reciprocity under both birth rules when a predator may give only within 7 food phases of its own catch.
+- **Hard stop (agreed in advance):** a valid not-met result is recorded as a failure of this registered criterion
+  at this setting. No other window, gate or gift size is then tried. **Whatever the result, the ladder stops after
+  this rung** (the user's decision, 2026-12-08): the remaining ingredients on the way to the goal (predators that
+  search, prey that flee, one individual per cell with an energy cap, the PredPreyGrass implementation) are not
+  started without a new decision. A validation failure gives no verdict; an implementation defect is fixed and the
+  run repeated on the same seeds, and that is reported. A change to the frozen rule, its tolerances or its checks
+  after registered results have been seen is not a fix: it needs the user and is recorded as an amendment.
+- **Why 7 (chosen after seeing the pilots).** The second pilot's rule, written before it ran, was to register the
+  tightest tie to a catch that held the pattern in 3/3 runs of every arm, in the order W3, W7, S50. W3 did not
+  hold (random births 0/3; parent-cell births 2/3), W7 and S50 did. The choice was made knowing these outcomes,
+  so a pass is a replication of the pilot on fresh seeds and 100 runs per arm, not a blind test, and it says
+  nothing about shorter windows beyond what the pilots show.
+- **Reported (no bar, exploratory):** everything rung 13d reports, and: the share of predator-steps that are
+  eligible; donor acts per predator-step; of the pair-steps, the shares with both, one and neither partner
+  eligible; gives per prey caught; the share of predators that never caught a prey in their life; whole run and
+  last 10,000 steps. The pilots' rows for windows of 1, 3 and 7 and for the store rule are cited as context.
+- **Frozen configuration:** rung 13d's literal per arm plus `gift_window` = 7; new classes and fingerprints pinned
+  in the runner, which also checks that the configurations and fingerprints of rungs 13d, 13c, 13b, 13a and 11b
+  are unchanged.
+- **Random numbers (frozen):** rung 13d's streams and their order. The gate uses no random draws; a turn without
+  an act consumes none.
+- **Validation (otherwise no verdict):** rung 13d's checks, and the three checks above summed over the run.
+- **Implementation tests** (unregistered seeds): the window's two ends (a catch in step t − 7 makes a predator
+  eligible in step t, one in step t − 8 does not; a catch in step t does not count for step t's games); a newborn
+  is not eligible; a pair with one eligible member has exactly 3 acts in the step, all by that member; a turn with
+  a closed gate writes no record and leaves every random stream where it was; with
+  the gate off the model is rung 13d's registered model; a run reproduces the second pilot's row for the same
+  seed at W7; the runners of rungs 13d, 13c, 13b, 13a and 11b are unchanged; the verdict function on every row of
+  the outcome table; the validator rejects altered gate fields; an invalid or incomplete batch writes no final
+  output; repeatability.
+- **Prediction (from the pilot, three runs per arm, so not blind):** met. Both test arms meet E1 (final
+  cooperation about 0.77 to 0.83, ALLD below 0.05) and both shuffled arms fail E1 and E2 (cooperation below 0.05).
+  Populations about 470 to 477 (test) and about 400 (shuffled); prey standing about 250 and about 350; prey caught
+  per step about 68 to 69 and about 84. Eligible share about 0.58 (test) and 0.70 (shuffled); donor acts per
+  predator-step about 1.5 and 1.8. No predator population dies out. Least confident part: the test arms' margin
+  on cooperation (0.77 to 0.83 against the bar of 0.60 is narrower than rung 13d's), so some test runs may miss E1.
+- **How to read a result:** as rung 13d, with one more limit. A met result says that reciprocity is maintained
+  when giving is restricted to predators with a recent catch; together with the pilots it says that this held at a
+  window of 7 and not at windows of 1 and 3 with random births. It is not a result about sharing at the moment of
+  a catch, gifts still create energy, predators still move at random, prey do not flee, and none of it is in the
+  PredPreyGrass world.
+- **Codex review of this draft (2026-12-08, gpt-6.1-sol, medium):** the rule, endpoints and thresholds match what
+  the pilot ran at W7. Two gaps, both fixed: the act-count check allowed missing acts (now an equality, with a
+  test), and the hard stop lacked rung 13d's sentence on amendments.
+- **Cost:** the second pilot's W7 runs took 240 to 295 s each (16 at once, other jobs on the machine), so the 400
+  runs should take about 2 to 2.5 hours on 16 processes; to be measured with the registered model before the run.
+
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 
 Every rung so far assumes the benefit: a gift costs c = 0.5 and is worth b = 1.5 to the recipient (b / c = 3). The
