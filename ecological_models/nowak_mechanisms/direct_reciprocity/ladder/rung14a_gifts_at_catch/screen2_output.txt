@@ -1,0 +1,56 @@
+Rung 14a pilot screen, second attempt; 50,000 steps; seeds (17990, 17991, 17992); variants ['W3', 'W7', 'S50']
+
+W3   grid_test      17990 E1 0 E2 0 coop 0.039 ALLD 0.940 recip 0.052 ALLC 0.008 coop last 1,000 0.036 N 400 prey 345 caught 83.6 gate open 0.434 donor turns per individual-step 1.084
+W3   grid_test      17991 E1 0 E2 0 coop 0.091 ALLD 0.837 recip 0.150 ALLC 0.012 coop last 1,000 0.046 N 399 prey 345 caught 83.5 gate open 0.435 donor turns per individual-step 1.084
+W3   grid_test      17992 E1 0 E2 0 coop 0.043 ALLD 0.883 recip 0.099 ALLC 0.018 coop last 1,000 0.043 N 412 prey 328 caught 81.2 gate open 0.416 donor turns per individual-step 1.042
+W3   grid_shuffled  17990 E1 0 E2 0 coop 0.017 ALLD 0.951 recip 0.049 ALLC 0.000 coop last 1,000 0.035 N 399 prey 346 caught 83.7 gate open 0.435 donor turns per individual-step 1.085
+W3   grid_shuffled  17991 E1 0 E2 0 coop 0.044 ALLD 0.959 recip 0.018 ALLC 0.023 coop last 1,000 0.034 N 399 prey 346 caught 83.7 gate open 0.435 donor turns per individual-step 1.086
+W3   grid_shuffled  17992 E1 0 E2 0 coop 0.040 ALLD 0.938 recip 0.052 ALLC 0.010 coop last 1,000 0.025 N 400 prey 346 caught 83.7 gate open 0.435 donor turns per individual-step 1.086
+W3   local_test     17990 E1 1 E2 1 coop 0.751 ALLD 0.060 recip 0.869 ALLC 0.071 coop last 1,000 0.758 N 446 prey 296 caught 76.4 gate open 0.374 donor turns per individual-step 0.964
+W3   local_test     17991 E1 0 E2 0 coop 0.571 ALLD 0.194 recip 0.773 ALLC 0.033 coop last 1,000 0.596 N 441 prey 301 caught 77.1 gate open 0.380 donor turns per individual-step 0.978
+W3   local_test     17992 E1 1 E2 1 coop 0.648 ALLD 0.227 recip 0.677 ALLC 0.096 coop last 1,000 0.627 N 445 prey 297 caught 76.6 gate open 0.376 donor turns per individual-step 0.968
+W3   local_shuffled 17990 E1 0 E2 0 coop 0.041 ALLD 0.926 recip 0.062 ALLC 0.013 coop last 1,000 0.053 N 404 prey 354 caught 84.3 gate open 0.434 donor turns per individual-step 1.103
+W3   local_shuffled 17991 E1 0 E2 0 coop 0.045 ALLD 0.933 recip 0.064 ALLC 0.002 coop last 1,000 0.061 N 403 prey 355 caught 84.2 gate open 0.434 donor turns per individual-step 1.102
+W3   local_shuffled 17992 E1 0 E2 0 coop 0.034 ALLD 0.947 recip 0.035 ALLC 0.018 coop last 1,000 0.041 N 403 prey 355 caught 84.3 gate open 0.434 donor turns per individual-step 1.102
+W7   grid_test      17990 E1 1 E2 1 coop 0.784 ALLD 0.032 recip 0.951 ALLC 0.017 coop last 1,000 0.816 N 469 prey 248 caught 68.3 gate open 0.586 donor turns per individual-step 1.522
+W7   grid_test      17991 E1 1 E2 1 coop 0.774 ALLD 0.027 recip 0.958 ALLC 0.015 coop last 1,000 0.777 N 470 prey 247 caught 68.2 gate open 0.584 donor turns per individual-step 1.519
+W7   grid_test      17992 E1 1 E2 1 coop 0.775 ALLD 0.017 recip 0.968 ALLC 0.015 coop last 1,000 0.751 N 471 prey 247 caught 68.2 gate open 0.584 donor turns per individual-step 1.518
+W7   grid_shuffled  17990 E1 0 E2 0 coop 0.005 ALLD 0.978 recip 0.022 ALLC 0.000 coop last 1,000 0.016 N 399 prey 347 caught 83.7 gate open 0.707 donor turns per individual-step 1.790
+W7   grid_shuffled  17991 E1 0 E2 0 coop 0.016 ALLD 0.957 recip 0.043 ALLC 0.000 coop last 1,000 0.025 N 399 prey 346 caught 83.7 gate open 0.707 donor turns per individual-step 1.789
+W7   grid_shuffled  17992 E1 0 E2 0 coop 0.023 ALLD 0.964 recip 0.036 ALLC 0.000 coop last 1,000 0.028 N 400 prey 346 caught 83.8 gate open 0.707 donor turns per individual-step 1.790
+W7   local_test     17990 E1 1 E2 1 coop 0.831 ALLD 0.007 recip 0.966 ALLC 0.027 coop last 1,000 0.804 N 477 prey 253 caught 69.2 gate open 0.580 donor turns per individual-step 1.520
+W7   local_test     17991 E1 1 E2 1 coop 0.778 ALLD 0.041 recip 0.952 ALLC 0.007 coop last 1,000 0.796 N 475 prey 255 caught 69.4 gate open 0.582 donor turns per individual-step 1.526
+W7   local_test     17992 E1 1 E2 1 coop 0.769 ALLD 0.030 recip 0.927 ALLC 0.043 coop last 1,000 0.771 N 476 prey 255 caught 69.4 gate open 0.582 donor turns per individual-step 1.525
+W7   local_shuffled 17990 E1 0 E2 0 coop 0.011 ALLD 0.967 recip 0.030 ALLC 0.003 coop last 1,000 0.034 N 403 prey 356 caught 84.4 gate open 0.702 donor turns per individual-step 1.793
+W7   local_shuffled 17991 E1 0 E2 0 coop 0.037 ALLD 0.953 recip 0.037 ALLC 0.010 coop last 1,000 0.029 N 402 prey 356 caught 84.3 gate open 0.701 donor turns per individual-step 1.790
+W7   local_shuffled 17992 E1 0 E2 0 coop 0.021 ALLD 0.923 recip 0.071 ALLC 0.005 coop last 1,000 0.035 N 403 prey 356 caught 84.4 gate open 0.700 donor turns per individual-step 1.791
+S50  grid_test      17990 E1 1 E2 1 coop 0.797 ALLD 0.006 recip 0.979 ALLC 0.016 coop last 1,000 0.830 N 510 prey 199 caught 57.9 gate open 0.770 donor turns per individual-step 2.037
+S50  grid_test      17991 E1 1 E2 1 coop 0.866 ALLD 0.000 recip 0.980 ALLC 0.020 coop last 1,000 0.824 N 511 prey 199 caught 58.2 gate open 0.768 donor turns per individual-step 2.034
+S50  grid_test      17992 E1 1 E2 1 coop 0.834 ALLD 0.002 recip 0.996 ALLC 0.002 coop last 1,000 0.824 N 511 prey 199 caught 57.9 gate open 0.769 donor turns per individual-step 2.036
+S50  grid_shuffled  17990 E1 0 E2 0 coop 0.057 ALLD 0.911 recip 0.070 ALLC 0.019 coop last 1,000 0.030 N 400 prey 346 caught 83.7 gate open 0.778 donor turns per individual-step 1.970
+S50  grid_shuffled  17991 E1 0 E2 0 coop 0.036 ALLD 0.950 recip 0.034 ALLC 0.017 coop last 1,000 0.024 N 400 prey 346 caught 83.7 gate open 0.777 donor turns per individual-step 1.969
+S50  grid_shuffled  17992 E1 0 E2 0 coop 0.014 ALLD 0.969 recip 0.031 ALLC 0.000 coop last 1,000 0.024 N 399 prey 346 caught 83.6 gate open 0.778 donor turns per individual-step 1.969
+S50  local_test     17990 E1 1 E2 1 coop 0.870 ALLD 0.004 recip 0.815 ALLC 0.181 coop last 1,000 0.853 N 518 prey 198 caught 57.5 gate open 0.763 donor turns per individual-step 2.015
+S50  local_test     17991 E1 1 E2 1 coop 0.852 ALLD 0.006 recip 0.866 ALLC 0.128 coop last 1,000 0.839 N 518 prey 199 caught 57.7 gate open 0.763 donor turns per individual-step 2.017
+S50  local_test     17992 E1 1 E2 1 coop 0.851 ALLD 0.000 recip 0.938 ALLC 0.062 coop last 1,000 0.831 N 517 prey 200 caught 57.9 gate open 0.764 donor turns per individual-step 2.020
+S50  local_shuffled 17990 E1 0 E2 0 coop 0.050 ALLD 0.884 recip 0.111 ALLC 0.005 coop last 1,000 0.058 N 407 prey 351 caught 83.8 gate open 0.789 donor turns per individual-step 1.989
+S50  local_shuffled 17991 E1 0 E2 0 coop 0.076 ALLD 0.866 recip 0.134 ALLC 0.000 coop last 1,000 0.052 N 407 prey 350 caught 83.5 gate open 0.789 donor turns per individual-step 1.991
+S50  local_shuffled 17992 E1 0 E2 0 coop 0.037 ALLD 0.923 recip 0.064 ALLC 0.013 coop last 1,000 0.035 N 405 prey 353 caught 84.0 gate open 0.791 donor turns per individual-step 1.995
+
+W3   grid_test     : E1 0/3 E2 0/3
+W3   grid_shuffled : E1 0/3 E2 0/3
+W3   local_test    : E1 2/3 E2 2/3
+W3   local_shuffled: E1 0/3 E2 0/3
+  -> W3: pattern not held
+W7   grid_test     : E1 3/3 E2 3/3
+W7   grid_shuffled : E1 0/3 E2 0/3
+W7   local_test    : E1 3/3 E2 3/3
+W7   local_shuffled: E1 0/3 E2 0/3
+  -> W7: pattern held in 3/3 of every arm
+S50  grid_test     : E1 3/3 E2 3/3
+S50  grid_shuffled : E1 0/3 E2 0/3
+S50  local_test    : E1 3/3 E2 3/3
+S50  local_shuffled: E1 0/3 E2 0/3
+  -> S50: pattern held in 3/3 of every arm
+
+Rule: GO, register W7 (held: ['W7', 'S50'])

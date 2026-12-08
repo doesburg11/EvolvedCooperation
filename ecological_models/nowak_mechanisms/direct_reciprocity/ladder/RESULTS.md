@@ -3020,3 +3020,15 @@ gift sizes ×1, ×2, ×4; 4 arms × 3 seeds each, 50,000 steps.
 - Births on the parent's cell: test arm 1/3 at ×1, 0/3 at ×2 and ×4; shuffled arms 0/3 at every size.
 - Rule applied: rung 14a is not registered; the next step needs the user.
 
+## Rung 14a pilot, second attempt: a looser tie to the catch (2026-12-08): the 7-phase window held
+
+Not a registered run. Statement, table and reading: `rung14a_gifts_at_catch/SCREEN_RUNG14A.md`, "Second attempt"
+(statement and code `3193fb8`). Gift size ×1; a donor turn takes place if the donor caught a prey in one of the
+last 3 (W3) or 7 (W7) food phases, or has a store of at least 50 (S50); 4 arms × 3 seeds each, 50,000 steps.
+
+- W3: random births 0/3 in the test arm (ALLD 0.84 to 0.94); parent cell 2/3; shuffled arms 0/3. Not held.
+- W7: test arms 3/3 under both birth rules (cooperation 0.77 to 0.83, ALLD at most 0.04); shuffled arms 0/3
+  (cooperation at most 0.04). Held.
+- S50: test arms 3/3, shuffled arms 0/3. Held.
+- Rule applied: W7, the tightest tie to a catch that held, is the variant for the registered run of rung 14a.
+

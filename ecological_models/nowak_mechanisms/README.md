@@ -12,6 +12,36 @@ ecological counterpart is for models where cooperation changes survival,
 development, reproduction, dispersal, group persistence, or other demographic
 conditions.
 
+## Status against the goal (2026-12-08)
+
+**The goal of the stepwise work is to establish each mechanism in a full predator-prey-grass ecology
+(PredPreyGrass). For the three mechanisms taken through a pre-registered ladder, that goal is NOT reached:**
+
+| Mechanism | Established in the PredPreyGrass ecology? | How far it got | Where it stopped |
+| --- | --- | --- | --- |
+| Kin selection | **No** | Costly help to own offspring and to other relatives spread in abstract and island models (steps 1 to 5 of its table). | No model with agents that move in search of food. In PredPreyGrass, help to parents and children ended higher than in the controls, but it cost the helper about no births, so it does not meet the definition. |
+| Indirect reciprocity | **No** | Reputation-based helping was maintained against shuffled reputations through rung 17a2 (grid, energy, food, starvation, movement), with a threefold benefit assumed. | With living prey and in the PredPreyGrass port, helping was maintained with shuffled reputations too; it is consistent with help to nearby relatives or spatial assortment. Closed 2026-12-02. |
+| Direct reciprocity | **No** | Cooperation was maintained against shuffled partner memory through rung 13d (grid, prey that breed, move, eat grass and starve), with a threefold benefit assumed. | Gifts that only move food failed in three pilots; gifts only in the step after a catch failed in a pilot (a 7-step window held in a pilot); the PredPreyGrass port stopped at its first screen. |
+
+**What stood in the way on the two reciprocity lines:**
+
+1. **The benefit of help is assumed, not produced by the ecology.** Every met rung on both lines uses help worth
+   three times its cost. On the direct-reciprocity line, food that is only moved from one animal to another did
+   not sustain helping.
+2. **In the PredPreyGrass ports of both lines, newborns start next to the parent and help went largely to nearby
+   relatives.** The controls then could not tell reciprocity or reputation apart from help to kin or spatial
+   clustering.
+3. **On the direct-reciprocity line, cooperation was lost when a gift was allowed only in the step after a catch.**
+
+**On the kin line** the obstacles were different: no model yet has agents that move in search of food, and in
+PredPreyGrass the help did not carry a real cost in births.
+
+Network reciprocity and group selection have not been taken through a ladder of this kind. The models listed below
+are earlier proof-of-mechanism models; they do not use the ladders' definitions and pre-registered controls.
+
+Ladders: `kin_selection/ladder/`, `indirect_reciprocity/ladder/`, `direct_reciprocity/ladder/` (each with a
+README and RESULTS). Site: Kin Selection, Indirect Reciprocity and Direct Reciprocity "Definition and Progress".
+
 ## Mechanism Map
 
 Planned ecological mechanism folders should mirror the Moran names:

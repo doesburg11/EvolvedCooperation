@@ -5,6 +5,11 @@ five mechanisms for the evolution of cooperation identified in Nowak (2006).
 Each package is a thin wrapper over the shared
 `moran_models.interaction_kernel.core` engine.
 
+**Status against the ecological goal (2026-12-08):** the packages here are abstract, fixed-population models.
+Kin selection, indirect reciprocity and direct reciprocity were each taken step by step from these models towards a
+predator-prey-grass ecology (PredPreyGrass). **None of the three has been established there.** See "Status against
+the goal" in `ecological_models/nowak_mechanisms/README.md`.
+
 ## Shared Engine
 
 All five mechanisms run on the same Moran update loop:

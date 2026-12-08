@@ -105,3 +105,37 @@ gate is from "only at a catch". If none does, rung 14a has had its two attempts:
 five predators are above 50), so a pass there alone would show little beyond rung 13d. W3 and W7 keep a real tie to
 hunting success.
 
+### Result of the second attempt (2026-12-08): GO, the 7-phase window held
+
+Run at `3193fb8` (13 minutes on 16 processes; all 36 runs reached step 50,000). Output: `screen2_output.txt`,
+`screen2_output.jsonl`.
+
+| Variant | Random births, test | Random births, shuffled | Parent cell, test | Parent cell, shuffled | Gate open |
+| --- | --- | --- | --- | --- | --- |
+| W3 | E1 0/3; coop 0.04-0.09; ALLD 0.84-0.94 | 0/3; coop 0.02-0.04; ALLD 0.94-0.96 | E1 2/3; coop 0.57-0.75; ALLD 0.06-0.23 | 0/3; coop 0.03-0.05; ALLD 0.93-0.95 | 0.37-0.44 |
+| **W7** | **E1 3/3**; coop 0.77-0.78; ALLD 0.02-0.03 | **0/3**; coop 0.01-0.02; ALLD 0.96-0.98 | **E1 3/3**; coop 0.77-0.83; ALLD 0.01-0.04 | **0/3**; coop 0.01-0.04; ALLD 0.92-0.97 | 0.58 (test), 0.70-0.71 (shuffled) |
+| S50 | E1 3/3; coop 0.80-0.87; ALLD 0.00-0.01 | 0/3; coop 0.01-0.06; ALLD 0.91-0.97 | E1 3/3; coop 0.85-0.87; ALLD 0.00-0.01 | 0/3; coop 0.04-0.08; ALLD 0.87-0.92 | 0.76-0.79 |
+
+Final values at history entry 50,000, ranges over the three seeds; E2 counts equal E1 counts in every cell. "Gate
+open" is the share of predator-steps in which the predator may give (late part of the run).
+
+- **W7 held the pattern in every arm, and so did S50; W3 did not.** By the rule written before the run, **W7 is
+  the variant to register** (the tightest tie to a catch that held).
+- **W3 repeats the first attempt's picture in a milder form:** with random births defectors took over (ALLD 0.84
+  to 0.94), with births on the parent's cell two of three test runs met E1 and the shuffled runs did not.
+- **Ecology under W7:** test arms 469 to 477 predators, about 250 prey standing, 68 to 69 prey caught per step,
+  1.52 donor turns per predator per step; shuffled arms about 400 predators, 346 to 356 prey, 84 caught, 1.79
+  donor turns. Rung 13d's test arms had about 555 predators and 2.5 donor turns.
+
+**What it shows, and what not.** Across the two attempts the direction is the same under both birth rules: the
+shorter the time after a catch in which a predator may give, the less cooperation was kept, and with random births
+it was lost at windows of 1 and 3 food phases and kept at 7. Under W7 a predator may give in about 58% of its
+steps in the test arms, so this is "gifts while a recent catch lasts", not "gifts only at a catch". Three runs per
+cell show direction, not rates; why the short windows fail was not tested.
+
+**Next:** the registered run of rung 14a with W7, on fresh seeds, 100 runs per arm (`README.md`, "Rung 14a").
+
+**Codex review of the second attempt's code (2026-12-08, gpt-6.1-sol, medium), during the run:** no
+verdict-changing defect (the window's bounds, the forgetting of dead predators, the store gate and the rule's
+order are as stated).
+
