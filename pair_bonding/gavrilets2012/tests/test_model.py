@@ -166,3 +166,15 @@ def test_analysis_refuses_incomplete_or_mismatched_run_files(tmp_path, monkeypat
     monkeypatch.setattr(config, "MU", 5e-3)
     with pytest.raises(ValueError):
         analyze.load("main", "X", 7, params)
+
+
+def test_amended_engine_check_uses_longer_runs_and_the_same_settings_otherwise():
+    from pair_bonding.gavrilets2012 import analyze, run as run_module
+    first = {(j[1], j[2]): j[3] for j in run_module.jobs("engine")}
+    amended = {(j[1], j[2]): j[3] for j in run_module.jobs("engine_amended")}
+    assert first.keys() == amended.keys() and len(first) == 12
+    for k in first:
+        assert first[k]["generations"] == 4000 and amended[k]["generations"] == 20000
+        assert {x: v for x, v in first[k].items() if x != "generations"} == \
+               {x: v for x, v in amended[k].items() if x != "generations"}
+    assert run_module.STEPS == ("engine_amended", "main")

@@ -21,6 +21,10 @@ ENGINE_ARMS = {
 ENGINE_P_INITS = (0.2, 0.8)             # ours: the paper says "different initial conditions"
 ENGINE_SEEDS = (100, 101, 102)          # ours
 
+# ---- Step 0, amended 2026-12-08 after the first engine check was not met (RESULTS.md section 1):
+# the same 12 runs, to 20,000 generations; mean p over the records in (0.9 T, T].
+ENGINE_AMENDED_GENERATIONS = 20_000
+
 # ---- Step 1: the pair-bonding model (Figure 1 of the paper), plus one arm of ours.
 MAIN_BASE = dict(alpha=1.0, beta=3.0, gamma=0.5, rank_dependent=True, f_evolves=True,
                  p_init=0.0, f_init=0.0)    # start at 0 is ours

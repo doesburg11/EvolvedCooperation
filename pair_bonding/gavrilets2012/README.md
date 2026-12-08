@@ -96,6 +96,22 @@ final allele histogram and not tested (the paper gives no time for it).
 
 **If step 0 is not met, step 1 is not run** and the result goes to the user.
 
+### Step 0, amended (2026-12-08, after the first engine check; agreed with the user before the run)
+
+The first engine check was not met ([RESULTS.md](RESULTS.md) section 1): the runs that started at p = 0.8
+matched the paper, the runs that started at p = 0.2 were still rising at generation 4,000. **This amendment
+was written after seeing those data**, so a pass is weaker evidence than a pass of the first check would
+have been.
+
+The same 12 runs (same arms, starts and seeds) are run to 20,000 generations. The first 4,000 generations
+repeat the first check exactly (same seeds, same code). An arm is met if in at least 5 of 6 runs the mean p
+over the records later than 90% of the run and up to its end lies in the same band as before (0.78-0.90 for
+γ = 0.8, 0.45-0.70 for γ = 0.6). The split into two types at γ = 0.6 is again reported from the final allele
+histogram and not tested. Nothing else changes.
+
+**If the amended step 0 is not met, step 1 is not run** and there is no further amendment without the user.
+If it is met, step 1 runs as registered below.
+
 ### Step 1: the pair-bonding model (Figure 1 of the paper)
 
 α = 1, β = 3, γ = 0.5, 10 seeds per arm (200-209), number of generations as in the paper's figure. Means

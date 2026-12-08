@@ -4,7 +4,8 @@ Run from the repository root:
 
     ./.conda/bin/python -m pair_bonding.gavrilets2012.run
 
-Step 0 runs first and its verdict is written; step 1 runs only if step 0 is met (README.md).
+The amended step 0 runs first and its verdict is written; step 1 runs only if it is met
+(README.md).
 Every run writes one .npz file under data/<step>/ and is skipped if that file already exists.
 """
 
@@ -19,14 +20,18 @@ from pair_bonding.gavrilets2012.model import simulate
 
 DATA = Path(__file__).parent / "data"
 
+# The first engine check ("engine", 4,000 generations) was not met on 2026-12-08 and is kept as
+# data. The amended check runs first; step 1 runs only if it is met.
+STEPS = ("engine_amended", "main")
+
 
 def jobs(step):
     out = []
-    if step == "engine":
+    if step in ("engine", "engine_amended"):
         for arm, extra in C.ENGINE_ARMS.items():
             for p_init in C.ENGINE_P_INITS:
                 for seed in C.ENGINE_SEEDS:
-                    params = dict(C.ENGINE_BASE, **extra, p_init=p_init)
+                    params = analyze.engine_params(step, arm, p_init)
                     out.append((step, f"{arm}_pinit{p_init}", seed, params))
     elif step == "main":
         for arm, extra in C.MAIN_ARMS.items():
@@ -69,10 +74,10 @@ def run_one(job):
 if __name__ == "__main__":
     simulate(0, 4, 4, 1.0, 3.0, 0.5, 1.0, 1.0, 0.05, 1e-3, 0.05, 2, 1, True, True, 0.0, 0.0)  # compile once
     with Pool(C.WORKERS) as pool:
-        for step in ("engine", "main"):
+        for step in STEPS:
             for done in pool.imap_unordered(run_one, jobs(step)):
                 print(done, flush=True)
             verdict = analyze.write_verdict(step)
-            if step == "engine" and not verdict["met"]:
+            if step != "main" and not verdict["met"]:
                 print("Engine check not met: step 1 is not run.", flush=True)
                 break

@@ -64,15 +64,27 @@ def tail_means(run):
                 sons_filled=int(run["filled"][0]), daughters_refilled=int(run["filled"][1]))
 
 
-def engine_verdict():
+def engine_params(step, arm, p_init):
+    params = dict(C.ENGINE_BASE, **C.ENGINE_ARMS[arm], p_init=p_init)
+    if step == "engine_amended":
+        params["generations"] = C.ENGINE_AMENDED_GENERATIONS
+    elif step != "engine":
+        raise ValueError(step)
+    return params
+
+
+def engine_verdict(step):
+    """First check: mean p at the last generation. Amended check: mean over (0.9 T, T]."""
     out = {"arms": {}}
     for arm, (lo, hi) in ENGINE_BANDS.items():
         runs = []
         for p_init in C.ENGINE_P_INITS:
             for seed in C.ENGINE_SEEDS:
-                params = dict(C.ENGINE_BASE, **C.ENGINE_ARMS[arm], p_init=p_init)
-                r = load("engine", f"{arm}_pinit{p_init}", seed, params)
-                p = float(r["p_rank"][-1].mean())
+                r = load(step, f"{arm}_pinit{p_init}", seed, engine_params(step, arm, p_init))
+                if step == "engine":
+                    p = float(r["p_rank"][-1].mean())
+                else:
+                    p = tail_means(r)["p"]
                 hist = r["final_hist_p"][0]            # 20 bins on [0, 1]; reported, not tested
                 runs.append(dict(p_init=p_init, seed=seed, mean_p=p, in_band=bool(lo <= p <= hi),
                                  allele_hist=[int(x) for x in hist]))
@@ -126,10 +138,10 @@ def main_verdict():
 
 
 def write_verdict(step):
-    verdict = engine_verdict() if step == "engine" else main_verdict()
+    verdict = main_verdict() if step == "main" else engine_verdict(step)
     (DATA / f"verdict_{step}.json").write_text(json.dumps(verdict, indent=1))
     for arm, a in verdict["arms"].items():
-        if step == "engine":
+        if step != "main":
             print(arm, "band", a["band"], "in band", a["n_in_band"], "of", len(a["runs"]),
                   "mean p", [round(r["mean_p"], 3) for r in a["runs"]], "met", a["met"])
         else:
@@ -143,6 +155,6 @@ def write_verdict(step):
 
 
 if __name__ == "__main__":
-    write_verdict("engine")
-    if (DATA / "main").exists():
-        write_verdict("main")
+    for step in ("engine", "engine_amended", "main"):
+        if (DATA / step).exists():
+            write_verdict(step)
