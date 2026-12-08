@@ -57,7 +57,9 @@ prey caught per step about 45 and 84, prey starved per step about 3 and 25-27; a
 test arms. With it the plan's "prey dynamics" is complete in its simplest form. Rung 9b (conserved transfer) piloted a third time 2026-12-08, on
 rung 13d's model: no gift rule kept reciprocity (kill rule applied; stays deferred). **The ladder is closed (2026-12-08, the user's decision): rungs 0 to 13d are
 met with gifts that create energy (b / c = 3); gifts that only move energy failed in three pilots, so the goal row
-(the PredPreyGrass implementation) is not built. See "Closing decision" below.** It is built
+(the PredPreyGrass implementation) is not built. Reopened the same day for the goal row with the 3 : 1 gift kept:
+its encounter screen in the PredPreyGrass world was not passed, so the goal rung was not attempted and the closing
+stands. See "Closing decision" below.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -187,7 +189,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
 | 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
 | 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". **Met** 2026-12-08: test 100/100 under both birth rules, shuffled control 0/100 under both (E1 and E2); starvation rare in the test arms (about 3 prey per step against 45 caught). |
-| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | Not built: the ladder was closed 2026-12-08 after rung 9b's third pilot (see "Closing decision"). |
+| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | Not built. The ladder was closed 2026-12-08 after rung 9b's third pilot; reopened the same day for this rung with the 3 : 1 gift kept, and **stopped at its encounter screen** (random-cell births not viable, 0 of 12 runs; with births next to the parent about half the donor turns were between close relatives). See "Closing decision". |
 
 Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
 one plus the change. Rung 13 is the step most likely to need a ported or rebuilt base (as the kin ladder's
@@ -2554,6 +2556,36 @@ rung 9b).**
 - **Open, for a new line and not this ladder:** an ecological source of the benefit (food that spoils, a storage
   limit, rarer and larger catches; see "Open idea: risk pooling" below). It would need its own proposal, the
   user's agreement and a hard stop agreed in advance.
+
+### Addendum: the goal row was reopened and stopped at its screen (2026-12-08)
+
+At the user's request the ladder was reopened the same day for the goal row alone, keeping the assumed gift (cost
+0.5, worth 1.5), with one screen and at most one registered run agreed in advance, then a hard stop. The screen was
+stated, reviewed by Codex and committed before it was run. It lives in the PredPreyGrass repository:
+`predpreygrass/evolutionary/discrete_space/eco_evolutionary_dr_sharing/` (`README.md`, `RESULTS.md`).
+
+- **World:** the `eco_evolutionary_erl_coevolution` step-1 world (150 × 150; prey that learn and flee; hand-coded
+  predators that search and hunt; carcasses eaten in bites), as in the indirect-reciprocity port.
+- **What changes against rung 13d, besides the world:** a gift can happen only at a catch. A predator that takes a
+  bite gets one donor turn towards a predator within 2 cells, by preference the one it last exchanged a turn with.
+  In rungs 11a to 13d every nearby pair exchanged 6 turns every step.
+- **Screen (no strategies, no selection):** 6 variants (partner rule P with every turn giving or none giving, and
+  random rule R with every turn giving; each with newborns next to the parent or on a random cell), 4 seeds each, 30,000 steps. Bars: at least 3 of 4 runs usable
+  in every variant; return probability w at least 0.50 under both birth rules; kin share at most 0.05 with
+  random-cell births; 25 turnovers within 100,000 steps.
+- **Result: not passed (all four bars fail).**
+  - Random-cell births, the arm the 2 × 2 needs to keep relatives apart: 0 of 12 runs usable. Prey died out early
+    in 6, predators within 329 steps of the end of immigration in the other 6.
+  - Births next to the parent (rule P, every turn gives): 4 of 4 usable, 107 to 142 predators, w 0.478 to 0.489
+    (median 0.487, bar 0.50), kin share 0.48 to 0.52 (parent and offspring 0.39 to 0.44), about 7 donor turns in a
+    predator's life.
+- **Reading.** In that world the birth rule that would separate reciprocity from help to relatives did not give a
+  lasting population, and under the world's own birth rule about half of the donor turns were between close
+  relatives. A sharing result there could not be attributed to reciprocity: the same limit as side rung 11c and as
+  the indirect-reciprocity port. The return probability missed its bar narrowly and is not the main reason.
+  Four seeds, one world, one radius; nothing in the screen tests reciprocity itself.
+- **Decision (kill rule):** the goal rung is not attempted; no other encounter rule, radius, gift size or birth
+  rule is tried. The closing above stands.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 

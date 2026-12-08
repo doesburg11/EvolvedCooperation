@@ -2993,3 +2993,17 @@ rung uses a gift that costs 0.5 and is worth 1.5 to the recipient. Rung 9b (gift
 registered: it was screened twice and piloted three times, last on rung 13d's model on 2026-12-08
 (`rung9b_conserved_transfer/THEORY_SCREEN_RUNG9B.md`), and no gift rule kept reciprocity (0 of 36 runs met an
 endpoint in the last pilot; 2 of the 36 ended early because the predators died out). The goal row, a PredPreyGrass implementation, is not built.
+
+## Goal row: encounter screen in the PredPreyGrass world (2026-12-08): not passed, hard stop
+
+Reopened at the user's request after the closing, with the 3 : 1 gift kept; one screen and at most one registered
+run agreed in advance. Statement, code, output and full result are in the PredPreyGrass repository,
+`predpreygrass/evolutionary/discrete_space/eco_evolutionary_dr_sharing/` (`README.md`, `RESULTS.md`,
+`screen_output.txt`; statement `8469632f` and `d58a404a`, result `59fddd2e`). Summary in this ladder's `README.md`,
+"Addendum: the goal row was reopened and stopped at its screen".
+
+- Random-cell births: 0 of 12 runs usable (prey extinct early in 6, predators extinct soon after immigration ended
+  in 6).
+- Births next to the parent, partner rule, every turn gives: 4 of 4 usable; return probability 0.487 (median; bar
+  0.50); kin share 0.517 (median); 25 turnovers in about 7,700 steps.
+- All four bars fail. Kill rule applied: the goal rung is not attempted and the closing stands.
