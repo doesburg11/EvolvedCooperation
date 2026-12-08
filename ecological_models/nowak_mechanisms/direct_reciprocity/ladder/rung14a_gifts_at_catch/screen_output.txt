@@ -1,0 +1,56 @@
+Rung 14a pilot screen: gifts only at a catch; 50,000 steps; seeds (16990, 16991, 16992); sizes x(1, 2, 4)
+
+x1 grid_test      16990 E1 0 E2 0 coop 0.099 ALLD 0.850 recip 0.150 ALLC 0.000 coop last 1,000 0.117 N 400 prey 344 caught 83.5 donor turns per individual-step 0.440
+x1 grid_test      16991 E1 0 E2 0 coop 0.056 ALLD 0.847 recip 0.128 ALLC 0.025 coop last 1,000 0.132 N 399 prey 346 caught 83.4 donor turns per individual-step 0.442
+x1 grid_test      16992 E1 0 E2 0 coop 0.164 ALLD 0.833 recip 0.145 ALLC 0.022 coop last 1,000 0.074 N 400 prey 346 caught 83.8 donor turns per individual-step 0.443
+x1 grid_shuffled  16990 E1 0 E2 0 coop 0.072 ALLD 0.871 recip 0.110 ALLC 0.019 coop last 1,000 0.069 N 399 prey 347 caught 83.7 donor turns per individual-step 0.443
+x1 grid_shuffled  16991 E1 0 E2 0 coop 0.135 ALLD 0.843 recip 0.123 ALLC 0.034 coop last 1,000 0.102 N 399 prey 347 caught 83.7 donor turns per individual-step 0.443
+x1 grid_shuffled  16992 E1 0 E2 0 coop 0.128 ALLD 0.896 recip 0.074 ALLC 0.030 coop last 1,000 0.055 N 399 prey 345 caught 83.6 donor turns per individual-step 0.443
+x1 local_test     16990 E1 1 E2 1 coop 0.603 ALLD 0.233 recip 0.735 ALLC 0.033 coop last 1,000 0.596 N 416 prey 337 caught 82.2 donor turns per individual-step 0.434
+x1 local_test     16991 E1 0 E2 0 coop 0.323 ALLD 0.484 recip 0.441 ALLC 0.074 coop last 1,000 0.399 N 408 prey 347 caught 83.3 donor turns per individual-step 0.446
+x1 local_test     16992 E1 0 E2 0 coop 0.590 ALLD 0.256 recip 0.626 ALLC 0.118 coop last 1,000 0.640 N 419 prey 333 caught 81.8 donor turns per individual-step 0.430
+x1 local_shuffled 16990 E1 0 E2 0 coop 0.111 ALLD 0.829 recip 0.152 ALLC 0.019 coop last 1,000 0.164 N 403 prey 353 caught 84.0 donor turns per individual-step 0.454
+x1 local_shuffled 16991 E1 0 E2 0 coop 0.258 ALLD 0.677 recip 0.258 ALLC 0.065 coop last 1,000 0.183 N 403 prey 355 caught 84.2 donor turns per individual-step 0.455
+x1 local_shuffled 16992 E1 0 E2 0 coop 0.136 ALLD 0.744 recip 0.230 ALLC 0.026 coop last 1,000 0.133 N 402 prey 355 caught 84.3 donor turns per individual-step 0.455
+x2 grid_test      16990 E1 0 E2 0 coop 0.000 ALLD 0.964 recip 0.031 ALLC 0.005 coop last 1,000 0.057 N 399 prey 345 caught 83.5 donor turns per individual-step 0.443
+x2 grid_test      16991 E1 0 E2 0 coop 0.069 ALLD 0.933 recip 0.049 ALLC 0.017 coop last 1,000 0.068 N 400 prey 346 caught 83.7 donor turns per individual-step 0.442
+x2 grid_test      16992 E1 0 E2 0 coop 0.017 ALLD 0.943 recip 0.037 ALLC 0.020 coop last 1,000 0.049 N 400 prey 346 caught 83.7 donor turns per individual-step 0.442
+x2 grid_shuffled  16990 E1 0 E2 0 coop 0.125 ALLD 0.866 recip 0.114 ALLC 0.020 coop last 1,000 0.045 N 399 prey 345 caught 83.7 donor turns per individual-step 0.442
+x2 grid_shuffled  16991 E1 0 E2 0 coop 0.016 ALLD 0.944 recip 0.048 ALLC 0.008 coop last 1,000 0.042 N 398 prey 346 caught 83.6 donor turns per individual-step 0.443
+x2 grid_shuffled  16992 E1 0 E2 0 coop 0.024 ALLD 0.921 recip 0.059 ALLC 0.020 coop last 1,000 0.047 N 400 prey 346 caught 83.7 donor turns per individual-step 0.442
+x2 local_test     16990 E1 0 E2 0 coop 0.205 ALLD 0.593 recip 0.385 ALLC 0.021 coop last 1,000 0.284 N 412 prey 343 caught 82.9 donor turns per individual-step 0.441
+x2 local_test     16991 E1 0 E2 0 coop 0.543 ALLD 0.202 recip 0.785 ALLC 0.013 coop last 1,000 0.534 N 428 prey 318 caught 79.6 donor turns per individual-step 0.413
+x2 local_test     16992 E1 0 E2 0 coop 0.073 ALLD 0.870 recip 0.083 ALLC 0.047 coop last 1,000 0.099 N 404 prey 352 caught 83.8 donor turns per individual-step 0.452
+x2 local_shuffled 16990 E1 0 E2 0 coop 0.137 ALLD 0.826 recip 0.156 ALLC 0.018 coop last 1,000 0.081 N 402 prey 355 caught 84.2 donor turns per individual-step 0.456
+x2 local_shuffled 16991 E1 0 E2 0 coop 0.061 ALLD 0.958 recip 0.030 ALLC 0.012 coop last 1,000 0.064 N 403 prey 354 caught 84.1 donor turns per individual-step 0.454
+x2 local_shuffled 16992 E1 0 E2 0 coop 0.109 ALLD 0.886 recip 0.097 ALLC 0.017 coop last 1,000 0.066 N 403 prey 355 caught 84.2 donor turns per individual-step 0.455
+x4 grid_test      16990 E1 0 E2 0 coop 0.036 ALLD 0.961 recip 0.036 ALLC 0.003 coop last 1,000 0.024 N 399 prey 345 caught 83.6 donor turns per individual-step 0.442
+x4 grid_test      16991 E1 0 E2 0 coop 0.021 ALLD 0.950 recip 0.034 ALLC 0.016 coop last 1,000 0.031 N 400 prey 347 caught 83.8 donor turns per individual-step 0.442
+x4 grid_test      16992 E1 0 E2 0 coop 0.000 ALLD 0.975 recip 0.025 ALLC 0.000 coop last 1,000 0.024 N 400 prey 346 caught 83.8 donor turns per individual-step 0.442
+x4 grid_shuffled  16990 E1 0 E2 0 coop 0.061 ALLD 0.946 recip 0.042 ALLC 0.012 coop last 1,000 0.029 N 400 prey 345 caught 83.6 donor turns per individual-step 0.442
+x4 grid_shuffled  16991 E1 0 E2 0 coop 0.023 ALLD 0.964 recip 0.028 ALLC 0.008 coop last 1,000 0.020 N 399 prey 346 caught 83.6 donor turns per individual-step 0.442
+x4 grid_shuffled  16992 E1 0 E2 0 coop 0.035 ALLD 0.954 recip 0.031 ALLC 0.014 coop last 1,000 0.024 N 399 prey 346 caught 83.7 donor turns per individual-step 0.442
+x4 local_test     16990 E1 0 E2 0 coop 0.006 ALLD 0.950 recip 0.050 ALLC 0.000 coop last 1,000 0.061 N 404 prey 354 caught 84.2 donor turns per individual-step 0.455
+x4 local_test     16991 E1 0 E2 0 coop 0.015 ALLD 0.959 recip 0.028 ALLC 0.013 coop last 1,000 0.035 N 404 prey 355 caught 84.2 donor turns per individual-step 0.454
+x4 local_test     16992 E1 0 E2 0 coop 0.000 ALLD 0.978 recip 0.022 ALLC 0.000 coop last 1,000 0.060 N 405 prey 354 caught 84.1 donor turns per individual-step 0.453
+x4 local_shuffled 16990 E1 0 E2 0 coop 0.017 ALLD 0.952 recip 0.043 ALLC 0.005 coop last 1,000 0.026 N 403 prey 355 caught 84.4 donor turns per individual-step 0.455
+x4 local_shuffled 16991 E1 0 E2 0 coop 0.053 ALLD 0.949 recip 0.049 ALLC 0.002 coop last 1,000 0.031 N 403 prey 355 caught 84.3 donor turns per individual-step 0.455
+x4 local_shuffled 16992 E1 0 E2 0 coop 0.045 ALLD 0.957 recip 0.041 ALLC 0.003 coop last 1,000 0.030 N 403 prey 356 caught 84.5 donor turns per individual-step 0.456
+
+x1 grid_test     : E1 0/3 E2 0/3
+x1 grid_shuffled : E1 0/3 E2 0/3
+x1 local_test    : E1 1/3 E2 1/3
+x1 local_shuffled: E1 0/3 E2 0/3
+  -> x1: pattern not held
+x2 grid_test     : E1 0/3 E2 0/3
+x2 grid_shuffled : E1 0/3 E2 0/3
+x2 local_test    : E1 0/3 E2 0/3
+x2 local_shuffled: E1 0/3 E2 0/3
+  -> x2: pattern not held
+x4 grid_test     : E1 0/3 E2 0/3
+x4 grid_shuffled : E1 0/3 E2 0/3
+x4 local_test    : E1 0/3 E2 0/3
+x4 local_shuffled: E1 0/3 E2 0/3
+  -> x4: pattern not held
+
+Rule: STOP, no size held the pattern

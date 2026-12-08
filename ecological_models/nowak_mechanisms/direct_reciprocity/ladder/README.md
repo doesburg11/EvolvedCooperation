@@ -59,7 +59,9 @@ rung 13d's model: no gift rule kept reciprocity (kill rule applied; stays deferr
 met with gifts that create energy (b / c = 3); gifts that only move energy failed in three pilots, so the goal row
 (the PredPreyGrass implementation) is not built. Reopened the same day for the goal row with the 3 : 1 gift kept:
 its encounter screen in the PredPreyGrass world was not passed, so the goal rung was not attempted and the closing
-stands. See "Closing decision" below.** It is built
+stands. See "Closing decision" below. Then continued from rung 13d one ingredient at a time, at the user's request: the pilot of
+rung 14a (gifts only at a catch) stopped under its rule (with random births defectors took over at all three gift
+sizes); the next step needs the user.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -2586,6 +2588,22 @@ stated, reviewed by Codex and committed before it was run. It lives in the PredP
   Four seeds, one world, one radius; nothing in the screen tests reciprocity itself.
 - **Decision (kill rule):** the goal rung is not attempted; no other encounter rule, radius, gift size or birth
   rule is tried. The closing above stands.
+
+### Addendum 2: rung 14a, gifts only at a catch, stopped at its pilot (2026-12-08)
+
+After the port stopped, the user asked to go on towards the goal. The plan: add the PredPreyGrass ingredients to
+rung 13d's model one at a time (gifts only at a catch; predators that search; prey that flee; one individual per
+cell with an energy cap), then re-implement the result in PredPreyGrass. Rung 14a is the first:
+`rung14a_gifts_at_catch/SCREEN_RUNG14A.md` (statement, result), `screen.py`.
+
+- **The change:** a donor turn takes place only if the donor caught a prey in the latest food phase; otherwise the
+  turn has no act. Gift sizes ×1, ×2, ×4 of (cost 0.5, benefit 1.5) were piloted, 3 seeds per arm and size.
+- **Result: STOP.** With random births defectors took over at every size (ALLD 0.83 to 0.98 in the test arms, like
+  the shuffled arms). With births on the parent's cell the test arms kept more cooperation at the two smaller
+  sizes (one run of three met E1 at ×1), the shuffled arms did not; no size held the pattern. Donor turns fell to
+  about one sixth of rung 13d's.
+- **Decision:** under the rule written before the run, rung 14a is not registered and no further size or gate is
+  piloted without the user.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 

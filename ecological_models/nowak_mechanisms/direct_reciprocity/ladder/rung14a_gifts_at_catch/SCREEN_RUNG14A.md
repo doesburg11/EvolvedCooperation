@@ -40,3 +40,39 @@ is registered. If none does, rung 14a is recorded as not viable with these sizes
 piloted without the user, and the ladder's closing stands.
 
 **What three runs per cell can show:** direction, not rates.
+
+## Result (2026-12-08): STOP, no size held the pattern
+
+Run at `274a802` (8 minutes on 16 processes; all 36 runs reached step 50,000). Output: `screen_output.txt`,
+`screen_output.jsonl`.
+
+| Size | Random births, test | Random births, shuffled | Parent cell, test | Parent cell, shuffled |
+| --- | --- | --- | --- | --- |
+| ×1 (0.5 / 1.5) | E1 0/3; coop 0.06-0.16; ALLD 0.83-0.85 | 0/3; coop 0.07-0.14; ALLD 0.84-0.90 | **E1 1/3**; coop 0.32-0.60; ALLD 0.23-0.48 | 0/3; coop 0.11-0.26; ALLD 0.68-0.83 |
+| ×2 (1 / 3) | 0/3; coop 0.00-0.07; ALLD 0.93-0.96 | 0/3; coop 0.02-0.13; ALLD 0.87-0.94 | 0/3; coop 0.07-0.54; ALLD 0.20-0.87 | 0/3; coop 0.06-0.14; ALLD 0.83-0.96 |
+| ×4 (2 / 6) | 0/3; coop 0.00-0.04; ALLD 0.95-0.98 | 0/3; coop 0.02-0.06; ALLD 0.95-0.96 | 0/3; coop 0.00-0.02; ALLD 0.95-0.98 | 0/3; coop 0.02-0.05; ALLD 0.95-0.96 |
+
+Final values at history entry 50,000, ranges over the three seeds. E2 counts equal E1 counts in every cell.
+
+- **With random births, defectors took over at every size** (ALLD 0.83 to 0.98 in the test arms), and the test
+  arms looked like the shuffled arms. This is the cell that isolates memory of the partner, and it failed.
+- **With births on the parent's cell, the test arms kept more cooperation at the two smaller sizes** (one run of
+  three met E1 at ×1; cooperation up to 0.60 at ×1 and 0.54 at ×2) while the shuffled arms did not (at most 0.26).
+  Three runs per cell do not establish a difference, and no cell met the rule.
+- **Larger gifts did worse, not better.** At ×4 every arm ended with ALLD at 0.95 or more.
+- **Ecology:** every arm sat near rung 13d's collapsed controls: 398 to 428 predators, 318 to 356 prey standing,
+  about 80 to 84 prey caught per step. Donor turns were 0.41 to 0.46 per predator per step, against about 2.5 in
+  rung 13d's collapsed arms (the rung 9b pilot's ungated cell on the same model), so about one sixth.
+
+**What it shows, and what not.** In rung 13d's model, tying a donor turn to the donor's own latest catch removed
+the maintenance of cooperation with random births, at all three gift sizes. Why was not tested. Two candidates,
+neither measured: a refusal can be answered only when the wronged partner next catches something while the pair is
+still together; and whether a predator may give now depends on its own luck, so the two partners' turns no longer
+alternate. Three runs per cell show direction, not rates.
+
+**Decision (the rule written before the run):** rung 14a is recorded as not viable with these sizes; no further
+size or gate is piloted without the user.
+
+**Codex review of the pilot code (2026-12-08, gpt-6.1-sol, medium), during the run:** no verdict-changing defect;
+the gate, the timing of "latest food phase", the matching of catchers across births and deaths, the endpoints and
+the rule are as stated.

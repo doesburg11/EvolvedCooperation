@@ -3007,3 +3007,15 @@ run agreed in advance. Statement, code, output and full result are in the PredPr
 - Births next to the parent, partner rule, every turn gives: 4 of 4 usable; return probability 0.487 (median; bar
   0.50); kin share 0.517 (median); 25 turnovers in about 7,700 steps.
 - All four bars fail. Kill rule applied: the goal rung is not attempted and the closing stands.
+
+## Rung 14a pilot: gifts only at a catch (2026-12-08): stopped at the pilot
+
+Not a registered run. Statement, table and reading: `rung14a_gifts_at_catch/SCREEN_RUNG14A.md` (statement and code
+`274a802`). On rung 13d's model a donor turn takes place only if the donor caught a prey in the latest food phase;
+gift sizes ×1, ×2, ×4; 4 arms × 3 seeds each, 50,000 steps.
+
+- No size held the pattern (E1 in 3/3 runs of both test arms, neither endpoint in any shuffled run).
+- Random births: 0/3 in every test arm; ALLD 0.83 to 0.98.
+- Births on the parent's cell: test arm 1/3 at ×1, 0/3 at ×2 and ×4; shuffled arms 0/3 at every size.
+- Rule applied: rung 14a is not registered; the next step needs the user.
+
