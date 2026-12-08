@@ -1,0 +1,25 @@
+Rung 13b pilot screen (smoke): breeding prey on rung 13a's rule; 3,000 steps; seeds (14970,); start 100 prey
+rho 0.1  m 0  grid_test      seed 14970  PREDATORS EXTINCT at 84  prey extinct 9  prey/N: 12/2000
+rho 0.1  m 0  grid_shuffled  seed 14970  PREDATORS EXTINCT at 98  prey extinct 18  prey/N: 12/2000
+rho 0.1  m 0  local_test     seed 14970  PREDATORS EXTINCT at 83  prey extinct 7  prey/N: 12/2000
+rho 0.1  m 0  local_shuffled seed 14970  PREDATORS EXTINCT at 101  prey extinct 10  prey/N: 12/2000
+rho 0.1  m 5  grid_test      seed 14970  E1 1 E2 1  coop 0.869 recip 0.867 ALLD 0.004  N late 266 (min 13)  prey late 353 (min 0, extinct 26)  caught/step 23.5 born/step 35.4 lost/step 16.8 fed 0.085  r 0.000 ret 0.884 unpaired 0.207 turnovers 32  ok 0/0  prey/N: 12/2000 375/234 328/253
+rho 0.1  m 5  grid_shuffled  seed 14970  E1 0 E2 0  coop 0.023 recip 0.057 ALLD 0.943  N late 120 (min 16)  prey late 650 (min 0, extinct 16)  caught/step 18.0 born/step 64.7 lost/step 51.5 fed 0.141  r 0.007 ret 0.884 unpaired 0.363 turnovers 64  ok 0/0  prey/N: 12/2000 686/76 632/97
+rho 0.1  m 5  local_test     seed 14970  E1 1 E2 1  coop 0.835 recip 0.724 ALLD 0.018  N late 275 (min 23)  prey late 359 (min 0, extinct 14)  caught/step 23.7 born/step 35.8 lost/step 17.1 fed 0.083  r 0.110 ret 0.884 unpaired 0.202 turnovers 28  ok 0/0  prey/N: 12/2000 352/248 338/251
+rho 0.1  m 5  local_shuffled seed 14970  E1 1 E2 1  coop 0.614 recip 0.977 ALLD 0.005  N late 197 (min 14)  prey late 517 (min 0, extinct 27)  caught/step 23.0 born/step 51.5 lost/step 33.4 fed 0.112  r 0.238 ret 0.885 unpaired 0.249 turnovers 42  ok 0/0  prey/N: 12/2000 560/159 479/183
+rho 0.3  m 0  grid_test      seed 14970  PREDATORS EXTINCT at 86  prey extinct 5  prey/N: 13/2000
+rho 0.3  m 0  grid_shuffled  seed 14970  PREDATORS EXTINCT at 102  prey extinct 5  prey/N: 13/2000
+rho 0.3  m 0  local_test     seed 14970  PREDATORS EXTINCT at 82  prey extinct 10  prey/N: 13/2000
+rho 0.3  m 0  local_shuffled seed 14970  PREDATORS EXTINCT at 93  prey extinct 16  prey/N: 13/2000
+rho 0.3  m 5  grid_test      seed 14970  E1 1 E2 1  coop 0.843 recip 0.917 ALLD 0.002  N late 600 (min 154)  prey late 183 (min 0, extinct 8)  caught/step 47.4 born/step 54.7 lost/step 12.3 fed 0.075  r 0.000 ret 0.885 unpaired 0.103 turnovers 23  ok 0/0  prey/N: 14/2000 184/621 176/611
+rho 0.3  m 5  grid_shuffled  seed 14970  E1 0 E2 0  coop 0.018 recip 0.051 ALLD 0.946  N late 372 (min 157)  prey late 408 (min 0, extinct 9)  caught/step 70.0 born/step 122.2 lost/step 57.2 fed 0.171  r 0.002 ret 0.883 unpaired 0.163 turnovers 62  ok 0/0  prey/N: 14/2000 414/335 431/334
+rho 0.3  m 5  local_test     seed 14970  E1 1 E2 1  coop 0.836 recip 0.978 ALLD 0.000  N late 600 (min 144)  prey late 187 (min 0, extinct 13)  caught/step 47.9 born/step 56.1 lost/step 13.1 fed 0.076  r 0.051 ret 0.886 unpaired 0.103 turnovers 23  ok 0/0  prey/N: 14/2000 214/583 193/589
+rho 0.3  m 5  local_shuffled seed 14970  E1 0 E2 0  coop 0.074 recip 0.158 ALLD 0.833  N late 401 (min 131)  prey late 398 (min 0, extinct 19)  caught/step 69.3 born/step 119.2 lost/step 54.8 fed 0.157  r 0.160 ret 0.886 unpaired 0.149 turnovers 55  ok 0/0  prey/N: 14/2000 381/387 432/349
+rho 1.0  m 0  grid_test      seed 14970  PREDATORS EXTINCT at 86  prey extinct 12  prey/N: 22/2000
+rho 1.0  m 0  grid_shuffled  seed 14970  PREDATORS EXTINCT at 97  prey extinct 17  prey/N: 22/2000
+rho 1.0  m 0  local_test     seed 14970  PREDATORS EXTINCT at 84  prey extinct 22  prey/N: 22/2000
+rho 1.0  m 0  local_shuffled seed 14970  PREDATORS EXTINCT at 94  prey extinct 6  prey/N: 22/2000
+rho 1.0  m 5  grid_test      seed 14970  E1 1 E2 1  coop 0.831 recip 0.974 ALLD 0.001  N late 1136 (min 631)  prey late 89 (min 0, extinct 11)  caught/step 84.8 born/step 88.6 lost/step 8.8 fed 0.071  r -0.000 ret 0.886 unpaired 0.055 turnovers 20  ok 0/0  prey/N: 23/2000 98/1097 54/1128
+rho 1.0  m 5  grid_shuffled  seed 14970  E1 0 E2 0  coop 0.007 recip 0.022 ALLD 0.978  N late 860 (min 645)  prey late 212 (min 1, extinct None)  caught/step 169.0 born/step 212.1 lost/step 48.0 fed 0.174  r 0.002 ret 0.885 unpaired 0.073 turnovers 61  ok 0/0  prey/N: 23/2000 220/849 257/809
+rho 1.0  m 5  local_test     seed 14970  E1 1 E2 1  coop 0.864 recip 0.948 ALLD 0.001  N late 1129 (min 622)  prey late 88 (min 0, extinct 21)  caught/step 84.5 born/step 88.3 lost/step 8.8 fed 0.071  r 0.025 ret 0.886 unpaired 0.056 turnovers 20  ok 0/0  prey/N: 23/2000 118/1099 91/1121
+rho 1.0  m 5  local_shuffled seed 14970  E1 0 E2 0  coop 0.027 recip 0.050 ALLD 0.943  N late 873 (min 566)  prey late 214 (min 0, extinct 27)  caught/step 169.8 born/step 214.1 lost/step 49.3 fed 0.172  r 0.081 ret 0.886 unpaired 0.072 turnovers 61  ok 0/0  prey/N: 23/2000 230/828 198/826
