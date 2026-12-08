@@ -54,7 +54,10 @@ under both birth rules, shuffled control 0/100 under both on the reciprocal endp
 consistent with direct reciprocity under both birth rules with prey that breed, move, eat grass and starve (need
 of one cell's regrowth per step); N about 555 (test) and 400-405 (control), prey standing about 145 and 350,
 prey caught per step about 45 and 84, prey starved per step about 3 and 25-27; about 365-370 turnovers in the
-test arms. With it the plan's "prey dynamics" is complete in its simplest form; no further rung is drafted.** It is built
+test arms. With it the plan's "prey dynamics" is complete in its simplest form. Rung 9b (conserved transfer) piloted a third time 2026-12-08, on
+rung 13d's model: no gift rule kept reciprocity (kill rule applied; stays deferred). **The ladder is closed (2026-12-08, the user's decision): rungs 0 to 13d are
+met with gifts that create energy (b / c = 3); gifts that only move energy failed in three pilots, so the goal row
+(the PredPreyGrass implementation) is not built. See "Closing decision" below.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -184,7 +187,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
 | 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
 | 13d | Not fixed, space | **Prey that eat grass and starve:** the crowding limit on prey is replaced by food. Prey carry a store, eat grass on their cell, pay a need per step, pass half their store to an offspring and die when the store runs out. | Last part of the plan's "prey dynamics". **Met** 2026-12-08: test 100/100 under both birth rules, shuffled control 0/100 under both (E1 and E2); starvation rare in the test arms (about 3 prey per step against 45 caught). |
-| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
+| Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | Not built: the ladder was closed 2026-12-08 after rung 9b's third pilot (see "Closing decision"). |
 
 Rungs 0-5 are the Moran block and should take minutes each. From rung 7a on, each model is a copy of the previous
 one plus the change. Rung 13 is the step most likely to need a ported or rebuilt base (as the kin ladder's
@@ -1327,7 +1330,13 @@ threshold births, gifts given whatever the stores still have no first-order bene
 of baseline stores are below 50 (about 1% in the first pilot). **Pilot on rung 10's model (2026-12-05;** 4
 unregistered seeds per cell, conserved gifts, decision rules unchanged): gifts whatever the stores, gifts on need
 (below 50) and gifts after one's own catch (u = 3, and u = 0 for the catch rule) all failed: ALLD took over in all 32
-runs (final 0.73-0.99), test and control separated only slightly. Rung 9b stays deferred.
+runs (final 0.73-0.99), test and control separated only slightly. Rung 9b stays deferred. **Pilot on rung 13d's
+model (2026-12-08;** 3 unregistered seeds per cell, rung 13d's four arms, conserved gifts; kill rule written before
+the run): gifts whatever the stores (0.5), a catch shared with a partner below 50 (3.0 per give) and gifts from the
+fuller to the emptier store (0.5) all failed: no run met an endpoint, ALLD ended at 0.82-0.99, test and shuffled
+arms' ranges overlapped, and in 2 of 36 runs the predators died out in the crash after the start. By the kill rule
+no further gift rule is tried; rung 9b stays deferred and the next step needs the user. In the met rungs gifts
+create energy; the pilots do not show that this is necessary.
 
 ## Rung 10: population size follows food (pre-registration)
 
@@ -2519,6 +2528,32 @@ arrive from outside per step. Predators move at random. Gifts still create energ
   2026-12-08 with the registered model (16 runs at once, four per arm, 6,000 steps each, unregistered seeds, other
   jobs on the machine): about 240-390 s per run of 50,000 steps by extrapolation, so about 2.3 hours for the 400
   runs on 16 processes.
+
+## Closing decision (2026-12-08)
+
+**The ladder is closed (the user's decision, 2026-12-08, on the assistant's recommendation after the third pilot of
+rung 9b).**
+
+- **What was reached.** Rungs 0 to 13d are met, each against a shuffled-memory control on fresh seeds (rung 0
+  reproduces the base; side rung 11c is not met). With a gift that costs 0.5 and is worth 1.5 to the recipient,
+  cooperation was maintained when each record was matched to the partner in front of it and collapsed when the
+  same records were read against another partner. This held from the well-mixed Moran model up to predators on a
+  grid that starve, breed when their store allows, move at random and live on prey that breed, move, eat grass
+  and starve. From rung 11a on the result is reported as consistent with direct reciprocity, because space could
+  add a contribution from clustering or relatives that no registered control rules out.
+- **What was not reached.** Rung 9b, gifts that only move energy, was screened twice and piloted three times
+  (on rung 9a's, rung 10's and rung 13d's models; five gift rules in all). No rule kept reciprocity against
+  defectors. The benefit of a gift is therefore still imposed (b / c = 3) in every met rung. The pilots show that
+  these conserved rules failed, not that creating energy is necessary.
+- **Why stop here.** The goal row (a PredPreyGrass implementation in which solo hunters share part of a catch)
+  moves food and does not create it. It would start from the setting in which reciprocity failed in all three
+  pilots, or keep the 3 : 1 conversion as an assumption, and then add nothing to what rung 13d already shows.
+  The indirect-reciprocity ladder ended on the same point (`../../indirect_reciprocity/ladder/README.md`).
+- **Not built:** the goal row; predators that search for prey and prey that flee; the side rungs on spread from
+  rare and on partner choice.
+- **Open, for a new line and not this ladder:** an ecological source of the benefit (food that spoils, a storage
+  limit, rarer and larger catches; see "Open idea: risk pooling" below). It would need its own proposal, the
+  user's agreement and a hard stop agreed in advance.
 
 ## Open idea: risk pooling as the source of the benefit (noted 2026-12-02, not registered)
 

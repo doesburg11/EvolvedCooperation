@@ -292,3 +292,73 @@ not reported.)
   checked against the per-run output. Fixed: the "both ways" pair count dropped (it merges immediate re-pairs),
   ranges instead of single values for acts and N, the screen's ratios limited to the piloted gates, and wording
   ("close to" the baseline, no causal reading of N and need, cooperation over the last 1,000 steps).
+
+## Addendum: pilot on rung 13d's model (2026-12-08, after rung 13d was met)
+
+Script: `pilot_rung13d.py`; outputs `pilot_rung13d_output.txt` (log and summary) and `pilot_rung13d_output.jsonl`
+(one row per run). Not a registered run: 3 seeds per cell (15990-15992, outside every registered range), 50,000
+steps, rung 13d's model and four arms (memory intact / shuffled × random / parent-cell births) with **conserved
+gifts**: a give takes G from the donor and adds G to the recipient. The strategies' decision rules are unchanged,
+as in the pilot on rung 10's model. A gate decides whether a donor turn happens at all; a closed gate means no
+action decision, action draw, update of the action record or payoff (pairs are still formed, so partner records
+are created and refreshed as before). Check before the run: with the recipient getting 1.5 for a cost of 0.5 and no gate,
+the pilot's loop reproduced rung 13d's registered model exactly over 300 steps in all four arms (strategies,
+stores, identities, prey, grass, history, random streams); the energy balance held in every step of every run
+(largest residual about 10⁻¹⁵).
+
+Rules: "any" (no gate, G = 0.5; rung 9b as planned, failed in both earlier pilots, repeated here on the spatial
+predator-prey base); "share" (the donor caught a prey in the previous step and the recipient's start-of-step store
+is below 50, G = 3.0, so up to 9 of a catch's 20 units in a step; the two conditions had only been piloted
+separately, at G = 0.5); "richer" (the donor's start-of-step store is above the recipient's, G = 0.5; not piloted
+before).
+
+**Kill rule (written in the script before the run):** the pilot points to a rung only if, in at least one cell,
+both test arms meet E1 in 3/3 runs and both shuffled arms fail E1 and E2 in 3/3. Otherwise rung 9b is recorded as
+not viable on this base with these rules, no further gift rule is tried, and the next step needs the user.
+
+| Rule | Arm | E1 | Final ALLD | Final reciprocal | Final cooperation | Donor turns per individual-step | N |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Any, G = 0.5 | Test, random | 0/3 | 0.87-0.97 | 0.02-0.13 | 0.00-0.03 | 2.54 | 396-397 |
+| | Shuffled, random | 0/3 | 0.92-0.94 | 0.05-0.07 | 0.02-0.03 | 2.54 | 397 |
+| | Test, parent-cell | 0/3 | 0.82-0.97 | 0.03-0.16 | 0.01-0.05 | 2.54-2.55 | 399 |
+| | Shuffled, parent-cell | 0/3 | 0.96-0.99 | 0.01-0.03 | 0.01-0.02 | 2.54-2.55 | 399 |
+| Share, G = 3.0 | Test, random | 0/3 | 0.88-0.95 | 0.03-0.11 | 0.06-0.19 | 0.098 | 397-398 |
+| | Shuffled, random | 0/3 (1 died out) | 0.89-0.96 | 0.03-0.07 | 0.00-0.07 | 0.098 | 397-398 |
+| | Test, parent-cell | 0/3 | 0.83-0.92 | 0.05-0.15 | 0.00-0.25 | 0.092-0.093 | 399-400 |
+| | Shuffled, parent-cell | 0/3 | 0.84-0.92 | 0.05-0.13 | 0.00-0.23 | 0.092-0.093 | 400 |
+| Richer, G = 0.5 | Test, random | 0/3 | 0.93-0.96 | 0.03-0.06 | 0.03-0.06 | 1.27 | 397-398 |
+| | Shuffled, random | 0/3 | 0.90-0.95 | 0.04-0.10 | 0.03-0.07 | 1.27 | 397-398 |
+| | Test, parent-cell | 0/3 | 0.82-0.92 | 0.07-0.17 | 0.05-0.11 | 1.27 | 399-400 |
+| | Shuffled, parent-cell | 0/3 (1 died out) | 0.90-0.95 | 0.03-0.08 | 0.04-0.09 | 1.27 | 399 |
+
+(Ranges over the runs that reached step 50,000. E2, cooperation ≥ 0.60, was met in no run. N and donor turns:
+means over the last 10,000 steps. Final cooperation is the share of gives among the acts of the last step; under
+the share rule a step has few acts, so single values are coarse.)
+
+- **Kill: no rule held the pattern.** No run of any arm met E1 or E2. ALLD ended at 0.82-0.99 in all 34 runs that
+  reached step 50,000, and the reciprocal share at 0.17 or less.
+- **Neither test arm met the endpoints under any rule,** and the test arms' final strategy and cooperation ranges
+  overlapped those of the corresponding shuffled arms. Three seeds do not rule out a small effect of memory.
+- **Every arm looked like rung 13d's collapsed controls** (the 34 runs that reached step 50,000, last 10,000
+  steps): about 400 predators, about 350-360 prey standing, about
+  84 prey caught and 25-28 starved per step, 20-22% of predator stores below 50 and a catch in 18% of
+  individual-steps, whatever the rule and the arm.
+- **Under the share rule a donor turn was rare** (about 0.1 per individual-step against 2.5 without a gate),
+  because it needs a fresh catch on one side and a low store on the other in the same pair.
+- **Two runs ended early:** the predators died out at step 37 (share rule, shuffled, random births) and at step 33
+  (richer rule, shuffled, parent-cell births), in the crash that follows the start, when the 2,000 starting
+  predators eat the prey down. No registered run of rungs 13b to 13d died out there; gifts created energy in
+  those. Two of 36 runs show that this start can fail without that energy, not how often.
+- **What it means:** on the spatial predator-prey base, as on the two well-mixed bases before, conserved gifts did
+  not keep reciprocity against defectors under any rule piloted (five rules over the three pilots). Why is not
+  tested; the candidates named after the earlier pilots stand (a defector's gain at every first meeting, short
+  partnerships, rare returns, failed help, mutation), and here the gain a single gift can bring is small against
+  a catch of 20. Three seeds per cell show direction, not rates. By the kill rule rung 9b is recorded as not
+  viable on this base with these rules; no further gift rule is tried, and the next step needs the user. In
+  the met rungs 0 to 13d gifts create energy (a cost of 0.5 for a benefit of 1.5); the pilots show that these
+  conserved rules failed, not that creating energy is necessary.
+- **Codex review (2026-12-08, gpt-6.1-sol, medium):** no bug in the loop or the gates that could change the
+  verdict, and the kill confirmed from the per-run output (36 runs, 34 to step 50,000, E1 and E2 zero in all).
+  Fixed per the review: two rounded entries for donor turns (2.54-2.55), what a closed gate skips, "did not
+  separate" replaced by the overlap of ranges with the three-seed caveat, the ecology figures limited to the runs
+  that survived, and the last sentence scoped.

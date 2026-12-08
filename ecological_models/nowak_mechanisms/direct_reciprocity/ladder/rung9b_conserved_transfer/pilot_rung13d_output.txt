@@ -1,0 +1,56 @@
+check: the pilot's loop reproduces rung 13d over 300 steps in all four arms
+share  grid_test      15992 E1 0 E2 0 coop 0.190 ALLD 0.878 recip 0.105 ALLC 0.017 N 397 prey 348 turns 0.098 (159.4 s)
+share  grid_shuffled  15990 E1 0 E2 0 coop 0.067 ALLD 0.956 recip 0.030 ALLC 0.015 N 397 prey 347 turns 0.098 (169.1 s)
+share  grid_shuffled  15992 predators died out at step 37 (0.2 s)
+share  grid_test      15990 E1 0 E2 0 coop 0.111 ALLD 0.947 recip 0.032 ALLC 0.021 N 397 prey 348 turns 0.098 (172.1 s)
+share  grid_test      15991 E1 0 E2 0 coop 0.056 ALLD 0.928 recip 0.064 ALLC 0.008 N 398 prey 347 turns 0.098 (179.4 s)
+any    grid_test      15992 E1 0 E2 0 coop 0.025 ALLD 0.898 recip 0.102 ALLC 0.000 N 397 prey 349 turns 2.540 (270.3 s)
+any    local_test     15990 E1 0 E2 0 coop 0.008 ALLD 0.968 recip 0.029 ALLC 0.003 N 399 prey 359 turns 2.545 (270.4 s)
+any    grid_test      15990 E1 0 E2 0 coop 0.003 ALLD 0.975 recip 0.022 ALLC 0.003 N 396 prey 349 turns 2.536 (275.9 s)
+any    grid_shuffled  15992 E1 0 E2 0 coop 0.020 ALLD 0.943 recip 0.052 ALLC 0.005 N 397 prey 349 turns 2.539 (290.3 s)
+any    local_test     15991 E1 0 E2 0 coop 0.015 ALLD 0.860 recip 0.138 ALLC 0.002 N 399 prey 360 turns 2.546 (290.7 s)
+any    grid_test      15991 E1 0 E2 0 coop 0.032 ALLD 0.871 recip 0.127 ALLC 0.003 N 397 prey 349 turns 2.537 (293.7 s)
+any    grid_shuffled  15991 E1 0 E2 0 coop 0.025 ALLD 0.945 recip 0.045 ALLC 0.010 N 397 prey 350 turns 2.537 (296.0 s)
+any    local_test     15992 E1 0 E2 0 coop 0.049 ALLD 0.822 recip 0.160 ALLC 0.017 N 399 prey 361 turns 2.545 (305.3 s)
+any    grid_shuffled  15990 E1 0 E2 0 coop 0.029 ALLD 0.921 recip 0.071 ALLC 0.008 N 397 prey 349 turns 2.537 (308.8 s)
+any    local_shuffled 15991 E1 0 E2 0 coop 0.007 ALLD 0.985 recip 0.015 ALLC 0.000 N 399 prey 360 turns 2.546 (312.7 s)
+any    local_shuffled 15992 E1 0 E2 0 coop 0.018 ALLD 0.964 recip 0.034 ALLC 0.003 N 399 prey 360 turns 2.546 (312.9 s)
+any    local_shuffled 15990 E1 0 E2 0 coop 0.011 ALLD 0.962 recip 0.033 ALLC 0.005 N 399 prey 360 turns 2.545 (320.0 s)
+share  grid_shuffled  15991 E1 0 E2 0 coop 0.000 ALLD 0.893 recip 0.074 ALLC 0.033 N 398 prey 348 turns 0.098 (204.7 s)
+richer local_shuffled 15990 predators died out at step 33 (0.3 s)
+share  local_test     15991 E1 0 E2 0 coop 0.000 ALLD 0.922 recip 0.050 ALLC 0.028 N 399 prey 358 turns 0.093 (197.5 s)
+share  local_test     15990 E1 0 E2 0 coop 0.026 ALLD 0.910 recip 0.087 ALLC 0.002 N 400 prey 358 turns 0.093 (205.7 s)
+share  local_test     15992 E1 0 E2 0 coop 0.250 ALLD 0.834 recip 0.151 ALLC 0.015 N 400 prey 358 turns 0.092 (203.1 s)
+share  local_shuffled 15990 E1 0 E2 0 coop 0.053 ALLD 0.838 recip 0.127 ALLC 0.035 N 400 prey 359 turns 0.093 (199.2 s)
+share  local_shuffled 15992 E1 0 E2 0 coop 0.231 ALLD 0.853 recip 0.125 ALLC 0.022 N 400 prey 358 turns 0.092 (201.4 s)
+share  local_shuffled 15991 E1 0 E2 0 coop 0.000 ALLD 0.917 recip 0.050 ALLC 0.033 N 400 prey 359 turns 0.092 (222.0 s)
+richer grid_test      15991 E1 0 E2 0 coop 0.029 ALLD 0.962 recip 0.030 ALLC 0.008 N 398 prey 349 turns 1.266 (266.6 s)
+richer grid_shuffled  15990 E1 0 E2 0 coop 0.029 ALLD 0.955 recip 0.037 ALLC 0.007 N 398 prey 348 turns 1.265 (264.3 s)
+richer local_test     15991 E1 0 E2 0 coop 0.108 ALLD 0.824 recip 0.165 ALLC 0.010 N 399 prey 359 turns 1.270 (247.8 s)
+richer grid_test      15990 E1 0 E2 0 coop 0.056 ALLD 0.928 recip 0.046 ALLC 0.026 N 397 prey 349 turns 1.266 (272.0 s)
+richer grid_test      15992 E1 0 E2 0 coop 0.049 ALLD 0.927 recip 0.055 ALLC 0.018 N 397 prey 348 turns 1.266 (268.8 s)
+richer local_test     15992 E1 0 E2 0 coop 0.048 ALLD 0.921 recip 0.072 ALLC 0.008 N 400 prey 358 turns 1.270 (249.5 s)
+richer grid_shuffled  15991 E1 0 E2 0 coop 0.029 ALLD 0.895 recip 0.102 ALLC 0.003 N 398 prey 349 turns 1.266 (269.1 s)
+richer grid_shuffled  15992 E1 0 E2 0 coop 0.067 ALLD 0.914 recip 0.050 ALLC 0.035 N 397 prey 348 turns 1.265 (268.6 s)
+richer local_test     15990 E1 0 E2 0 coop 0.065 ALLD 0.895 recip 0.093 ALLC 0.013 N 400 prey 359 turns 1.270 (269.9 s)
+richer local_shuffled 15991 E1 0 E2 0 coop 0.037 ALLD 0.946 recip 0.035 ALLC 0.020 N 399 prey 359 turns 1.269 (244.6 s)
+richer local_shuffled 15992 E1 0 E2 0 coop 0.086 ALLD 0.904 recip 0.075 ALLC 0.021 N 399 prey 358 turns 1.270 (244.2 s)
+
+Summary (ranges over 3 seeds)
+  any    G=0.5 grid_test     : E1 0/3 E2 0/3; died out 0; coop 0.00-0.03; ALLD 0.87-0.97; recip 0.02-0.13; ALLC 0.00-0.00; coop last 1,000 0.01-0.02; donor turns per individual-step 2.536-2.540; gives per individual-step 0.034-0.045; N 396-397; below 50 0.22-0.22; fed 0.182-0.182; prey 349-349; caught 84.0-84.1; starved 25.6-25.7
+  any    G=0.5 grid_shuffled : E1 0/3 E2 0/3; died out 0; coop 0.02-0.03; ALLD 0.92-0.94; recip 0.05-0.07; ALLC 0.01-0.01; coop last 1,000 0.01-0.02; donor turns per individual-step 2.537-2.539; gives per individual-step 0.035-0.045; N 397-397; below 50 0.22-0.22; fed 0.182-0.182; prey 349-350; caught 84.0-84.1; starved 25.6-25.8
+  any    G=0.5 local_test    : E1 0/3 E2 0/3; died out 0; coop 0.01-0.05; ALLD 0.82-0.97; recip 0.03-0.16; ALLC 0.00-0.02; coop last 1,000 0.02-0.04; donor turns per individual-step 2.545-2.546; gives per individual-step 0.051-0.098; N 399-399; below 50 0.20-0.21; fed 0.183-0.183; prey 359-361; caught 84.8-84.9; starved 27.8-28.3
+  any    G=0.5 local_shuffled: E1 0/3 E2 0/3; died out 0; coop 0.01-0.02; ALLD 0.96-0.99; recip 0.01-0.03; ALLC 0.00-0.01; coop last 1,000 0.02-0.02; donor turns per individual-step 2.545-2.546; gives per individual-step 0.041-0.059; N 399-399; below 50 0.20-0.21; fed 0.183-0.183; prey 360-360; caught 84.8-84.9; starved 28.1-28.2
+  -> any: pattern not held
+  share  G=3.0 grid_test     : E1 0/3 E2 0/3; died out 0; coop 0.06-0.19; ALLD 0.88-0.95; recip 0.03-0.11; ALLC 0.01-0.02; coop last 1,000 0.05-0.09; donor turns per individual-step 0.098-0.098; gives per individual-step 0.005-0.009; N 397-398; below 50 0.22-0.22; fed 0.182-0.182; prey 347-348; caught 83.8-83.9; starved 25.2-25.5
+  share  G=3.0 grid_shuffled : E1 0/3 E2 0/3; died out 1; coop 0.00-0.07; ALLD 0.89-0.96; recip 0.03-0.07; ALLC 0.01-0.03; coop last 1,000 0.05-0.08; donor turns per individual-step 0.098-0.098; gives per individual-step 0.005-0.008; N 397-398; below 50 0.22-0.22; fed 0.182-0.182; prey 347-348; caught 83.9-83.9; starved 25.3-25.4
+  share  G=3.0 local_test    : E1 0/3 E2 0/3; died out 0; coop 0.00-0.25; ALLD 0.83-0.92; recip 0.05-0.15; ALLC 0.00-0.03; coop last 1,000 0.09-0.13; donor turns per individual-step 0.092-0.093; gives per individual-step 0.008-0.013; N 399-400; below 50 0.21-0.21; fed 0.182-0.182; prey 358-358; caught 84.5-84.7; starved 27.7-27.9
+  share  G=3.0 local_shuffled: E1 0/3 E2 0/3; died out 0; coop 0.00-0.23; ALLD 0.84-0.92; recip 0.05-0.13; ALLC 0.02-0.03; coop last 1,000 0.06-0.13; donor turns per individual-step 0.092-0.093; gives per individual-step 0.006-0.012; N 400-400; below 50 0.21-0.21; fed 0.182-0.182; prey 358-359; caught 84.6-84.7; starved 27.8-27.9
+  -> share: pattern not held
+  richer G=0.5 grid_test     : E1 0/3 E2 0/3; died out 0; coop 0.03-0.06; ALLD 0.93-0.96; recip 0.03-0.06; ALLC 0.01-0.03; coop last 1,000 0.03-0.04; donor turns per individual-step 1.266-1.266; gives per individual-step 0.034-0.049; N 397-398; below 50 0.22-0.22; fed 0.182-0.182; prey 348-349; caught 83.9-84.1; starved 25.5-25.7
+  richer G=0.5 grid_shuffled : E1 0/3 E2 0/3; died out 0; coop 0.03-0.07; ALLD 0.90-0.95; recip 0.04-0.10; ALLC 0.00-0.04; coop last 1,000 0.02-0.04; donor turns per individual-step 1.265-1.266; gives per individual-step 0.030-0.045; N 397-398; below 50 0.22-0.22; fed 0.182-0.182; prey 348-349; caught 84.0-84.1; starved 25.3-25.6
+  richer G=0.5 local_test    : E1 0/3 E2 0/3; died out 0; coop 0.05-0.11; ALLD 0.82-0.92; recip 0.07-0.17; ALLC 0.01-0.01; coop last 1,000 0.05-0.08; donor turns per individual-step 1.270-1.270; gives per individual-step 0.060-0.098; N 399-400; below 50 0.21-0.21; fed 0.182-0.182; prey 358-359; caught 84.5-84.7; starved 27.9-28.0
+  richer G=0.5 local_shuffled: E1 0/3 E2 0/3; died out 1; coop 0.04-0.09; ALLD 0.90-0.95; recip 0.03-0.08; ALLC 0.02-0.02; coop last 1,000 0.05-0.06; donor turns per individual-step 1.269-1.270; gives per individual-step 0.058-0.072; N 399-399; below 50 0.21-0.21; fed 0.182-0.182; prey 358-359; caught 84.6-84.6; starved 27.9-28.0
+  -> richer: pattern not held
+
+Kill rule: KILL: no cell held the pattern
