@@ -50,6 +50,7 @@ Convention (from 2026-11-22; matches `ethnocentrism/`, `kin_selection/floor_cont
   - `evolved-cooperation/moran-models/nowak-mechanisms/kin-selection/` also links `ecological_models/ethnocentrism/RESULTS.md` and `ecological_models/nowak_mechanisms/kin_selection/ladder/`
   - `cooperation-in-perspective/history-of-human-cooperation-and-competition/` <-> `behaviorally_anchored_model/`
   - `learning-selection-interaction/.../deer-stag-hunt-continuous.md` links `ecological_models/stag_hunt_sharing/`
+  - `evolved-cooperation/pair-bonding-progress.md` <-> `pair_bonding/gavrilets2012/` (step 2 of that page lives in PredPreyGrass `aging_continuous/`)
 - Site pages link to this repo by GitHub path (`EvolvedCooperation/tree/main/...`). When a module folder is moved or renamed, update those links in the same change. Find them with `grep -rn 'EvolvedCooperation/' human-cooperation-site/docs`.
 - Replay viewers: the cooperative-hunting, spatial-altruism and retained-benefit viewers live in this repo's `docs/` (GitHub Pages). The spatial Prisoner's Dilemma viewer is a React component in the site (`src/components/SpatialPrisonersDilemmaReplay/`); its data is exported to `docs/data/spatial-prisoners-dilemma-demo/` here and copied to the site's `static/evolved-cooperation/spatial-prisoners-dilemma/replay/data/spatial-prisoners-dilemma/`. The `docs/index.html` landing card links to the site page.
 - When modifying a mapped Python module here, check whether the corresponding website description must be updated there.
