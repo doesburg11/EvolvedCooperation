@@ -44,7 +44,12 @@ and **met** 2026-12-08, as predicted from its pilot: test 100/100 under both bir
 under both on the reciprocal endpoint and on cooperation alone, consistent with direct reciprocity under both
 birth rules with prey that breed (rate 0.3, with 5 immigrant prey per step); N about 590 (test) and 345-350
 (control), prey standing about 180 and 420-430, prey caught per step about 48 and 72; about 340-350 turnovers in
-the test arms. Rung 13c (prey that move) drafted with a pilot screen and agreed 2026-12-08.** It is built
+the test arms. Rung 13c (prey that move) drafted with a pilot screen, agreed and **met** 2026-12-08, as predicted
+from its pilot: test 100/100 under both birth rules, shuffled control 0/100 under both on the reciprocal endpoint
+and on cooperation alone, consistent with direct reciprocity under both birth rules with prey that breed and
+move (prey movement rate 0.2); N about 430-435 (test) and 235-250 (control), prey standing about 145 and 320,
+prey caught per step about 37 and 49; about 360-380 turnovers in the test arms. The next rung (prey that eat
+grass and starve) is not drafted.** It is built
 like the kin-selection ladder (`../../kin_selection/ladder/`) and the indirect-reciprocity ladder
 (`../../indirect_reciprocity/ladder/`). It starts from a Moran model that already works and adds one ingredient
 per rung. Each rung is tested against a control before the next is added.
@@ -172,7 +177,7 @@ with remembered partners. Joint hunting is deliberately left out, because a shar
 | 12 | Not fixed, space | **Food from local renewable grass** (grazing on the current cell, regrowth) instead of random inflow | PPG's bottom level. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13a | Not fixed, space | **Prey as food:** the reciprocators become predators; their food is prey that appear on the grid at a fixed rate and are caught by moving onto them (no prey births, movement or grazing). Grass is dropped for predators. | Catches become the lumpy packets of rung 8b, now from hunting. Agreed and **met** 2026-12-07 (`RESULTS.md`). |
 | 13b | Not fixed, space | **Prey that breed:** new prey come from the prey standing (plus a trickle of immigrants), so predator food follows prey numbers. Prey still do not move, eat or starve. | First part of the plan's "prey dynamics" (split 2026-12-07, as the one-ingredient rule binds). Agreed 2026-12-07 and **met** 2026-12-08 (`RESULTS.md`). |
-| 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed 2026-12-08. |
+| 13c | Not fixed, space | **Prey that move:** each prey moves at random like a predator. Prey still do not flee, eat or starve. | Second part of the plan's "prey dynamics". Agreed and **met** 2026-12-08 (`RESULTS.md`). |
 | 13d+ | Not fixed, space | **The rest of prey dynamics:** prey eat grass and starve (PPG dynamics) | PPG's full two-level ecology. Not drafted. |
 | Goal | Not fixed, space | PPG implementation: solo hunters share part of a catch with remembered partners nearby. Controls: shuffled memory × global/local births; unconditional-sharing arm reported. | |
 
@@ -2224,7 +2229,9 @@ still do not move, eat or starve (later rungs, not drafted).
 
 ## Rung 13c: prey that move (pre-registration)
 
-**Status: agreed by the user 2026-12-08 as drafted (commit `e5868c6`, with μ = 0.2; the draft was reviewed by
+**Status: run 2026-12-08 at commit `97b70f5` (104 min on 16 processes) and met: test 100/100 under both birth
+rules, shuffled control 0/100 under both on both endpoints. Results in `RESULTS.md`, section "Rung 13c". Agreed
+by the user 2026-12-08 as drafted (commit `e5868c6`, with μ = 0.2; the draft was reviewed by
 Codex and revised before the agreement). Model, runner and tests were written after the agreement. Drafted at the
 user's request after rung 13b's result; the pilot screen is
 `rung13c_prey_move/SCREEN_RUNG13C.md` (`screen.py`, three runs per arm), and the prediction below is informed by
