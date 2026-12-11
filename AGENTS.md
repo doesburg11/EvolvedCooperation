@@ -2,6 +2,14 @@
 
 These instructions apply when working in this repository.
 
+## Research goal
+
+The models here serve the same goal as PredPreyGrass: let human cooperation emerge
+(predators stand for humans), ideally from rare despite defectors, else as an ESS, at
+least persisting once present. The authoritative statement, the ranked targets, the
+research-line rules and the "every fix serves the goal" rule are in
+`/home/doesburg/Projects/PredPreyGrass/CLAUDE.md`. Read it before proposing work.
+
 ## Environment
 
 - Use the project-local Python environment by default:
