@@ -155,7 +155,10 @@ Convention (from 2026-11-22; matches `ethnocentrism/`, `kin_selection/floor_cont
 
 - Keep answers concise and technical.
 - When the response is substantive (not a one-line factual reply), end with
-  `1-3` concrete next-step suggestions as a numbered list.
+  `1-3` concrete next-step suggestions as a numbered list. For each step state, in
+  simple terms: to what end (which part of the research goal it serves), how it
+  reaches that end goal, and your expected chance (rough percentage, with its basis)
+  that it gets there.
 - When comparing implementations, emphasize meaningful mechanism differences and
   avoid listing trivial incidental differences.
 - If a meaninful chance in the code has been made, give a detailed and stepwise update in the accompanied README.md
