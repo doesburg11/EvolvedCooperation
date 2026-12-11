@@ -43,9 +43,9 @@ Convention (from 2026-11-22; matches `ethnocentrism/`, `kin_selection/floor_cont
 - Older modules that keep results inline in their README stay as they are. When an older module gets a new result,
   start a `RESULTS.md` there for the new result and link it from the README.
 
-- For every experiment, without asking: update the module README, the root README's
-  one-line summary, the module's RESULTS.md and the mapped website page (see
-  Cross-Repo Mapping); then commit and push automatically to `main`.
+- Every experiment is documented and pushed without asking (rule in the global
+  instructions). Here that means the module README, the root README's one-line
+  summary, the module's RESULTS.md and the mapped website page (Cross-Repo Mapping).
 
 ## Cross-Repo Mapping
 
@@ -159,10 +159,8 @@ Convention (from 2026-11-22; matches `ethnocentrism/`, `kin_selection/floor_cont
 
 - Keep answers concise and technical.
 - When the response is substantive (not a one-line factual reply), end with
-  `1-3` concrete next-step suggestions as a numbered list. For each step state, in
-  simple terms: to what end (which part of the research goal it serves), how it
-  reaches that end goal, and your expected chance (rough percentage, with its basis)
-  that it gets there.
+  `1-3` concrete next-step suggestions as a numbered list, each with its end, how it
+  reaches the goal, and the two chance numbers (full rule in the global instructions).
 - When comparing implementations, emphasize meaningful mechanism differences and
   avoid listing trivial incidental differences.
 - If a meaninful chance in the code has been made, give a detailed and stepwise update in the accompanied README.md
