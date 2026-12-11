@@ -43,6 +43,10 @@ Convention (from 2026-11-22; matches `ethnocentrism/`, `kin_selection/floor_cont
 - Older modules that keep results inline in their README stay as they are. When an older module gets a new result,
   start a `RESULTS.md` there for the new result and link it from the README.
 
+- For every experiment, without asking: update the module README, the root README's
+  one-line summary, the module's RESULTS.md and the mapped website page (see
+  Cross-Repo Mapping); then commit and push automatically to `main`.
+
 ## Cross-Repo Mapping
 
 - This repository (`EvolvedCooperation`) contains the canonical Python implementations for the website models.
