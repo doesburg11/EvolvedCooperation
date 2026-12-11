@@ -102,3 +102,91 @@ lowers defection relative to its mechanism-off control and keeps punishers commo
 bar was not met. Neither a rerun with other parameters (for example a lower mutation rate, which the paper
 reports raises cooperation) nor step 3 (energy-threshold births in place of imitation) is run without a new
 agreement with the user.
+
+## 2. Step 3: births at an energy threshold (2026-12-11)
+
+Pre-registration: [PREREG_STEP3.md](PREREG_STEP3.md) (after the user's go-ahead; revised once after a Codex
+review before any step-3 run; committed and pushed as `13b36de` before the run). One change from step 2:
+imitation of higher payoffs and per-period mutation are replaced by births at an energy threshold (B = 2.5,
+mutation 0.02 per birth, offspring replaces another group member, 1% disperse). Bar unchanged from step 2.
+
+```bash
+.conda/bin/python -m ecological_models.altruistic_punishment.run step3 --out ecological_models/altruistic_punishment/data/step3 \
+    --step1-verdict ecological_models/altruistic_punishment/data/step1/verdict.json
+```
+
+400 runs in 63 s (23:43-23:44 CET), 30 cores. Raw output: `data/step3/`. No step-3 run of any kind was made
+before this one. Codex review: no bug found in the births code; its points on over-stated calibration
+wording, V1 and missing tests were taken into the registration and tests before the run (34 tests).
+
+### Validity checks
+
+- **V1 passed:** neutral reference D = 0.339 (common) and 0.335 (foothold) long-run, 0.340 and 0.337 over the
+  last 200 periods (allowed 0.30-0.37).
+- **V2 failed:** realised births per individual per period in P3 common were **0.31**, outside the registered
+  0.35-0.65. As registered, the verdict stands but step 3 ran on a **slower time scale than step 2** (about
+  0.3 against about 0.5 replacements per individual per period): an individual that is replaced loses its
+  stored energy, which the calibration ignored (Codex had flagged this). In the neutral arm the rate was
+  0.50, because there every payoff is exactly B/2 and births synchronise; the neutral arm therefore turns
+  over faster than the other arms.
+
+### Verdicts (n = 32, m = 0.01)
+
+Bar for "keeps defectors out": D ≤ D_ref − 0.1 (0.239 common, 0.235 foothold), long-run and over the last 200
+periods; "keeps punishment": P ≥ 0.25 in both windows.
+
+| Cell | Seeds keeping D out | Keeps P | Mean D | Mean P | Mean C | Mean grass |
+| --- | --- | --- | --- | --- | --- | --- |
+| P3 common | 12 (jointly with P) | 20 | 0.193 | 0.555 | 0.252 | 0.42 |
+| X3 common | 0 | 0 | 0.759 | 0.122 | 0.119 | 0.19 |
+| P3 foothold | 16 | 20 | 0.196 | 0.554 | 0.250 | 0.42 |
+| X3 foothold | 0 | 0 | 0.758 | 0.122 | 0.120 | 0.19 |
+| N3 common / foothold | - | 20 / 20 | 0.339 / 0.335 | 0.33 | 0.33 | 0.50 |
+| Z3 common (no group selection) | 0 | 20 | 0.326 | 0.441 | 0.233 | 0.36 |
+| P3 allD start | 19 | 20 | 0.188 | 0.562 | 0.250 | 0.42 |
+
+- **Level 2 (primary): NOT MET.** (a) P3 keeps defectors out and keeps punishment in 12/20 seeds (15
+  needed); (c) X3 0/20 (holds).
+- **Level 1 from a foothold (secondary): MET.** P3 16/20 (15 needed), X3 0/20. This is spread from one
+  all-punisher group among 127 all-defector groups, against a same-batch neutral reference; it is not spread
+  from scattered rare mutants and not the fixation criterion (rho_C > 1/N) of level 1.
+
+### Descriptive
+
+- **Where the level-2 test missed:** 18/20 P3 common seeds met the bar long-run (D 0.15-0.25, median 0.19);
+  13/20 met it over the last 200 periods (0.13-0.27). All 20 were below the neutral reference in both
+  windows; punishers stayed above 0.5 on the long-run average in every seed (lowest value over the last
+  200 periods: 0.46).
+- **Difference from the mechanism-off control:** mean D, P3 − X3 (common): −0.57, bootstrap 95% interval
+  [−0.58, −0.55] (unpaired). Grass 0.42 against 0.19.
+- **The three starts end with similar mean defector shares** (mean D at the end: common 0.205, foothold
+  0.190, allD 0.181; from all-defector groups the defector share falls from 0.99 to 0.20 by period 1,000).
+  Their pass counts differ (12, 16, 19). One possible reading is that these are noisy readings of similar
+  states close to the bar; no test of that was registered, and the common start's mean D was still creeping
+  up between periods 1,000 and 2,000 (0.18 to 0.21), so it is not established. The registered verdicts
+  stand as they are, one met and one not; the pass counts do not show that spreading is easier than
+  keeping.
+- **Conflicts that the better-grassed group tends to win mattered at these settings:** when conflicts still
+  happen but a coin decides the winner (Z3), defectors sit at about the neutral level (0.33) although
+  punishers stay common (0.44). In step 2 the same arm was at 0.29. One unreplicated contrast per step.
+- **Other cells (same bar, n = 32 reference):** n = 8: 19/20 and 20/20; n = 64: 18/20 and 15/20; dispersal
+  m = 0.05: 20/20 (D 0.125). X3 0/20 everywhere. At these settings the cell with
+  more dispersal had fewer defectors; this is one unreplicated cell, unexplained, and says nothing general
+  about Boyd et al.'s expectation that such a process fails under genetic transmission.
+- **Against step 2** (imitation): P common D 0.193 against 0.230, punishers 0.56 against 0.43, pass count 12
+  against 9. Not a clean comparison: time scale (V2) and mutation input also differ.
+
+### Prediction vs outcome
+
+| Prediction (PREREG_STEP3.md) | Outcome |
+| --- | --- |
+| Level 2 MET ~20% | NOT MET (12/20 vs 15) |
+| Level 1 from a foothold MET ~12% | MET (16/20; 15 needed) |
+
+### Decision
+
+Step 3 has run once and its hard stop is reached. With births instead of imitation, punishment with group
+conflict held defectors at about 0.19 against 0.76 without punishment and 0.34 under neutral drift, and a
+single punisher group spread through a defector population in the registered test; the registered level-2
+bar was missed for the second time (12/20). Open, and not run without a new agreement with the user:
+starvation and variable group size; a PredPreyGrass port (which has no group conflict yet); any rerun.

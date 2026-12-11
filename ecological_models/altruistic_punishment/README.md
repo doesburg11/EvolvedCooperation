@@ -1,9 +1,11 @@
 # Altruistic punishment and group selection
 
-**Status (2026-12-11): steps 1-2 done, hard stop reached.** Step 1 replicated Boyd, Gintis, Bowles &
-Richerson (2003). Step 2 (a grass commons): level 2 **not met**, narrowly (9/20 seeds vs 15 needed), though
-punishment cut the defector share from 0.70 to 0.23 relative to its mechanism-off control. Details:
-[RESULTS.md](RESULTS.md); pre-registration: [PREREG.md](PREREG.md).
+**Status (2026-12-11): steps 1-3 done, hard stop reached.** Step 1 replicated Boyd, Gintis, Bowles &
+Richerson (2003). Step 2 (a grass commons, types passed on by imitation): level 2 **not met** (9/20 seeds, 15
+needed). Step 3 (the same with births at an energy threshold): level 2 **not met** again (12/20); spread from
+one cooperative group **met** (16/20, control 0/20). In both steps punishment cut the defector share to about
+0.2 against 0.7-0.76 with punishment off. Details: [RESULTS.md](RESULTS.md); pre-registrations:
+[PREREG.md](PREREG.md), [PREREG_STEP3.md](PREREG_STEP3.md).
 
 ## Question
 
@@ -23,6 +25,10 @@ second-order free riders keep arising?
   means grazing with restraint (the maximum sustainable yield); defecting means over-grazing. The cost of
   cooperating is harvest foregone, and the group with better grass tends to win conflicts. Transmission is
   still cultural imitation (no births yet).
+- **Step 3** (`births=True`): imitation and spontaneous mutation are replaced by births: payoffs fill an
+  energy store, an individual at the threshold gives birth, and the offspring (same type, rare mutation)
+  replaces another group member or, rarely, a member of another group. Group size stays constant; there is
+  no starvation yet.
 - Controls: punishment off (mechanism off), coin-flip conflicts (group selection off), and a same-batch
   neutral reference (no dilemma), which the defector bar is measured against.
 
@@ -35,6 +41,11 @@ second-order free riders keep arising?
   punishers at about 0.43, in every seed. The registered bar (defectors at least 0.1 below neutral, also over
   the last 200 periods, jointly with punishers ≥ 0.25) was met in 9/20 seeds; 15 were needed. Spread from one
   cooperative group: 11/20. At n = 8: 17/20 (descriptive).
+- Step 3 (n = 32): defectors 0.19 with punishment, 0.76 without, 0.34 neutral. Level 2: 12/20 (18/20 met the
+  bar on the long-run average, 13/20 over the last 200 periods). From one punisher group among 127 defector
+  groups: 16/20, met. With conflicts decided by a coin, defectors were at about the neutral level. Births ran slower than
+  planned (0.31 per individual per period against a registered 0.35-0.65), so step 3 is not a clean
+  comparison with step 2.
 
 ## Run
 
@@ -42,6 +53,7 @@ second-order free riders keep arising?
 .conda/bin/python -m pytest -q ecological_models/altruistic_punishment/tests
 .conda/bin/python -m ecological_models.altruistic_punishment.run step1 --out <new dir>
 .conda/bin/python -m ecological_models.altruistic_punishment.run step2 --out <new dir> --step1-verdict <step1 dir>/verdict.json
+.conda/bin/python -m ecological_models.altruistic_punishment.run step3 --out <new dir> --step1-verdict <step1 dir>/verdict.json
 ```
 
-Each step takes under a minute on 30 cores.
+Each step takes about a minute or less on 30 cores.

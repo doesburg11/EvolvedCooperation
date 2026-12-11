@@ -1,0 +1,30 @@
+{
+  "step": "step3",
+  "runs": 400,
+  "python": "3.11.13",
+  "numpy": "2.3.3",
+  "params_example": {
+    "n": 32,
+    "N": 128,
+    "c": 0.2,
+    "k": 0.2,
+    "p": 0.8,
+    "e": 0.02,
+    "m": 0.01,
+    "mu": 0.01,
+    "eps": 0.015,
+    "periods": 2000,
+    "W0": 1.0,
+    "start": "common",
+    "fixed_cost": false,
+    "coin_conflict": false,
+    "commons": true,
+    "aC": 0.25,
+    "aD": 0.45,
+    "r": 0.5,
+    "births": true,
+    "B": 2.5,
+    "mu_b": 0.02
+  },
+  "started": "2026-12-11 23:43:49 CET"
+}
