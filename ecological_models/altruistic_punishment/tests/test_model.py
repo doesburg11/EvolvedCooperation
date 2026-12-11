@@ -235,3 +235,201 @@ def test_finite_payoff_bias_in_imitation():
     for _ in range(20000):
         adopt0 += model.imitate(types, W, rng, prm)[0, 0] == D
     assert adopt0 / 20000 == pytest.approx(0.75, abs=0.01)
+
+
+# ---- step 3: births at an energy threshold ----
+
+def test_step2_replays_committed_run():
+    import csv
+    from pathlib import Path
+    rows = list(csv.DictReader(open(Path(model.__file__).parent / "data/step2/runs.csv")))
+    row = next(r for r in rows if r["cell"] == "P2_common_n8" and r["seed"] == "3")
+    res = model.simulate(run.step2_params("P2", "common", 8), 3)
+    assert res["fD"] == pytest.approx(float(row["fD"]), abs=1e-12)
+    assert res["fP_end"] == pytest.approx(float(row["fP_end"]), abs=1e-12)
+
+
+def test_birth_pays_B_and_replaces_another_group_member():
+    prm = Params(n=3, N=2, births=True, commons=True, m=0.0, mu_b=0.0)
+    types = np.array([[D, C, C], [P, P, P]], dtype=np.int8)
+    E = np.array([[2.7, 0.4, 0.5], [1.0, 1.0, 1.0]])
+    t2, E2, nb = model.reproduce(types, E, np.random.default_rng(0), prm)
+    assert nb == 1
+    assert E2[0, 0] == pytest.approx(0.2)  # parent paid B = 2.5
+    assert (t2[0] == D).sum() == 2 and t2[0, 0] == D  # one of the two others replaced
+    replaced = int(np.argmax(t2[0, 1:] == D)) + 1
+    assert E2[0, replaced] == 0.0
+    assert np.array_equal(t2[1], types[1]) and np.array_equal(E2[1], E[1])
+    assert np.array_equal(types[0], [D, C, C])  # input not modified
+
+
+def test_no_birth_below_threshold():
+    prm = Params(n=3, N=2, births=True, commons=True)
+    types = np.array([[D, C, C], [P, P, P]], dtype=np.int8)
+    E = np.full((2, 3), 2.49)
+    t2, E2, nb = model.reproduce(types, E, np.random.default_rng(0), prm)
+    assert nb == 0 and np.array_equal(t2, types) and np.array_equal(E2, E)
+
+
+def test_dispersal_goes_to_another_group_and_mutation_rate():
+    prm = Params(n=4, N=50, births=True, commons=True, m=1.0, mu_b=0.0)
+    types = np.full((50, 4), C, dtype=np.int8)
+    types[0] = D
+    E = np.zeros((50, 4))
+    E[0] = 3.0
+    t2, _, nb = model.reproduce(types, E, np.random.default_rng(1), prm)
+    assert nb == 4 and (t2[0] == D).all() and 1 <= (t2[1:] == D).sum() <= 4
+    prm = Params(n=100, N=100, births=True, commons=True, m=0.0, mu_b=0.2)
+    types = np.full((100, 100), P, dtype=np.int8)
+    E = np.zeros((100, 100))
+    E[:, 0] = 3.0  # one parent per group, so no offspring is overwritten... except by chance never (1 birth/group)
+    t2, _, nb = model.reproduce(types, E, np.random.default_rng(2), prm)
+    assert nb == 100
+    mutants = (t2 != P).sum()
+    assert 8 <= mutants <= 34  # Binomial(100, 0.2)
+    assert set(np.unique(t2)) <= {C, D, P}
+
+
+def test_births_group_size_constant_and_energy_bounded():
+    prm = run.step3_params("P3", "common", 8)
+    prm = Params(**{**prm.as_dict(), "N": 16, "periods": 200})
+    res = model.simulate(prm, 5)
+    assert res["fC"] + res["fP"] + res["fD"] == pytest.approx(1.0)
+    assert 0.3 < res["birth_rate"] < 0.7
+    assert model.simulate(prm, 5)["fD"] == res["fD"]  # reproducible
+
+
+def test_births_selection_direction_without_punishment():
+    # no punishment, no conflict, no mutation, no dispersal: over-grazers out-reproduce restrainers in a mixed group
+    prm = Params(n=40, N=4, births=True, commons=True, p=0.0, k=0.0, eps=0.0, mu_b=0.0, m=0.0, e=0.0,
+                 periods=300, start="common")
+    rng = np.random.default_rng(3)
+    types = np.full((4, 40), C, dtype=np.int8)
+    types[:, :20] = D
+    G = np.ones(4)
+    E = rng.random(types.shape) * prm.B
+    for _ in range(300):
+        coop = types != D
+        W = model.payoffs(types, coop, G, prm)
+        G = model.update_grass(G, model.grazing_rate(coop, prm), prm)
+        types, E, _ = model.reproduce(types, E + W, rng, prm)
+    assert (types == D).mean() > 0.8
+
+
+def test_step3_cells_tasks_and_streams():
+    cells = run.step3_cells()
+    assert len(cells) == 20 and len(set(cells)) == 20
+    t3 = run.step3_tasks()
+    assert len(t3) == 400 and len({s for _, _, s in t3}) == 400  # every run its own stream
+    prm = {c: p for c, p, _ in t3}
+    assert all(p.births and p.commons for p in prm.values())
+    assert prm["P3_common_n32"].p == 0.8 and prm["P3_common_n32"].m == 0.01 and prm["P3_common_n32"].B == 2.5
+    assert prm["X3_common_n32"].p == 0.0 and prm["X3_common_n32"].k == 0.0
+    n3 = prm["N3_foothold_n32"]
+    assert n3.aD == n3.aC and n3.p == 0.0 and n3.coin_conflict
+    assert prm["P3_common_n32_m05"].m == 0.05 and prm["Z3_common_n32"].coin_conflict
+
+
+def test_judge_step3_verdicts_and_validity():
+    good, bad = (0.1, 0.1, 0.6, 0.6), (0.6, 0.6, 0.1, 0.1)
+    neutral = [(1 / 3, 1 / 3, 1 / 3, 1 / 3)] * 20
+    spec = {"N3_common_n32": neutral, "N3_foothold_n32": neutral,
+            "P3_common_n32": [good] * 20, "X3_common_n32": [bad] * 20,
+            "P3_foothold_n32": [good] * 14 + [bad] * 6, "X3_foothold_n32": [bad] * 20}
+    rows = _s2(spec)
+    for r in rows:
+        r["birth_rate"] = 0.5
+    v = run.judge_step2(rows, tag="3")
+    assert v["level2"]["verdict"] == "MET" and v["level1_foothold"]["verdict"] == "NOT MET"
+    assert v["V1_neutral_D_in_0.30_0.37"] and v["V2_in_0.35_0.65"]
+    assert v["fD_P3_minus_X3_common"]["mean"] == pytest.approx(-0.5)
+    rows_bad = _s2({**spec, "N3_common_n32": [(0.5, 0.5, 0.25, 0.25)] * 20})
+    for r in rows_bad:
+        r["birth_rate"] = 0.9
+    v = run.judge_step2(rows_bad, tag="3")
+    assert v["level2"]["verdict"].startswith("INVALID") and not v["V2_in_0.35_0.65"]
+
+
+def test_simultaneous_births_parent_replaced_and_last_writer_wins():
+    # n = 2: each parent's only possible target is the other, so both are replaced by the other's offspring
+    prm = Params(n=2, N=2, births=True, commons=True, m=0.0, mu_b=0.0)
+    types = np.array([[D, P], [C, C]], dtype=np.int8)
+    E = np.array([[2.6, 3.0], [0.1, 0.2]])
+    t2, E2, nb = model.reproduce(types, E, np.random.default_rng(0), prm)
+    assert nb == 2
+    assert list(t2[0]) == [P, D]  # child types come from the state before any replacement
+    assert list(E2[0]) == [0.0, 0.0]  # both places now hold newborns
+    assert np.array_equal(t2[1], types[1]) and np.array_equal(E2[1], E[1])
+
+
+def test_shared_target_keeps_exactly_one_offspring():
+    # n = 3, slots 0 and 1 give birth; whenever both draw slot 2, it holds one of the two child types
+    prm = Params(n=3, N=2, births=True, commons=True, m=0.0, mu_b=0.0)
+    types = np.array([[D, P, C], [C, C, C]], dtype=np.int8)
+    seen = set()
+    rng = np.random.default_rng(4)
+    for _ in range(300):
+        E = np.array([[2.6, 2.6, 0.3], [0.0, 0.0, 0.0]])
+        t2, E2, nb = model.reproduce(types, E, rng, prm)
+        assert nb == 2 and (t2 != C).sum() >= 2 - 1
+        if t2[0, 0] == D and t2[0, 1] == P:  # neither parent replaced: both targeted slot 2
+            seen.add(int(t2[0, 2]))
+            assert E2[0, 2] == 0.0 and E2[0, 0] == pytest.approx(0.1)
+    assert seen == {D, P}  # random order decides which offspring keeps the place
+
+
+def test_conflict_in_births_copies_types_and_energy_not_grass():
+    prm = Params(n=3, N=2, births=True, commons=True, eps=1.0)
+    types = np.array([[P, C, P], [D, D, D]], dtype=np.int8)
+    E = np.array([[0.1, 0.2, 0.3], [1.1, 1.2, 1.3]])
+    G = np.array([1.0, 0.0])  # group 0 wins with probability 1
+    G0 = G.copy()
+    nf = model.conflict_births(types, E, G, np.random.default_rng(0), prm)
+    assert nf == 1
+    assert np.array_equal(types[1], [P, C, P]) and np.array_equal(types[0], [P, C, P])
+    assert np.array_equal(E[1], [0.1, 0.2, 0.3]) and np.array_equal(E[0], [0.1, 0.2, 0.3])
+    assert np.array_equal(G, G0)
+
+
+def test_energy_never_negative_and_below_two_thresholds():
+    prm = Params(n=8, N=16, births=True, commons=True, periods=1)
+    rng = np.random.default_rng(9)
+    types = model.initial_types(Params(n=8, N=16, start="common"))
+    G = np.ones(16)
+    E = rng.random(types.shape) * prm.B
+    for _ in range(300):
+        coop = (types != D) & (rng.random(types.shape) >= prm.e)
+        W = model.payoffs(types, coop, G, prm)
+        G = model.update_grass(G, model.grazing_rate(coop, prm), prm)
+        types, E, _ = model.reproduce(types, E + W, rng, prm)
+        assert E.min() >= 0.0 and E.max() < prm.B  # at most one birth per period is ever due
+
+
+def test_judge_step3_unpaired_bootstrap_v2_alone_and_gate(tmp_path):
+    neutral = [(1 / 3, 1 / 3, 1 / 3, 1 / 3)] * 20
+    pv = [(0.10 + 0.01 * i, 0.1, 0.6, 0.6) for i in range(20)]  # heterogeneous
+    xv = [(0.51 + 0.01 * i, 0.7, 0.1, 0.1) for i in range(20)]  # same spread, same order by index
+    spec = {"N3_common_n32": neutral, "N3_foothold_n32": neutral, "P3_common_n32": pv, "X3_common_n32": xv,
+            "P3_foothold_n32": pv, "X3_foothold_n32": xv}
+    rows = _s2(spec)
+    for r in rows:
+        r["birth_rate"] = 0.9  # V2 fails alone
+    v = run.judge_step2(rows, tag="3")
+    assert v["V1_neutral_D_in_0.30_0.37"] and not v["V2_in_0.35_0.65"]
+    assert not v["level2"]["verdict"].startswith("INVALID")  # V2 does not void the verdict
+    d = v["fD_P3_minus_X3_common"]
+    assert d["mean"] == pytest.approx(-0.41)
+    # paired by index every difference is -0.41, so a paired bootstrap would give a zero-width interval
+    assert 0.04 < d["ci95"][1] - d["ci95"][0] < 0.10
+    # V1 failing only in the end window
+    rows2 = _s2({**spec, "N3_common_n32": [(1 / 3, 0.5, 1 / 3, 0.25)] * 20})
+    for r in rows2:
+        r["birth_rate"] = 0.5
+    v2 = run.judge_step2(rows2, tag="3")
+    assert v2["level2"]["verdict"].startswith("INVALID") and v2["level1_foothold"]["verdict"] == "INVALID"
+    vf = tmp_path / "v.json"
+    vf.write_text('{"verdict": "NOT REPLICATED"}')
+    with pytest.raises(SystemExit):
+        run.main(["step3", "--out", str(tmp_path / "o"), "--step1-verdict", str(vf)])
+    with pytest.raises(SystemExit):
+        run.main(["step3", "--out", str(tmp_path / "o2")])

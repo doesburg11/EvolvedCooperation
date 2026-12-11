@@ -32,6 +32,9 @@ class Params:
     aC: float = 0.25  # restrained grazing rate
     aD: float = 0.45  # over-grazing rate
     r: float = 0.5  # grass regrowth rate
+    births: bool = False  # step 3: births at an energy threshold replace imitation and mutation
+    B: float = 2.5  # energy needed for (and paid at) a birth
+    mu_b: float = 0.02  # mutation probability per birth
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -101,7 +104,8 @@ def imitate(types: np.ndarray, W: np.ndarray, rng: np.random.Generator, prm: Par
     return np.where(adopt, types[mg, mj], types)
 
 
-def conflict(types: np.ndarray, G: np.ndarray, rng: np.random.Generator, prm: Params) -> tuple[np.ndarray, int]:
+def conflict_pairs(types: np.ndarray, G: np.ndarray, rng: np.random.Generator, prm: Params):
+    """Winner and loser group indices of this period's conflicts (disjoint pairs)."""
     N = types.shape[0]
     perm = rng.permutation(N)
     a, b = perm[0::2], perm[1::2]
@@ -116,9 +120,51 @@ def conflict(types: np.ndarray, G: np.ndarray, rng: np.random.Generator, prm: Pa
     a_wins = rng.random(a.size) < pa
     winners = np.where(a_wins, a, b)[fight]
     losers = np.where(a_wins, b, a)[fight]
+    return winners, losers
+
+
+def conflict(types: np.ndarray, G: np.ndarray, rng: np.random.Generator, prm: Params) -> tuple[np.ndarray, int]:
+    winners, losers = conflict_pairs(types, G, rng, prm)
     out = types.copy()
     out[losers] = types[winners]  # pairs are disjoint; grass stays with the territory
-    return out, int(fight.sum())
+    return out, int(winners.size)
+
+
+def conflict_births(types: np.ndarray, E: np.ndarray, G: np.ndarray, rng: np.random.Generator, prm: Params) -> int:
+    """Step 3 conflict, in place: losers become copies of winners (types and energy); G is not touched."""
+    winners, losers = conflict_pairs(types, G, rng, prm)
+    types[losers] = types[winners]
+    E[losers] = E[winners]
+    return int(winners.size)
+
+
+def reproduce(types: np.ndarray, E: np.ndarray, rng: np.random.Generator, prm: Params):
+    """Births at the energy threshold; each offspring replaces another individual. Returns types, E, births."""
+    N, n = types.shape
+    born = E >= prm.B
+    g, i = np.nonzero(born)
+    nb = g.size
+    E = E - prm.B * born
+    types = types.copy()
+    if nb == 0:
+        return types, E, 0
+    child = types[g, i]
+    mut = rng.random(nb) < prm.mu_b
+    shift = rng.integers(1, 3, size=nb).astype(np.int8)
+    child = np.where(mut, (child + shift) % 3, child).astype(np.int8)
+    disperse = rng.random(nb) < prm.m
+    g_other = rng.integers(0, N - 1, size=nb)
+    g_other = g_other + (g_other >= g)  # another group
+    j_own = rng.integers(0, n - 1, size=nb)
+    j_own = j_own + (j_own >= i)  # another member of the parent's group
+    j_other = rng.integers(0, n, size=nb)
+    tg = np.where(disperse, g_other, g)
+    tj = np.where(disperse, j_other, j_own)
+    order = rng.permutation(nb)  # applied in random order; a later offspring keeps a shared place
+    for q in order:
+        types[tg[q], tj[q]] = child[q]
+        E[tg[q], tj[q]] = 0.0
+    return types, E, nb
 
 
 def mutate(types: np.ndarray, rng: np.random.Generator, prm: Params) -> np.ndarray:
@@ -136,15 +182,26 @@ def simulate(prm: Params, seed: int) -> dict:
     freq = np.empty((T, 3))
     grass = np.empty(T)
     conflicts = 0
+    births = 0
+    if prm.births:
+        if not prm.commons:
+            raise ValueError("births are defined for the commons model only")
+        E = rng.random(types.shape) * prm.B
     for t in range(T):
         coop = (types != D) & (rng.random(types.shape) >= prm.e)
         W = payoffs(types, coop, G, prm)
         if prm.commons:
             G = update_grass(G, grazing_rate(coop, prm), prm)
-        types = imitate(types, W, rng, prm)
-        types, nf = conflict(types, G, rng, prm)
-        conflicts += nf
-        types = mutate(types, rng, prm)
+        if prm.births:
+            E = E + W
+            types, E, nb = reproduce(types, E, rng, prm)
+            births += nb
+            conflicts += conflict_births(types, E, G, rng, prm)
+        else:
+            types = imitate(types, W, rng, prm)
+            types, nf = conflict(types, G, rng, prm)
+            conflicts += nf
+            types = mutate(types, rng, prm)
         counts = np.bincount(types.ravel(), minlength=3) / types.size
         freq[t] = counts[[C, P, D]]
         grass[t] = G.mean()
@@ -160,5 +217,6 @@ def simulate(prm: Params, seed: int) -> dict:
         "fD_end": float(end[2]),
         "grass": float(grass[half:].mean()),
         "conflicts": conflicts,
+        "birth_rate": births / (types.size * T),
         "series": np.column_stack([freq, grass])[::10].astype(np.float32),
     }
