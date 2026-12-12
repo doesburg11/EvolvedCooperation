@@ -1,0 +1,2 @@
+{"design": "B", "a": 0.45, "k": 1, "floor": 0.0625, "ration": false, "ext": 8, "N": 128, "med_life": 1746.0, "n_mean": 22.70569654721708, "n_sd": 12.995155448943448, "G_mean": 0.33888786191208364, "G_sd": 0.22008716778778495, "corr_nG": -0.48573577527381745, "nmax": 57, "deficit_per_death": 0.0, "floorhits": 18111, "sec": 8.1}
+{"design": "B", "a": 0.45, "k": 1, "floor": 0.00390625, "ration": false, "ext": 128, "N": 128, "med_life": 106.0, "n_mean": 0, "n_sd": 0, "G_mean": 0, "G_sd": 0, "corr_nG": null, "nmax": 57, "deficit_per_death": 0.0, "floorhits": 99, "sec": 8.0}

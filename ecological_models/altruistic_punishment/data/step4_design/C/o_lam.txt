@@ -1,0 +1,19 @@
+fixed grass income I (net of punishment) -> growth/period, births, mean E   [m0=0.325, sd=1, B=2.5]
+  I=-0.3500  lambda=-0.4294  births=0.0358  deaths=0.3848  meanE=1.032
+  I=-0.1500  lambda=-0.2616  births=0.0602  deaths=0.2903  meanE=1.135
+  I=+0.0000  lambda=-0.1516  births=0.0858  deaths=0.2265  meanE=1.215
+  I=+0.0500  lambda=-0.1176  births=0.0959  deaths=0.2069  meanE=1.241
+  I=+0.1000  lambda=-0.0850  births=0.1069  deaths=0.1884  meanE=1.267
+  I=+0.1445  lambda=-0.0568  births=0.1174  deaths=0.1726  meanE=1.290
+  I=+0.2000  lambda=-0.0233  births=0.1313  deaths=0.1543  meanE=1.318
+  I=+0.2300  lambda=-0.0056  births=0.1393  deaths=0.1449  meanE=1.333
+  I=+0.2400  lambda=+0.0004  births=0.1421  deaths=0.1417  meanE=1.339
+  I=+0.2500  lambda=+0.0060  births=0.1448  deaths=0.1388  meanE=1.343
+  I=+0.2600  lambda=+0.0118  births=0.1477  deaths=0.1358  meanE=1.348
+  I=+0.2700  lambda=+0.0175  births=0.1505  deaths=0.1329  meanE=1.354
+  I=+0.3000  lambda=+0.0343  births=0.1593  deaths=0.1244  meanE=1.368
+  I=+0.3500  lambda=+0.0615  births=0.1745  deaths=0.1110  meanE=1.392
+  I=+0.4500  lambda=+0.1131  births=0.2073  deaths=0.0876  meanE=1.438
+  I=+0.5000  lambda=+0.1379  births=0.2251  deaths=0.0773  meanE=1.460
+  I=+0.6500  lambda=+0.2072  births=0.2823  deaths=0.0520  meanE=1.522
+  I=+0.9000  lambda=+0.3105  births=0.3891  deaths=0.0250  meanE=1.609

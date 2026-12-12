@@ -1,0 +1,22 @@
+n0 8 a 0.25 n=6.6±3.6 (CV 0.54) G=0.572±0.187 S=0.406±0.159 b=0.132 extinct 128/128
+/tmp/claude-1000/s/124401607602/scratchpad/step4_design/C/run_single2.py:13: RuntimeWarning: Mean of empty slice.
+  return (f"n={n[alive].mean():.1f}±{n[alive].std():.1f} (CV {n[alive].std()/n[alive].mean():.2f}) G={G[alive].mean():.3f}±{G[alive].std():.3f} "
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:222: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:180: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:214: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/home/doesburg/Projects/EvolvedCooperation/.conda/lib/python3.11/site-packages/numpy/_core/_methods.py:214: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/tmp/claude-1000/s/124401607602/scratchpad/step4_design/C/run_single2.py:14: RuntimeWarning: Mean of empty slice.
+  f"S={S[alive].mean():.3f}±{S[alive].std():.3f} b={b:.3f} extinct {ever}/128")
+n0 8 a 0.45 n=nan±nan (CV nan) G=nan±nan S=nan±nan b=0.000 extinct 128/128
+n0 16 a 0.25 n=14.3±6.1 (CV 0.42) G=0.548±0.162 S=0.442±0.133 b=0.143 extinct 104/128
+n0 16 a 0.45 n=11.7±5.8 (CV 0.50) G=0.315±0.195 S=0.196±0.117 b=0.145 extinct 128/128
+n0 64 a 0.25 n=62.6±12.0 (CV 0.19) G=0.510±0.079 S=0.487±0.062 b=0.142 extinct 0/128
+n0 64 a 0.45 n=50.2±12.7 (CV 0.25) G=0.288±0.101 S=0.216±0.070 b=0.143 extinct 0/128

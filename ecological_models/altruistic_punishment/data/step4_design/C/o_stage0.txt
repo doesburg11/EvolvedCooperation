@@ -1,0 +1,8 @@
+R: b0=0.1424 n=31.76 G=0.502 S=0.474 occ=127.99 ext/run=2.4 max n=81
+O: b=0.1443 n=24.87 G=0.288 S=0.205 occ=127.80 ext/run=32.6 max n=74
+eps = 0.00689; w = 0.635; tau_g = 76.7 generations; T_gen = 920; T = 6500 periods; generation = 7.02 periods
+t_bal (common): 5-seed mean of D stays in 0.30-0.37 from period 500  (min after: 0.302, max 0.360)
+t_bal (foothold): 5-seed mean of D stays in 0.30-0.37 from period 750  (min after: 0.319, max 0.365)
+6 s
+mean field a=0.25: iterated to G=0.4800 n=33.28; closed form G*=0.4800 n*=33.28 S*=0.499; eigenvalues [0.88+0.148j 0.88-0.148j] |ev|=0.892 period=37.8 decay time=8.8
+mean field a=0.45: iterated to G=0.2667 n=26.07; closed form G*=0.2667 n*=26.07 S*=0.217; eigenvalues [0.933+0.216j 0.933-0.216j] |ev|=0.958 period=27.6 decay time=23.3

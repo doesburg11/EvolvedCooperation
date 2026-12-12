@@ -190,3 +190,61 @@ conflict held defectors at about 0.19 against 0.76 without punishment and 0.34 u
 single punisher group spread through a defector population in the registered test; the registered level-2
 bar was missed for the second time (12/20). Open, and not run without a new agreement with the user:
 starvation and variable group size; a PredPreyGrass port (which has no group conflict yet); any rerun.
+
+## 3. Step 4: starvation and variable group size: **STOPPED at the design stage for futility** (2026-12-12)
+
+Requested by the user on 2026-12-11 ("starvation and variable group size"). Nothing was registered or run in
+the module; no `model_step4.py`, no pre-registration. The stop was decided by the user on 2026-12-12 after the
+design analysis below.
+
+**How the design was done.** Three independent designs, each with allowed computations only (single-type
+worlds, type-neutral worlds, mean-field and closed-form estimates; no mixed-type run with punishment), then
+three independent critiques. Raw output: [`data/step4_design/`](data/step4_design/)
+(`designs_and_critiques.json` holds the six reports; the subfolders hold the scratch code and its output).
+
+Values of M and eps below are design values expected from scratch analysis, not measured or registered.
+
+| Design | Main rules | Predicted level 2 | Predicted foothold |
+| --- | --- | --- | --- |
+| A, minimal change | step 3 plus income luck, metabolic cost M ≈ 1.27, death at E ≤ 0, birth at E ≥ 2B; conflict rate converted to step 3's conflicts per birth (eps ≈ 0.0035) | ~8% (~45% predicted with the literal eps = 0.015) | ~1-2% |
+| B, ecological realism | no baseline income, meals with probability 2aG, M = 0.25, grass floor, conflict decided by numbers, literal eps | ~28% | ~30% |
+| C, validity first | step 3's payoff plus M ≈ 1.33 and Gaussian luck, even split at birth, conflict on size-weighted grass, eps ≈ 0.0069, gates on neutral and all-over-grazer worlds | ~8% (3-15%) | ~1% |
+
+**What the analysis found** (estimates from scratch code and closed-form arguments, not from registered runs):
+
+- **Regulation and selection strength appear tied.** Design C estimated selection against a lone
+  over-grazer in a persisting group at about 0.75 per generation, against step 3's about 0.18. In C's scan,
+  the luck level needed to bring selection near step 3's (SD about 2.4) made isolated groups die out
+  (128/128 within 2,000 periods); at C's chosen SD = 1 only a few isolated groups died out. On these
+  estimates, step 4 could not change only the ingredient and keep step 3's balance between within-group and
+  between-group selection.
+- **Cooperative groups were estimated to lose part of their conflict advantage.** In single-type scratch
+  runs, all-restrainer groups settle at about 32 members and grass 0.50, all-over-grazer groups at about 25
+  and 0.29, so the advantage a restrainer group has in conflict shrinks (in A from 0.70 to 0.61). Over-grazer
+  groups become nearly closed to cooperators, so occupied over-grazer territories are won back mainly
+  through conflict; empty patches can be recolonised by dispersers.
+- **The individual-share outcome would change mechanically.** The registered threshold stays the same, but
+  over-grazer groups hold fewer members, so the defector share among individuals falls even when defectors
+  hold as many territories. The critics required territory-weighted shares to be reported beside it.
+- **The conflict clock is a fork that could swing the verdict.** Births per individual per period fall from
+  0.31 to about 0.07-0.14. Keeping step 3's conflicts per generation gives the ~8% above; keeping the literal
+  eps = 0.015 per period gives about 4 times more conflicts per generation (~45% predicted in A). The latter
+  would not preserve step 3's conflicts-per-birth scale: it strengthens between-group selection relative to
+  step 3.
+- **Foothold spread was predicted to be very unlikely.** Under C's closed-form assumptions a single punisher
+  group is lost early with probability about 0.58, so at most about 42% of seeds can spread; the implied
+  binomial chance of 15/20 is about 0.3%.
+- **Design B found a different mechanism.** Without baseline income, all-over-grazer groups boom, crash and
+  die out (median 100-145 periods in scratch runs) while all-restrainer groups are stable, so emptied patches
+  can be recolonised by dispersers from restrainer groups, a route to between-group selection besides
+  conflict. All three critics ruled B out as step 4: it changes at least five rules at once, and its effect depends on a grass-floor parameter with no counterpart in steps 1-3. It would be a new
+  rung, not step 4.
+
+**Decision.** The designs closest to step 3 (A and C; C ranked first by all three critiques, A second by two
+of them) predict level 2 at about 8%, below the ~20% futility line of PredPreyGrass/CLAUDE.md (section 3.7).
+Judging that a miss would not change the next decision, the user stopped step 4 here; no registered run
+tested the prediction. No prediction was registered, so
+there is no prediction-vs-outcome row; the estimates above stay as design-stage estimates only.
+
+**The punishment line is closed** (steps 1-3 run, step 4 stopped at design). Open and not started without the
+user: demographic burn-out with recolonisation (design B) as its own rung; a PredPreyGrass port.

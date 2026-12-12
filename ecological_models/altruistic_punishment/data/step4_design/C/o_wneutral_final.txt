@@ -1,0 +1,10 @@
+common D long-run mean over seeds 0.3399 (sd 0.0173, min 0.305, max 0.372); end 0.3503 (sd 0.0335, min 0.297 max 0.442)
+   P long-run 0.3277 C long-run 0.3324
+   D at 5,10,20,30,50,75,100%% of run: [0.251 0.307 0.328 0.33  0.335 0.345 0.341]
+   P at 5,10,20,30,50,75,100%% of run: [0.495 0.371 0.327 0.345 0.327 0.324 0.32 ]
+   mean n 31.75 b 0.1425 G 0.502 occ 127.98 ext/run 3.1 recol/run 3.1 secs 4.3
+foothold D long-run mean over seeds 0.3275 (sd 0.0150, min 0.298, max 0.354); end 0.3277 (sd 0.0287, min 0.296 max 0.405)
+   P long-run 0.3316 C long-run 0.3409
+   D at 5,10,20,30,50,75,100%% of run: [0.492 0.368 0.33  0.345 0.326 0.324 0.322]
+   P at 5,10,20,30,50,75,100%% of run: [0.254 0.324 0.342 0.324 0.338 0.33  0.338]
+   mean n 31.75 b 0.1425 G 0.502 occ 127.98 ext/run 3.1 recol/run 3.1 secs 3.1

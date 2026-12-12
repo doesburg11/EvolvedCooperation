@@ -1,0 +1,4 @@
+N=24 u=0.01: mean generations for a neutral label to fall from 100% to <=27%: 92; from 70%: 57; from 50%: 36
+N=30 u=0.01: mean generations for a neutral label to fall from 100% to <=27%: 93; from 70%: 61; from 50%: 36
+N=32 u=0.01: mean generations for a neutral label to fall from 100% to <=27%: 98; from 70%: 64; from 50%: 40
+N=64 u=0.01: mean generations for a neutral label to fall from 100% to <=27%: 113; from 70%: 78; from 50%: 50

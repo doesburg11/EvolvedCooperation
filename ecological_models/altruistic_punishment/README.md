@@ -1,10 +1,12 @@
 # Altruistic punishment and group selection
 
-**Status (2026-12-11): steps 1-3 done, hard stop reached.** Step 1 replicated Boyd, Gintis, Bowles &
+**Status (2026-12-12): line closed.** Steps 1-3 done; step 4 (starvation and variable group size) stopped at
+the design stage for futility (predicted level 2 about 8%, below the 20% line). Step 1 replicated Boyd, Gintis, Bowles &
 Richerson (2003). Step 2 (a grass commons, types passed on by imitation): level 2 **not met** (9/20 seeds, 15
 needed). Step 3 (the same with births at an energy threshold): level 2 **not met** again (12/20); spread from
 one cooperative group **met** (16/20, control 0/20). In both steps punishment cut the defector share to about
-0.2 against 0.7-0.76 with punishment off. Details: [RESULTS.md](RESULTS.md); pre-registrations:
+0.2 against 0.7-0.76 with punishment off. Step 4: see
+[RESULTS.md section 3](RESULTS.md). Details: [RESULTS.md](RESULTS.md); pre-registrations:
 [PREREG.md](PREREG.md), [PREREG_STEP3.md](PREREG_STEP3.md).
 
 ## Question
@@ -46,6 +48,12 @@ second-order free riders keep arising?
   groups: 16/20, met. With conflicts decided by a coin, defectors were at about the neutral level. Births ran slower than
   planned (0.31 per individual per period against a registered 0.35-0.65), so step 3 is not a clean
   comparison with step 2.
+
+- Step 4 (design only, nothing run): scratch estimates put selection against a lone over-grazer in a
+  group that persists under starvation at about 4 times step 3's per generation, with cooperative groups
+  losing part of their conflict advantage; the two designs closest to step 3 predicted level 2 at about 8%.
+  Stopped for futility. In scratch runs of a design without baseline income, over-grazer groups burned out on
+  their own (a possible new rung, not run).
 
 ## Run
 

@@ -1,0 +1,1 @@
+death hazard by periods since last split (0,1,2,3,5,10,20): [0.078 0.151 0.17  0.176 0.179 0.18  0.183] overall 0.142
