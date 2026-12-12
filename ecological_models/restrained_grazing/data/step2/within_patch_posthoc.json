@@ -1,0 +1,181 @@
+{
+ "replay_mismatches": 0,
+ "trials": 12000,
+ "registered_stop_within_replay": 10581,
+ "arms": {
+  "D_P_near": {
+   "100": {
+    "trials_with_mates": 1491,
+    "births_focal_minus_mates": 0.3268499888218198,
+    "ci95": [
+     0.2936357953521769,
+     0.3614611785314031
+    ],
+    "survival_focal_minus_mates": 0.26820925553319924
+   },
+   "300": {
+    "trials_with_mates": 1491,
+    "births_focal_minus_mates": 0.24532752067963337,
+    "ci95": [
+     0.20009903253754333,
+     0.2910263763223047
+    ],
+    "survival_focal_minus_mates": -0.07445785826067516
+   },
+   "1000": {
+    "trials_with_mates": 1491,
+    "births_focal_minus_mates": 0.07627990163201431,
+    "ci95": [
+     0.015023793023092931,
+     0.13646114157736103
+    ],
+    "survival_focal_minus_mates": -0.018186899172814665
+   }
+  },
+  "D_P_rand": {
+   "100": {
+    "trials_with_mates": 1485,
+    "births_focal_minus_mates": 0.30387205387205385,
+    "ci95": [
+     0.2745599010639247,
+     0.3335067418165823
+    ],
+    "survival_focal_minus_mates": 0.3387542087542088
+   },
+   "300": {
+    "trials_with_mates": 1485,
+    "births_focal_minus_mates": 0.10942760942760943,
+    "ci95": [
+     0.047985599891830176,
+     0.1766288612564662
+    ],
+    "survival_focal_minus_mates": -0.07805836139169472
+   },
+   "1000": {
+    "trials_with_mates": 1485,
+    "births_focal_minus_mates": -0.14921436588103254,
+    "ci95": [
+     -0.23437286973099902,
+     -0.05326501422533551
+    ],
+    "survival_focal_minus_mates": -0.021268237934904597
+   }
+  },
+  "D_N_near": {
+   "100": {
+    "trials_with_mates": 1567,
+    "births_focal_minus_mates": 0.012763241863433321,
+    "ci95": [
+     -0.017203248451847102,
+     0.04552712783642255
+    ],
+    "survival_focal_minus_mates": 0.0016379493724739517
+   },
+   "300": {
+    "trials_with_mates": 1567,
+    "births_focal_minus_mates": 0.014815996596468851,
+    "ci95": [
+     -0.03183067051894878,
+     0.06440171138153841
+    ],
+    "survival_focal_minus_mates": 0.000797702616464594
+   },
+   "1000": {
+    "trials_with_mates": 1567,
+    "births_focal_minus_mates": -0.03581152946181663,
+    "ci95": [
+     -0.11665553270308428,
+     0.045122289748245004
+    ],
+    "survival_focal_minus_mates": -0.014465007445224418
+   }
+  },
+  "D_W_near": {
+   "100": {
+    "trials_with_mates": 1690,
+    "births_focal_minus_mates": 1.8770790140168838,
+    "ci95": [
+     1.84396468080685,
+     1.9086498054660752
+    ],
+    "survival_focal_minus_mates": 0.47338032611701253
+   },
+   "300": {
+    "trials_with_mates": 1690,
+    "births_focal_minus_mates": 3.9653675285923797,
+    "ci95": [
+     3.9084107234751015,
+     4.02516200164249
+    ],
+    "survival_focal_minus_mates": 0.35868776030018634
+   },
+   "1000": {
+    "trials_with_mates": 1690,
+    "births_focal_minus_mates": 4.537691429215098,
+    "ci95": [
+     4.443797601137607,
+     4.629030213450861
+    ],
+    "survival_focal_minus_mates": 0.00010115952423644733
+   }
+  },
+  "R_P_near": {
+   "100": {
+    "trials_with_mates": 310,
+    "births_focal_minus_mates": 0.03064516129032258,
+    "ci95": [
+     -0.08165066026410564,
+     0.1549145864184472
+    ],
+    "survival_focal_minus_mates": 0.08870967741935484
+   },
+   "300": {
+    "trials_with_mates": 310,
+    "births_focal_minus_mates": 0.3209677419354839,
+    "ci95": [
+     0.06510617760617761,
+     0.6076999004644988
+    ],
+    "survival_focal_minus_mates": 0.17580645161290323
+   },
+   "1000": {
+    "trials_with_mates": 310,
+    "births_focal_minus_mates": 0.6854838709677419,
+    "ci95": [
+     0.32881816727970575,
+     1.0769301470588235
+    ],
+    "survival_focal_minus_mates": 0.016129032258064516
+   }
+  },
+  "R_N_near": {
+   "100": {
+    "trials_with_mates": 317,
+    "births_focal_minus_mates": 0.028391167192429023,
+    "ci95": [
+     -0.12219474670471242,
+     0.174344017747858
+    ],
+    "survival_focal_minus_mates": -0.015772870662460567
+   },
+   "300": {
+    "trials_with_mates": 317,
+    "births_focal_minus_mates": -0.05993690851735016,
+    "ci95": [
+     -0.24075369075369074,
+     0.12414896087309875
+    ],
+    "survival_focal_minus_mates": -0.031545741324921134
+   },
+   "1000": {
+    "trials_with_mates": 317,
+    "births_focal_minus_mates": -0.08832807570977919,
+    "ci95": [
+     -0.28061631008455823,
+     0.11608375328659065
+    ],
+    "survival_focal_minus_mates": 0.0
+   }
+  }
+ }
+}

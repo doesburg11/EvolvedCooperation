@@ -1,7 +1,9 @@
 # Restrained grazing (Pepper & Smuts 2000)
 
-**Status (2026-12-12): step 1 REPLICATED; step 2 (goal test) needs the user's approval.** Details:
-[RESULTS.md](RESULTS.md); pre-registration: [PREREG.md](PREREG.md).
+**Status (2026-12-12): step 1 REPLICATED; step 2 (over-grazers arising by mutation): level 2 MET and level 1 MET**
+in the registered cell, with offspring next to the parent and placed at random. A post-hoc check (not registered)
+leaves open whether restraint has a lasting cost to the individual (a real dilemma) or is closer to mutual benefit. Details:
+[RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md).
 
 ## Question
 
@@ -33,11 +35,21 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
   the candidate cells for a goal test. Step 1 reproduces frequency patterns only; the between-patch selection the
   paper reports (its Price decomposition) was not measured.
 
+- Step 2 (patch width 4, gap 5; mutation 0.01 per birth): 2,000 single over-grazers introduced into restrained
+  populations all died out (a label-only neutral mutant fixed 18 times); with wide patches they fixed 98% of the
+  time (the mechanism-off control). A single restrainer introduced among over-grazers fixed 42% of the time
+  (neutral 5%); 26% with random placement. Under recurrent mutation over-grazers stayed at about 1% in 20 of 20 runs
+  from both starts. Post hoc (not registered): an over-grazer has more offspring than its restrained patch-mates in
+  its first few hundred steps; by step 1,000 the edge is smaller or reversed, depending on offspring placement.
+  Whether restraint has a lasting individual cost was not measured.
+
 ## Run
 
 ```bash
 .conda/bin/python -m pytest -q ecological_models/restrained_grazing/tests
 .conda/bin/python -m ecological_models.restrained_grazing.run step1 --out <new dir>
+.conda/bin/python -m ecological_models.restrained_grazing.run step2 --out <new dir>
+.conda/bin/python -m ecological_models.restrained_grazing.analysis.within_patch   # post-hoc, reads data/step2
 ```
 
-About half a minute on 30 cores.
+Each step takes under two minutes on 30 cores.

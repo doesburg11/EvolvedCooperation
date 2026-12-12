@@ -1,0 +1,503 @@
+{
+ "verdicts": {
+  "near": {
+   "level2": "MET",
+   "level1": "MET",
+   "I2_p": 9.999000099990002e-05,
+   "M2_keeps_down": 20,
+   "C_p": 9.999000099990002e-05,
+   "C_takeover": 20,
+   "I1a_p": 9.999000099990002e-05,
+   "I1a_above_1_over_N": true,
+   "I1b_p": 9.999000099990002e-05,
+   "M1_keeps_down_rare": 20,
+   "rho": {
+    "D_P_near": 0.0,
+    "D_N_near": 0.009,
+    "D_W_near": 0.98,
+    "D_NW_near": 0.0075,
+    "R_P_near": 0.423,
+    "R_N_near": 0.048
+   }
+  },
+  "rand": {
+   "level2": "MET",
+   "level1": "MET",
+   "I2_p": 0.0010998900109989002,
+   "M2_keeps_down": 20,
+   "C_p": 9.999000099990002e-05,
+   "C_takeover": 20,
+   "I1a_p": 9.999000099990002e-05,
+   "I1a_above_1_over_N": true,
+   "I1b_p": 9.999000099990002e-05,
+   "M1_keeps_down_rare": 20,
+   "rho": {
+    "D_P_rand": 0.0,
+    "D_N_rand": 0.0055,
+    "D_W_rand": 0.9795,
+    "D_NW_rand": 0.01,
+    "R_P_rand": 0.255,
+    "R_N_rand": 0.0305
+   }
+  }
+ },
+ "validity": {
+  "V1": {
+   "D_P_near": true,
+   "D_N_near": true,
+   "D_W_near": true,
+   "D_NW_near": true,
+   "R_P_near": true,
+   "R_N_near": true,
+   "D_P_rand": true,
+   "D_N_rand": true,
+   "D_W_rand": true,
+   "D_NW_rand": true,
+   "R_P_rand": true,
+   "R_N_rand": true
+  },
+  "V2": {
+   "D_N_near": true,
+   "D_NW_near": true,
+   "R_N_near": true,
+   "D_N_rand": true,
+   "D_NW_rand": true,
+   "R_N_rand": true
+  },
+  "V3_W_extinct_common": {
+   "near": 0,
+   "rand": 0
+  }
+ },
+ "trials": {
+  "D_P_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 0,
+   "lost": 2000,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 125.725,
+   "reached_half": 0,
+   "mean_steps_to_loss": 182.177,
+   "mean_steps_to_fix": null
+  },
+  "D_N_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 18,
+   "lost": 1982,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.009,
+   "resident_N": 125.95,
+   "reached_half": 39,
+   "mean_steps_to_loss": 1873.4404641775984,
+   "mean_steps_to_fix": 44267.5
+  },
+  "D_W_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 1960,
+   "lost": 40,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.98,
+   "resident_N": 122.675,
+   "reached_half": 1960,
+   "mean_steps_to_loss": 18.875,
+   "mean_steps_to_fix": 614.3678571428571
+  },
+  "D_NW_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 15,
+   "lost": 1981,
+   "unresolved": 4,
+   "extinct": 0,
+   "rho": 0.0075,
+   "resident_N": 123.5,
+   "reached_half": 29,
+   "mean_steps_to_loss": 2468.9273094396767,
+   "mean_steps_to_fix": 69390.8
+  },
+  "R_P_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 846,
+   "lost": 1154,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.423,
+   "resident_N": 21.1,
+   "reached_half": 847,
+   "mean_steps_to_loss": 54.12738301559792,
+   "mean_steps_to_fix": 1302.6583924349882
+  },
+  "R_N_near": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 96,
+   "lost": 1904,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.048,
+   "resident_N": 20.725,
+   "reached_half": 213,
+   "mean_steps_to_loss": 221.14285714285714,
+   "mean_steps_to_fix": 1481.1770833333333
+  },
+  "D_P_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 0,
+   "lost": 2000,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 126.75,
+   "reached_half": 0,
+   "mean_steps_to_loss": 210.337,
+   "mean_steps_to_fix": null
+  },
+  "D_N_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 11,
+   "lost": 1989,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0055,
+   "resident_N": 125.875,
+   "reached_half": 28,
+   "mean_steps_to_loss": 1217.0930115635997,
+   "mean_steps_to_fix": 43782.36363636364
+  },
+  "D_W_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 1959,
+   "lost": 41,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9795,
+   "resident_N": 121.675,
+   "reached_half": 1959,
+   "mean_steps_to_loss": 21.585365853658537,
+   "mean_steps_to_fix": 494.23991832567634
+  },
+  "D_NW_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 20,
+   "lost": 1979,
+   "unresolved": 1,
+   "extinct": 0,
+   "rho": 0.01,
+   "resident_N": 123.0,
+   "reached_half": 37,
+   "mean_steps_to_loss": 2918.390096008085,
+   "mean_steps_to_fix": 82657.55
+  },
+  "R_P_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 510,
+   "lost": 1490,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.255,
+   "resident_N": 32.55,
+   "reached_half": 510,
+   "mean_steps_to_loss": 64.0261744966443,
+   "mean_steps_to_fix": 1227.3509803921568
+  },
+  "R_N_rand": {
+   "burnins_alive": 40,
+   "trials": 2000,
+   "fixed": 61,
+   "lost": 1939,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0305,
+   "resident_N": 31.625,
+   "reached_half": 99,
+   "mean_steps_to_loss": 125.44301186178443,
+   "mean_steps_to_fix": 1166.4754098360656
+  }
+ },
+ "maintenance": {
+  "M_N_near_common": {
+   "keeps_down": 1,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.4407336389933513,
+   "d_end_mean": 0.4836103168739638,
+   "pop_long_mean": 125.99825000000001,
+   "births_per_step": 0.38552349999999996
+  },
+  "M_N_near_rare": {
+   "keeps_down": 1,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.5182858632223203,
+   "d_end_mean": 0.4696932327947924,
+   "pop_long_mean": 125.99495999999999,
+   "births_per_step": 0.385672
+  },
+  "M_N_rand_common": {
+   "keeps_down": 5,
+   "takeover": 2,
+   "extinct": 0,
+   "d_long_mean": 0.3855241429047535,
+   "d_end_mean": 0.4072062304681384,
+   "pop_long_mean": 126.11077800000001,
+   "births_per_step": 0.46867649999999994
+  },
+  "M_N_rand_rare": {
+   "keeps_down": 2,
+   "takeover": 2,
+   "extinct": 0,
+   "d_long_mean": 0.5127070028085562,
+   "d_end_mean": 0.5803765319459203,
+   "pop_long_mean": 126.104889,
+   "births_per_step": 0.46859699999999993
+  },
+  "M_P_near_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.008009709999141629,
+   "d_end_mean": 0.00899752475710524,
+   "pop_long_mean": 122.324172,
+   "births_per_step": 0.3926675
+  },
+  "M_P_near_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.00831983550412092,
+   "d_end_mean": 0.008145533971397745,
+   "pop_long_mean": 122.18826199999998,
+   "births_per_step": 0.3920105
+  },
+  "M_P_near_mu05_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.0497233678607351,
+   "d_end_mean": 0.0489722958769889,
+   "pop_long_mean": 106.53383999999998,
+   "births_per_step": 0.414719
+  },
+  "M_P_near_mu05_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.04971569009986579,
+   "d_end_mean": 0.05077840571275871,
+   "pop_long_mean": 106.616761,
+   "births_per_step": 0.4144045
+  },
+  "M_P_near_w3g3_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.011089014030642486,
+   "d_end_mean": 0.010230056000866407,
+   "pop_long_mean": 119.174317,
+   "births_per_step": 0.360294
+  },
+  "M_P_near_w3g3_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.011052799788032697,
+   "d_end_mean": 0.011679792327124908,
+   "pop_long_mean": 119.19804499999998,
+   "births_per_step": 0.35950799999999994
+  },
+  "M_P_near_w3g4_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.0051933813038680336,
+   "d_end_mean": 0.005084057824693438,
+   "pop_long_mean": 122.06545100000001,
+   "births_per_step": 0.453123
+  },
+  "M_P_near_w3g4_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.005075701115452514,
+   "d_end_mean": 0.004793913337579014,
+   "pop_long_mean": 122.14473100000001,
+   "births_per_step": 0.4515200000000001
+  },
+  "M_P_near_w4g4_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.020161315771757046,
+   "d_end_mean": 0.02326900391662531,
+   "pop_long_mean": 117.193929,
+   "births_per_step": 0.3339925
+  },
+  "M_P_near_w4g4_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.020381989170204777,
+   "d_end_mean": 0.01683022170790021,
+   "pop_long_mean": 117.21302699999998,
+   "births_per_step": 0.333895
+  },
+  "M_P_rand_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.01001463299008098,
+   "d_end_mean": 0.009514634872178244,
+   "pop_long_mean": 122.19572999999998,
+   "births_per_step": 0.48157750000000005
+  },
+  "M_P_rand_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.010235249562483877,
+   "d_end_mean": 0.010313800210763037,
+   "pop_long_mean": 122.10590499999998,
+   "births_per_step": 0.48178350000000003
+  },
+  "M_P_rand_mu05_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.061681976814830265,
+   "d_end_mean": 0.05719910606144325,
+   "pop_long_mean": 106.340527,
+   "births_per_step": 0.5209285
+  },
+  "M_P_rand_mu05_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.06279048478920532,
+   "d_end_mean": 0.06665727201575701,
+   "pop_long_mean": 106.05645999999999,
+   "births_per_step": 0.5208625
+  },
+  "M_P_rand_w3g3_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.012344108075523132,
+   "d_end_mean": 0.014155007748097498,
+   "pop_long_mean": 119.18691799999999,
+   "births_per_step": 0.41989199999999993
+  },
+  "M_P_rand_w3g3_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.01241654303876537,
+   "d_end_mean": 0.012860335234256125,
+   "pop_long_mean": 119.19076399999999,
+   "births_per_step": 0.4193975
+  },
+  "M_P_rand_w3g4_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.005191986497334186,
+   "d_end_mean": 0.004766836697215379,
+   "pop_long_mean": 122.85597899999998,
+   "births_per_step": 0.565667
+  },
+  "M_P_rand_w3g4_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.005276998200074109,
+   "d_end_mean": 0.005060877838915264,
+   "pop_long_mean": 122.83679,
+   "births_per_step": 0.5654605
+  },
+  "M_P_rand_w4g4_common": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.06766819726828284,
+   "d_end_mean": 0.06457679608548623,
+   "pop_long_mean": 105.83823599999998,
+   "births_per_step": 0.4199635
+  },
+  "M_P_rand_w4g4_rare": {
+   "keeps_down": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.06768847510276267,
+   "d_end_mean": 0.07842065263714591,
+   "pop_long_mean": 105.70328300000001,
+   "births_per_step": 0.42096399999999995
+  },
+  "M_U_common": {
+   "keeps_down": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "d_long_mean": 0.9957207048353448,
+   "d_end_mean": 0.9954529054507478,
+   "pop_long_mean": 19.638129,
+   "births_per_step": 0.1402085
+  },
+  "M_U_rare": {
+   "keeps_down": 0,
+   "takeover": 4,
+   "extinct": 16,
+   "d_long_mean": 0.9953736098884673,
+   "d_end_mean": 0.99526285359406,
+   "pop_long_mean": 19.64356,
+   "births_per_step": 0.028227000000000002
+  },
+  "M_W_near_common": {
+   "keeps_down": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "d_long_mean": 0.988991257733925,
+   "d_end_mean": 0.9882677080602267,
+   "pop_long_mean": 31.245464000000005,
+   "births_per_step": 0.32219200000000003
+  },
+  "M_W_near_rare": {
+   "keeps_down": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "d_long_mean": 0.9879903146507146,
+   "d_end_mean": 0.9886576192810068,
+   "pop_long_mean": 31.259808999999997,
+   "births_per_step": 0.321869
+  },
+  "M_W_rand_common": {
+   "keeps_down": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "d_long_mean": 0.9884997627730205,
+   "d_end_mean": 0.9892465513307899,
+   "pop_long_mean": 32.710995999999994,
+   "births_per_step": 0.3721585
+  },
+  "M_W_rand_rare": {
+   "keeps_down": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "d_long_mean": 0.9888973268816617,
+   "d_end_mean": 0.9879324027172144,
+   "pop_long_mean": 32.674206000000005,
+   "births_per_step": 0.372235
+  }
+ },
+ "minutes": 1.3910115361213684
+}
