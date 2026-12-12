@@ -34,6 +34,7 @@ class Params:
     init_energy_max: float = 100.0
     random_placement: bool = False
     steps: int = 10_000
+    mu: float = 0.0  # step 2: probability that an offspring takes the other type
 
 
 def world_side_and_patches(w: int, g: int, min_plants: int) -> tuple[int, int]:
@@ -163,7 +164,7 @@ def _choose_target(i, cell, occ, S, has_plant, L, rate, metabolic, cand):
 
 @njit(cache=True)
 def _run(L, has_plant, S0, pos0, E0, typ0, r, K, rates, metabolic, fertility, birth_energy,
-         random_placement, steps, seed):
+         random_placement, steps, seed, mu=0.0, watch=-1):
     _seed(seed)
     ncell = L * L
     S = S0.copy()
@@ -230,6 +231,8 @@ def _run(L, has_plant, S0, pos0, E0, typ0, r, K, rates, metabolic, fertility, bi
                     pos[n] = cc
                     E[n] = birth_energy
                     typ[n] = typ[i]
+                    if mu > 0.0 and np.random.random() < mu:
+                        typ[n] = 1 - typ[i]
                     dead[n] = False
                     occ[cc] = n
                     n += 1
@@ -254,6 +257,10 @@ def _run(L, has_plant, S0, pos0, E0, typ0, r, K, rates, metabolic, fertility, bi
         n = m
         for i in range(n):
             counts[t, typ[i]] += 1
+        if watch >= 0 and (counts[t, watch] == 0 or counts[t, 1 - watch] == 0):
+            # step 2 lineage trials: stop once either type has no living forager
+            return (counts[:t + 1], births[:t + 1], deaths[:t + 1], S, pos[:n].copy(), E[:n].copy(),
+                    typ[:n].copy())
     return counts, births, deaths, S, pos[:n].copy(), E[:n].copy(), typ[:n].copy()
 
 
@@ -272,10 +279,12 @@ def initial_state(prm: Params, seed: int):
     return L, has_plant, S0, pos0, E0, typ0
 
 
-def run_state(prm: Params, L, has_plant, S0, pos0, E0, typ0, seed: int, steps: int | None = None):
+def run_state(prm: Params, L, has_plant, S0, pos0, E0, typ0, seed: int, steps: int | None = None,
+              watch: int = -1):
     rates = np.array([prm.rate_restrained, prm.rate_unrestrained])
     return _run(L, has_plant, S0, pos0, E0, typ0, prm.r, prm.K, rates, prm.metabolic, prm.fertility,
-                prm.birth_energy, prm.random_placement, prm.steps if steps is None else steps, seed)
+                prm.birth_energy, prm.random_placement, prm.steps if steps is None else steps, seed, prm.mu,
+                watch)
 
 
 def simulate(prm: Params, seed: int) -> dict:
@@ -306,3 +315,67 @@ def summarise(counts: np.ndarray, births: np.ndarray, deaths: np.ndarray, L: int
         "deaths": int(deaths.sum()),
         "series": counts[::10].copy(),
     }
+
+
+def window_d_share(counts: np.ndarray, start: int, stop: int) -> float:
+    """Step 2: mean over-grazer share U / (R + U) over steps start..stop-1 (0-based) with a forager alive."""
+    win = counts[start:stop]
+    tot = win.sum(axis=1)
+    alive = tot > 0
+    return float(np.mean(win[alive, 1] / tot[alive])) if alive.any() else float("nan")
+
+
+def simulate_step2(prm: Params, seed: int, typ_start: tuple[int, int]) -> dict:
+    """Step 2 run: typ_start = (restrained, unrestrained) at the start. Windows as in PREREG_STEP2.md."""
+    p = Params(**{**prm.__dict__, "n_restrained": typ_start[0], "n_unrestrained": typ_start[1]})
+    L, has_plant, S0, pos0, E0, typ0 = initial_state(p, seed)
+    counts, births, deaths, *_ = run_state(p, L, has_plant, S0, pos0, E0, typ0, seed)
+    T = counts.shape[0]
+    tot = counts.sum(axis=1)
+    return {
+        "extinct": bool(tot[-1] == 0),
+        "d_long": window_d_share(counts, T // 2, T),
+        "d_end": window_d_share(counts, T - T // 20, T),
+        "pop_long": float(tot[T // 2:].mean()),
+        "births_per_step": float(births.sum() / T),
+        "R_end": int(counts[-1, 0]),
+        "U_end": int(counts[-1, 1]),
+        "series": counts[::100].copy(),
+    }
+
+
+def burn_in(prm: Params, seed: int, resident: int, steps: int = 20_000):
+    """Step 2 part A: 40 foragers of the resident type, mu = 0, run `steps`. Returns the state or None if extinct."""
+    n_r, n_u = (40, 0) if resident == RESTRAINED else (0, 40)
+    p = Params(**{**prm.__dict__, "n_restrained": n_r, "n_unrestrained": n_u, "mu": 0.0})
+    L, has_plant, S0, pos0, E0, typ0 = initial_state(p, seed)
+    counts, _, _, S, pos, E, typ = run_state(p, L, has_plant, S0, pos0, E0, typ0, seed, steps)
+    if len(pos) == 0:
+        return None
+    return L, has_plant, S, pos, E, typ
+
+
+def lineage_trial(prm: Params, state, trial_seed: int, horizon: int) -> dict:
+    """Switch one random living forager to the other type and run with mu = 0 until either type is gone or the
+    horizon. Outcome: fixed, lost, unresolved or extinct."""
+    L, has_plant, S, pos, E, typ = state
+    rng = np.random.default_rng(trial_seed)
+    j = int(rng.integers(len(pos)))
+    typ2 = typ.copy()
+    typ2[j] = 1 - typ2[j]
+    watch = int(typ2[j])
+    p = Params(**{**prm.__dict__, "mu": 0.0})
+    counts, *_ = run_state(p, L, has_plant, S.copy(), pos.copy(), E.copy(), typ2, trial_seed, horizon, watch)
+    last = counts[-1]
+    if last.sum() == 0:
+        outcome = "extinct"
+    elif last[watch] == 0:
+        outcome = "lost"
+    elif last[1 - watch] == 0:
+        outcome = "fixed"
+    else:
+        outcome = "unresolved"
+    tot = counts.sum(axis=1)
+    share = np.where(tot > 0, counts[:, watch] / np.maximum(tot, 1), 0.0)
+    return {"outcome": outcome, "steps": int(counts.shape[0]), "reached_half": bool((share >= 0.5).any()),
+            "resident_n": int(len(pos))}

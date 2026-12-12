@@ -21,7 +21,15 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import numpy as np  # noqa: E402
 
-from ecological_models.restrained_grazing.model import Params, simulate  # noqa: E402
+from ecological_models.restrained_grazing.model import (  # noqa: E402
+    RESTRAINED,
+    UNRESTRAINED,
+    Params,
+    burn_in,
+    lineage_trial,
+    simulate,
+    simulate_step2,
+)
 
 WORKERS = 30
 KILL_AFTER = 100
@@ -250,6 +258,262 @@ def run_all(out: Path) -> None:
     print(txt)
 
 
+# ---------------------------------------------------------------------------------------------
+# Step 2 (PREREG_STEP2.md)
+
+S2_STEPS = 100_000
+S2_MU = 0.01
+S2_SEEDS = 20
+BURNIN_STEPS = 20_000
+N_BURNIN = 40
+N_TRIALS = 50
+HORIZON = 200_000
+STARTS = {"common": (36, 4), "rare": (4, 36)}
+PRIMARY = (4, 5)
+WIDE = (8, 5)
+DESCRIPTIVE_CELLS = [(3, 3), (3, 4), (4, 4)]
+
+# trial arms: (world cell, resident type, rates (R, U), random placement)
+TRIAL_ARMS = {}
+for _pl, _rand in (("near", False), ("rand", True)):
+    TRIAL_ARMS[f"D_P_{_pl}"] = (PRIMARY, RESTRAINED, (0.5, 0.99), _rand)
+    TRIAL_ARMS[f"D_N_{_pl}"] = (PRIMARY, RESTRAINED, (0.5, 0.5), _rand)
+    TRIAL_ARMS[f"D_W_{_pl}"] = (WIDE, RESTRAINED, (0.5, 0.99), _rand)
+    TRIAL_ARMS[f"D_NW_{_pl}"] = (WIDE, RESTRAINED, (0.5, 0.5), _rand)
+    TRIAL_ARMS[f"R_P_{_pl}"] = (PRIMARY, UNRESTRAINED, (0.5, 0.99), _rand)
+    TRIAL_ARMS[f"R_N_{_pl}"] = (PRIMARY, UNRESTRAINED, (0.99, 0.99), _rand)
+TRIAL_INDEX = {k: i + 1 for i, k in enumerate(TRIAL_ARMS)}
+
+# maintenance arms: (cell, rates (R, U), random placement, mu); registered first, descriptive after
+MAINT_ARMS = {
+    "M_P_near": (PRIMARY, (0.5, 0.99), False, S2_MU),
+    "M_P_rand": (PRIMARY, (0.5, 0.99), True, S2_MU),
+    "M_W_near": (WIDE, (0.5, 0.99), False, S2_MU),
+    "M_W_rand": (WIDE, (0.5, 0.99), True, S2_MU),
+    "M_N_near": (PRIMARY, (0.5, 0.5), False, S2_MU),
+    "M_N_rand": (PRIMARY, (0.5, 0.5), True, S2_MU),
+    "M_U": ((1, 0), (0.5, 0.99), False, S2_MU),
+    "M_P_near_mu05": (PRIMARY, (0.5, 0.99), False, 0.05),
+    "M_P_rand_mu05": (PRIMARY, (0.5, 0.99), True, 0.05),
+}
+for _w, _g in DESCRIPTIVE_CELLS:
+    MAINT_ARMS[f"M_P_near_w{_w}g{_g}"] = ((_w, _g), (0.5, 0.99), False, S2_MU)
+    MAINT_ARMS[f"M_P_rand_w{_w}g{_g}"] = ((_w, _g), (0.5, 0.99), True, S2_MU)
+MAINT_INDEX = {k: i + 1 for i, k in enumerate(MAINT_ARMS)}
+
+
+def trial_params(arm: str) -> Params:
+    (w, g), _, (rr, ru), rand = TRIAL_ARMS[arm]
+    return Params(w=w, g=g, rate_restrained=rr, rate_unrestrained=ru, random_placement=rand)
+
+
+def maint_params(arm: str) -> Params:
+    (w, g), (rr, ru), rand, mu = MAINT_ARMS[arm]
+    return Params(w=w, g=g, rate_restrained=rr, rate_unrestrained=ru, random_placement=rand, mu=mu, steps=S2_STEPS)
+
+
+def burnin_seed(arm: str, b: int) -> int:
+    return 10_000_000 * TRIAL_INDEX[arm] + 1_000 * b
+
+
+def maint_seed(arm: str, start: str, s: int) -> int:
+    return 500_000_000 + 1_000_000 * MAINT_INDEX[arm] + 1_000 * list(STARTS).index(start) + s
+
+
+def s2_tasks() -> list[tuple]:
+    out = [("trial", arm, b) for arm in TRIAL_ARMS for b in range(N_BURNIN)]
+    out += [("maint", arm, start, s) for arm in MAINT_ARMS for start in STARTS for s in range(S2_SEEDS)]
+    return out
+
+
+def _one2(task):
+    t0 = time.time()
+    if task[0] == "trial":
+        _, arm, b = task
+        prm = trial_params(arm)
+        bs = burnin_seed(arm, b)
+        state = burn_in(prm, bs, TRIAL_ARMS[arm][1], BURNIN_STEPS)
+        if state is None:
+            return {"kind": "trial", "arm": arm, "burnin": b, "burnin_alive": False, "trials": [],
+                    "secs": time.time() - t0}
+        trials = [lineage_trial(prm, state, bs + 1 + k, HORIZON) for k in range(N_TRIALS)]
+        return {"kind": "trial", "arm": arm, "burnin": b, "burnin_alive": True, "resident_n": int(len(state[3])),
+                "trials": trials, "secs": time.time() - t0}
+    _, arm, start, s = task
+    r = simulate_step2(maint_params(arm), maint_seed(arm, start, s), STARTS[start])
+    r.update(kind="maint", arm=arm, start=start, seed=s, secs=time.time() - t0)
+    return r
+
+
+def keeps_down(r: dict) -> bool:
+    """Part B: alive, long-run mean population >= 40, last-step population >= 20, D share <= 0.25 in both windows."""
+    if r["extinct"]:
+        return False
+    return (r["pop_long"] >= 40 and r["R_end"] + r["U_end"] >= 20 and r["d_long"] <= 0.25 and r["d_end"] <= 0.25)
+
+
+def takeover(r: dict) -> bool:
+    return (not r["extinct"]) and r["d_long"] >= 0.75 and r["d_end"] >= 0.75
+
+
+def burnin_counts(rows: list[dict]) -> tuple[np.ndarray, np.ndarray]:
+    """Per surviving burn-in: fixed trials and trials."""
+    alive = [r for r in rows if r["burnin_alive"]]
+    fixed = np.array([sum(t["outcome"] == "fixed" for t in r["trials"]) for r in alive], dtype=float)
+    n = np.array([len(r["trials"]) for r in alive], dtype=float)
+    return fixed, n
+
+
+def perm_greater(a: tuple[np.ndarray, np.ndarray], b: tuple[np.ndarray, np.ndarray], n_perm: int = 10_000) -> float:
+    """One-sided permutation p for pooled rho_a > rho_b, permuting burn-ins (the unit) between the two arms."""
+    fa, na = a
+    fb, nb = b
+    if na.sum() == 0 or nb.sum() == 0:
+        return float("nan")
+    obs = fa.sum() / na.sum() - fb.sum() / nb.sum()
+    f = np.concatenate([fa, fb])
+    n = np.concatenate([na, nb])
+    k = len(fa)
+    rng = np.random.default_rng(0)
+    hits = 0
+    for _ in range(n_perm):
+        idx = rng.permutation(len(f))
+        ia, ib = idx[:k], idx[k:]
+        d = f[ia].sum() / n[ia].sum() - f[ib].sum() / n[ib].sum()
+        hits += d >= obs - 1e-12
+    return (hits + 1) / (n_perm + 1)
+
+
+def trial_summary(rows: list[dict]) -> dict:
+    alive = [r for r in rows if r["burnin_alive"]]
+    trials = [t for r in alive for t in r["trials"]]
+    oc = {k: sum(t["outcome"] == k for t in trials) for k in ("fixed", "lost", "unresolved", "extinct")}
+    n = len(trials)
+    res_n = float(np.mean([r["resident_n"] for r in alive])) if alive else float("nan")
+    lost_t = [t["steps"] for t in trials if t["outcome"] == "lost"]
+    fix_t = [t["steps"] for t in trials if t["outcome"] == "fixed"]
+    return {"burnins_alive": len(alive), "trials": n, **oc, "rho": oc["fixed"] / n if n else float("nan"),
+            "resident_N": res_n, "reached_half": sum(t["reached_half"] for t in trials),
+            "mean_steps_to_loss": float(np.mean(lost_t)) if lost_t else None,
+            "mean_steps_to_fix": float(np.mean(fix_t)) if fix_t else None}
+
+
+def judge2(results: list[dict]) -> dict:
+    tr = {arm: trial_summary([r for r in results if r["kind"] == "trial" and r["arm"] == arm]) for arm in TRIAL_ARMS}
+    mt = {}
+    for r in results:
+        if r["kind"] == "maint":
+            mt.setdefault((r["arm"], r["start"]), []).append(r)
+
+    def v1(arm):
+        t = tr[arm]
+        return t["burnins_alive"] >= 30 and t["trials"] > 0 and t["unresolved"] <= 0.05 * t["trials"]
+
+    def v2(arm):
+        t = tr[arm]
+        n = t["resident_N"]
+        return bool(n > 0 and 0.25 / n <= t["rho"] <= 4 / n)
+
+    cnt = {arm: burnin_counts([r for r in results if r["kind"] == "trial" and r["arm"] == arm]) for arm in TRIAL_ARMS}
+
+    def p_greater(a, b):
+        return perm_greater(cnt[a], cnt[b])
+
+    w_ext = {pl: sum(r["extinct"] for r in mt[(f"M_W_{pl}", "common")]) for pl in ("near", "rand")}
+    verdicts = {}
+    for pl in ("near", "rand"):
+        DP, DN, DW, DNW, RP, RN = (f"D_P_{pl}", f"D_N_{pl}", f"D_W_{pl}", f"D_NW_{pl}", f"R_P_{pl}", f"R_N_{pl}")
+        p_I2 = p_greater(DN, DP)
+        p_CW = p_greater(DW, DNW)
+        p_I1a = p_greater(RP, RN)
+        p_I1b = p_greater(RP, DP)
+        m2 = sum(keeps_down(r) for r in mt[(f"M_P_{pl}", "common")])
+        cw = sum(takeover(r) for r in mt[(f"M_W_{pl}", "common")])
+        m1 = sum(keeps_down(r) for r in mt[(f"M_P_{pl}", "rare")])
+        above_1n = bool(tr[RP]["resident_N"] > 0 and tr[RP]["rho"] > 1 / tr[RP]["resident_N"])
+        C = p_CW < 0.01 and cw >= 15
+        valid2 = all(v1(a) for a in (DP, DN, DW, DNW)) and v2(DN) and v2(DNW) and w_ext[pl] <= 5
+        valid1 = all(v1(a) for a in (RP, RN, DP, DW, DNW)) and v2(RN) and v2(DNW) and w_ext[pl] <= 5
+        l2 = p_I2 < 0.01 and m2 >= 15 and C
+        l1 = p_I1a < 0.01 and above_1n and p_I1b < 0.01 and m1 >= 15 and C
+        verdicts[pl] = {
+            "level2": "INVALID" if not valid2 else ("MET" if l2 else "NOT MET"),
+            "level1": "INVALID" if not valid1 else ("MET" if l1 else "NOT MET"),
+            "I2_p": p_I2, "M2_keeps_down": m2, "C_p": p_CW, "C_takeover": cw,
+            "I1a_p": p_I1a, "I1a_above_1_over_N": above_1n, "I1b_p": p_I1b, "M1_keeps_down_rare": m1,
+            "rho": {a: tr[a]["rho"] for a in (DP, DN, DW, DNW, RP, RN)},
+        }
+    validity = {"V1": {a: v1(a) for a in TRIAL_ARMS}, "V2": {a: v2(a) for a in TRIAL_ARMS if "_N" in a},
+                "V3_W_extinct_common": w_ext}
+    maint = {}
+    for (arm, start), rs in sorted(mt.items()):
+        live = [r for r in rs if not r["extinct"]]
+        maint[f"{arm}_{start}"] = {
+            "keeps_down": sum(keeps_down(r) for r in rs), "takeover": sum(takeover(r) for r in rs),
+            "extinct": len(rs) - len(live),
+            "d_long_mean": float(np.mean([r["d_long"] for r in live])) if live else None,
+            "d_end_mean": float(np.mean([r["d_end"] for r in live])) if live else None,
+            "pop_long_mean": float(np.mean([r["pop_long"] for r in live])) if live else None,
+            "births_per_step": float(np.mean([r["births_per_step"] for r in rs])),
+        }
+    return {"verdicts": verdicts, "validity": validity, "trials": tr, "maintenance": maint}
+
+
+def run_step2(out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=False)
+    todo = s2_tasks()
+    random.Random(2).shuffle(todo)
+    (out / "meta.json").write_text(json.dumps({"started": time.strftime("%Y-%m-%d %H:%M:%S"), "n_tasks": len(todo),
+                                               "python": sys.version, "workers": WORKERS}, indent=1))
+    results = []
+    t0 = time.time()
+    with Pool(WORKERS) as pool, open(out / "partial.jsonl", "w") as fh:
+        for i, r in enumerate(pool.imap_unordered(_one2, todo, chunksize=1), 1):
+            series = r.pop("series", None)
+            fh.write(json.dumps(r) + "\n")
+            fh.flush()
+            if series is not None:
+                r["series"] = series
+            results.append(r)
+            if i == 100:
+                proj = (time.time() - t0) / i * len(todo) / 3600
+                print(f"100 tasks, projected {proj:.2f} h", flush=True)
+                if proj > 4.0:
+                    pool.terminate()
+                    (out / "KILLED.txt").write_text(f"projected {proj:.2f} h > 4 h\n")
+                    sys.exit(2)
+            if i % 200 == 0:
+                print(f"{i}/{len(todo)} tasks, {(time.time() - t0) / 60:.1f} min", flush=True)
+    m = sorted([r for r in results if r["kind"] == "maint"], key=lambda r: (r["arm"], r["start"], r["seed"]))
+    keys = ["arm", "start", "seed", "extinct", "d_long", "d_end", "pop_long", "births_per_step", "R_end", "U_end",
+            "secs"]
+    with open(out / "maintenance_runs.csv", "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore")
+        wr.writeheader()
+        wr.writerows(m)
+    np.savez_compressed(out / "maintenance_series.npz",
+                        **{f"{r['arm']}_{r['start']}_s{r['seed']}": r["series"].astype(np.uint16) for r in m})
+    with open(out / "trials.csv", "w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["arm", "burnin", "burnin_alive", "resident_n", "trial", "outcome", "steps", "reached_half"])
+        for r in sorted([r for r in results if r["kind"] == "trial"], key=lambda r: (r["arm"], r["burnin"])):
+            if not r["burnin_alive"]:
+                wr.writerow([r["arm"], r["burnin"], False, 0, "", "", "", ""])
+            for k, t in enumerate(r["trials"]):
+                wr.writerow([r["arm"], r["burnin"], True, r["resident_n"], k, t["outcome"], t["steps"],
+                             t["reached_half"]])
+    v = judge2(results)
+    v["minutes"] = (time.time() - t0) / 60
+    (out / "verdict.json").write_text(json.dumps(v, indent=1))
+    (out / "partial.jsonl").unlink()
+    print(json.dumps({"verdicts": v["verdicts"], "validity": v["validity"]}, indent=1))
+    for k, d in v["trials"].items():
+        print(k, d)
+    for k, d in v["maintenance"].items():
+        print(k, d)
+
+
+
 def smoke() -> None:
     prm = Params(w=4, g=5)
     t0 = time.time()
@@ -261,11 +525,13 @@ def smoke() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["step1", "smoke"])
+    ap.add_argument("stage", choices=["step1", "step2", "smoke"])
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     if a.stage == "smoke":
         smoke()
+    elif a.stage == "step2":
+        run_step2(a.out)
     else:
         run_all(a.out)
 
