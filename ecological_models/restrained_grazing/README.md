@@ -5,9 +5,12 @@ in the registered cell, with offspring next to the parent and placed at random. 
 leaves open whether restraint has a lasting cost to the individual. **Step 3 (dilemma test): SHORT_RUN_TEMPTATION
 in both placements**: within-patch selection favours over-grazers over short windows, but switching to over-grazing
 lowers the forager's own lifetime offspring (by 0.6-0.8), so on these small patches restraint pays the individual
-over its life: closer to the easy case than to a dilemma solved by a mechanism. **Step 4 (is there a setting where
-restraint stays costly and is still kept?): registered, map running** ([PREREG_STEP4.md](PREREG_STEP4.md)). Details:
-[RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md).
+over its life: closer to the easy case than to a dilemma solved by a mechanism. **Step 4: LEVEL 2 WITH A DILEMMA MET in one setting**
+(patch width 5, gap 6, offspring next to the parent): over-grazing pays the individual over its life and costs its
+patch-mates, yet rare over-grazers are selected out. Level 1 with a dilemma (costly restraint spreading from rare) not
+met: restraint pays a rare restrainer. The band of such settings is narrow. Details:
+[RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md),
+[PREREG_STEP4.md](PREREG_STEP4.md).
 
 ## Question
 
@@ -50,6 +53,11 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
   (random placement +0.30) for over-grazers, between patches −0.23 (−0.60). Lifetime: a forager switched to
   over-grazing had 0.60 (0.78) fewer offspring than the same forager unswitched; a forager among over-grazers gained
   about 1.0 by switching to restraint; in wide patches over-grazing paid (+3.2, +4.8). Verdict SHORT_RUN_TEMPTATION.
+- Step 4 (map of 80 settings, then confirmation of two on fresh seeds): over-grazing posed a dilemma in 57 settings;
+  restraint was kept in 4 of them, and in 2 of those over-grazers could also live alone. Confirmed: at width 5, gap 6,
+  a switch to over-grazing brought +0.64 lifetime offspring and cost patch-mates 0.78, yet 0 of 6,000 single
+  over-grazers fixed (neutral 39; wide-patch control 98%) and they stayed at about 6% under mutation in 20 of 20 runs.
+  The second candidate (random placement) failed: over-grazers persisted as a minority.
 
 ## Run
 
@@ -60,6 +68,7 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
 .conda/bin/python -m ecological_models.restrained_grazing.analysis.within_patch   # post-hoc, reads data/step2
 .conda/bin/python -m ecological_models.restrained_grazing.dilemma --out <new dir>     # step 3
 .conda/bin/python -m ecological_models.restrained_grazing.costly map --out <new dir>   # step 4, stage A
+.conda/bin/python -m ecological_models.restrained_grazing.costly confirm --map <map dir> --out <new dir>   # stage B
 ```
 
-Steps 1-3 take under five minutes each on 30 cores.
+Steps 1-3 take under five minutes each on 30 cores; step 4 took 45 minutes on 16.

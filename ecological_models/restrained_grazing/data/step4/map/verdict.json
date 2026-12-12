@@ -1,0 +1,7620 @@
+{
+ "table": {
+  "w4_g4_m2_near": {
+   "setting": [
+    4,
+    4,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 315,
+    "N": 124.25,
+    "mates_mean": 1.5275,
+    "self": [
+     0.025,
+     -0.125,
+     0.1775
+    ],
+    "self_breeders": [
+     -0.15,
+     -0.2375,
+     -0.0725
+    ],
+    "relative_breeders": [
+     0.04894179894179894,
+     -0.06687250861101435,
+     0.15632258789172188
+    ],
+    "harm_breeders": [
+     -0.27089947089947086,
+     -0.3717958860759494,
+     -0.1541771248052623
+    ],
+    "relative": [
+     0.4873015873015874,
+     0.34215711726019593,
+     0.629041248606466
+    ],
+    "harm": [
+     -0.5145502645502645,
+     -0.6862473893065998,
+     -0.33595447435158704
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 89,
+    "N": 27.2,
+    "mates_mean": 0.2425,
+    "self": [
+     0.3825,
+     0.1975,
+     0.6325
+    ],
+    "self_breeders": [
+     0.37,
+     0.24,
+     0.5475
+    ],
+    "relative_breeders": [
+     0.15168539325842698,
+     -0.2,
+     0.5633915193287382
+    ],
+    "harm_breeders": [
+     0.1797752808988764,
+     -0.01948051948051948,
+     0.3897058823529412
+    ],
+    "relative": [
+     0.11797752808988764,
+     -0.3194525193798449,
+     0.6321881338742393
+    ],
+    "harm": [
+     0.14606741573033707,
+     -0.07528103616813293,
+     0.4218915052816899
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.022030180070275768,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g4_m2_near": {
+   "setting": [
+    5,
+    4,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 337,
+    "N": 134.75,
+    "mates_mean": 2.945,
+    "self": [
+     2.8475,
+     2.53,
+     3.145
+    ],
+    "self_breeders": [
+     2.305,
+     2.0975,
+     2.507562499999999
+    ],
+    "relative_breeders": [
+     2.6315034619188924,
+     2.40982713444041,
+     2.860807080817437
+    ],
+    "harm_breeders": [
+     -0.364540059347181,
+     -0.43683431952662716,
+     -0.29197314287097204
+    ],
+    "relative": [
+     3.532146389713155,
+     3.2148122688642347,
+     3.843536052263458
+    ],
+    "harm": [
+     -0.6640454995054402,
+     -0.7704605548378461,
+     -0.5635469689408523
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 110,
+    "N": 33.15,
+    "mates_mean": 0.395,
+    "self": [
+     -0.0225,
+     -0.1725,
+     0.1275
+    ],
+    "self_breeders": [
+     0.1125,
+     0.015,
+     0.2225
+    ],
+    "relative_breeders": [
+     0.06818181818181818,
+     -0.12820833333333334,
+     0.2741971167570653
+    ],
+    "harm_breeders": [
+     -0.12272727272727273,
+     -0.287546685340803,
+     0.02542627373135843
+    ],
+    "relative": [
+     -0.27878787878787875,
+     -0.5675539128800087,
+     0.023809523809523826
+    ],
+    "harm": [
+     0.10151515151515154,
+     -0.20919335556004576,
+     0.41473706768038154
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 7,
+   "extinct_common": 0,
+   "d_long_common": 0.8805895603046882,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g4_m2_near": {
+   "setting": [
+    6,
+    4,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 326,
+    "N": 124.1,
+    "mates_mean": 4.5675,
+    "self": [
+     3.5625,
+     3.2975,
+     3.8375
+    ],
+    "self_breeders": [
+     2.935,
+     2.75,
+     3.115
+    ],
+    "relative_breeders": [
+     3.347535056967572,
+     3.185043632009017,
+     3.515496222082899
+    ],
+    "harm_breeders": [
+     -0.4714030090563832,
+     -0.5216228174603175,
+     -0.4188759612970222
+    ],
+    "relative": [
+     4.2241673970201585,
+     3.982116552630275,
+     4.470179785007044
+    ],
+    "harm": [
+     -0.8767857142857143,
+     -0.9661757904525096,
+     -0.789810012109848
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 140,
+    "N": 33.5,
+    "mates_mean": 0.5375,
+    "self": [
+     -0.3575,
+     -0.52,
+     -0.19
+    ],
+    "self_breeders": [
+     -0.1075,
+     -0.195,
+     -0.015
+    ],
+    "relative_breeders": [
+     -0.2119047619047619,
+     -0.3710072298325723,
+     -0.05509799791365766
+    ],
+    "harm_breeders": [
+     0.04761904761904762,
+     -0.17879734848484846,
+     0.24242651061513334
+    ],
+    "relative": [
+     -0.475,
+     -0.7111970382862892,
+     -0.21391425738440684
+    ],
+    "harm": [
+     0.1928571428571429,
+     -0.06418939773106441,
+     0.4440393548057781
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.977544143192042,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g4_m2_near": {
+   "setting": [
+    7,
+    4,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 342,
+    "N": 166.45,
+    "mates_mean": 6.9075,
+    "self": [
+     4.215,
+     3.915,
+     4.5250625
+    ],
+    "self_breeders": [
+     3.6475,
+     3.43,
+     3.885
+    ],
+    "relative_breeders": [
+     4.1926268744251205,
+     3.9586131636562665,
+     4.430045774157616
+    ],
+    "harm_breeders": [
+     -0.5462305806604051,
+     -0.5812042175979074,
+     -0.506927985368819
+    ],
+    "relative": [
+     5.137537340826815,
+     4.781357954088698,
+     5.488158270217336
+    ],
+    "harm": [
+     -1.0046692910728,
+     -1.0662832008787233,
+     -0.9379521209943071
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 197,
+    "N": 41.8,
+    "mates_mean": 0.915,
+    "self": [
+     -0.48,
+     -0.6225,
+     -0.3275
+    ],
+    "self_breeders": [
+     -0.245,
+     -0.34,
+     -0.15
+    ],
+    "relative_breeders": [
+     -0.37986463620981387,
+     -0.5251805598316913,
+     -0.22625532056397982
+    ],
+    "harm_breeders": [
+     0.11759729272419628,
+     -0.003550556678156817,
+     0.23581643918105177
+    ],
+    "relative": [
+     -0.7893401015228426,
+     -1.0268853530950304,
+     -0.5584925959585162
+    ],
+    "harm": [
+     0.3206429780033841,
+     0.12944161421103167,
+     0.512199649843033
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9878263845842697,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g4_m2_near": {
+   "setting": [
+    8,
+    4,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 342,
+    "N": 123.0,
+    "mates_mean": 9.275,
+    "self": [
+     3.7725,
+     3.4825,
+     4.065
+    ],
+    "self_breeders": [
+     3.3475,
+     3.1575,
+     3.54
+    ],
+    "relative_breeders": [
+     3.881117055459161,
+     3.7298996952351753,
+     4.0336308496800335
+    ],
+    "harm_breeders": [
+     -0.557999407999408,
+     -0.5914622412593905,
+     -0.5255443225913082
+    ],
+    "relative": [
+     4.813447217175288,
+     4.588349325399116,
+     5.053516604020983
+    ],
+    "harm": [
+     -1.008900496839093,
+     -1.0671682300809797,
+     -0.9518424700955949
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 229,
+    "N": 28.8,
+    "mates_mean": 1.2525,
+    "self": [
+     -0.37,
+     -0.5125,
+     -0.2425
+    ],
+    "self_breeders": [
+     -0.2575,
+     -0.3375,
+     -0.1825
+    ],
+    "relative_breeders": [
+     -0.4090247452692868,
+     -0.5112821685308613,
+     -0.30925827423167845
+    ],
+    "harm_breeders": [
+     0.15909752547307135,
+     0.07051253687315635,
+     0.24377796610169492
+    ],
+    "relative": [
+     -0.6930858806404658,
+     -0.8815502057613169,
+     -0.48928012519561814
+    ],
+    "harm": [
+     0.25116448326055313,
+     0.04697928298901917,
+     0.4239231990471215
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9898948598129989,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g6_m2_near": {
+   "setting": [
+    4,
+    6,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 294,
+    "N": 127.55,
+    "mates_mean": 1.375,
+    "self": [
+     -0.8375,
+     -0.9975,
+     -0.675
+    ],
+    "self_breeders": [
+     -0.6325,
+     -0.7175,
+     -0.5475
+    ],
+    "relative_breeders": [
+     -0.22534013605442177,
+     -0.2932422440940168,
+     -0.16340450771055753
+    ],
+    "harm_breeders": [
+     -0.35685941043083896,
+     -0.4460460285809239,
+     -0.263355697970245
+    ],
+    "relative": [
+     0.06689342403628118,
+     -0.07042533929401208,
+     0.20012032590122592
+    ],
+    "harm": [
+     -0.6476757369614512,
+     -0.7529347277343562,
+     -0.5292367768864541
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 8,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.0060456059853860634,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g6_m2_near": {
+   "setting": [
+    5,
+    6,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 325,
+    "N": 136.65,
+    "mates_mean": 2.8025,
+    "self": [
+     0.6625,
+     0.535,
+     0.7925624999999991
+    ],
+    "self_breeders": [
+     0.295,
+     0.1825,
+     0.4025
+    ],
+    "relative_breeders": [
+     0.5986153846153845,
+     0.5014386693831455,
+     0.6963868943265321
+    ],
+    "harm_breeders": [
+     -0.3602564102564103,
+     -0.4285494055445978,
+     -0.2876457444219827
+    ],
+    "relative": [
+     1.3373333333333335,
+     1.2106910914488849,
+     1.4514157077100114
+    ],
+    "harm": [
+     -0.7507692307692306,
+     -0.8518936348180683,
+     -0.6427230322088812
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 19,
+    "trials": 380,
+    "trials_with_mates": 91,
+    "N": 25.789473684210527,
+    "mates_mean": 0.26842105263157895,
+    "self": [
+     0.48157894736842105,
+     0.23684210526315788,
+     0.7131578947368421
+    ],
+    "self_breeders": [
+     0.5605263157894737,
+     0.3763157894736842,
+     0.7315789473684211
+    ],
+    "relative_breeders": [
+     0.25824175824175827,
+     -0.1309563492063492,
+     0.630641563893991
+    ],
+    "harm_breeders": [
+     -0.0036630036630036647,
+     -0.11009174311926606,
+     0.09574468085106383
+    ],
+    "relative": [
+     0.18315018315018314,
+     -0.4583468614718615,
+     0.8237910008410424
+    ],
+    "harm": [
+     0.06593406593406594,
+     -0.2727272727272727,
+     0.39542810457516325
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.06221687360630025,
+   "control_takeover": 10,
+   "candidate": true
+  },
+  "w6_g6_m2_near": {
+   "setting": [
+    6,
+    6,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 327,
+    "N": 125.8,
+    "mates_mean": 4.605,
+    "self": [
+     1.8625,
+     1.6,
+     2.1375
+    ],
+    "self_breeders": [
+     1.4225,
+     1.2575,
+     1.5825
+    ],
+    "relative_breeders": [
+     1.8448667540410661,
+     1.6875317889511223,
+     1.9952661088527763
+    ],
+    "harm_breeders": [
+     -0.4423984272608126,
+     -0.4893682513840382,
+     -0.39037213664340714
+    ],
+    "relative": [
+     2.7364387651084905,
+     2.486278684078772,
+     2.9811780650546997
+    ],
+    "harm": [
+     -0.8734964322120286,
+     -0.966728807286938,
+     -0.7829976017226242
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 145,
+    "N": 29.45,
+    "mates_mean": 0.535,
+    "self": [
+     0.045,
+     -0.165,
+     0.26
+    ],
+    "self_breeders": [
+     0.1175,
+     -0.005,
+     0.2475
+    ],
+    "relative_breeders": [
+     -0.01724137931034482,
+     -0.17449664429530198,
+     0.15404511533242868
+    ],
+    "harm_breeders": [
+     0.20114942528735633,
+     0.0592296013321579,
+     0.3697201437793427
+    ],
+    "relative": [
+     -0.135632183908046,
+     -0.4118347694800413,
+     0.14389353901494176
+    ],
+    "harm": [
+     0.3137931034482758,
+     0.02320841437436327,
+     0.608641975308642
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 9,
+   "extinct_common": 0,
+   "d_long_common": 0.904329912850363,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g6_m2_near": {
+   "setting": [
+    7,
+    6,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 328,
+    "N": 169.9,
+    "mates_mean": 6.38,
+    "self": [
+     2.8225,
+     2.58,
+     3.08
+    ],
+    "self_breeders": [
+     2.245,
+     2.0774375000000003,
+     2.41
+    ],
+    "relative_breeders": [
+     2.7533233027135466,
+     2.608061610727437,
+     2.90120493473905
+    ],
+    "harm_breeders": [
+     -0.5547760928096294,
+     -0.5899970194978182,
+     -0.5223276445565405
+    ],
+    "relative": [
+     3.8181666402702987,
+     3.5962115372432173,
+     4.052082761762521
+    ],
+    "harm": [
+     -0.9942210651814312,
+     -1.0450050941197906,
+     -0.9462070528697197
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 172,
+    "N": 43.2,
+    "mates_mean": 0.795,
+    "self": [
+     -0.3925,
+     -0.5275,
+     -0.26
+    ],
+    "self_breeders": [
+     -0.1775,
+     -0.28,
+     -0.075
+    ],
+    "relative_breeders": [
+     -0.27374031007751937,
+     -0.44380613064851576,
+     -0.09659090909090907
+    ],
+    "harm_breeders": [
+     0.27228682170542634,
+     0.18279167471508592,
+     0.3672316384180791
+    ],
+    "relative": [
+     -0.6526162790697675,
+     -0.8509043160218515,
+     -0.4469651332603141
+    ],
+    "harm": [
+     0.5513565891472868,
+     0.3915628227194492,
+     0.7200154142581886
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9754730650449643,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g6_m2_near": {
+   "setting": [
+    8,
+    6,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 330,
+    "N": 123.0,
+    "mates_mean": 8.6875,
+    "self": [
+     3.0175,
+     2.76,
+     3.285062499999999
+    ],
+    "self_breeders": [
+     2.3925,
+     2.2225,
+     2.5725
+    ],
+    "relative_breeders": [
+     2.812622377622377,
+     2.6376158237529137,
+     3.00468514652843
+    ],
+    "harm_breeders": [
+     -0.5741888919161647,
+     -0.5998845694061395,
+     -0.547351464937686
+    ],
+    "relative": [
+     3.8287603305785116,
+     3.5916769834930324,
+     4.074711893325723
+    ],
+    "harm": [
+     -1.0444485649031103,
+     -1.0953708033042397,
+     -0.9925838909708778
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 19,
+    "trials": 380,
+    "trials_with_mates": 192,
+    "N": 32.26315789473684,
+    "mates_mean": 1.1263157894736842,
+    "self": [
+     -0.3263157894736842,
+     -0.4394736842105263,
+     -0.21052631578947367
+    ],
+    "self_breeders": [
+     -0.2,
+     -0.28157894736842104,
+     -0.12631578947368421
+    ],
+    "relative_breeders": [
+     -0.5129340277777777,
+     -0.6329015141496958,
+     -0.3769791169315418
+    ],
+    "harm_breeders": [
+     0.24557291666666667,
+     0.12265773463589233,
+     0.350347677809018
+    ],
+    "relative": [
+     -0.8386284722222225,
+     -0.9906124497991967,
+     -0.669811573868951
+    ],
+    "harm": [
+     0.4021701388888888,
+     0.21442138557737261,
+     0.5568043805226545
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.984230593353813,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g8_m2_near": {
+   "setting": [
+    4,
+    8,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 310,
+    "N": 127.25,
+    "mates_mean": 1.4675,
+    "self": [
+     -0.8125,
+     -0.9475,
+     -0.6775
+    ],
+    "self_breeders": [
+     -0.6275,
+     -0.705,
+     -0.545
+    ],
+    "relative_breeders": [
+     -0.2736559139784946,
+     -0.32385788449059044,
+     -0.22379418190011563
+    ],
+    "harm_breeders": [
+     -0.35940860215053766,
+     -0.46989247311827953,
+     -0.26467078158586105
+    ],
+    "relative": [
+     -0.033333333333333326,
+     -0.12580476932607976,
+     0.05944740437158466
+    ],
+    "harm": [
+     -0.7411290322580646,
+     -0.9237693930188672,
+     -0.5671111955420468
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005180175907474181,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g8_m2_near": {
+   "setting": [
+    5,
+    8,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 337,
+    "N": 137.7,
+    "mates_mean": 2.93,
+    "self": [
+     0.09,
+     -0.0675,
+     0.2325
+    ],
+    "self_breeders": [
+     -0.14,
+     -0.2125,
+     -0.07
+    ],
+    "relative_breeders": [
+     0.14332344213649853,
+     0.06227752639517347,
+     0.21886004544493762
+    ],
+    "harm_breeders": [
+     -0.39643916913946586,
+     -0.47617086528534597,
+     -0.31656192080125467
+    ],
+    "relative": [
+     0.7165182987141443,
+     0.5950674313322681,
+     0.8402707305173482
+    ],
+    "harm": [
+     -0.8516815034619191,
+     -0.9601776327147172,
+     -0.7378596919249903
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 8,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.012960332267004975,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g8_m2_near": {
+   "setting": [
+    6,
+    8,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 322,
+    "N": 125.25,
+    "mates_mean": 4.435,
+    "self": [
+     0.75,
+     0.52,
+     1.01
+    ],
+    "self_breeders": [
+     0.355,
+     0.215,
+     0.5
+    ],
+    "relative_breeders": [
+     0.826952085181899,
+     0.714311015187452,
+     0.9418731398809524
+    ],
+    "harm_breeders": [
+     -0.4377070393374742,
+     -0.4889370979281136,
+     -0.3885015803143321
+    ],
+    "relative": [
+     1.6723121857438632,
+     1.4557027101910978,
+     1.9262331018393566
+    ],
+    "harm": [
+     -0.9046842650103519,
+     -0.9829798300344237,
+     -0.825201000149276
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 1,
+    "trials": 20,
+    "trials_with_mates": 10,
+    "N": 34.0,
+    "mates_mean": 0.8,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 8,
+   "keeps_rare": 7,
+   "takeover_common": 0,
+   "extinct_common": 1,
+   "d_long_common": 0.15071849373813456,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g8_m2_near": {
+   "setting": [
+    7,
+    8,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 329,
+    "N": 169.8,
+    "mates_mean": 6.44,
+    "self": [
+     1.3525,
+     1.0775,
+     1.64
+    ],
+    "self_breeders": [
+     0.95,
+     0.7975,
+     1.0975
+    ],
+    "relative_breeders": [
+     1.5198231774979496,
+     1.4107842738216592,
+     1.6262124231205788
+    ],
+    "harm_breeders": [
+     -0.5095587880542287,
+     -0.5484769189176729,
+     -0.46825018985473676
+    ],
+    "relative": [
+     2.4194661552564285,
+     2.1924998262793856,
+     2.645596739453357
+    ],
+    "harm": [
+     -0.9930537463212236,
+     -1.0693929407313554,
+     -0.9143093327454439
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 19,
+    "trials": 380,
+    "trials_with_mates": 155,
+    "N": 32.31578947368421,
+    "mates_mean": 0.75,
+    "self": [
+     -0.23157894736842105,
+     -0.3973684210526316,
+     -0.042105263157894736
+    ],
+    "self_breeders": [
+     -0.060526315789473685,
+     -0.17105263157894737,
+     0.06578947368421052
+    ],
+    "relative_breeders": [
+     -0.2787096774193549,
+     -0.5093322336265884,
+     -0.011019905788196935
+    ],
+    "harm_breeders": [
+     0.19290322580645164,
+     0.021428210678210678,
+     0.35957880648716734
+    ],
+    "relative": [
+     -0.5735483870967741,
+     -0.9177914194888739,
+     -0.16491320770732545
+    ],
+    "harm": [
+     0.2527956989247312,
+     0.005988422561369513,
+     0.48631220238095235
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.8950030977982767,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g8_m2_near": {
+   "setting": [
+    8,
+    8,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 334,
+    "N": 122.85,
+    "mates_mean": 8.86,
+    "self": [
+     1.92,
+     1.7775,
+     2.0675
+    ],
+    "self_breeders": [
+     1.475,
+     1.3675,
+     1.5825
+    ],
+    "relative_breeders": [
+     2.1396447198842408,
+     2.038246139869616,
+     2.2479641397536585
+    ],
+    "harm_breeders": [
+     -0.5848699454238376,
+     -0.6160191220432358,
+     -0.5525881164250488
+    ],
+    "relative": [
+     3.0958364157465956,
+     2.978807978633032,
+     3.220898279168091
+    ],
+    "harm": [
+     -1.0690521637377925,
+     -1.1137637923369748,
+     -1.0231159269082113
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 203,
+    "N": 30.8,
+    "mates_mean": 1.235,
+    "self": [
+     -0.26,
+     -0.3825,
+     -0.1375
+    ],
+    "self_breeders": [
+     -0.1075,
+     -0.195,
+     -0.0225
+    ],
+    "relative_breeders": [
+     -0.4756978653530378,
+     -0.5881130892377112,
+     -0.3561631944444445
+    ],
+    "harm_breeders": [
+     0.2160919540229885,
+     0.09775084922916122,
+     0.34394684880722104
+    ],
+    "relative": [
+     -0.7794745484400658,
+     -0.9349605561124105,
+     -0.6237832654299587
+    ],
+    "harm": [
+     0.24293924466338257,
+     0.048156933737008,
+     0.42700654380341874
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9790440675305963,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g10_m2_near": {
+   "setting": [
+    4,
+    10,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 291,
+    "N": 128.25,
+    "mates_mean": 1.37,
+    "self": [
+     -0.7375,
+     -0.8725,
+     -0.6075
+    ],
+    "self_breeders": [
+     -0.565,
+     -0.6425,
+     -0.4875
+    ],
+    "relative_breeders": [
+     -0.286368843069874,
+     -0.36004879267074386,
+     -0.21794871794871792
+    ],
+    "harm_breeders": [
+     -0.422680412371134,
+     -0.5305555555555556,
+     -0.30997391679957476
+    ],
+    "relative": [
+     0.02863688430698741,
+     -0.11294538794538796,
+     0.1631448438474328
+    ],
+    "harm": [
+     -0.8868843069873997,
+     -1.0873208047482794,
+     -0.6804015360097233
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.004734168018090399,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g10_m2_near": {
+   "setting": [
+    5,
+    10,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 315,
+    "N": 137.65,
+    "mates_mean": 2.7025,
+    "self": [
+     -0.1575,
+     -0.345,
+     0.0175
+    ],
+    "self_breeders": [
+     -0.405,
+     -0.51,
+     -0.295
+    ],
+    "relative_breeders": [
+     -0.08582010582010581,
+     -0.1474290895388818,
+     -0.02194555786223786
+    ],
+    "harm_breeders": [
+     -0.434920634920635,
+     -0.512387795469065,
+     -0.3674527898786574
+    ],
+    "relative": [
+     0.613915343915344,
+     0.5086814749436108,
+     0.718704608114758
+    ],
+    "harm": [
+     -0.9064021164021163,
+     -1.0159002492877491,
+     -0.8011937105599489
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 7,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.008883037442734278,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g10_m2_near": {
+   "setting": [
+    6,
+    10,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 313,
+    "N": 125.5,
+    "mates_mean": 4.29,
+    "self": [
+     0.49,
+     0.3275,
+     0.65
+    ],
+    "self_breeders": [
+     0.075,
+     -0.0175,
+     0.17
+    ],
+    "relative_breeders": [
+     0.4906853795831431,
+     0.411894577282581,
+     0.5653332638266725
+    ],
+    "harm_breeders": [
+     -0.409945991176023,
+     -0.46431958140105917,
+     -0.3540422573458288
+    ],
+    "relative": [
+     1.3471626350220596,
+     1.246664032296087,
+     1.4463818569981184
+    ],
+    "harm": [
+     -0.8897383234443937,
+     -0.9723182878223219,
+     -0.810333154670219
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 10,
+   "keeps_rare": 3,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.033341705563050654,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g10_m2_near": {
+   "setting": [
+    7,
+    10,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 336,
+    "N": 172.35,
+    "mates_mean": 6.685,
+    "self": [
+     1.085,
+     0.9075,
+     1.265
+    ],
+    "self_breeders": [
+     0.6175,
+     0.4975,
+     0.745
+    ],
+    "relative_breeders": [
+     1.1577398130969558,
+     1.0589152942972748,
+     1.2652161259770778
+    ],
+    "harm_breeders": [
+     -0.5045835695389267,
+     -0.534380984656358,
+     -0.475377431421255
+    ],
+    "relative": [
+     2.1253727753727754,
+     1.931374060971296,
+     2.3198893329013828
+    ],
+    "harm": [
+     -1.0089781746031745,
+     -1.0798828556102822,
+     -0.9401391781063723
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 2,
+   "keeps_rare": 2,
+   "takeover_common": 0,
+   "extinct_common": 7,
+   "d_long_common": 0.24755350635796627,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g10_m2_near": {
+   "setting": [
+    8,
+    10,
+    2.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 322,
+    "N": 125.6,
+    "mates_mean": 8.455,
+    "self": [
+     1.245,
+     1.0225,
+     1.47
+    ],
+    "self_breeders": [
+     0.91,
+     0.76,
+     1.055
+    ],
+    "relative_breeders": [
+     1.513676773537022,
+     1.3841289443509068,
+     1.647140795046846
+    ],
+    "harm_breeders": [
+     -0.5901431211990219,
+     -0.6196213027433851,
+     -0.5613773271525743
+    ],
+    "relative": [
+     2.4084073707520917,
+     2.2051479956797633,
+     2.607566050721109
+    ],
+    "harm": [
+     -1.1024855493023198,
+     -1.1487105900836698,
+     -1.0577831152924377
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 10,
+    "trials": 200,
+    "trials_with_mates": 68,
+    "N": 19.1,
+    "mates_mean": 0.5,
+    "self": [
+     -0.07,
+     -0.28,
+     0.145
+    ],
+    "self_breeders": [
+     0.06,
+     -0.115,
+     0.24
+    ],
+    "relative_breeders": [
+     -0.41911764705882354,
+     -0.8698756976154237,
+     0.078125
+    ],
+    "harm_breeders": [
+     0.17647058823529413,
+     -0.11972535211267604,
+     0.45614035087719296
+    ],
+    "relative": [
+     -1.0416666666666665,
+     -1.8426299283154124,
+     -0.28230055658627107
+    ],
+    "harm": [
+     0.5367647058823529,
+     -0.19756054131054127,
+     1.236850539811066
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 0,
+   "extinct_common": 10,
+   "d_long_common": null,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g4_m1_near": {
+   "setting": [
+    4,
+    4,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 308,
+    "N": 164.0,
+    "mates_mean": 2.065,
+    "self": [
+     -0.265,
+     -0.465,
+     -0.0875
+    ],
+    "self_breeders": [
+     -0.285,
+     -0.3925,
+     -0.185
+    ],
+    "relative_breeders": [
+     -0.1502164502164502,
+     -0.24080166658321234,
+     -0.05964144784043623
+    ],
+    "harm_breeders": [
+     -0.1161796536796537,
+     -0.22505451223282105,
+     -0.0053595866774468134
+    ],
+    "relative": [
+     -0.007305194805194791,
+     -0.18801937916860556,
+     0.17677016823755953
+    ],
+    "harm": [
+     -0.2626623376623377,
+     -0.42431913553250866,
+     -0.09795698924731187
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 56,
+    "N": 45.85,
+    "mates_mean": 0.1625,
+    "self": [
+     0.555,
+     0.365,
+     0.745
+    ],
+    "self_breeders": [
+     0.5,
+     0.3725,
+     0.6325
+    ],
+    "relative_breeders": [
+     0.6160714285714286,
+     0.23147802653399668,
+     1.0217391304347827
+    ],
+    "harm_breeders": [
+     0.0,
+     -0.16406541511194028,
+     0.16326530612244897
+    ],
+    "relative": [
+     0.5714285714285714,
+     -0.03906632965686274,
+     1.1827168367346936
+    ],
+    "harm": [
+     0.125,
+     -0.14423076923076922,
+     0.4298245614035088
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.024242106576988852,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g4_m1_near": {
+   "setting": [
+    5,
+    4,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 295,
+    "N": 174.25,
+    "mates_mean": 3.4,
+    "self": [
+     3.695,
+     3.4624375,
+     3.9275
+    ],
+    "self_breeders": [
+     3.06,
+     2.865,
+     3.2625
+    ],
+    "relative_breeders": [
+     3.286085552865214,
+     3.0709312280108407,
+     3.5122147886000037
+    ],
+    "harm_breeders": [
+     -0.26937853107344634,
+     -0.34995899635943306,
+     -0.19897203669741514
+    ],
+    "relative": [
+     4.168652138821631,
+     3.902393008524292,
+     4.442915800423034
+    ],
+    "harm": [
+     -0.4794834543987086,
+     -0.6002237704037802,
+     -0.3769034064120699
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 121,
+    "N": 47.05,
+    "mates_mean": 0.3675,
+    "self": [
+     0.275,
+     0.0225,
+     0.5425
+    ],
+    "self_breeders": [
+     0.29,
+     0.1275,
+     0.455
+    ],
+    "relative_breeders": [
+     0.30096418732782365,
+     0.056010928961748634,
+     0.5652289056742813
+    ],
+    "harm_breeders": [
+     0.01859504132231405,
+     -0.10715023612750885,
+     0.13836299892125115
+    ],
+    "relative": [
+     0.3319559228650138,
+     0.016894733436853025,
+     0.6589772727272727
+    ],
+    "harm": [
+     0.05922865013774104,
+     -0.21154100529100528,
+     0.30001008064516116
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.4226666658931982,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g4_m1_near": {
+   "setting": [
+    6,
+    4,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 336,
+    "N": 156.0,
+    "mates_mean": 6.06,
+    "self": [
+     4.075,
+     3.7524375,
+     4.3925
+    ],
+    "self_breeders": [
+     3.4725,
+     3.285,
+     3.655
+    ],
+    "relative_breeders": [
+     3.9043131141345424,
+     3.73674611037111,
+     4.06250460765456
+    ],
+    "harm_breeders": [
+     -0.4406651549508692,
+     -0.49132738540192067,
+     -0.38883931233495184
+    ],
+    "relative": [
+     4.802924225245654,
+     4.569476435670139,
+     5.036906848954759
+    ],
+    "harm": [
+     -0.7374763794406652,
+     -0.8227440111975305,
+     -0.6488978564342405
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 142,
+    "N": 39.05,
+    "mates_mean": 0.57,
+    "self": [
+     -0.025,
+     -0.165,
+     0.1225
+    ],
+    "self_breeders": [
+     -0.0075,
+     -0.115,
+     0.0975
+    ],
+    "relative_breeders": [
+     -0.2593896713615023,
+     -0.4848596256684492,
+     0.00340136054421769
+    ],
+    "harm_breeders": [
+     0.25704225352112675,
+     0.08333333333333333,
+     0.41666666666666663
+    ],
+    "relative": [
+     -0.43309859154929575,
+     -0.710822331641868,
+     -0.1278735632183908
+    ],
+    "harm": [
+     0.4612676056338029,
+     0.2162409430544549,
+     0.6952014899838245
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9183216658906783,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g4_m1_near": {
+   "setting": [
+    7,
+    4,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 327,
+    "N": 209.9,
+    "mates_mean": 8.265,
+    "self": [
+     4.7875,
+     4.5175,
+     5.025
+    ],
+    "self_breeders": [
+     4.115,
+     3.935,
+     4.28
+    ],
+    "relative_breeders": [
+     4.550453971784248,
+     4.424292068242068,
+     4.6747164653348126
+    ],
+    "harm_breeders": [
+     -0.47002191658154957,
+     -0.4941408249981978,
+     -0.4440738792464679
+    ],
+    "relative": [
+     5.529552447212998,
+     5.3636931226055315,
+     5.698387757537493
+    ],
+    "harm": [
+     -0.8275572032452767,
+     -0.8689975323746698,
+     -0.7851098353408386
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 223,
+    "N": 50.55,
+    "mates_mean": 0.99,
+    "self": [
+     -0.2725,
+     -0.4375,
+     -0.1024375000000009
+    ],
+    "self_breeders": [
+     -0.18,
+     -0.2775,
+     -0.085
+    ],
+    "relative_breeders": [
+     -0.19581464872944693,
+     -0.34457802378676855,
+     -0.06404511722811396
+    ],
+    "harm_breeders": [
+     0.13266068759342303,
+     0.040705686503649155,
+     0.2287878787878788
+    ],
+    "relative": [
+     -0.4129297458893872,
+     -0.6297637648809523,
+     -0.18827058966861598
+    ],
+    "harm": [
+     0.21375186846038868,
+     0.03876482213438738,
+     0.378969559314954
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9715019542351045,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g4_m1_near": {
+   "setting": [
+    8,
+    4,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 334,
+    "N": 152.95,
+    "mates_mean": 11.2875,
+    "self": [
+     4.195,
+     3.9925,
+     4.4325
+    ],
+    "self_breeders": [
+     3.6325,
+     3.4475,
+     3.8275
+    ],
+    "relative_breeders": [
+     4.098590038895187,
+     3.924001615076203,
+     4.286655582381486
+    ],
+    "harm_breeders": [
+     -0.533661898271379,
+     -0.5607367287707825,
+     -0.5080056861094637
+    ],
+    "relative": [
+     5.095326025466597,
+     4.879412930838435,
+     5.3455171113127555
+    ],
+    "harm": [
+     -0.9835053098487916,
+     -1.0359504203544936,
+     -0.9357968062224202
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 213,
+    "N": 34.15,
+    "mates_mean": 1.1375,
+    "self": [
+     -0.295,
+     -0.485,
+     -0.1325
+    ],
+    "self_breeders": [
+     -0.1525,
+     -0.26,
+     -0.0625
+    ],
+    "relative_breeders": [
+     -0.19710485133020342,
+     -0.3071428571428571,
+     -0.08957877304147473
+    ],
+    "harm_breeders": [
+     0.1255868544600939,
+     0.025640881913303437,
+     0.2403258377425043
+    ],
+    "relative": [
+     -0.3949139280125196,
+     -0.6362643088216997,
+     -0.14970161351846203
+    ],
+    "harm": [
+     0.2677621283255086,
+     0.07365633360773821,
+     0.4961734693877551
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.982840274170767,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g6_m1_near": {
+   "setting": [
+    4,
+    6,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 286,
+    "N": 171.05,
+    "mates_mean": 1.9425,
+    "self": [
+     -0.805,
+     -0.9425,
+     -0.66
+    ],
+    "self_breeders": [
+     -0.49,
+     -0.5825,
+     -0.3975
+    ],
+    "relative_breeders": [
+     -0.36724941724941723,
+     -0.4338872981873288,
+     -0.3017810478195035
+    ],
+    "harm_breeders": [
+     -0.17441724941724943,
+     -0.25871421732147265,
+     -0.07992454133786175
+    ],
+    "relative": [
+     -0.43653846153846154,
+     -0.5654867721164614,
+     -0.3121261718431564
+    ],
+    "harm": [
+     -0.38158508158508153,
+     -0.5159652147610405,
+     -0.2441871351391747
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 50,
+    "N": 44.95,
+    "mates_mean": 0.125,
+    "self": [
+     0.9475,
+     0.7625,
+     1.1325
+    ],
+    "self_breeders": [
+     0.9175,
+     0.7825,
+     1.055
+    ],
+    "relative_breeders": [
+     1.0,
+     0.28123629385964916,
+     1.75
+    ],
+    "harm_breeders": [
+     -0.04,
+     -0.3877551020408163,
+     0.37037037037037035
+    ],
+    "relative": [
+     0.84,
+     -0.04168882978723402,
+     1.7805210643015517
+    ],
+    "harm": [
+     -0.16,
+     -0.7800121951219512,
+     0.5
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.0065487962629846574,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g6_m1_near": {
+   "setting": [
+    5,
+    6,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 310,
+    "N": 177.35,
+    "mates_mean": 3.5275,
+    "self": [
+     1.5825,
+     1.245,
+     1.9525
+    ],
+    "self_breeders": [
+     1.235,
+     1.0025,
+     1.4875
+    ],
+    "relative_breeders": [
+     1.3543548387096775,
+     1.1157413740132878,
+     1.6168361658396064
+    ],
+    "harm_breeders": [
+     -0.2224193548387097,
+     -0.2888214709975223,
+     -0.15863825685101005
+    ],
+    "relative": [
+     1.9043548387096776,
+     1.5932309027268188,
+     2.2513207689874193
+    ],
+    "harm": [
+     -0.46342549923195075,
+     -0.5578853021978023,
+     -0.3821863996129238
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 78,
+    "N": 50.9,
+    "mates_mean": 0.27,
+    "self": [
+     0.555,
+     0.35,
+     0.7475
+    ],
+    "self_breeders": [
+     0.5075,
+     0.3474375,
+     0.6625
+    ],
+    "relative_breeders": [
+     0.3269230769230769,
+     0.11046322863183329,
+     0.5238191244239631
+    ],
+    "harm_breeders": [
+     0.20940170940170943,
+     -0.015981735159817344,
+     0.4062604166666665
+    ],
+    "relative": [
+     0.26495726495726496,
+     -0.07142857142857142,
+     0.6208376141552511
+    ],
+    "harm": [
+     0.22649572649572647,
+     -0.1432271338876633,
+     0.564817821067821
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 7,
+   "keeps_rare": 9,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.1971032998237349,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g6_m1_near": {
+   "setting": [
+    6,
+    6,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 320,
+    "N": 161.9,
+    "mates_mean": 5.735,
+    "self": [
+     3.075,
+     2.8425,
+     3.302562499999999
+    ],
+    "self_breeders": [
+     2.4425,
+     2.28,
+     2.61
+    ],
+    "relative_breeders": [
+     2.852291666666667,
+     2.6440453272553746,
+     3.063944585927858
+    ],
+    "harm_breeders": [
+     -0.34628720238095234,
+     -0.40491226511955813,
+     -0.2866274339614872
+    ],
+    "relative": [
+     3.6476475694444437,
+     3.3198425304270933,
+     3.9798674839046626
+    ],
+    "harm": [
+     -0.608203125,
+     -0.6931711569462289,
+     -0.5219944072420636
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 132,
+    "N": 45.35,
+    "mates_mean": 0.475,
+    "self": [
+     0.1,
+     -0.0675,
+     0.295
+    ],
+    "self_breeders": [
+     0.11,
+     0.005,
+     0.22
+    ],
+    "relative_breeders": [
+     -0.06944444444444442,
+     -0.3228366961942257,
+     0.1900119047619046
+    ],
+    "harm_breeders": [
+     0.11994949494949494,
+     -0.011047923035425289,
+     0.27002624865077024
+    ],
+    "relative": [
+     -0.12752525252525254,
+     -0.4869645425378914,
+     0.23906074635241292
+    ],
+    "harm": [
+     0.10606060606060606,
+     -0.1161992302653128,
+     0.34591494459418987
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 7,
+   "extinct_common": 0,
+   "d_long_common": 0.8378129450878363,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g6_m1_near": {
+   "setting": [
+    7,
+    6,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 322,
+    "N": 216.2,
+    "mates_mean": 8.0425,
+    "self": [
+     4.06,
+     3.73,
+     4.385
+    ],
+    "self_breeders": [
+     3.425,
+     3.2425,
+     3.605
+    ],
+    "relative_breeders": [
+     3.9882914101081806,
+     3.8085478455008848,
+     4.166005512629657
+    ],
+    "harm_breeders": [
+     -0.48710549285083454,
+     -0.5074645782722658,
+     -0.46749020159610427
+    ],
+    "relative": [
+     4.951293814880771,
+     4.661039908351613,
+     5.233704329859665
+    ],
+    "harm": [
+     -0.7951721932311996,
+     -0.8492639023236774,
+     -0.745809956603801
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 162,
+    "N": 57.7,
+    "mates_mean": 0.785,
+    "self": [
+     -0.0675,
+     -0.2175,
+     0.1
+    ],
+    "self_breeders": [
+     -0.05,
+     -0.1525,
+     0.05
+    ],
+    "relative_breeders": [
+     -0.24146090534979428,
+     -0.4113362985685072,
+     -0.0875839185723698
+    ],
+    "harm_breeders": [
+     0.06368312757201645,
+     -0.055325544126416194,
+     0.18344067862411678
+    ],
+    "relative": [
+     -0.3988683127572017,
+     -0.6764339122936683,
+     -0.14255690958815964
+    ],
+    "harm": [
+     0.10267489711934158,
+     -0.054093687624750496,
+     0.2811793122156838
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9564548605743657,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g6_m1_near": {
+   "setting": [
+    8,
+    6,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 317,
+    "N": 155.35,
+    "mates_mean": 10.3375,
+    "self": [
+     3.6925,
+     3.4875,
+     3.8825
+    ],
+    "self_breeders": [
+     3.2175,
+     3.0775,
+     3.335
+    ],
+    "relative_breeders": [
+     3.7391023934005005,
+     3.5770952235997093,
+     3.9008782574710885
+    ],
+    "harm_breeders": [
+     -0.5227800853195174,
+     -0.5479008703799928,
+     -0.49517600030097614
+    ],
+    "relative": [
+     4.53789420358821,
+     4.315908636782163,
+     4.761977634859889
+    ],
+    "harm": [
+     -0.8824269185073601,
+     -0.92166475594831,
+     -0.8457453823166728
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 201,
+    "N": 42.0,
+    "mates_mean": 1.1325,
+    "self": [
+     -0.155,
+     -0.2925,
+     -0.025
+    ],
+    "self_breeders": [
+     -0.08,
+     -0.17,
+     0.0
+    ],
+    "relative_breeders": [
+     -0.25515280739161333,
+     -0.39413320719282974,
+     -0.11754982171669424
+    ],
+    "harm_breeders": [
+     0.12603648424543945,
+     0.00532575460898903,
+     0.2402247006503854
+    ],
+    "relative": [
+     -0.4827055200189529,
+     -0.6913044979512913,
+     -0.28862640041259485
+    ],
+    "harm": [
+     0.23619995261786306,
+     0.05106928850135373,
+     0.4000041254125411
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9730270295319535,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g8_m1_near": {
+   "setting": [
+    4,
+    8,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 289,
+    "N": 172.3,
+    "mates_mean": 1.9325,
+    "self": [
+     -0.85,
+     -1.0125,
+     -0.69
+    ],
+    "self_breeders": [
+     -0.535,
+     -0.625,
+     -0.445
+    ],
+    "relative_breeders": [
+     -0.47352941176470587,
+     -0.5636994782994783,
+     -0.3876932028086658
+    ],
+    "harm_breeders": [
+     -0.12946943483275664,
+     -0.22910141260675604,
+     -0.03451057181989388
+    ],
+    "relative": [
+     -0.6145328719723183,
+     -0.7793491656460502,
+     -0.45363830902079133
+    ],
+    "harm": [
+     -0.38431372549019605,
+     -0.5432576081273023,
+     -0.24017591219700882
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 36,
+    "N": 35.35,
+    "mates_mean": 0.0925,
+    "self": [
+     1.3725,
+     1.0575,
+     1.69
+    ],
+    "self_breeders": [
+     1.355,
+     1.1225,
+     1.587562499999999
+    ],
+    "relative_breeders": [
+     1.2222222222222223,
+     0.42857142857142855,
+     2.0277777777777777
+    ],
+    "harm_breeders": [
+     0.08333333333333333,
+     -0.23076923076923078,
+     0.3793103448275862
+    ],
+    "relative": [
+     1.2222222222222223,
+     0.16666666666666666,
+     2.317210857592445
+    ],
+    "harm": [
+     -0.05555555555555555,
+     -0.7241379310344828,
+     0.575
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005054355342662799,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g8_m1_near": {
+   "setting": [
+    5,
+    8,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 299,
+    "N": 181.9,
+    "mates_mean": 3.4375,
+    "self": [
+     0.1475,
+     -0.08756249999999993,
+     0.3625
+    ],
+    "self_breeders": [
+     0.0475,
+     -0.085,
+     0.165
+    ],
+    "relative_breeders": [
+     0.30265965918139826,
+     0.19382671957671957,
+     0.41171287562644104
+    ],
+    "harm_breeders": [
+     -0.21125179168657426,
+     -0.25854578583055404,
+     -0.16054369529381723
+    ],
+    "relative": [
+     0.729909221213569,
+     0.6197569111537232,
+     0.8380392357803952
+    ],
+    "harm": [
+     -0.5155598025163243,
+     -0.5967292274052478,
+     -0.42802940247661814
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 59,
+    "N": 52.4,
+    "mates_mean": 0.2,
+    "self": [
+     0.5125,
+     0.2925,
+     0.7425
+    ],
+    "self_breeders": [
+     0.5125,
+     0.375,
+     0.6600624999999991
+    ],
+    "relative_breeders": [
+     0.7909604519774012,
+     0.4055473856209151,
+     1.2
+    ],
+    "harm_breeders": [
+     0.0847457627118644,
+     -0.0967741935483871,
+     0.3018867924528302
+    ],
+    "relative": [
+     0.864406779661017,
+     0.4193360840210053,
+     1.3333333333333333
+    ],
+    "harm": [
+     0.06497175141242939,
+     -0.32222826086956524,
+     0.43651073105298455
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.06162686611259628,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g8_m1_near": {
+   "setting": [
+    6,
+    8,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 309,
+    "N": 164.0,
+    "mates_mean": 5.51,
+    "self": [
+     1.6225,
+     1.35,
+     1.9150624999999992
+    ],
+    "self_breeders": [
+     1.225,
+     1.0499375000000002,
+     1.41
+    ],
+    "relative_breeders": [
+     1.51705064981764,
+     1.3423956058973938,
+     1.6919767334743185
+    ],
+    "harm_breeders": [
+     -0.34469872091231313,
+     -0.37680248308405223,
+     -0.31180026726236504
+    ],
+    "relative": [
+     2.16711742949607,
+     1.8883610073425416,
+     2.4420252329100665
+    ],
+    "harm": [
+     -0.6670082704063287,
+     -0.7321005795290412,
+     -0.6020457642547048
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 118,
+    "N": 47.2,
+    "mates_mean": 0.4175,
+    "self": [
+     0.25,
+     0.055,
+     0.4475
+    ],
+    "self_breeders": [
+     0.2825,
+     0.135,
+     0.445
+    ],
+    "relative_breeders": [
+     0.07768361581920905,
+     -0.16404350898445388,
+     0.3406448920975004
+    ],
+    "harm_breeders": [
+     0.1687853107344633,
+     -0.016804225470430107,
+     0.36487932887015434
+    ],
+    "relative": [
+     -0.0903954802259887,
+     -0.5318910500889905,
+     0.3512549739822465
+    ],
+    "harm": [
+     0.32344632768361575,
+     -0.014024349655190789,
+     0.7069965889581638
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 1,
+   "extinct_common": 0,
+   "d_long_common": 0.6968056740836178,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g8_m1_near": {
+   "setting": [
+    7,
+    8,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 317,
+    "N": 219.2,
+    "mates_mean": 7.915,
+    "self": [
+     2.5825,
+     2.285,
+     2.885
+    ],
+    "self_breeders": [
+     2.1725,
+     1.965,
+     2.3825
+    ],
+    "relative_breeders": [
+     2.707172664349321,
+     2.5281966312415483,
+     2.894429586766915
+    ],
+    "harm_breeders": [
+     -0.4542077358323414,
+     -0.4830955200136627,
+     -0.42640918715602255
+    ],
+    "relative": [
+     3.488911509100783,
+     3.220801076734921,
+     3.76895245531495
+    ],
+    "harm": [
+     -0.7946076006012914,
+     -0.8532730849752739,
+     -0.7393821624418689
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 143,
+    "N": 61.8,
+    "mates_mean": 0.66,
+    "self": [
+     -0.19,
+     -0.35,
+     -0.02
+    ],
+    "self_breeders": [
+     -0.1025,
+     -0.205,
+     0.00756249999999909
+    ],
+    "relative_breeders": [
+     -0.19696969696969696,
+     -0.34259403036576946,
+     -0.03354554397321799
+    ],
+    "harm_breeders": [
+     0.168997668997669,
+     0.06923022598870057,
+     0.25699308755760364
+    ],
+    "relative": [
+     -0.4755244755244755,
+     -0.6568763616557736,
+     -0.27821522309711283
+    ],
+    "harm": [
+     0.36655011655011654,
+     0.1767127659574468,
+     0.5479811132154881
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9348556866742459,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g8_m1_near": {
+   "setting": [
+    8,
+    8,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 318,
+    "N": 159.1,
+    "mates_mean": 10.7775,
+    "self": [
+     2.91,
+     2.6575,
+     3.185
+    ],
+    "self_breeders": [
+     2.4525,
+     2.295,
+     2.62
+    ],
+    "relative_breeders": [
+     3.0298975919258937,
+     2.865501080152834,
+     3.200872809426363
+    ],
+    "harm_breeders": [
+     -0.5226681468426752,
+     -0.5478030067445425,
+     -0.49828221588909166
+    ],
+    "relative": [
+     3.8368030161662237,
+     3.5533258967282797,
+     4.141471311030204
+    ],
+    "harm": [
+     -0.9092306147730677,
+     -0.9442951241105605,
+     -0.8726803891385757
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 147,
+    "N": 44.5,
+    "mates_mean": 0.81,
+    "self": [
+     -0.11,
+     -0.2525,
+     0.035
+    ],
+    "self_breeders": [
+     -0.1,
+     -0.20756249999999993,
+     0.0125
+    ],
+    "relative_breeders": [
+     -0.2820861678004535,
+     -0.41508457506893914,
+     -0.14800398222669348
+    ],
+    "harm_breeders": [
+     0.0733560090702948,
+     -0.04682564798071126,
+     0.19806903253671174
+    ],
+    "relative": [
+     -0.4445578231292517,
+     -0.6604311933106576,
+     -0.22921836165539575
+    ],
+    "harm": [
+     0.21122448979591837,
+     0.014854066022544271,
+     0.3996903735632183
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9700519112289785,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g10_m1_near": {
+   "setting": [
+    4,
+    10,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 289,
+    "N": 174.2,
+    "mates_mean": 1.8875,
+    "self": [
+     -0.79,
+     -0.96,
+     -0.625
+    ],
+    "self_breeders": [
+     -0.495,
+     -0.6025,
+     -0.39743750000000094
+    ],
+    "relative_breeders": [
+     -0.42531718569780846,
+     -0.5083625430769957,
+     -0.34037314162754306
+    ],
+    "harm_breeders": [
+     -0.1606113033448673,
+     -0.22261072261072262,
+     -0.10236346989776304
+    ],
+    "relative": [
+     -0.4521337946943484,
+     -0.6228829722686401,
+     -0.2791662985865724
+    ],
+    "harm": [
+     -0.41839677047289503,
+     -0.5502448551749093,
+     -0.28430721125659575
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005236017129564561,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g10_m1_near": {
+   "setting": [
+    5,
+    10,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 297,
+    "N": 183.3,
+    "mates_mean": 3.395,
+    "self": [
+     -0.1125,
+     -0.29,
+     0.06
+    ],
+    "self_breeders": [
+     -0.17,
+     -0.26,
+     -0.07993750000000091
+    ],
+    "relative_breeders": [
+     0.03591470258136925,
+     -0.08328511860637508,
+     0.15185792349726773
+    ],
+    "harm_breeders": [
+     -0.22862754529421195,
+     -0.2903625429737476,
+     -0.15786084110570128
+    ],
+    "relative": [
+     0.41337181337181345,
+     0.24433027659990114,
+     0.5673352906806893
+    ],
+    "harm": [
+     -0.5132034632034633,
+     -0.6084989400253896,
+     -0.4079335774619156
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 76,
+    "N": 41.85,
+    "mates_mean": 0.23,
+    "self": [
+     0.6225,
+     0.4325,
+     0.8025
+    ],
+    "self_breeders": [
+     0.615,
+     0.47,
+     0.7475
+    ],
+    "relative_breeders": [
+     0.3135964912280702,
+     -0.15556277056277057,
+     0.7697394527986633
+    ],
+    "harm_breeders": [
+     0.29166666666666663,
+     0.16110632183908044,
+     0.4266691919191919
+    ],
+    "relative": [
+     0.07236842105263158,
+     -0.550018115942029,
+     0.6587324929971988
+    ],
+    "harm": [
+     0.5592105263157895,
+     0.287873599003736,
+     0.8618421052631579
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.01934845319400639,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g10_m1_near": {
+   "setting": [
+    6,
+    10,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 317,
+    "N": 166.95,
+    "mates_mean": 5.6825,
+    "self": [
+     0.7025,
+     0.4849375,
+     0.95
+    ],
+    "self_breeders": [
+     0.5025,
+     0.3525,
+     0.6675
+    ],
+    "relative_breeders": [
+     0.6843460517750739,
+     0.5319705845301083,
+     0.85820008624062
+    ],
+    "harm_breeders": [
+     -0.2664413399429172,
+     -0.31613907929795204,
+     -0.21270443221951682
+    ],
+    "relative": [
+     1.2639176806369237,
+     1.0235437998103165,
+     1.52023329347761
+    ],
+    "harm": [
+     -0.584725351760052,
+     -0.6677735245531904,
+     -0.5063794742895494
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 117,
+    "N": 46.25,
+    "mates_mean": 0.53,
+    "self": [
+     0.3825,
+     0.1475,
+     0.6075
+    ],
+    "self_breeders": [
+     0.3825,
+     0.22,
+     0.545
+    ],
+    "relative_breeders": [
+     0.3233618233618234,
+     0.004966487009397474,
+     0.6440162249628267
+    ],
+    "harm_breeders": [
+     0.07336182336182337,
+     -0.07320931275370529,
+     0.21288911216660575
+    ],
+    "relative": [
+     0.3055555555555556,
+     -0.07615045155993433,
+     0.6934036630970593
+    ],
+    "harm": [
+     0.08475783475783476,
+     -0.18913307669082124,
+     0.36364214665741373
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.3979182075413289,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g10_m1_near": {
+   "setting": [
+    7,
+    10,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 312,
+    "N": 220.05,
+    "mates_mean": 7.7325,
+    "self": [
+     1.6025,
+     1.2975,
+     1.94
+    ],
+    "self_breeders": [
+     1.195,
+     1.0125,
+     1.3975
+    ],
+    "relative_breeders": [
+     1.6633472119049042,
+     1.46368437988634,
+     1.866740347500796
+    ],
+    "harm_breeders": [
+     -0.4228757887411733,
+     -0.47439670488947266,
+     -0.37025285200819236
+    ],
+    "relative": [
+     2.3436598835637295,
+     2.0184507356997496,
+     2.6934722843707224
+    ],
+    "harm": [
+     -0.787387861426323,
+     -0.8698058260760441,
+     -0.709827163144292
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 134,
+    "N": 62.55,
+    "mates_mean": 0.6075,
+    "self": [
+     -0.1175,
+     -0.27,
+     0.035
+    ],
+    "self_breeders": [
+     -0.0075,
+     -0.085,
+     0.07
+    ],
+    "relative_breeders": [
+     -0.33395522388059695,
+     -0.49048450630252105,
+     -0.16822798295454547
+    ],
+    "harm_breeders": [
+     0.07587064676616916,
+     -0.029262086513994916,
+     0.1831091811724689
+    ],
+    "relative": [
+     -0.7338308457711442,
+     -1.0498894557823129,
+     -0.42018779342723
+    ],
+    "harm": [
+     0.2332089552238806,
+     0.020659592326139085,
+     0.4772754329004329
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9093771253308793,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g10_m1_near": {
+   "setting": [
+    8,
+    10,
+    1.0,
+    false
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 327,
+    "N": 160.55,
+    "mates_mean": 10.6975,
+    "self": [
+     1.96,
+     1.705,
+     2.22
+    ],
+    "self_breeders": [
+     1.565,
+     1.42,
+     1.7275
+    ],
+    "relative_breeders": [
+     2.09896120698873,
+     1.9556915406674198,
+     2.2475118522748203
+    ],
+    "harm_breeders": [
+     -0.511201235054446,
+     -0.5351367046835289,
+     -0.4870877276109691
+    ],
+    "relative": [
+     2.9477184003560146,
+     2.7184404524597396,
+     3.175255732406366
+    ],
+    "harm": [
+     -0.9074492149033435,
+     -0.9484288630642362,
+     -0.8646033608647246
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 155,
+    "N": 44.85,
+    "mates_mean": 0.8375,
+    "self": [
+     -0.065,
+     -0.18,
+     0.0700624999999991
+    ],
+    "self_breeders": [
+     -0.0375,
+     -0.1225,
+     0.055
+    ],
+    "relative_breeders": [
+     -0.23172043010752683,
+     -0.44310742235265344,
+     -0.029260651629072758
+    ],
+    "harm_breeders": [
+     0.17204301075268816,
+     0.034927139392101875,
+     0.31005181057930403
+    ],
+    "relative": [
+     -0.2844086021505377,
+     -0.6394910421297766,
+     0.05736041743741512
+    ],
+    "harm": [
+     0.2575268817204301,
+     0.0539544583845119,
+     0.4666714015151515
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9614230011142626,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g4_m2_rand": {
+   "setting": [
+    4,
+    4,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 306,
+    "N": 125.15,
+    "mates_mean": 1.555,
+    "self": [
+     -0.06,
+     -0.2525,
+     0.1225
+    ],
+    "self_breeders": [
+     0.1125,
+     0.0025,
+     0.215
+    ],
+    "relative_breeders": [
+     0.3279956427015251,
+     0.20438526084730668,
+     0.4538335904232206
+    ],
+    "harm_breeders": [
+     -0.2861655773420479,
+     -0.39222989671015346,
+     -0.18256448626689675
+    ],
+    "relative": [
+     0.44368191721132905,
+     0.2482843385124575,
+     0.6433156925635543
+    ],
+    "harm": [
+     -0.7388344226579522,
+     -0.9723213375007285,
+     -0.513980933836128
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 28,
+    "N": 31.5,
+    "mates_mean": 0.0775,
+    "self": [
+     0.6,
+     0.3525,
+     0.8475
+    ],
+    "self_breeders": [
+     0.23,
+     0.085,
+     0.3775
+    ],
+    "relative_breeders": [
+     0.35714285714285715,
+     -0.06451612903225806,
+     1.1304347826086956
+    ],
+    "harm_breeders": [
+     0.14285714285714285,
+     0.0,
+     0.2727272727272727
+    ],
+    "relative": [
+     0.5535714285714286,
+     -0.10294117647058823,
+     1.6956521739130435
+    ],
+    "harm": [
+     -0.03571428571428571,
+     -0.8461538461538461,
+     0.45836148648648606
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.06771013134918842,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g4_m2_rand": {
+   "setting": [
+    5,
+    4,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 331,
+    "N": 133.6,
+    "mates_mean": 2.93,
+    "self": [
+     3.3625,
+     3.0275,
+     3.675062499999999
+    ],
+    "self_breeders": [
+     2.8275,
+     2.66,
+     2.99
+    ],
+    "relative_breeders": [
+     3.288318227593152,
+     3.128260682506383,
+     3.4287751762985894
+    ],
+    "harm_breeders": [
+     -0.4024672708962738,
+     -0.45488735988033024,
+     -0.3484636520928399
+    ],
+    "relative": [
+     4.294511581067472,
+     4.018299594731509,
+     4.567100686608104
+    ],
+    "harm": [
+     -0.7405337361530715,
+     -0.8885914003759398,
+     -0.5794678714859438
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 80,
+    "N": 32.9,
+    "mates_mean": 0.2675,
+    "self": [
+     -0.1975,
+     -0.3275,
+     -0.065
+    ],
+    "self_breeders": [
+     -0.15,
+     -0.22,
+     -0.0775
+    ],
+    "relative_breeders": [
+     -0.2770833333333333,
+     -0.4364035087719298,
+     -0.12618886743886745
+    ],
+    "harm_breeders": [
+     0.08333333333333333,
+     -0.13655292813043218,
+     0.30107526881720426
+    ],
+    "relative": [
+     -0.825,
+     -1.2143105158730159,
+     -0.48314606741573035
+    ],
+    "harm": [
+     0.2875,
+     -0.2727272727272727,
+     0.8896304038427323
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9657287169522458,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g4_m2_rand": {
+   "setting": [
+    6,
+    4,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 337,
+    "N": 123.05,
+    "mates_mean": 4.82,
+    "self": [
+     4.4275,
+     4.08,
+     4.7875
+    ],
+    "self_breeders": [
+     3.405,
+     3.2125,
+     3.6025
+    ],
+    "relative_breeders": [
+     3.950922000847817,
+     3.794640182060667,
+     4.1154224038187355
+    ],
+    "harm_breeders": [
+     -0.4942442654608827,
+     -0.5555860989283687,
+     -0.4344849636641805
+    ],
+    "relative": [
+     5.394807121661721,
+     5.055859748460196,
+     5.745411232564731
+    ],
+    "harm": [
+     -1.0068461212378126,
+     -1.1144997773914518,
+     -0.8958149404266973
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 156,
+    "N": 33.45,
+    "mates_mean": 0.6025,
+    "self": [
+     -0.4675,
+     -0.6925,
+     -0.2725
+    ],
+    "self_breeders": [
+     -0.185,
+     -0.2575,
+     -0.115
+    ],
+    "relative_breeders": [
+     -0.4465811965811965,
+     -0.6458369252873564,
+     -0.251037444677382
+    ],
+    "harm_breeders": [
+     0.2045940170940171,
+     0.0519113741449807,
+     0.3591958485043193
+    ],
+    "relative": [
+     -0.985042735042735,
+     -1.378938032401879,
+     -0.6038497888845248
+    ],
+    "harm": [
+     0.3974358974358974,
+     0.07926721916867056,
+     0.7068573310365789
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9844631575828895,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g4_m2_rand": {
+   "setting": [
+    7,
+    4,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 322,
+    "N": 168.0,
+    "mates_mean": 6.355,
+    "self": [
+     5.2625,
+     4.8625,
+     5.6425
+    ],
+    "self_breeders": [
+     4.0925,
+     3.865,
+     4.2975
+    ],
+    "relative_breeders": [
+     4.594806651250751,
+     4.365244498117109,
+     4.8187702711719185
+    ],
+    "harm_breeders": [
+     -0.5219545723427711,
+     -0.5525470005445333,
+     -0.49341489297739305
+    ],
+    "relative": [
+     6.176170758158335,
+     5.760265502211951,
+     6.606054589485621
+    ],
+    "harm": [
+     -1.0192074919559393,
+     -1.0980030898379058,
+     -0.9469581326173366
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 190,
+    "N": 43.1,
+    "mates_mean": 0.7925,
+    "self": [
+     -0.56,
+     -0.7425,
+     -0.3775
+    ],
+    "self_breeders": [
+     -0.245,
+     -0.315,
+     -0.175
+    ],
+    "relative_breeders": [
+     -0.3622807017543859,
+     -0.45138888888888884,
+     -0.28178646693626475
+    ],
+    "harm_breeders": [
+     0.018421052631578946,
+     -0.15745508793969845,
+     0.18025485836627142
+    ],
+    "relative": [
+     -0.6894736842105263,
+     -0.8723456403838131,
+     -0.4974342105263158
+    ],
+    "harm": [
+     -0.10789473684210527,
+     -0.4026367909684525,
+     0.16367607641859136
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9873861645442814,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g4_m2_rand": {
+   "setting": [
+    8,
+    4,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 334,
+    "N": 121.95,
+    "mates_mean": 9.03,
+    "self": [
+     4.8375,
+     4.5225,
+     5.175062499999999
+    ],
+    "self_breeders": [
+     3.7475,
+     3.545,
+     3.97
+    ],
+    "relative_breeders": [
+     4.2059526468209105,
+     3.9997365568487644,
+     4.432401809767969
+    ],
+    "harm_breeders": [
+     -0.5522749871552267,
+     -0.586242240944064,
+     -0.5200353158380681
+    ],
+    "relative": [
+     5.835238090253061,
+     5.5166652018012305,
+     6.175010912441827
+    ],
+    "harm": [
+     -1.146166832169826,
+     -1.2075054647156027,
+     -1.0858826919286297
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 213,
+    "N": 29.2,
+    "mates_mean": 1.01,
+    "self": [
+     -0.4525,
+     -0.6350625,
+     -0.2675
+    ],
+    "self_breeders": [
+     -0.195,
+     -0.2725,
+     -0.1225
+    ],
+    "relative_breeders": [
+     -0.44287949921752734,
+     -0.577697398485442,
+     -0.32216388901730547
+    ],
+    "harm_breeders": [
+     0.18388106416275432,
+     0.0656062631664236,
+     0.31774171073048
+    ],
+    "relative": [
+     -1.1330203442879498,
+     -1.4022258986928104,
+     -0.8778257149935739
+    ],
+    "harm": [
+     0.5046948356807511,
+     0.30789319248826297,
+     0.7346433206207954
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9901760658615668,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g6_m2_rand": {
+   "setting": [
+    4,
+    6,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 285,
+    "N": 128.25,
+    "mates_mean": 1.355,
+    "self": [
+     -0.985,
+     -1.215,
+     -0.7775
+    ],
+    "self_breeders": [
+     -0.3675,
+     -0.4725,
+     -0.2775
+    ],
+    "relative_breeders": [
+     -0.2736842105263158,
+     -0.36014221158958004,
+     -0.18720450712699785
+    ],
+    "harm_breeders": [
+     -0.23450292397660816,
+     -0.3456074051407589,
+     -0.13020789492143658
+    ],
+    "relative": [
+     -0.495906432748538,
+     -0.6917808219178082,
+     -0.2852696704098188
+    ],
+    "harm": [
+     -0.8312865497076023,
+     -1.0778409385364844,
+     -0.6169005716184383
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 36,
+    "N": 30.65,
+    "mates_mean": 0.0925,
+    "self": [
+     1.7525,
+     1.3625,
+     2.185
+    ],
+    "self_breeders": [
+     0.8625,
+     0.65,
+     1.105
+    ],
+    "relative_breeders": [
+     0.2222222222222222,
+     -0.2778100775193798,
+     0.7741935483870968
+    ],
+    "harm_breeders": [
+     0.2777777777777778,
+     0.08108108108108109,
+     0.5897435897435898
+    ],
+    "relative": [
+     0.3055555555555556,
+     -0.8,
+     1.6177231237322505
+    ],
+    "harm": [
+     0.6666666666666666,
+     0.16129032258064516,
+     1.255828861061419
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.006813662092193011,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g6_m2_rand": {
+   "setting": [
+    5,
+    6,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 299,
+    "N": 135.95,
+    "mates_mean": 2.585,
+    "self": [
+     1.94,
+     1.5899375000000002,
+     2.2675
+    ],
+    "self_breeders": [
+     1.6125,
+     1.4375,
+     1.7625
+    ],
+    "relative_breeders": [
+     2.0243032329988853,
+     1.7992111788617886,
+     2.232897458501763
+    ],
+    "harm_breeders": [
+     -0.3673913043478261,
+     -0.4651179485387161,
+     -0.2747808176300824
+    ],
+    "relative": [
+     2.863935340022297,
+     2.423605076725659,
+     3.3127316568462404
+    ],
+    "harm": [
+     -0.9474916387959866,
+     -1.1856394648959305,
+     -0.7386011490617753
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 65,
+    "N": 39.85,
+    "mates_mean": 0.1825,
+    "self": [
+     0.0725,
+     -0.105,
+     0.2650624999999991
+    ],
+    "self_breeders": [
+     -0.0175,
+     -0.08,
+     0.045
+    ],
+    "relative_breeders": [
+     -0.3076923076923077,
+     -0.5363736631016043,
+     -0.134608208955224
+    ],
+    "harm_breeders": [
+     0.015384615384615385,
+     -0.18518518518518517,
+     0.21311776759884277
+    ],
+    "relative": [
+     -0.6384615384615384,
+     -1.0153846153846153,
+     -0.29309729064039414
+    ],
+    "harm": [
+     0.06153846153846154,
+     -0.2816933418693982,
+     0.39437546330615253
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 9,
+   "extinct_common": 0,
+   "d_long_common": 0.9162839587299108,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g6_m2_rand": {
+   "setting": [
+    6,
+    6,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 310,
+    "N": 125.4,
+    "mates_mean": 4.1825,
+    "self": [
+     4.3525,
+     3.92,
+     4.7525
+    ],
+    "self_breeders": [
+     3.165,
+     2.9325,
+     3.395062499999999
+    ],
+    "relative_breeders": [
+     3.573597030209933,
+     3.3447701716469336,
+     3.8169222586607394
+    ],
+    "harm_breeders": [
+     -0.48195084485407075,
+     -0.536022865404887,
+     -0.4281197815664727
+    ],
+    "relative": [
+     5.240897337429595,
+     4.79219897840874,
+     5.69912310732142
+    ],
+    "harm": [
+     -1.0680222734254992,
+     -1.1945720004341147,
+     -0.9455349986577696
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 109,
+    "N": 36.65,
+    "mates_mean": 0.3475,
+    "self": [
+     -0.27,
+     -0.455,
+     -0.075
+    ],
+    "self_breeders": [
+     -0.1825,
+     -0.27,
+     -0.1025
+    ],
+    "relative_breeders": [
+     -0.29357798165137616,
+     -0.45588235294117646,
+     -0.13999576271186448
+    ],
+    "harm_breeders": [
+     0.19724770642201836,
+     -0.03509548206800185,
+     0.4333398437499999
+    ],
+    "relative": [
+     -0.6085626911314985,
+     -1.0347291666666667,
+     -0.06808054177005822
+    ],
+    "harm": [
+     0.5122324159021407,
+     -0.01437334048202609,
+     0.9482905564263321
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9797842715411033,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g6_m2_rand": {
+   "setting": [
+    7,
+    6,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 313,
+    "N": 168.75,
+    "mates_mean": 5.9325,
+    "self": [
+     5.095,
+     4.6774375,
+     5.505
+    ],
+    "self_breeders": [
+     3.6175,
+     3.415,
+     3.825
+    ],
+    "relative_breeders": [
+     4.301953699477661,
+     4.1200216469939015,
+     4.478116058116485
+    ],
+    "harm_breeders": [
+     -0.5633462650235813,
+     -0.5953523816204371,
+     -0.5311175763605479
+    ],
+    "relative": [
+     6.386525685886707,
+     6.010393749210083,
+     6.754941246655826
+    ],
+    "harm": [
+     -1.2316420710989402,
+     -1.315203106599658,
+     -1.1498785702976815
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 180,
+    "N": 49.3,
+    "mates_mean": 0.7025,
+    "self": [
+     -0.4175,
+     -0.5675,
+     -0.2675
+    ],
+    "self_breeders": [
+     -0.1975,
+     -0.26,
+     -0.1325
+    ],
+    "relative_breeders": [
+     -0.37129629629629635,
+     -0.49534673860360706,
+     -0.24216717162716103
+    ],
+    "harm_breeders": [
+     0.13333333333333333,
+     -0.024416552728404522,
+     0.296950159991607
+    ],
+    "relative": [
+     -0.8324074074074075,
+     -1.1456165413533834,
+     -0.5034171660958905
+    ],
+    "harm": [
+     0.36666666666666664,
+     0.022086177012241356,
+     0.684476764765372
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9860199868487076,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g6_m2_rand": {
+   "setting": [
+    8,
+    6,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 329,
+    "N": 124.65,
+    "mates_mean": 8.625,
+    "self": [
+     4.77,
+     4.395,
+     5.15
+    ],
+    "self_breeders": [
+     3.495,
+     3.2875,
+     3.7025
+    ],
+    "relative_breeders": [
+     4.093683486388652,
+     3.9094640012842397,
+     4.285712532976605
+    ],
+    "harm_breeders": [
+     -0.5667177216569314,
+     -0.6064480470967061,
+     -0.5258131025999763
+    ],
+    "relative": [
+     5.931691181159266,
+     5.525451274829497,
+     6.373542004883637
+    ],
+    "harm": [
+     -1.174975488881264,
+     -1.2542176267943812,
+     -1.0982301733481454
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 210,
+    "N": 33.4,
+    "mates_mean": 0.985,
+    "self": [
+     -0.6425,
+     -0.81,
+     -0.4774375000000009
+    ],
+    "self_breeders": [
+     -0.2625,
+     -0.335,
+     -0.1875
+    ],
+    "relative_breeders": [
+     -0.5071428571428571,
+     -0.6220940486444362,
+     -0.3796718155070959
+    ],
+    "harm_breeders": [
+     0.1484126984126984,
+     0.02537675865800866,
+     0.272623637763563
+    ],
+    "relative": [
+     -1.0726190476190476,
+     -1.3686306605277843,
+     -0.7256306306306307
+    ],
+    "harm": [
+     0.3793650793650794,
+     0.13105994029684184,
+     0.6326186108138409
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9877282914371854,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g8_m2_rand": {
+   "setting": [
+    4,
+    8,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 280,
+    "N": 128.45,
+    "mates_mean": 1.2125,
+    "self": [
+     -1.4725,
+     -1.7825,
+     -1.1774375000000008
+    ],
+    "self_breeders": [
+     -0.4625,
+     -0.5575,
+     -0.3675
+    ],
+    "relative_breeders": [
+     -0.2910714285714286,
+     -0.3977174999773803,
+     -0.20125175293217754
+    ],
+    "harm_breeders": [
+     -0.31249999999999994,
+     -0.44791758040935675,
+     -0.19075251517535977
+    ],
+    "relative": [
+     -0.6306547619047619,
+     -1.0099177343143688,
+     -0.2721356452137176
+    ],
+    "harm": [
+     -1.374107142857143,
+     -1.828170568180868,
+     -0.963082653961763
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 16,
+    "trials": 320,
+    "trials_with_mates": 8,
+    "N": 22.1875,
+    "mates_mean": 0.025,
+    "self": [
+     2.99375,
+     2.634375,
+     3.340625
+    ],
+    "self_breeders": [
+     1.3875,
+     1.19375,
+     1.575
+    ],
+    "relative_breeders": [
+     1.75,
+     0.0,
+     2.4
+    ],
+    "harm_breeders": [
+     0.125,
+     0.0,
+     0.2
+    ],
+    "relative": [
+     3.375,
+     0.0,
+     4.0
+    ],
+    "harm": [
+     0.125,
+     0.0,
+     0.2
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005103039652623223,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g8_m2_rand": {
+   "setting": [
+    5,
+    8,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 295,
+    "N": 139.4,
+    "mates_mean": 2.4975,
+    "self": [
+     0.315,
+     -0.1375,
+     0.755
+    ],
+    "self_breeders": [
+     0.36,
+     0.2275,
+     0.495
+    ],
+    "relative_breeders": [
+     0.741864406779661,
+     0.5747670592520641,
+     0.9213523255813952
+    ],
+    "harm_breeders": [
+     -0.31830508474576275,
+     -0.403806310759598,
+     -0.22878089107329314
+    ],
+    "relative": [
+     1.3163841807909604,
+     0.8407371528414533,
+     1.8175890804597696
+    ],
+    "harm": [
+     -1.1661581920903954,
+     -1.4474355820332592,
+     -0.8937695061132561
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 33,
+    "N": 37.15,
+    "mates_mean": 0.0975,
+    "self": [
+     0.3525,
+     0.1075,
+     0.625
+    ],
+    "self_breeders": [
+     0.05,
+     -0.04506249999999994,
+     0.1525
+    ],
+    "relative_breeders": [
+     -0.36363636363636365,
+     -0.88,
+     0.05263157894736842
+    ],
+    "harm_breeders": [
+     0.21212121212121213,
+     -0.13793103448275862,
+     0.5714285714285714
+    ],
+    "relative": [
+     -0.9090909090909091,
+     -2.5238095238095237,
+     0.3333333333333333
+    ],
+    "harm": [
+     0.7878787878787878,
+     -0.26666666666666666,
+     2.1666666666666665
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.5230815133999118,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g8_m2_rand": {
+   "setting": [
+    6,
+    8,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 317,
+    "N": 126.7,
+    "mates_mean": 4.205,
+    "self": [
+     3.8725,
+     3.3799375,
+     4.365
+    ],
+    "self_breeders": [
+     2.285,
+     2.07,
+     2.5275
+    ],
+    "relative_breeders": [
+     2.8995944118972505,
+     2.6236045041383624,
+     3.161661882930404
+    ],
+    "harm_breeders": [
+     -0.4473373892143608,
+     -0.516606198076465,
+     -0.37652055504065807
+    ],
+    "relative": [
+     5.1907540934354826,
+     4.546549342261847,
+     5.803566051339629
+    ],
+    "harm": [
+     -1.2270354514045365,
+     -1.4714740988328674,
+     -0.9886045228527387
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 103,
+    "N": 37.7,
+    "mates_mean": 0.28,
+    "self": [
+     -0.14,
+     -0.415,
+     0.125
+    ],
+    "self_breeders": [
+     -0.135,
+     -0.215,
+     -0.0575
+    ],
+    "relative_breeders": [
+     -0.4563106796116505,
+     -0.6695692062225768,
+     -0.25
+    ],
+    "harm_breeders": [
+     0.16019417475728157,
+     -0.15042785406845666,
+     0.4863636363636364
+    ],
+    "relative": [
+     -1.4902912621359223,
+     -2.121642305570877,
+     -0.8392857142857143
+    ],
+    "harm": [
+     1.1601941747572815,
+     0.28203125,
+     1.9400054347826086
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9756174989862354,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g8_m2_rand": {
+   "setting": [
+    7,
+    8,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 322,
+    "N": 170.75,
+    "mates_mean": 6.1525,
+    "self": [
+     5.275,
+     4.7125,
+     5.8725
+    ],
+    "self_breeders": [
+     3.3375,
+     3.0425,
+     3.6525
+    ],
+    "relative_breeders": [
+     3.977849255644287,
+     3.657309783043311,
+     4.283954761739219
+    ],
+    "harm_breeders": [
+     -0.5696470024109775,
+     -0.6257199428990716,
+     -0.5096158994389545
+    ],
+    "relative": [
+     6.521622502756044,
+     5.9372075495165255,
+     7.07768951539799
+    ],
+    "harm": [
+     -1.2735437785127226,
+     -1.4262018535787095,
+     -1.1159998121564552
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 139,
+    "N": 52.7,
+    "mates_mean": 0.5725,
+    "self": [
+     -0.475,
+     -0.735,
+     -0.2425
+    ],
+    "self_breeders": [
+     -0.2325,
+     -0.3275,
+     -0.14743750000000092
+    ],
+    "relative_breeders": [
+     -0.40047961630695444,
+     -0.5684153184459382,
+     -0.2545032150471082
+    ],
+    "harm_breeders": [
+     0.16306954436450838,
+     0.007823622127313405,
+     0.35678013392857133
+    ],
+    "relative": [
+     -1.1235011990407675,
+     -1.6405160797700322,
+     -0.6499877450980395
+    ],
+    "harm": [
+     0.47961630695443647,
+     -0.03382195345988977,
+     1.0716583742351913
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9825220207647355,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g8_m2_rand": {
+   "setting": [
+    8,
+    8,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 327,
+    "N": 125.3,
+    "mates_mean": 8.4375,
+    "self": [
+     4.8975,
+     4.44,
+     5.3675
+    ],
+    "self_breeders": [
+     3.0625,
+     2.825,
+     3.3175
+    ],
+    "relative_breeders": [
+     3.8218956799232027,
+     3.567460765539054,
+     4.076170866000508
+    ],
+    "harm_breeders": [
+     -0.617357472632702,
+     -0.6669843837632343,
+     -0.5717778328106946
+    ],
+    "relative": [
+     6.429083149266635,
+     5.893252922256963,
+     6.974187133822505
+    ],
+    "harm": [
+     -1.4148056666405289,
+     -1.5566554553410263,
+     -1.280776736050565
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 204,
+    "N": 39.55,
+    "mates_mean": 0.9575,
+    "self": [
+     -0.6725,
+     -0.915,
+     -0.4375
+    ],
+    "self_breeders": [
+     -0.2875,
+     -0.3625,
+     -0.215
+    ],
+    "relative_breeders": [
+     -0.4736928104575163,
+     -0.6029364106753814,
+     -0.3373928844526878
+    ],
+    "harm_breeders": [
+     0.2937908496732026,
+     0.16936957741211667,
+     0.42983216145262015
+    ],
+    "relative": [
+     -1.4368464052287582,
+     -1.766830931069282,
+     -1.0833313301282053
+    ],
+    "harm": [
+     0.7312091503267975,
+     0.40920577975789596,
+     1.0733090144157347
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9848326715130442,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g10_m2_rand": {
+   "setting": [
+    4,
+    10,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 285,
+    "N": 127.7,
+    "mates_mean": 1.2625,
+    "self": [
+     -2.3375,
+     -2.7750624999999998,
+     -1.905
+    ],
+    "self_breeders": [
+     -0.565,
+     -0.6825,
+     -0.4525
+    ],
+    "relative_breeders": [
+     -0.24152046783625733,
+     -0.3100137053905888,
+     -0.17562329622898687
+    ],
+    "harm_breeders": [
+     -0.33157894736842103,
+     -0.43284556878306873,
+     -0.22671388408304505
+    ],
+    "relative": [
+     -0.8830409356725147,
+     -1.2663133784463856,
+     -0.5250103692643158
+    ],
+    "harm": [
+     -1.4292397660818714,
+     -1.7963787266769777,
+     -1.0185814298619176
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 0,
+    "trials": 0,
+    "trials_with_mates": 0,
+    "N": 0.0,
+    "mates_mean": null,
+    "self": null,
+    "self_breeders": null,
+    "relative_breeders": null,
+    "harm_breeders": null,
+    "relative": null,
+    "harm": null,
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.004490802112668687,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g10_m2_rand": {
+   "setting": [
+    5,
+    10,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 300,
+    "N": 138.7,
+    "mates_mean": 2.4375,
+    "self": [
+     -0.26,
+     -0.595,
+     0.075
+    ],
+    "self_breeders": [
+     0.1425,
+     -0.0075,
+     0.2825
+    ],
+    "relative_breeders": [
+     0.5086666666666666,
+     0.3725152965735675,
+     0.6481801582084062
+    ],
+    "harm_breeders": [
+     -0.3597777777777778,
+     -0.4540191831683169,
+     -0.2572340067340068
+    ],
+    "relative": [
+     0.8852777777777779,
+     0.48898120440200793,
+     1.2934925700758784
+    ],
+    "harm": [
+     -1.4007222222222222,
+     -1.8116848201743632,
+     -0.9956079570791525
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 51,
+    "N": 38.4,
+    "mates_mean": 0.135,
+    "self": [
+     0.4925,
+     0.2875,
+     0.7175
+    ],
+    "self_breeders": [
+     0.1625,
+     0.0425,
+     0.2800624999999991
+    ],
+    "relative_breeders": [
+     0.43137254901960786,
+     0.07692307692307693,
+     0.8750637755102032
+    ],
+    "harm_breeders": [
+     0.0196078431372549,
+     -0.06980897009966773,
+     0.09259259259259259
+    ],
+    "relative": [
+     1.0,
+     -0.2692796610169491,
+     2.5
+    ],
+    "harm": [
+     0.4117647058823529,
+     0.06382978723404255,
+     0.8409090909090909
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 9,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.0833489115098259,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g10_m2_rand": {
+   "setting": [
+    6,
+    10,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 318,
+    "N": 126.1,
+    "mates_mean": 4.235,
+    "self": [
+     2.79,
+     2.0525,
+     3.5
+    ],
+    "self_breeders": [
+     1.505,
+     1.2475,
+     1.7575
+    ],
+    "relative_breeders": [
+     2.210036687631027,
+     1.9618204822501104,
+     2.483173462211889
+    ],
+    "harm_breeders": [
+     -0.4539495357891584,
+     -0.512814524916395,
+     -0.39363491788301086
+    ],
+    "relative": [
+     4.53804282719377,
+     3.838322447403103,
+     5.300154290826382
+    ],
+    "harm": [
+     -1.405671608265948,
+     -1.5901311372845002,
+     -1.2168007716897198
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 89,
+    "N": 40.25,
+    "mates_mean": 0.2425,
+    "self": [
+     -0.305,
+     -0.585,
+     0.01
+    ],
+    "self_breeders": [
+     -0.0775,
+     -0.1575,
+     0.0025
+    ],
+    "relative_breeders": [
+     -0.4157303370786517,
+     -0.5316523027201723,
+     -0.2876669520547946
+    ],
+    "harm_breeders": [
+     -0.0449438202247191,
+     -0.212503591954023,
+     0.125
+    ],
+    "relative": [
+     -1.1292134831460674,
+     -1.6166911764705882,
+     -0.6266626506024098
+    ],
+    "harm": [
+     0.06179775280898876,
+     -0.6219547646057856,
+     0.7380952380952381
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9627713625589379,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g10_m2_rand": {
+   "setting": [
+    7,
+    10,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 313,
+    "N": 170.6,
+    "mates_mean": 5.9225,
+    "self": [
+     4.6025,
+     3.9125,
+     5.2825
+    ],
+    "self_breeders": [
+     2.5925,
+     2.2724375,
+     2.9075
+    ],
+    "relative_breeders": [
+     3.2517609919367105,
+     2.947549882345958,
+     3.54535910075294
+    ],
+    "harm_breeders": [
+     -0.5284569796550627,
+     -0.5905995910659729,
+     -0.4625676046176047
+    ],
+    "relative": [
+     6.379685259717208,
+     5.64436093695329,
+     7.089933708283929
+    ],
+    "harm": [
+     -1.5060941454711425,
+     -1.6841241446485982,
+     -1.3182732984112262
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 135,
+    "N": 55.2,
+    "mates_mean": 0.53,
+    "self": [
+     -0.3925,
+     -0.58,
+     -0.23
+    ],
+    "self_breeders": [
+     -0.2,
+     -0.2750625,
+     -0.14
+    ],
+    "relative_breeders": [
+     -0.4518518518518518,
+     -0.715410447761194,
+     -0.24742283950617305
+    ],
+    "harm_breeders": [
+     0.2611111111111111,
+     0.020829028925619834,
+     0.5766148511765623
+    ],
+    "relative": [
+     -1.519753086419753,
+     -2.2391521739130438,
+     -0.9210421888053468
+    ],
+    "harm": [
+     1.0777777777777777,
+     0.46077337782916405,
+     1.8311228348838968
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9799744515079908,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g10_m2_rand": {
+   "setting": [
+    8,
+    10,
+    2.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 332,
+    "N": 126.6,
+    "mates_mean": 8.635,
+    "self": [
+     5.325,
+     4.7449375,
+     5.9275625
+    ],
+    "self_breeders": [
+     2.8275,
+     2.535,
+     3.15
+    ],
+    "relative_breeders": [
+     3.638817114946633,
+     3.349841876161904,
+     3.9409870914699403
+    ],
+    "harm_breeders": [
+     -0.6001544807267699,
+     -0.6511922793191506,
+     -0.5521256700810905
+    ],
+    "relative": [
+     7.278597281232823,
+     6.618015815367508,
+     7.971862912909178
+    ],
+    "harm": [
+     -1.5247130964751447,
+     -1.6345606859474537,
+     -1.4094811354399415
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 155,
+    "N": 37.4,
+    "mates_mean": 0.6975,
+    "self": [
+     -0.6675,
+     -0.885,
+     -0.4575
+    ],
+    "self_breeders": [
+     -0.2375,
+     -0.2875,
+     -0.19
+    ],
+    "relative_breeders": [
+     -0.7086021505376344,
+     -0.9099891409069384,
+     -0.5271689390131523
+    ],
+    "harm_breeders": [
+     0.3774193548387097,
+     0.18363273453093815,
+     0.5891122307985514
+    ],
+    "relative": [
+     -2.1349462365591396,
+     -2.793644946717755,
+     -1.5661017080745343
+    ],
+    "harm": [
+     1.3908602150537634,
+     0.7594159781312946,
+     2.122299093523926
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9842867662306938,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g4_m1_rand": {
+   "setting": [
+    4,
+    4,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 300,
+    "N": 166.1,
+    "mates_mean": 2.04,
+    "self": [
+     0.0275,
+     -0.13756249999999995,
+     0.2125
+    ],
+    "self_breeders": [
+     0.045,
+     -0.0475,
+     0.1325
+    ],
+    "relative_breeders": [
+     0.16927777777777775,
+     0.04942474573917875,
+     0.2866256393861892
+    ],
+    "harm_breeders": [
+     -0.13255555555555557,
+     -0.21875172461368653,
+     -0.04489912089007487
+    ],
+    "relative": [
+     0.3250555555555556,
+     0.10760154623847756,
+     0.5290225422873186
+    ],
+    "harm": [
+     -0.2771666666666667,
+     -0.4608395495879511,
+     -0.09609225909615186
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 56,
+    "N": 44.45,
+    "mates_mean": 0.1425,
+    "self": [
+     1.045,
+     0.6299375,
+     1.475
+    ],
+    "self_breeders": [
+     0.58,
+     0.3975,
+     0.765
+    ],
+    "relative_breeders": [
+     0.9642857142857143,
+     0.6136363636363636,
+     1.3333333333333333
+    ],
+    "harm_breeders": [
+     0.16071428571428573,
+     -0.04,
+     0.37255732801595204
+    ],
+    "relative": [
+     1.8214285714285714,
+     1.1702127659574468,
+     2.5454545454545454
+    ],
+    "harm": [
+     0.21428571428571427,
+     -0.1020538984824699,
+     0.5076923076923077
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.03866710426587265,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g4_m1_rand": {
+   "setting": [
+    5,
+    4,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 303,
+    "N": 172.95,
+    "mates_mean": 3.4775,
+    "self": [
+     3.97,
+     3.6825,
+     4.25
+    ],
+    "self_breeders": [
+     3.1225,
+     2.915,
+     3.32
+    ],
+    "relative_breeders": [
+     3.5442322803708946,
+     3.3827145460081725,
+     3.706487646331397
+    ],
+    "harm_breeders": [
+     -0.30547697626905546,
+     -0.35770043574744964,
+     -0.24519760706295948
+    ],
+    "relative": [
+     4.586665095080938,
+     4.340720276747062,
+     4.854963877040357
+    ],
+    "harm": [
+     -0.5677432028917178,
+     -0.6934444883896711,
+     -0.43543943841382365
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 97,
+    "N": 45.35,
+    "mates_mean": 0.26,
+    "self": [
+     0.11,
+     -0.13,
+     0.3675
+    ],
+    "self_breeders": [
+     0.0275,
+     -0.0875,
+     0.1525
+    ],
+    "relative_breeders": [
+     0.0,
+     -0.19595236058843654,
+     0.1553398058252427
+    ],
+    "harm_breeders": [
+     -0.015463917525773196,
+     -0.16326530612244897,
+     0.13636363636363635
+    ],
+    "relative": [
+     -0.06701030927835051,
+     -0.4742268041237113,
+     0.34661516075387994
+    ],
+    "harm": [
+     0.005154639175257732,
+     -0.4011852673219851,
+     0.3600206185567007
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 1,
+   "extinct_common": 0,
+   "d_long_common": 0.6288435371947887,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g4_m1_rand": {
+   "setting": [
+    6,
+    4,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 323,
+    "N": 156.15,
+    "mates_mean": 5.775,
+    "self": [
+     4.44,
+     4.205,
+     4.6725
+    ],
+    "self_breeders": [
+     3.58,
+     3.445,
+     3.71
+    ],
+    "relative_breeders": [
+     4.078888397464249,
+     3.9259071898356384,
+     4.225914820899119
+    ],
+    "harm_breeders": [
+     -0.4275652366209642,
+     -0.45297148896604406,
+     -0.4023575355410205
+    ],
+    "relative": [
+     5.34485355545727,
+     5.100662438068344,
+     5.565683372072097
+    ],
+    "harm": [
+     -0.7669627500122856,
+     -0.8238262965511962,
+     -0.7076633397466732
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 163,
+    "N": 42.95,
+    "mates_mean": 0.6075,
+    "self": [
+     0.125,
+     -0.1225,
+     0.38
+    ],
+    "self_breeders": [
+     0.0075,
+     -0.08,
+     0.0975
+    ],
+    "relative_breeders": [
+     -0.09611451942740286,
+     -0.25583973398276516,
+     0.05426411960132889
+    ],
+    "harm_breeders": [
+     0.01022494887525562,
+     -0.15162076658620433,
+     0.170659892336539
+    ],
+    "relative": [
+     -0.0480572597137014,
+     -0.4560488161745144,
+     0.4025222746331236
+    ],
+    "harm": [
+     0.07055214723926378,
+     -0.2924315694453789,
+     0.4282453561690524
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9551207201996558,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g4_m1_rand": {
+   "setting": [
+    7,
+    4,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 330,
+    "N": 210.15,
+    "mates_mean": 8.1775,
+    "self": [
+     5.3325,
+     5.0375,
+     5.6275
+    ],
+    "self_breeders": [
+     4.17,
+     4.0125,
+     4.325
+    ],
+    "relative_breeders": [
+     4.561770014497288,
+     4.418720765330047,
+     4.710549398449103
+    ],
+    "harm_breeders": [
+     -0.4553930581203309,
+     -0.48824354763251765,
+     -0.4245857251655853
+    ],
+    "relative": [
+     6.128591963591963,
+     5.883729421480754,
+     6.380631107661829
+    ],
+    "harm": [
+     -0.8343446200264382,
+     -0.8811553035613451,
+     -0.7891965101704587
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 193,
+    "N": 51.1,
+    "mates_mean": 0.895,
+    "self": [
+     -0.0925,
+     -0.2775,
+     0.09
+    ],
+    "self_breeders": [
+     -0.065,
+     -0.1375,
+     0.0025
+    ],
+    "relative_breeders": [
+     -0.16407599309153711,
+     -0.2622414007976072,
+     -0.06559967071935162
+    ],
+    "harm_breeders": [
+     0.10664939550949913,
+     0.0026302224633749246,
+     0.217359347756166
+    ],
+    "relative": [
+     -0.34974093264248707,
+     -0.5673763709646166,
+     -0.12886545188126314
+    ],
+    "harm": [
+     0.1325561312607945,
+     -0.12366224736812478,
+     0.39877983075611834
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9725979239535043,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g4_m1_rand": {
+   "setting": [
+    8,
+    4,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 328,
+    "N": 152.85,
+    "mates_mean": 11.195,
+    "self": [
+     4.8875,
+     4.6075,
+     5.185
+    ],
+    "self_breeders": [
+     3.89,
+     3.715,
+     4.0700625
+    ],
+    "relative_breeders": [
+     4.320066610666952,
+     4.162946198422031,
+     4.478412008842424
+    ],
+    "harm_breeders": [
+     -0.5346304206912169,
+     -0.5640738871191614,
+     -0.5099910224600889
+    ],
+    "relative": [
+     5.718703937740882,
+     5.477028167786528,
+     5.9720648657528725
+    ],
+    "harm": [
+     -0.9934408437389965,
+     -1.0396228476427891,
+     -0.9481226886850357
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 213,
+    "N": 35.35,
+    "mates_mean": 1.2325,
+    "self": [
+     -0.2575,
+     -0.4625,
+     -0.05
+    ],
+    "self_breeders": [
+     -0.07,
+     -0.155,
+     0.005
+    ],
+    "relative_breeders": [
+     -0.22879499217527388,
+     -0.3983512400393948,
+     -0.08888888888888889
+    ],
+    "harm_breeders": [
+     0.11917057902973396,
+     -0.0011088363070346596,
+     0.26860500034918644
+    ],
+    "relative": [
+     -0.5642410015649452,
+     -0.9314107916522588,
+     -0.2424668560606061
+    ],
+    "harm": [
+     0.37331768388106423,
+     0.097603668261563,
+     0.6901224747474748
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9814440211904456,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g6_m1_rand": {
+   "setting": [
+    4,
+    6,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 276,
+    "N": 172.5,
+    "mates_mean": 1.8275,
+    "self": [
+     -1.105,
+     -1.3500625,
+     -0.8975
+    ],
+    "self_breeders": [
+     -0.4025,
+     -0.5125,
+     -0.3175
+    ],
+    "relative_breeders": [
+     -0.3313405797101449,
+     -0.41387419778359374,
+     -0.24799099065978625
+    ],
+    "harm_breeders": [
+     -0.12246376811594202,
+     -0.2315040550547557,
+     -0.014260350826987851
+    ],
+    "relative": [
+     -0.8268115942028985,
+     -1.0241199591829582,
+     -0.6505618024377491
+    ],
+    "harm": [
+     -0.2856280193236715,
+     -0.5364684448129721,
+     -0.023395575674292245
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 28,
+    "N": 51.1,
+    "mates_mean": 0.07,
+    "self": [
+     1.6825,
+     1.3025,
+     2.1125
+    ],
+    "self_breeders": [
+     0.8825,
+     0.7099375,
+     1.0650624999999991
+    ],
+    "relative_breeders": [
+     0.25,
+     -0.6666666666666666,
+     1.6666666666666667
+    ],
+    "harm_breeders": [
+     0.14285714285714285,
+     -0.5,
+     0.7241379310344828
+    ],
+    "relative": [
+     0.75,
+     -0.8966379310344827,
+     3.4445402298850563
+    ],
+    "harm": [
+     0.25,
+     -0.6364545454545454,
+     1.0
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.007091082014205946,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g6_m1_rand": {
+   "setting": [
+    5,
+    6,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 325,
+    "N": 179.9,
+    "mates_mean": 3.79,
+    "self": [
+     2.975,
+     2.6074375,
+     3.345
+    ],
+    "self_breeders": [
+     2.045,
+     1.8225,
+     2.270062499999999
+    ],
+    "relative_breeders": [
+     2.346007326007326,
+     2.1530724462105058,
+     2.539551730000104
+    ],
+    "harm_breeders": [
+     -0.25666666666666665,
+     -0.3218022419347721,
+     -0.18758628540760033
+    ],
+    "relative": [
+     3.4110256410256414,
+     3.0471613439115828,
+     3.7773420624782257
+    ],
+    "harm": [
+     -0.4257802197802199,
+     -0.5618986128188859,
+     -0.28548091741409193
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 64,
+    "N": 54.1,
+    "mates_mean": 0.1975,
+    "self": [
+     0.465,
+     0.2225,
+     0.7325624999999991
+    ],
+    "self_breeders": [
+     0.14,
+     0.0,
+     0.29
+    ],
+    "relative_breeders": [
+     0.328125,
+     -0.034482758620689655,
+     0.779417996011964
+    ],
+    "harm_breeders": [
+     -0.109375,
+     -0.31538690476190473,
+     0.0921103238866396
+    ],
+    "relative": [
+     0.3203125,
+     -0.5084820101100208,
+     1.361551724137931
+    ],
+    "harm": [
+     -0.0625,
+     -0.5224052812858783,
+     0.4758343672456572
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.29813831211380615,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g6_m1_rand": {
+   "setting": [
+    6,
+    6,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 325,
+    "N": 162.25,
+    "mates_mean": 5.815,
+    "self": [
+     4.9225,
+     4.5725,
+     5.33
+    ],
+    "self_breeders": [
+     3.45,
+     3.2675,
+     3.6625
+    ],
+    "relative_breeders": [
+     3.8412637362637367,
+     3.646106804867058,
+     4.032592457545637
+    ],
+    "harm_breeders": [
+     -0.3987081807081807,
+     -0.4537605024492279,
+     -0.3433753089288623
+    ],
+    "relative": [
+     5.545576312576313,
+     5.1706385682007605,
+     5.905461896126013
+    ],
+    "harm": [
+     -0.6285360195360196,
+     -0.7632851455837225,
+     -0.4884630123644987
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 111,
+    "N": 44.9,
+    "mates_mean": 0.3625,
+    "self": [
+     0.02,
+     -0.19,
+     0.2125
+    ],
+    "self_breeders": [
+     -0.01,
+     -0.1125,
+     0.0825
+    ],
+    "relative_breeders": [
+     -0.03153153153153153,
+     -0.19626585447263017,
+     0.09756760339342514
+    ],
+    "harm_breeders": [
+     0.10810810810810811,
+     -0.043689320388349516,
+     0.25229357798165136
+    ],
+    "relative": [
+     -0.02927927927927928,
+     -0.4086996150362319,
+     0.31521739130434784
+    ],
+    "harm": [
+     0.34459459459459457,
+     -0.022736822001527875,
+     0.7053571428571429
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 9,
+   "extinct_common": 0,
+   "d_long_common": 0.9225333755523188,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g6_m1_rand": {
+   "setting": [
+    7,
+    6,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 320,
+    "N": 215.2,
+    "mates_mean": 8.0375,
+    "self": [
+     6.075,
+     5.7625,
+     6.4225
+    ],
+    "self_breeders": [
+     4.3975,
+     4.215,
+     4.5875
+    ],
+    "relative_breeders": [
+     4.747053345959596,
+     4.540218943601856,
+     4.936270121295122
+    ],
+    "harm_breeders": [
+     -0.4884235902985902,
+     -0.5254953215983076,
+     -0.4505962475805093
+    ],
+    "relative": [
+     6.652510258838385,
+     6.254172610661953,
+     7.023127350005067
+    ],
+    "harm": [
+     -0.8297109314296816,
+     -0.9015291750522404,
+     -0.756579594826993
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 142,
+    "N": 58.95,
+    "mates_mean": 0.6125,
+    "self": [
+     -0.0175,
+     -0.27,
+     0.2275
+    ],
+    "self_breeders": [
+     0.01,
+     -0.0725,
+     0.0875
+    ],
+    "relative_breeders": [
+     -0.2546948356807512,
+     -0.39849624060150374,
+     -0.11450697037306866
+    ],
+    "harm_breeders": [
+     0.14964788732394366,
+     -0.0017003782628782587,
+     0.3126609927596769
+    ],
+    "relative": [
+     -0.573943661971831,
+     -0.9706071428571429,
+     -0.21385181704260708
+    ],
+    "harm": [
+     0.19190140845070422,
+     -0.3105710395484696,
+     0.7457501149491348
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9633985131596251,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g6_m1_rand": {
+   "setting": [
+    8,
+    6,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 335,
+    "N": 155.95,
+    "mates_mean": 11.1825,
+    "self": [
+     5.1875,
+     4.804937499999999,
+     5.545
+    ],
+    "self_breeders": [
+     3.8425,
+     3.6225,
+     4.05
+    ],
+    "relative_breeders": [
+     4.516641060870648,
+     4.320516253219113,
+     4.719980471363779
+    ],
+    "harm_breeders": [
+     -0.5310879372797722,
+     -0.5561051405634407,
+     -0.5054987785579751
+    ],
+    "relative": [
+     6.308136663356153,
+     5.987598017827263,
+     6.604066008689136
+    ],
+    "harm": [
+     -0.9864945533931486,
+     -1.0417331735155198,
+     -0.9245414355556891
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 189,
+    "N": 39.6,
+    "mates_mean": 1.06,
+    "self": [
+     -0.035,
+     -0.295,
+     0.22006249999999908
+    ],
+    "self_breeders": [
+     -0.0675,
+     -0.18,
+     0.05
+    ],
+    "relative_breeders": [
+     -0.18641975308641973,
+     -0.317711123999102,
+     -0.06439623566139104
+    ],
+    "harm_breeders": [
+     0.07310405643738979,
+     -0.039983923938841974,
+     0.17938087606837602
+    ],
+    "relative": [
+     -0.6544091710758377,
+     -0.9651468917647531,
+     -0.36503955469644905
+    ],
+    "harm": [
+     0.43985890652557325,
+     0.1829648540153537,
+     0.6988643483709274
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9756120544947298,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g8_m1_rand": {
+   "setting": [
+    4,
+    8,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 273,
+    "N": 177.0,
+    "mates_mean": 1.7475,
+    "self": [
+     -1.1425,
+     -1.3075,
+     -0.99
+    ],
+    "self_breeders": [
+     -0.445,
+     -0.5575,
+     -0.3425
+    ],
+    "relative_breeders": [
+     -0.3885836385836386,
+     -0.4832134292565948,
+     -0.2954805537772087
+    ],
+    "harm_breeders": [
+     -0.07692307692307693,
+     -0.18060400168936755,
+     0.024969915764139577
+    ],
+    "relative": [
+     -0.9291819291819292,
+     -1.145233324210197,
+     -0.7162459397401435
+    ],
+    "harm": [
+     -0.23962148962148969,
+     -0.5544068075831307,
+     0.07426937645687605
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 21,
+    "N": 52.9,
+    "mates_mean": 0.0525,
+    "self": [
+     2.0475,
+     1.615,
+     2.44
+    ],
+    "self_breeders": [
+     0.985,
+     0.7725,
+     1.1775
+    ],
+    "relative_breeders": [
+     0.3333333333333333,
+     -0.5417613636363635,
+     1.4285714285714286
+    ],
+    "harm_breeders": [
+     0.47619047619047616,
+     0.0625,
+     1.0
+    ],
+    "relative": [
+     0.2857142857142857,
+     -1.0454545454545454,
+     1.9444444444444444
+    ],
+    "harm": [
+     0.8095238095238095,
+     -0.05555555555555555,
+     2.0476190476190474
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005485795686604582,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g8_m1_rand": {
+   "setting": [
+    5,
+    8,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 296,
+    "N": 182.6,
+    "mates_mean": 3.3425,
+    "self": [
+     1.4,
+     0.8625,
+     1.9125624999999993
+    ],
+    "self_breeders": [
+     0.8575,
+     0.63,
+     1.09
+    ],
+    "relative_breeders": [
+     1.146171171171171,
+     0.9367047583956205,
+     1.3528396748529918
+    ],
+    "harm_breeders": [
+     -0.16908783783783785,
+     -0.2508611451316596,
+     -0.08675241723345892
+    ],
+    "relative": [
+     2.1942969755469757,
+     1.7296180400954437,
+     2.642241227564472
+    ],
+    "harm": [
+     -0.4040057915057915,
+     -0.6194041059023397,
+     -0.203843191460588
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 71,
+    "N": 59.25,
+    "mates_mean": 0.215,
+    "self": [
+     0.565,
+     0.3275,
+     0.815
+    ],
+    "self_breeders": [
+     0.2375,
+     0.135,
+     0.3325
+    ],
+    "relative_breeders": [
+     -0.014084507042253521,
+     -0.31159655561829475,
+     0.2792207792207792
+    ],
+    "harm_breeders": [
+     0.2676056338028169,
+     0.0684931506849315,
+     0.4866710526315789
+    ],
+    "relative": [
+     -0.3028169014084507,
+     -1.1532413151364764,
+     0.47502016129032226
+    ],
+    "harm": [
+     0.8028169014084507,
+     0.17796610169491525,
+     1.4133333333333333
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 9,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.1754335500754765,
+   "control_takeover": 10,
+   "candidate": true
+  },
+  "w6_g8_m1_rand": {
+   "setting": [
+    6,
+    8,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 304,
+    "N": 165.65,
+    "mates_mean": 5.4175,
+    "self": [
+     3.7825,
+     3.35,
+     4.215
+    ],
+    "self_breeders": [
+     2.3225,
+     2.0724375,
+     2.56
+    ],
+    "relative_breeders": [
+     2.8175673558897243,
+     2.515531491028084,
+     3.1174221229548382
+    ],
+    "harm_breeders": [
+     -0.3581205618212197,
+     -0.409807745103192,
+     -0.30471674470844007
+    ],
+    "relative": [
+     4.488642178362574,
+     4.020036538404735,
+     4.987503397758758
+    ],
+    "harm": [
+     -0.678485275689223,
+     -0.8216906141595713,
+     -0.5306873753972071
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 117,
+    "N": 53.8,
+    "mates_mean": 0.4425,
+    "self": [
+     0.045,
+     -0.1675,
+     0.2575
+    ],
+    "self_breeders": [
+     -0.0125,
+     -0.12,
+     0.0825
+    ],
+    "relative_breeders": [
+     -0.25925925925925924,
+     -0.45673828125,
+     -0.07559760146744687
+    ],
+    "harm_breeders": [
+     0.11680911680911682,
+     -0.030920261823585968,
+     0.2767603534960867
+    ],
+    "relative": [
+     -0.6752136752136753,
+     -1.2025006612590374,
+     -0.2066050111504658
+    ],
+    "harm": [
+     0.04273504273504272,
+     -0.5234397977941176,
+     0.5896383186705764
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 9,
+   "extinct_common": 0,
+   "d_long_common": 0.8702241486289776,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g8_m1_rand": {
+   "setting": [
+    7,
+    8,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 323,
+    "N": 221.15,
+    "mates_mean": 8.16,
+    "self": [
+     5.2925,
+     4.9,
+     5.680062499999999
+    ],
+    "self_breeders": [
+     3.58,
+     3.3575,
+     3.79
+    ],
+    "relative_breeders": [
+     4.2230310367307275,
+     3.9775937975677085,
+     4.440168874446838
+    ],
+    "harm_breeders": [
+     -0.4337803493376249,
+     -0.4821850095718439,
+     -0.37989574061649306
+    ],
+    "relative": [
+     6.293164077065006,
+     5.866660988081362,
+     6.681159287760258
+    ],
+    "harm": [
+     -0.7652538723746154,
+     -0.8833562587587498,
+     -0.6347483196071773
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 138,
+    "N": 67.95,
+    "mates_mean": 0.575,
+    "self": [
+     -0.165,
+     -0.4475,
+     0.0825
+    ],
+    "self_breeders": [
+     -0.0825,
+     -0.1925,
+     0.015
+    ],
+    "relative_breeders": [
+     -0.26811594202898553,
+     -0.4117647058823529,
+     -0.13800241598945753
+    ],
+    "harm_breeders": [
+     0.19565217391304346,
+     0.04909560723514211,
+     0.3460670405982906
+    ],
+    "relative": [
+     -0.9172705314009661,
+     -1.5117082580061985,
+     -0.4429403457100094
+    ],
+    "harm": [
+     0.5531400966183575,
+     0.03406044426421559,
+     1.242075590398761
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.954472258409542,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g8_m1_rand": {
+   "setting": [
+    8,
+    8,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 319,
+    "N": 161.0,
+    "mates_mean": 10.6975,
+    "self": [
+     5.3775,
+     4.9525,
+     5.8325
+    ],
+    "self_breeders": [
+     3.565,
+     3.35,
+     3.77
+    ],
+    "relative_breeders": [
+     4.164695833138116,
+     3.912341118579106,
+     4.405110465278179
+    ],
+    "harm_breeders": [
+     -0.5304038299889304,
+     -0.5646039540850668,
+     -0.49415980724958875
+    ],
+    "relative": [
+     6.337827924682525,
+     5.870462686351086,
+     6.801503357369247
+    ],
+    "harm": [
+     -0.960309297521173,
+     -1.0421996688939144,
+     -0.8656741344189431
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 154,
+    "N": 45.4,
+    "mates_mean": 0.7675,
+    "self": [
+     -0.2375,
+     -0.4175,
+     -0.0625
+    ],
+    "self_breeders": [
+     -0.1175,
+     -0.2325,
+     -0.005
+    ],
+    "relative_breeders": [
+     -0.24718614718614715,
+     -0.42048056529455047,
+     -0.07940770679132586
+    ],
+    "harm_breeders": [
+     0.16168831168831171,
+     0.06269202166799745,
+     0.27673086098460203
+    ],
+    "relative": [
+     -0.5262987012987013,
+     -0.988343594033778,
+     -0.05953597928298563
+    ],
+    "harm": [
+     0.24004329004329,
+     -0.15300599520383695,
+     0.5989470091834203
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9724909532215593,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w4_g10_m1_rand": {
+   "setting": [
+    4,
+    10,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 285,
+    "N": 181.0,
+    "mates_mean": 1.8425,
+    "self": [
+     -1.7375,
+     -2.07,
+     -1.4375
+    ],
+    "self_breeders": [
+     -0.5975,
+     -0.7175,
+     -0.485
+    ],
+    "relative_breeders": [
+     -0.41783625730994156,
+     -0.5043263937619473,
+     -0.32959737799785227
+    ],
+    "harm_breeders": [
+     -0.20555555555555555,
+     -0.3122714529497806,
+     -0.09539710755935905
+    ],
+    "relative": [
+     -1.4248538011695908,
+     -1.7057549634273774,
+     -1.1491554264241097
+    ],
+    "harm": [
+     -0.4707602339181287,
+     -0.7834541914179008,
+     -0.1849041490170522
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 11,
+    "N": 51.25,
+    "mates_mean": 0.0275,
+    "self": [
+     2.785,
+     2.2274375,
+     3.32
+    ],
+    "self_breeders": [
+     1.13,
+     0.905,
+     1.3525
+    ],
+    "relative_breeders": [
+     0.18181818181818182,
+     0.0,
+     0.3333333333333333
+    ],
+    "harm_breeders": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "relative": [
+     0.45454545454545453,
+     0.0,
+     0.75
+    ],
+    "harm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.005330100453538452,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w5_g10_m1_rand": {
+   "setting": [
+    5,
+    10,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 297,
+    "N": 189.3,
+    "mates_mean": 3.32,
+    "self": [
+     0.1275,
+     -0.2325,
+     0.51
+    ],
+    "self_breeders": [
+     -0.015,
+     -0.135,
+     0.12
+    ],
+    "relative_breeders": [
+     0.16846240179573516,
+     0.03362115915144597,
+     0.3002308613214262
+    ],
+    "harm_breeders": [
+     -0.13164983164983166,
+     -0.22661063218390803,
+     -0.031319741034506146
+    ],
+    "relative": [
+     0.6934904601571268,
+     0.25844686812431233,
+     1.1365587046806598
+    ],
+    "harm": [
+     -0.35864197530864195,
+     -0.6262507547277283,
+     -0.09789023710516107
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 32,
+    "N": 60.5,
+    "mates_mean": 0.095,
+    "self": [
+     0.74,
+     0.41,
+     1.087562499999999
+    ],
+    "self_breeders": [
+     0.225,
+     0.095,
+     0.365
+    ],
+    "relative_breeders": [
+     0.390625,
+     -0.033362068965517216,
+     1.0345466155810974
+    ],
+    "harm_breeders": [
+     0.046875,
+     -0.2,
+     0.3448607427055698
+    ],
+    "relative": [
+     1.421875,
+     -0.43943850267379675,
+     3.466666666666667
+    ],
+    "harm": [
+     0.109375,
+     -1.3142857142857143,
+     1.6515151515151516
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": false,
+   "keeps_common": 10,
+   "keeps_rare": 10,
+   "takeover_common": 0,
+   "extinct_common": 0,
+   "d_long_common": 0.0954368144589996,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w6_g10_m1_rand": {
+   "setting": [
+    6,
+    10,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 299,
+    "N": 168.45,
+    "mates_mean": 5.225,
+    "self": [
+     3.4625,
+     2.98,
+     3.9325
+    ],
+    "self_breeders": [
+     1.7475,
+     1.53,
+     1.9625
+    ],
+    "relative_breeders": [
+     2.13719674045761,
+     1.8566735880088117,
+     2.4284230029268317
+    ],
+    "harm_breeders": [
+     -0.286498646281255,
+     -0.35528015931458495,
+     -0.2199438950067014
+    ],
+    "relative": [
+     4.246832032701597,
+     3.671332344806609,
+     4.850443902058358
+    ],
+    "harm": [
+     -0.6452447311142963,
+     -0.8357992249296597,
+     -0.46095239583482156
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 87,
+    "N": 55.65,
+    "mates_mean": 0.275,
+    "self": [
+     0.2825,
+     -0.1275,
+     0.705
+    ],
+    "self_breeders": [
+     0.095,
+     -0.055,
+     0.235
+    ],
+    "relative_breeders": [
+     0.034482758620689655,
+     -0.23076923076923078,
+     0.30724050046339185
+    ],
+    "harm_breeders": [
+     0.1896551724137931,
+     -0.018077799000881568,
+     0.4176470588235294
+    ],
+    "relative": [
+     0.19540229885057472,
+     -0.7247261235955056,
+     1.1235661764705878
+    ],
+    "harm": [
+     0.6551724137931034,
+     0.06121826779492285,
+     1.327981748726655
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 7,
+   "extinct_common": 0,
+   "d_long_common": 0.8348067691734787,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w7_g10_m1_rand": {
+   "setting": [
+    7,
+    10,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 304,
+    "N": 226.0,
+    "mates_mean": 7.535,
+    "self": [
+     5.0925,
+     4.4725,
+     5.7475
+    ],
+    "self_breeders": [
+     2.915,
+     2.6625,
+     3.19
+    ],
+    "relative_breeders": [
+     3.479499557460084,
+     3.2073710855454256,
+     3.777586607150399
+    ],
+    "harm_breeders": [
+     -0.3803013780809834,
+     -0.4442070554680598,
+     -0.31216433617411365
+    ],
+    "relative": [
+     5.954444477306319,
+     5.260751879079404,
+     6.640030354880231
+    ],
+    "harm": [
+     -0.7083777790192263,
+     -0.8761993357992978,
+     -0.5428837640127178
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 132,
+    "N": 72.0,
+    "mates_mean": 0.565,
+    "self": [
+     -0.0225,
+     -0.26,
+     0.235
+    ],
+    "self_breeders": [
+     -0.04,
+     -0.135,
+     0.0625
+    ],
+    "relative_breeders": [
+     -0.07575757575757577,
+     -0.29401468090385136,
+     0.13011924342105258
+    ],
+    "harm_breeders": [
+     0.07133838383838383,
+     -0.15128472222222222,
+     0.28070344129554653
+    ],
+    "relative": [
+     -0.4513888888888889,
+     -0.9595969460227274,
+     0.053628043241278955
+    ],
+    "harm": [
+     0.24053030303030298,
+     -0.38229166666666675,
+     0.8297896796282708
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9563718387264062,
+   "control_takeover": 10,
+   "candidate": false
+  },
+  "w8_g10_m1_rand": {
+   "setting": [
+    8,
+    10,
+    1.0,
+    true
+   ],
+   "L_D": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 323,
+    "N": 164.25,
+    "mates_mean": 10.695,
+    "self": [
+     5.005,
+     4.5974375,
+     5.4075
+    ],
+    "self_breeders": [
+     3.015,
+     2.825,
+     3.21
+    ],
+    "relative_breeders": [
+     3.7437077901155478,
+     3.5617069336983307,
+     3.962044889590658
+    ],
+    "harm_breeders": [
+     -0.48459009651187757,
+     -0.5262540609448799,
+     -0.4420517055175779
+    ],
+    "relative": [
+     6.312481718639523,
+     5.866637214305434,
+     6.766085268845988
+    ],
+    "harm": [
+     -0.972301704244884,
+     -1.051342682738808,
+     -0.8897983946591581
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "L_R": {
+    "burnins": 20,
+    "alive": 20,
+    "trials": 400,
+    "trials_with_mates": 126,
+    "N": 52.75,
+    "mates_mean": 0.6575,
+    "self": [
+     -0.26,
+     -0.4825,
+     -0.025
+    ],
+    "self_breeders": [
+     -0.1175,
+     -0.1875,
+     -0.0375
+    ],
+    "relative_breeders": [
+     -0.13227513227513227,
+     -0.33177676295666947,
+     0.07301266692669126
+    ],
+    "harm_breeders": [
+     0.07777777777777778,
+     -0.03982616136368754,
+     0.19470824346992566
+    ],
+    "relative": [
+     -0.5875661375661375,
+     -1.1498605198658411,
+     -0.07574363758132417
+    ],
+    "harm": [
+     0.2924603174603175,
+     -0.1416770094562648,
+     0.7275751217833315
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": true,
+   "keeps_common": 0,
+   "keeps_rare": 0,
+   "takeover_common": 10,
+   "extinct_common": 0,
+   "d_long_common": 0.9681636335384007,
+   "control_takeover": 10,
+   "candidate": false
+  }
+ },
+ "n_dilemma": 57,
+ "n_candidates": 2,
+ "candidates": [
+  [
+   5,
+   6,
+   2.0,
+   false
+  ],
+  [
+   5,
+   8,
+   1.0,
+   true
+  ]
+ ]
+}

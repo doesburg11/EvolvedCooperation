@@ -289,3 +289,113 @@ although within-patch selection favours over-grazers in the short run. A world i
 the individual over its life (for example more grazers sharing each patch) would be needed for the goal proper; that
 is a new step and needs the user. The approved PredPreyGrass screen (next) registers the same lifetime test, so it
 can tell whether PredPreyGrass grass poses a dilemma.
+
+## 4. Step 4: a setting where restraint stays costly: **LEVEL 2 WITH A DILEMMA MET** in 1 of 2 candidates; level 1 with a dilemma **NOT MET** (2026-12-12)
+
+Level 2: once restraint is common, rare over-grazers are selected out. Level 1: restraint starting rare spreads and
+persists while over-grazers keep arising. Registered in [PREREG_STEP4.md](PREREG_STEP4.md) (commit a5f68ee, before the
+run; revised after a Codex review). Both stages were run at a5f68ee on 16 workers: `costly map` (18:43-19:06, 4,960
+tasks) and `costly confirm` (19:06-19:30, 1,080 tasks); commands in PREREG_STEP4.md. Raw output:
+[data/step4/](data/step4/) (`map/` and `confirm/`: `results.jsonl.gz`, `verdict.json`).
+
+A **dilemma** here means that, among restrainers, switching to over-grazing (i) raises the forager's own remaining
+lifetime births, (ii) puts it ahead of its patch-mates and (iii) lowers the patch-mates' births.
+
+### Stage A: map (exploratory)
+
+Own lifetime births gained by switching to over-grazing among restrainers (mean; `D` = dilemma by the registered
+rule), then the runs out of 10 (common start) in which over-grazers were kept down:
+
+| Energy cost, offspring | Patch width | gap 4 | gap 6 | gap 8 | gap 10 |
+| --- | --- | --- | --- | --- | --- |
+| 2, next to parent | 4 | +0.03, 10 | −0.84, 10 | −0.81, 10 | −0.74, 10 |
+| | 5 | +2.85 D, 0 | **+0.66 D, 10** | +0.09, 10 | −0.16, 10 |
+| | 6 | +3.56 D, 0 | +1.86 D, 0 | +0.75 D, 8 | +0.49 D, 10 |
+| | 7 | +4.21 D, 0 | +2.82 D, 0 | +1.35 D, 0 | +1.08 D, 2 |
+| | 8 | +3.77 D, 0 | +3.02 D, 0 | +1.92 D, 0 | +1.25 D, 0 |
+| 2, random | 4 | −0.06, 10 | −0.98, 10 | −1.47, 10 | −2.34, 10 |
+| | 5 | +3.36 D, 0 | +1.94 D, 0 | +0.32, 0 | −0.26, 9 |
+| | 6 | +4.43 D, 0 | +4.35 D, 0 | +3.87 D, 0 | +2.79 D, 0 |
+| | 7 | +5.26 D, 0 | +5.09 D, 0 | +5.28 D, 0 | +4.60 D, 0 |
+| | 8 | +4.84 D, 0 | +4.77 D, 0 | +4.90 D, 0 | +5.33 D, 0 |
+| 1, next to parent | 4 | −0.27, 10 | −0.81, 10 | −0.85, 10 | −0.79, 10 |
+| | 5 | +3.69 D, 0 | +1.58 D, 7 | +0.15, 10 | −0.11, 10 |
+| | 6 | +4.08 D, 0 | +3.08 D, 0 | +1.62 D, 0 | +0.70 D, 0 |
+| | 7 | +4.79 D, 0 | +4.06 D, 0 | +2.58 D, 0 | +1.60 D, 0 |
+| | 8 | +4.20 D, 0 | +3.69 D, 0 | +2.91 D, 0 | +1.96 D, 0 |
+| 1, random | 4 | +0.03, 10 | −1.10, 10 | −1.14, 10 | −1.74, 10 |
+| | 5 | +3.97 D, 0 | +2.98 D, 0 | **+1.40 D, 9** | +0.13, 10 |
+| | 6 | +4.44 D, 0 | +4.92 D, 0 | +3.78 D, 0 | +3.46 D, 0 |
+| | 7 | +5.33 D, 0 | +6.08 D, 0 | +5.29 D, 0 | +5.09 D, 0 |
+| | 8 | +4.89 D, 0 | +5.19 D, 0 | +5.38 D, 0 | +5.00 D, 0 |
+
+- 57 of 80 settings posed a dilemma. Restraint was kept (≥ 8 of 10 runs) in 4 of those 57, and in 22 of the 23 others.
+- Of the 4, two were not candidates because over-grazers died out on their own: (w, g) = (6, 8) with 1 of 20
+  over-grazer populations alive, and (6, 10) with 0 of 20 (both cost 2, next to the parent). The other two (bold)
+  went to stage B. The wide-patch control showed takeover in 10 of 10 runs for every setting.
+- So the two regions overlap only in a narrow band; restraint was kept (≥ 8 of 10) in no setting where
+  over-grazing paid more than about 1.4 extra births.
+
+### Stage B: confirmation (fresh seeds; tests at p < 0.005, intervals 97.5%)
+
+Validity: every check passed in both candidates (no censoring, no trial ending in extinction, at most 12 of 6,000
+trials unresolved in any arm).
+
+| | Candidate 1: w = 5, g = 6, cost 2, next to parent | Candidate 2: w = 5, g = 8, cost 1, random placement |
+| --- | --- | --- |
+| Over-grazing, own lifetime births | +0.64 [0.53, 0.74] | +1.18 [0.96, 1.40] |
+| ... ahead of patch-mates | +1.35 [1.26, 1.44] | +1.78 [1.49, 2.06] |
+| ... change in patch-mates' births | −0.78 [−0.83, −0.72] | −0.46 [−0.57, −0.35] |
+| The same three in breeding offspring | +0.25 [0.18, 0.31], +0.58 [0.53, 0.63], −0.37 [−0.40, −0.33] | +0.64 [0.54, 0.74], +0.91 [0.80, 1.03], −0.18 [−0.22, −0.14] |
+| **Dilemma** | **YES** | **YES** |
+| Over-grazer populations alive alone | 38 of 40 | 40 of 40 |
+| Single over-grazer fixed (neutral label) | 0 of 6,000 (39), p = 0.0001 | 53 of 6,000 (35), p = 0.98 |
+| Over-grazers kept down, common start | 20 of 20 (mean share 0.06) | 19 of 20 (0.18) |
+| Control w = 10: single over-grazer fixed (neutral); takeover | 98% (0.5%); 20 of 20 | 96% (0.3%); 20 of 20 |
+| **Level 2** | **MET** | **NOT MET** |
+| Single restrainer fixed (neutral label; mean 1/N) | 28% (4.2%; 4.2%), p = 0.0001 | 14% (2.0%; 1.7%), p = 0.0001 |
+| Over-grazers kept down, rare start | 20 of 20 (0.06) | 19 of 20 (0.19) |
+| Level 1 | MET | MET |
+| Restraint among over-grazers, own lifetime births | +0.46 [0.34, 0.57] | +0.62 [0.44, 0.78] |
+| **Level 2 with a dilemma** | **MET** | **NOT MET** |
+| **Level 1 with a dilemma** | **NOT MET** (restraint pays the rare restrainer) | **NOT MET** (same) |
+
+### Reading (hedged)
+
+- **Candidate 1** meets the registered primary outcome. A forager that over-grazes there has more offspring over its
+  remaining life, also counting only offspring that breed, and its patch-mates have fewer; yet all 6,000 single
+  over-grazers introduced into restrained populations died out, and over-grazers stayed at about 6% with one birth in
+  100 mutating. In wide patches the same invaders took over. This is consistent with the patch structure maintaining
+  restraint against a cost to the individual.
+- **What keeps it** is not isolated. The gain is counted in a forager's own births and breeding offspring; the line
+  still dies out, so the loss falls later or on others. One comparison from the map bears on this: in the same
+  setting with only offspring placement changed to random, restraint was kept in 0 of 10 runs and over-grazers took
+  over in 9. That is consistent with offspring staying near their parent (relatives sharing the damage) being
+  needed here, but it is exploratory, and random placement also tripled the private gain from over-grazing.
+- **Candidate 2** shows over-grazers held to a minority, not selected out: 1,818 of 6,000 introduced lines reached
+  half the population at some point, lost lines lasted about 29,000 steps on average, and fixation was not below
+  neutral. The maintenance runs alone (19 of 20) would have hidden this.
+- **Level 1** was met by its spread tests in both, but a lone forager among over-grazers gains by switching to restraint.
+  In that direction it is the easy case, so this does not show costly cooperation spreading from rare. The payoff
+  depends on who is around: over-grazing pays among restrainers, restraint pays among over-grazers.
+- **Scope:** one named invader (an unconditional over-grazer taking 99%), fixed rules without learning, and a narrow
+  band of settings. In the adjacent settings of the map either the dilemma, the maintenance or the viability of
+  over-grazers on their own failed. Candidate 1 was selected from 80 settings, but confirmed on fresh seeds. The
+  cost was measured for a rare over-grazer, not at every frequency.
+
+### Prediction vs outcome
+
+| Prediction (PREREG_STEP4.md) | Outcome |
+| --- | --- |
+| At least one dilemma setting ~90% | Yes (57 of 80) |
+| At least one candidate ~40% | Yes (2) |
+| Level 2 with a dilemma, given a candidate ~55% (overall ~22%) | MET (1 of 2) |
+| Level 1 with a dilemma, given a candidate ~15% (overall ~6%) | Not met |
+| Batch valid ~80% | Valid |
+
+### Decision
+
+The step's hard stop applies. The line now has one registered setting in which costly restraint, once common, is
+maintained against over-grazers (level 2 with a dilemma). Spread from rare with a cost to the rare restrainer (level 1
+with a dilemma) is not shown. Open, and needing the user: a registered test of what maintains restraint in candidate 1
+(offspring placement), and whether the result survives other invaders (intermediate harvest rates).
