@@ -8,7 +8,8 @@ lowers the forager's own lifetime offspring (by 0.6-0.8), so on these small patc
 over its life: closer to the easy case than to a dilemma solved by a mechanism. **Step 4: LEVEL 2 WITH A DILEMMA MET in one setting**
 (patch width 5, gap 6, offspring next to the parent): over-grazing pays the individual over its life and costs its
 patch-mates, yet rare over-grazers are selected out. Level 1 with a dilemma (costly restraint spreading from rare) not
-met: restraint pays a rare restrainer. The band of such settings is narrow. Details:
+met: restraint pays a rare restrainer. The band of such settings is narrow. **Step 5 (what keeps
+restraint there, and against which over-grazers): registered, running** ([PREREG_STEP5.md](PREREG_STEP5.md)). Details:
 [RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md),
 [PREREG_STEP4.md](PREREG_STEP4.md).
 
