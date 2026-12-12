@@ -1,0 +1,90 @@
+{
+ "ecologies": 1296,
+ "with_dilemma": 1044,
+ "robust": 0,
+ "robust_share": 0.0,
+ "passed": false,
+ "robust_spreads": 0,
+ "robust_spreads_too": 0,
+ "good_by_variant": {
+  "0.01_step_0.0": 98,
+  "0.01_step_0.5": 42,
+  "0.01_any_0.0": 108,
+  "0.01_any_0.5": 18,
+  "0.003_step_0.0": 107,
+  "0.003_step_0.5": 83,
+  "0.003_any_0.0": 152,
+  "0.003_any_0.5": 73
+ },
+ "spreads_by_variant": {
+  "0.01_step_0.0": 15,
+  "0.01_step_0.5": 3,
+  "0.01_any_0.0": 6,
+  "0.01_any_0.5": 19,
+  "0.003_step_0.0": 3,
+  "0.003_step_0.5": 20,
+  "0.003_any_0.0": 1,
+  "0.003_any_0.5": 41
+ },
+ "good_in_all_variants": 9,
+ "misses_by_variant": {
+  "0.01_step_0.0": {
+   "lost_without_choice": 720,
+   "effort_kept": 746,
+   "few_slackers": 13,
+   "slackers_lose": 132,
+   "dilemma": 437
+  },
+  "0.01_step_0.5": {
+   "lost_without_choice": 698,
+   "effort_kept": 824,
+   "few_slackers": 99,
+   "slackers_lose": 383,
+   "dilemma": 365
+  },
+  "0.01_any_0.0": {
+   "lost_without_choice": 684,
+   "effort_kept": 664,
+   "few_slackers": 60,
+   "slackers_lose": 198,
+   "dilemma": 428
+  },
+  "0.01_any_0.5": {
+   "lost_without_choice": 634,
+   "effort_kept": 834,
+   "few_slackers": 355,
+   "slackers_lose": 583,
+   "dilemma": 342
+  },
+  "0.003_step_0.0": {
+   "lost_without_choice": 720,
+   "effort_kept": 669,
+   "few_slackers": 12,
+   "slackers_lose": 62,
+   "dilemma": 468
+  },
+  "0.003_step_0.5": {
+   "lost_without_choice": 720,
+   "effort_kept": 744,
+   "few_slackers": 22,
+   "slackers_lose": 139,
+   "dilemma": 435
+  },
+  "0.003_any_0.0": {
+   "lost_without_choice": 684,
+   "effort_kept": 573,
+   "few_slackers": 19,
+   "slackers_lose": 91,
+   "dilemma": 457
+  },
+  "0.003_any_0.5": {
+   "lost_without_choice": 684,
+   "effort_kept": 680,
+   "few_slackers": 89,
+   "slackers_lose": 228,
+   "dilemma": 414
+  }
+ },
+ "settings": [],
+ "spreading_settings": []
+}
