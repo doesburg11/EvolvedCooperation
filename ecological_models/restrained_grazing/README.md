@@ -5,7 +5,8 @@ in the registered cell, with offspring next to the parent and placed at random. 
 leaves open whether restraint has a lasting cost to the individual. **Step 3 (dilemma test): SHORT_RUN_TEMPTATION
 in both placements**: within-patch selection favours over-grazers over short windows, but switching to over-grazing
 lowers the forager's own lifetime offspring (by 0.6-0.8), so on these small patches restraint pays the individual
-over its life: closer to the easy case than to a dilemma solved by a mechanism. Details:
+over its life: closer to the easy case than to a dilemma solved by a mechanism. **Step 4 (is there a setting where
+restraint stays costly and is still kept?): registered, map running** ([PREREG_STEP4.md](PREREG_STEP4.md)). Details:
 [RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md).
 
 ## Question
@@ -58,6 +59,7 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
 .conda/bin/python -m ecological_models.restrained_grazing.run step2 --out <new dir>
 .conda/bin/python -m ecological_models.restrained_grazing.analysis.within_patch   # post-hoc, reads data/step2
 .conda/bin/python -m ecological_models.restrained_grazing.dilemma --out <new dir>     # step 3
+.conda/bin/python -m ecological_models.restrained_grazing.costly map --out <new dir>   # step 4, stage A
 ```
 
-Each step takes under two minutes on 30 cores.
+Steps 1-3 take under five minutes each on 30 cores.
