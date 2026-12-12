@@ -8,10 +8,11 @@ lowers the forager's own lifetime offspring (by 0.6-0.8), so on these small patc
 over its life: closer to the easy case than to a dilemma solved by a mechanism. **Step 4: LEVEL 2 WITH A DILEMMA MET in one setting**
 (patch width 5, gap 6, offspring next to the parent): over-grazing pays the individual over its life and costs its
 patch-mates, yet rare over-grazers are selected out. Level 1 with a dilemma (costly restraint spreading from rare) not
-met: restraint pays a rare restrainer. The band of such settings is narrow. **Step 5 (what keeps
-restraint there, and against which over-grazers): registered, running** ([PREREG_STEP5.md](PREREG_STEP5.md)). Details:
+met: restraint pays a rare restrainer. The band of such settings is narrow. **Step 5 limits this: over-grazers taking 60-90% instead
+of 99% invade and take over (20 of 20 runs each), so restraint at 50% is not stable**; left to evolve, the harvest rate
+settles at about 86%. What kept the 99% type out needed offspring to stay in their parent's patch. Details:
 [RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md),
-[PREREG_STEP4.md](PREREG_STEP4.md).
+[PREREG_STEP4.md](PREREG_STEP4.md), [PREREG_STEP5.md](PREREG_STEP5.md).
 
 ## Question
 
@@ -59,6 +60,9 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
   a switch to over-grazing brought +0.64 lifetime offspring and cost patch-mates 0.78, yet 0 of 6,000 single
   over-grazers fixed (neutral 39; wide-patch control 98%) and they stayed at about 6% under mutation in 20 of 20 runs.
   The second candidate (random placement) failed: over-grazers persisted as a minority.
+- Step 5 (same setting): with newborns swapped between patches the 99% over-grazer fixed 82% of the time, with the same
+  swap within patches 0%. Over-grazers taking 60, 70, 80 or 90% fixed 92-95% of the time with offspring near the
+  parent, and over-grazing paid them 2.8-4.1 lifetime offspring.
 
 ## Run
 
@@ -70,6 +74,7 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
 .conda/bin/python -m ecological_models.restrained_grazing.dilemma --out <new dir>     # step 3
 .conda/bin/python -m ecological_models.restrained_grazing.costly map --out <new dir>   # step 4, stage A
 .conda/bin/python -m ecological_models.restrained_grazing.costly confirm --map <map dir> --out <new dir>   # stage B
+.conda/bin/python -m ecological_models.restrained_grazing.cause --out <new dir>   # step 5
 ```
 
 Steps 1-3 take under five minutes each on 30 cores; step 4 took 45 minutes on 16.

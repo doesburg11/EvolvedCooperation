@@ -292,6 +292,9 @@ can tell whether PredPreyGrass grass poses a dilemma.
 
 ## 4. Step 4: a setting where restraint stays costly: **LEVEL 2 WITH A DILEMMA MET** in 1 of 2 candidates; level 1 with a dilemma **NOT MET** (2026-12-12)
 
+**Limit found in step 5 (section 5):** this holds for the named invader (99% of a plant) only; over-grazers taking 60-90%
+invade and take over in the same setting.
+
 Level 2: once restraint is common, rare over-grazers are selected out. Level 1: restraint starting rare spreads and
 persists while over-grazers keep arising. Registered in [PREREG_STEP4.md](PREREG_STEP4.md) (commit a5f68ee, before the
 run; revised after a Codex review). Both stages were run at a5f68ee on 16 workers: `costly map` (18:43-19:06, 4,960
@@ -399,3 +402,83 @@ The step's hard stop applies. The line now has one registered setting in which c
 maintained against over-grazers (level 2 with a dilemma). Spread from rare with a cost to the rare restrainer (level 1
 with a dilemma) is not shown. Open, and needing the user: a registered test of what maintains restraint in candidate 1
 (offspring placement), and whether the result survives other invaders (intermediate harvest rates).
+
+## 5. Step 5: what keeps costly restraint, and against whom? Offspring staying in the parent's patch **NEEDED**; level 2 against milder over-grazers **NOT MET** (2026-12-12)
+
+Level 2: once restraint is common, rare over-grazers are selected out. Registered in
+[PREREG_STEP5.md](PREREG_STEP5.md) (commit a08f778, before the run; revised after a Codex review). Run at a08f778 on 20
+workers, 19:51-20:11, 2,520 tasks (command in PREREG_STEP5.md). Raw output: [data/step5/](data/step5/)
+(`results.jsonl.gz`, `verdict.json`). World: step 4's candidate 1 (patch width 5, gap 6).
+
+**This narrows step 4.** Its "level 2 with a dilemma" holds for the one invader it named, an over-grazer taking 99% of a
+plant. Against over-grazers taking 60-90% restraint at 50% is not stable.
+
+### Part K: does restraint need offspring to stay in their parent's patch?
+
+All validity checks passed. Over-grazer = 99%; 10,000 introductions and 20 maintenance runs per placement.
+
+| Newborn goes | Patch-mate assortment (neutral label) | Single over-grazer fixed (neutral) | Over-grazers kept down / took over | Own lifetime births gained by over-grazing | Reading |
+| --- | --- | --- | --- | --- | --- |
+| next to its parent | 0.185 [0.182, 0.188] | 0% (0.50%) | 20 / 0 of 20 | +0.71 [0.62, 0.80] | RESISTS |
+| swapped within the patch | 0.187 [0.184, 0.191] | 0% (0.74%) | 20 / 0 | +0.51 [0.44, 0.59] | RESISTS |
+| swapped between patches | −0.011 [−0.012, −0.010] | 82% (0.72%) | 0 / 20 | +1.69 [1.57, 1.81] | TAKES OVER |
+| at a random cell | −0.006 [−0.007, −0.005] | 75% (0.60%) | 0 / 18 | +1.80 [1.67, 1.92] | TAKES OVER |
+
+**Verdict K: NEEDED.** In every comparison of fixation with the neutral label p = 0.0001. Fewer than 0.1% of newborns
+landed on the wrong side of a swap. Resident populations were about the same (136-137) in all four placements.
+
+### Part I: milder over-grazers (offspring next to the parent)
+
+| Invader takes | Own lifetime births gained | Change in patch-mates' births | Dilemma | Fixed (neutral 0.50%) | Took over, world | Took over, wide control | Population after takeover |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 60% | +3.74 [3.55, 3.94] | −0.62 | YES | 92% | 20 of 20 | 20 of 20 | 120 |
+| 70% | +4.09 [3.90, 4.28] | −0.85 | YES | 95% | 20 of 20 | 20 of 20 | 104 |
+| 80% | +3.60 [3.43, 3.77] | −0.87 | YES | 95% | 20 of 20 | 20 of 20 | 87 |
+| 90% | +2.80 [2.65, 2.96] | −0.84 | YES | 94% | 20 of 20 | 20 of 20 | 66 |
+| 99% (part K) | +0.71 [0.62, 0.80] | −0.62 | YES | 0% | 0 of 20 | 20 of 20 | 115 (kept out) |
+
+**Verdict I: NOT MET**, against all four.
+
+### Part E (reported, not judged): the harvest rate as an evolving trait
+
+| World | Mean rate, last third (from 50% / from 90%; 10 runs each) | Population |
+| --- | --- | --- |
+| Patch width 5, offspring next to the parent | 85.6% / 85.6% | 75 |
+| ... newborns swapped between patches | 88.6% / 88.4% | 68 |
+| Patch width 10, offspring next to the parent | 92.9% / 93.2% | 75 / 74 |
+
+Both starts converge, and the middle and last thirds agree within 0.3 points. Populations are not comparable between
+widths (625 against 900 plants).
+
+### Reading (hedged)
+
+- **What kept the 99% over-grazer out** depended on offspring staying in their parent's patch: exchanging newborns
+  between patches removed the protection, the same exchange within patches did not. This is consistent with relatives
+  bearing the damage (kin selection). The exchange also moves recruits between patches and more than doubled
+  over-grazing's private gain, so relatedness itself is not isolated.
+- **Restraint at 50% is not stable.** Harvesting 60-90% pays the individual three to four births, and such types spread
+  from a single forager nearly every time. The 99% harvester is an unusually weak invader: it gains far less,
+  consistent with exhausting the plants that it and its offspring then use.
+- **Evolution settles at about 86%**, where the population is 75 against 137 at 50%. The evolved
+  rate is only a little lower with offspring in their parent's patch (86%) than with newborns exchanged (88-89%) or in
+  wide patches (93%). The commons is mostly lost.
+- **Steps 2 and 4 should be read with this limit:** they tested two fixed types, 50% and 99%. Step 2's cell (width 4,
+  gap 5) was not tested against milder over-grazers.
+
+### Prediction vs outcome
+
+| Prediction (PREREG_STEP5.md) | Outcome |
+| --- | --- |
+| Part K valid ~80% | Valid |
+| NEEDED ~65%, NOT NEEDED ~10%, UNRESOLVED ~25% | NEEDED |
+| Part I valid ~85% | Valid |
+| Level 2 against all four ~30% | NOT MET (0 of 4) |
+| ... against 90% ~80%, against 60% ~35% | Both not met |
+
+The estimate for the 90% over-grazer was far too high: it assumed that what keeps out 99% also keeps out 90%.
+
+### Decision
+
+The hard stop applies. In this world costly restraint is not evolutionarily stable once milder over-grazers can arise.
+Any later test of restraint, including in PredPreyGrass, needs a range of invaders or an evolving trait, not two fixed
+types.

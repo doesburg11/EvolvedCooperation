@@ -1,0 +1,924 @@
+{
+ "kinship": "NEEDED",
+ "kinship_checks": {
+  "near_replicates": true,
+  "swap_out_removes_assortment": true,
+  "swap_in_keeps_assortment": true,
+  "missed_swaps_le_10pct": true
+ },
+ "kinship_readings": {
+  "near": {
+   "p_below": 9.999000099990002e-05,
+   "p_above": 1.0,
+   "kept": 20,
+   "takeover": 0,
+   "reading": "RESISTS"
+  },
+  "rand": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 18,
+   "reading": "TAKES OVER"
+  },
+  "swap_out": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 20,
+   "reading": "TAKES OVER"
+  },
+  "swap_in": {
+   "p_below": 9.999000099990002e-05,
+   "p_above": 1.0,
+   "kept": 20,
+   "takeover": 0,
+   "reading": "RESISTS"
+  }
+ },
+ "kinship_life": {
+  "near": {
+   "burnins": 40,
+   "alive": 40,
+   "trials": 2000,
+   "trials_with_mates": 2000,
+   "N": 136.175,
+   "mates_mean": 4.6685,
+   "self": [
+    0.71,
+    0.6159875,
+    0.802
+   ],
+   "self_breeders": [
+    0.2905,
+    0.238,
+    0.3405
+   ],
+   "relative_breeders": [
+    0.55,
+    0.5045090773809523,
+    0.5950311309523809
+   ],
+   "harm_breeders": [
+    -0.30265357142857147,
+    -0.32894877976190473,
+    -0.2750486309523809
+   ],
+   "relative": [
+    1.2854869047619046,
+    1.2096641964285715,
+    1.3550658928571429
+   ],
+   "harm": [
+    -0.6203755952380953,
+    -0.6608592559523809,
+    -0.5793662053571429
+   ],
+   "cens": 0,
+   "mates_cens": 0,
+   "kids_cens": 0
+  },
+  "rand": {
+   "burnins": 40,
+   "alive": 40,
+   "trials": 2000,
+   "trials_with_mates": 2000,
+   "N": 137.025,
+   "mates_mean": 4.734,
+   "self": [
+    1.795,
+    1.667,
+    1.9235
+   ],
+   "self_breeders": [
+    1.547,
+    1.4785,
+    1.618
+   ],
+   "relative_breeders": [
+    1.8517339285714285,
+    1.781075907738095,
+    1.9286358482142856
+   ],
+   "harm_breeders": [
+    -0.31239880952380955,
+    -0.33692211309523806,
+    -0.28754683035714285
+   ],
+   "relative": [
+    2.5700589285714286,
+    2.4314899255952382,
+    2.7096906845238093
+   ],
+   "harm": [
+    -0.8227541666666666,
+    -0.8829616071428573,
+    -0.7605714583333334
+   ],
+   "cens": 0,
+   "mates_cens": 0,
+   "kids_cens": 0
+  },
+  "swap_out": {
+   "burnins": 40,
+   "alive": 40,
+   "trials": 2000,
+   "trials_with_mates": 2000,
+   "N": 135.75,
+   "mates_mean": 4.6875,
+   "self": [
+    1.688,
+    1.568,
+    1.805
+   ],
+   "self_breeders": [
+    1.594,
+    1.512,
+    1.6745
+   ],
+   "relative_breeders": [
+    1.9143488095238095,
+    1.8380637351190476,
+    1.990326398809524
+   ],
+   "harm_breeders": [
+    -0.35454027777777775,
+    -0.37715330357142857,
+    -0.3322711706349206
+   ],
+   "relative": [
+    2.332231150793651,
+    2.223810163690476,
+    2.4394637400793644
+   ],
+   "harm": [
+    -0.7009658730158731,
+    -0.7429280902777777,
+    -0.6578880059523811
+   ],
+   "cens": 0,
+   "mates_cens": 0,
+   "kids_cens": 0
+  },
+  "swap_in": {
+   "burnins": 40,
+   "alive": 40,
+   "trials": 2000,
+   "trials_with_mates": 2000,
+   "N": 135.15,
+   "mates_mean": 4.6275,
+   "self": [
+    0.5125,
+    0.4385,
+    0.5865124999999999
+   ],
+   "self_breeders": [
+    0.1755,
+    0.1285,
+    0.2225
+   ],
+   "relative_breeders": [
+    0.48235833333333333,
+    0.4431883035714285,
+    0.5234066517857142
+   ],
+   "harm_breeders": [
+    -0.3057714285714286,
+    -0.3311030952380952,
+    -0.2815566071428572
+   ],
+   "relative": [
+    1.1311720238095238,
+    1.0612995089285715,
+    1.2051832738095238
+   ],
+   "harm": [
+    -0.6191755952380952,
+    -0.6544656696428571,
+    -0.5853123511904762
+   ],
+   "cens": 0,
+   "mates_cens": 0,
+   "kids_cens": 0
+  }
+ },
+ "assortment": {
+  "A_near": {
+   "assortment": [
+    0.18487568376836222,
+    0.18238819454537794,
+    0.1875302860035336
+   ],
+   "runs": 20
+  },
+  "A_rand": {
+   "assortment": [
+    -0.006246905115268253,
+    -0.007233018402607824,
+    -0.005241626337768002
+   ],
+   "runs": 20
+  },
+  "A_swap_out": {
+   "assortment": [
+    -0.011071183063707345,
+    -0.012389416142634729,
+    -0.009859921779004847
+   ],
+   "runs": 20
+  },
+  "A_swap_in": {
+   "assortment": [
+    0.18732141840645922,
+    0.18367191026158028,
+    0.19105286412394268
+   ],
+   "runs": 20
+  }
+ },
+ "missed_swaps": {
+  "D_swap_out_99": 0.0,
+  "N_swap_out": 0.0,
+  "M_swap_out_99": 0.00047408081655679846,
+  "A_swap_out": 0.00046359987621883304,
+  "D_swap_in_99": 0.0,
+  "N_swap_in": 0.0,
+  "M_swap_in_99": 0.0,
+  "A_swap_in": 0.0
+ },
+ "invaders": "NOT MET",
+ "invader_readings": {
+  "60": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 20,
+   "reading": "TAKES OVER",
+   "control": "TAKES OVER",
+   "control_detail": {
+    "p_below": 1.0,
+    "p_above": 9.999000099990002e-05,
+    "kept": 0,
+    "takeover": 20,
+    "reading": "TAKES OVER"
+   },
+   "life": {
+    "burnins": 40,
+    "alive": 40,
+    "trials": 2000,
+    "trials_with_mates": 2000,
+    "N": 137.4,
+    "mates_mean": 4.6595,
+    "self": [
+     3.7395,
+     3.545,
+     3.9387531250000003
+    ],
+    "self_breeders": [
+     3.372,
+     3.23199375,
+     3.5187531250000004
+    ],
+    "relative_breeders": [
+     3.7510059523809525,
+     3.613428500744048,
+     3.8918952529761905
+    ],
+    "harm_breeders": [
+     -0.38229821428571426,
+     -0.40523668526785717,
+     -0.3601197544642857
+    ],
+    "relative": [
+     4.345204166666666,
+     4.1663783854166665,
+     4.523238348214286
+    ],
+    "harm": [
+     -0.6151148809523809,
+     -0.6586666852678571,
+     -0.5713466555059523
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": "YES",
+   "level2": "NOT MET"
+  },
+  "70": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 20,
+   "reading": "TAKES OVER",
+   "control": "TAKES OVER",
+   "control_detail": {
+    "p_below": 1.0,
+    "p_above": 9.999000099990002e-05,
+    "kept": 0,
+    "takeover": 20,
+    "reading": "TAKES OVER"
+   },
+   "life": {
+    "burnins": 40,
+    "alive": 40,
+    "trials": 2000,
+    "trials_with_mates": 2000,
+    "N": 137.9,
+    "mates_mean": 4.74,
+    "self": [
+     4.092,
+     3.896246875,
+     4.276
+    ],
+    "self_breeders": [
+     3.5845,
+     3.437246875,
+     3.723
+    ],
+    "relative_breeders": [
+     4.034078571428572,
+     3.9010833333333332,
+     4.163372637648809
+    ],
+    "harm_breeders": [
+     -0.4788305555555556,
+     -0.5062199503968253,
+     -0.45253661954365076
+    ],
+    "relative": [
+     4.89203511904762,
+     4.7030636532738095,
+     5.070026458333333
+    ],
+    "harm": [
+     -0.8450656746031746,
+     -0.8914904885912699,
+     -0.8011069444444445
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": "YES",
+   "level2": "NOT MET"
+  },
+  "80": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 20,
+   "reading": "TAKES OVER",
+   "control": "TAKES OVER",
+   "control_detail": {
+    "p_below": 1.0,
+    "p_above": 9.999000099990002e-05,
+    "kept": 0,
+    "takeover": 20,
+    "reading": "TAKES OVER"
+   },
+   "life": {
+    "burnins": 40,
+    "alive": 40,
+    "trials": 2000,
+    "trials_with_mates": 2000,
+    "N": 135.95,
+    "mates_mean": 4.626,
+    "self": [
+     3.6045,
+     3.429246875,
+     3.7697531250000003
+    ],
+    "self_breeders": [
+     3.114,
+     3.004,
+     3.221
+    ],
+    "relative_breeders": [
+     3.633820238095238,
+     3.5252725148809523,
+     3.7359873958333334
+    ],
+    "harm_breeders": [
+     -0.49097500000000005,
+     -0.5140653013392857,
+     -0.4686080245535714
+    ],
+    "relative": [
+     4.512645833333334,
+     4.349231130952381,
+     4.6723443229166675
+    ],
+    "harm": [
+     -0.8739583333333334,
+     -0.9179662574404762,
+     -0.830618087797619
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": "YES",
+   "level2": "NOT MET"
+  },
+  "90": {
+   "p_below": 1.0,
+   "p_above": 9.999000099990002e-05,
+   "kept": 0,
+   "takeover": 20,
+   "reading": "TAKES OVER",
+   "control": "TAKES OVER",
+   "control_detail": {
+    "p_below": 1.0,
+    "p_above": 9.999000099990002e-05,
+    "kept": 0,
+    "takeover": 20,
+    "reading": "TAKES OVER"
+   },
+   "life": {
+    "burnins": 40,
+    "alive": 40,
+    "trials": 2000,
+    "trials_with_mates": 2000,
+    "N": 137.325,
+    "mates_mean": 4.75,
+    "self": [
+     2.802,
+     2.651746875,
+     2.956753125
+    ],
+    "self_breeders": [
+     2.3385,
+     2.2305,
+     2.4475
+    ],
+    "relative_breeders": [
+     2.7622494047619046,
+     2.656178214285714,
+     2.866606272321429
+    ],
+    "harm_breeders": [
+     -0.45696726190476195,
+     -0.486773552827381,
+     -0.4281333816964286
+    ],
+    "relative": [
+     3.6129678571428565,
+     3.4630916369047617,
+     3.7574773214285715
+    ],
+    "harm": [
+     -0.838389880952381,
+     -0.8926343787202381,
+     -0.7870229427083332
+    ],
+    "cens": 0,
+    "mates_cens": 0,
+    "kids_cens": 0
+   },
+   "dilemma": "YES",
+   "level2": "NOT MET"
+  }
+ },
+ "control_99": {
+  "p_below": 1.0,
+  "p_above": 9.999000099990002e-05,
+  "kept": 0,
+  "takeover": 20,
+  "reading": "TAKES OVER"
+ },
+ "trials": {
+  "D_near_99": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 0,
+   "lost": 10000,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 135.97,
+   "reached_half": 1,
+   "mean_steps_to_loss": 722.2673,
+   "mean_steps_to_fix": null,
+   "extinct_share": 0.0
+  },
+  "N_near": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 50,
+   "lost": 9950,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.005,
+   "resident_N": 136.44,
+   "reached_half": 124,
+   "mean_steps_to_loss": 2072.425125628141,
+   "mean_steps_to_fix": 63339.18,
+   "extinct_share": 0.0
+  },
+  "D_rand_99": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 7520,
+   "lost": 2480,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.752,
+   "resident_N": 137.02,
+   "reached_half": 7520,
+   "mean_steps_to_loss": 155.69233870967741,
+   "mean_steps_to_fix": 2390.456781914894,
+   "extinct_share": 0.0
+  },
+  "N_rand": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 60,
+   "lost": 9940,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.006,
+   "resident_N": 136.98,
+   "reached_half": 127,
+   "mean_steps_to_loss": 1410.3954728370222,
+   "mean_steps_to_fix": 43447.85,
+   "extinct_share": 0.0
+  },
+  "D_swap_out_99": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 8200,
+   "lost": 1800,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.82,
+   "resident_N": 137.31,
+   "reached_half": 8200,
+   "mean_steps_to_loss": 122.37277777777778,
+   "mean_steps_to_fix": 1545.919268292683,
+   "extinct_share": 0.0
+  },
+  "N_swap_out": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 72,
+   "lost": 9928,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0072,
+   "resident_N": 136.33,
+   "reached_half": 137,
+   "mean_steps_to_loss": 1630.9728041901692,
+   "mean_steps_to_fix": 49225.72222222222,
+   "extinct_share": 0.0
+  },
+  "D_swap_in_99": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 0,
+   "lost": 10000,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 136.51,
+   "reached_half": 0,
+   "mean_steps_to_loss": 694.4369,
+   "mean_steps_to_fix": null,
+   "extinct_share": 0.0
+  },
+  "N_swap_in": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 74,
+   "lost": 9926,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.0074,
+   "resident_N": 136.3,
+   "reached_half": 146,
+   "mean_steps_to_loss": 2014.9727987104575,
+   "mean_steps_to_fix": 63603.58108108108,
+   "extinct_share": 0.0
+  },
+  "N_wide": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 53,
+   "lost": 9946,
+   "unresolved": 1,
+   "extinct": 0,
+   "rho": 0.0053,
+   "resident_N": 191.35,
+   "reached_half": 107,
+   "mean_steps_to_loss": 3123.733058515986,
+   "mean_steps_to_fix": 131128.56603773584,
+   "extinct_share": 0.0
+  },
+  "D_near_60": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9211,
+   "lost": 789,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9211,
+   "resident_N": 136.2,
+   "reached_half": 9211,
+   "mean_steps_to_loss": 35.97338403041825,
+   "mean_steps_to_fix": 1437.525567256541,
+   "extinct_share": 0.0
+  },
+  "D_near_70": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9504,
+   "lost": 496,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9504,
+   "resident_N": 136.03,
+   "reached_half": 9504,
+   "mean_steps_to_loss": 23.276209677419356,
+   "mean_steps_to_fix": 1030.105218855219,
+   "extinct_share": 0.0
+  },
+  "D_near_80": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9539,
+   "lost": 461,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9539,
+   "resident_N": 136.29,
+   "reached_half": 9539,
+   "mean_steps_to_loss": 25.351409978308027,
+   "mean_steps_to_fix": 902.0893175385261,
+   "extinct_share": 0.0
+  },
+  "D_near_90": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9356,
+   "lost": 644,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9356,
+   "resident_N": 136.27,
+   "reached_half": 9356,
+   "mean_steps_to_loss": 55.0527950310559,
+   "mean_steps_to_fix": 986.4859982898674,
+   "extinct_share": 0.0
+  },
+  "D_wide_60": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9603,
+   "lost": 397,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9603,
+   "resident_N": 191.24,
+   "reached_half": 9603,
+   "mean_steps_to_loss": 32.9345088161209,
+   "mean_steps_to_fix": 1159.23159429345,
+   "extinct_share": 0.0
+  },
+  "D_wide_70": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9754,
+   "lost": 246,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9754,
+   "resident_N": 190.78,
+   "reached_half": 9754,
+   "mean_steps_to_loss": 20.26829268292683,
+   "mean_steps_to_fix": 758.6062128357597,
+   "extinct_share": 0.0
+  },
+  "D_wide_80": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9788,
+   "lost": 212,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9788,
+   "resident_N": 190.97,
+   "reached_half": 9788,
+   "mean_steps_to_loss": 15.797169811320755,
+   "mean_steps_to_fix": 606.1782795259502,
+   "extinct_share": 0.0
+  },
+  "D_wide_90": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9746,
+   "lost": 254,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9746,
+   "resident_N": 191.44,
+   "reached_half": 9746,
+   "mean_steps_to_loss": 15.377952755905511,
+   "mean_steps_to_fix": 540.1202544633696,
+   "extinct_share": 0.0
+  },
+  "D_wide_99": {
+   "burnins_alive": 100,
+   "trials": 10000,
+   "fixed": 9741,
+   "lost": 259,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.9741,
+   "resident_N": 191.06,
+   "reached_half": 9741,
+   "mean_steps_to_loss": 21.888030888030887,
+   "mean_steps_to_fix": 642.384354789036,
+   "extinct_share": 0.0
+  }
+ },
+ "maintenance": {
+  "M_near_99": {
+   "kept": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "share": 0.05905921489066286,
+   "pop": 114.77768800000001
+  },
+  "M_rand_99": {
+   "kept": 0,
+   "takeover": 18,
+   "extinct": 0,
+   "share": 0.8968423784848951,
+   "pop": 41.90020499999999
+  },
+  "M_swap_out_99": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9505251232233197,
+   "pop": 33.225355
+  },
+  "M_swap_in_99": {
+   "kept": 20,
+   "takeover": 0,
+   "extinct": 0,
+   "share": 0.05527480361657661,
+   "pop": 115.85504699999998
+  },
+  "M_near_60": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9969366892362752,
+   "pop": 120.150955
+  },
+  "M_near_70": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9970743796375231,
+   "pop": 103.79634000000001
+  },
+  "M_near_80": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.996109579881843,
+   "pop": 87.06239
+  },
+  "M_near_90": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9927790395073688,
+   "pop": 65.82187000000002
+  },
+  "M_wide_60": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9980644818600851,
+   "pop": 163.95029300000002
+  },
+  "M_wide_70": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9982219879560563,
+   "pop": 137.67183800000004
+  },
+  "M_wide_80": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9978776823105499,
+   "pop": 112.33994200000002
+  },
+  "M_wide_90": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9967352632150652,
+   "pop": 86.032146
+  },
+  "M_wide_99": {
+   "kept": 0,
+   "takeover": 20,
+   "extinct": 0,
+   "share": 0.9903042542740327,
+   "pop": 48.055671
+  }
+ },
+ "evolved_rate": {
+  "E_near_w5_from50": {
+   "extinct": 0,
+   "rate_end": [
+    0.8564835166290846,
+    0.8545806101840935,
+    0.8585889044121059
+   ],
+   "rate_mid": [
+    0.8556671590714083,
+    0.8536550048213616,
+    0.8578101681619547
+   ],
+   "pop": 74.604987
+  },
+  "E_near_w5_from90": {
+   "extinct": 0,
+   "rate_end": [
+    0.8562574863355952,
+    0.8536336449991985,
+    0.858711814090566
+   ],
+   "rate_mid": [
+    0.8545157871933652,
+    0.8520765059028689,
+    0.8569284432445373
+   ],
+   "pop": 74.634124
+  },
+  "E_swap_out_w5_from50": {
+   "extinct": 0,
+   "rate_end": [
+    0.8862576190135878,
+    0.8840710656068713,
+    0.8888695509097789
+   ],
+   "rate_mid": [
+    0.8861501039544244,
+    0.884458682456299,
+    0.8880637187914883
+   ],
+   "pop": 67.732839
+  },
+  "E_swap_out_w5_from90": {
+   "extinct": 0,
+   "rate_end": [
+    0.8836517549253189,
+    0.8798293844971717,
+    0.88687600120801
+   ],
+   "rate_mid": [
+    0.8840366391722922,
+    0.8808767223166789,
+    0.8872396863219977
+   ],
+   "pop": 68.35477700000001
+  },
+  "E_near_w10_from50": {
+   "extinct": 0,
+   "rate_end": [
+    0.9286054923094562,
+    0.926838169508688,
+    0.9305694535938016
+   ],
+   "rate_mid": [
+    0.9286840802331613,
+    0.9261870472735284,
+    0.9312370387916774
+   ],
+   "pop": 74.691164
+  },
+  "E_near_w10_from90": {
+   "extinct": 0,
+   "rate_end": [
+    0.9318172194035934,
+    0.9296832463644458,
+    0.9340473544911513
+   ],
+   "rate_mid": [
+    0.9292365066366411,
+    0.9277815539067577,
+    0.9306913801670565
+   ],
+   "pop": 73.56480099999999
+  }
+ }
+}
