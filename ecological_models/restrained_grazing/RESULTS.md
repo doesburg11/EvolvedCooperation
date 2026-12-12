@@ -188,3 +188,104 @@ this is a dilemma solved by a mechanism or closer to mutual benefit. Next steps 
 of the dilemma itself (lifetime reproduction of over-grazers against restrained patch-mates, with a control) before
 any claim of cooperation that overcomes a cost; (b) a port towards PredPreyGrass (grass in patches, gatherer
 predators, heritable or learned restraint).
+
+## 3. Step 3: is there a dilemma? **SHORT_RUN_TEMPTATION** in both placements (2026-12-12)
+
+Registered in [PREREG_STEP3.md](PREREG_STEP3.md) (commit 7c3474c, before the run; revised after a Codex review).
+Run at 7c3474c, `.conda/bin/python -m ecological_models.restrained_grazing.dilemma --out
+ecological_models/restrained_grazing/data/step3`, 16:17-16:22, 4.9 minutes on 30 cores. Raw output:
+[data/step3/](data/step3/) (`price_runs.json`, `lifetime_trials.json`, `verdict.json`). Cell: patch width 4, gap 5.
+
+### Validity
+
+All passed in both placements: the neutral-label Price parts include 0 (V1), the neutral-label patch-mate
+difference includes 0 (V2), and no focal forager or patch-mate was still alive at step 5,000; 37 to 40 of 40
+burn-ins were alive in every arm (V3).
+
+### Part P: Price decomposition (100 runs per arm, 20 restrained + 20 over-grazers to start)
+
+Summed selection differentials on over-grazing per run, mean and 95% interval (runs resampled). Positive favours
+over-grazers.
+
+| Arm, window | Next to parent: within patches | between patches | Random placement: within | between |
+| --- | --- | --- | --- | --- |
+| Primary, T = 10 (registered) | **+0.120 [0.110, 0.131]** | **−0.226 [−0.248, −0.202]** | **+0.300 [0.275, 0.325]** | **−0.603 [−0.633, −0.573]** |
+| Primary, T = 100 | +0.031 [0.020, 0.043] | −0.297 [−0.317, −0.277] | +0.053 [0.040, 0.066] | −0.541 [−0.580, −0.502] |
+| Primary, T = 1,000 | +0.015 [0.005, 0.024] | −0.130 [−0.146, −0.114] | +0.011 [0.001, 0.021] | −0.120 [−0.135, −0.104] |
+| Neutral label, T = 10 | +0.006 [−0.029, 0.039] | −0.026 [−0.068, 0.015] | −0.002 [−0.034, 0.030] | −0.052 [−0.110, 0.007] |
+| Wide patches, T = 10 | +0.566 [0.532, 0.602] | −0.015 [−0.039, 0.008] | +0.652 [0.599, 0.708] | −0.100 [−0.143, −0.060] |
+| Equilibrium with mutation, T = 10 (20 runs) | +1.50 [1.43, 1.56] | −2.19 [−2.28, −2.10] | +2.36 [2.28, 2.45] | −3.94 [−4.07, −3.83] |
+| Equilibrium with mutation, T = 1,000 | −0.028 [−0.043, −0.014] | −0.296 [−0.322, −0.269] | −0.067 [−0.083, −0.051] | −0.423 [−0.463, −0.385] |
+
+Over-grazers were gone in every primary run (on average after about 79 windows of 10 steps next to the parent, 98
+with random placement) and took over every wide-patch run. The pattern Pepper & Smuts report, selection within
+patches for over-grazers and between patches for restraint, holds here at short windows. At 1,000-step windows the
+within-patch part shrinks to near 0 in the mixed starts and turns negative at equilibrium.
+
+### Part L: lifetime offspring (40 burn-ins × 50 trials per arm)
+
+Own births from the switch until death (none was still alive at step 5,000). "Self": the switched forager minus the
+same forager in the unswitched run from the same state and seed (registered). "Patch-mates": the switched forager
+minus the mean of the foragers on its patch at the switch (reported).
+
+| Arm | Self, next to parent | Patch-mates, next to parent | Self, random placement | Patch-mates, random placement |
+| --- | --- | --- | --- | --- |
+| Over-grazer into restrainers | **−0.60 [−0.67, −0.53]** | +0.06 [0.01, 0.12] | **−0.78 [−0.88, −0.68]** | −0.17 [−0.27, −0.08] |
+| Neutral label | 0 (by construction) | −0.00 [−0.11, 0.11] | 0 | −0.09 [−0.24, 0.06] |
+| Over-grazer, wide patches | +3.23 [3.13, 3.33] | +4.35 [4.27, 4.43] | +4.83 [4.69, 4.98] | +5.96 [5.83, 6.09] |
+| Restrainer into over-grazers | +1.01 [0.87, 1.16] | +0.92 [0.61, 1.27] (285 trials) | +1.07 [0.91, 1.25] | +0.41 [0.17, 0.64] (131 trials) |
+| Neutral label among over-grazers | 0 | +0.04 [−0.19, 0.27] | 0 | −0.10 [−0.26, 0.05] |
+
+### Verdicts
+
+| Criterion | Next to parent | Random placement |
+| --- | --- | --- |
+| P1: within-patch part above 0 | met | met |
+| P2: between-patch part below 0 | met | met |
+| C1: switching to over-grazing raises own lifetime offspring | not met | not met |
+| C0: ... at or below 0 | met | met |
+| L1 / L0 (patch-mates, reported) | L1 | L0 |
+| Restraint pays a lone forager among over-grazers (reported) | yes | yes |
+| **Verdict** | **SHORT_RUN_TEMPTATION** | **SHORT_RUN_TEMPTATION** |
+
+### Reading (hedged)
+
+In mixed patches, over-grazers out-reproduce restrainers over short windows, and this within-patch selection is
+outweighed by selection between patches, as Pepper & Smuts argued. But a forager that switches to over-grazing ends
+its life with fewer offspring than it would have had by staying restrained (about 0.6 to 0.8 fewer), and a forager
+among over-grazers gains about one offspring by switching to restraint. On these small patches, then, restraint
+pays the individual over its life. One possible explanation is that the short-run gain from over-grazing is
+outweighed by the depletion of the patch that the over-grazer itself goes on using; the test does not separate this
+from other spatial effects. With offspring next to the parent, an over-grazer still ends slightly
+ahead of its patch-mates (+0.06), consistent with over-grazing harming the patch-mates more than itself, not with a
+gain to itself. In wide patches over-grazing pays the individual (+3.2 to +4.8), so the payoff of restraint is
+associated with the patch size; this run does not isolate why.
+
+For the goal this places step 2's level 2 result (rare over-grazers selected out) and level 1 result (rare
+restraint spreads while over-grazers keep arising) closer to the easy case in PredPreyGrass/CLAUDE.md: restraint
+here carries no lasting cost to the restrainer, and over a lifetime it is a gain to it. Selection within mixed
+patches still favours over-grazers in the short run, so a dilemma resolved by the patch structure is not excluded;
+the registered verdict is SHORT_RUN_TEMPTATION, not NO_DILEMMA. The test was made
+with the patch structure in place; it cannot say whether some other world would make restraint costly yet keep it.
+
+### Prediction vs outcome
+
+| Prediction (PREREG_STEP3.md) | Outcome |
+| --- | --- |
+| Batch valid ~85% | Valid |
+| P1 ~85% (each placement) | Met, both |
+| P2 ~90% (each placement) | Met, both |
+| C1 next to parent ~45% | Not met (C0 met) |
+| C1 random placement ~15% | Not met (C0 met) |
+| DILEMMA next to parent ~40% | No |
+| DILEMMA random placement ~12% | No |
+
+### Decision
+
+The registered verdict is SHORT_RUN_TEMPTATION in both placements: restraint carries no lasting individual cost on
+the small patches where it was maintained. The line's results stand as replicated and maintained; they are closer to
+the easy case (restraint pays the restrainer over its life) than to cooperation that overcomes a lasting cost,
+although within-patch selection favours over-grazers in the short run. A world in which restraint stays costly to
+the individual over its life (for example more grazers sharing each patch) would be needed for the goal proper; that
+is a new step and needs the user. The approved PredPreyGrass screen (next) registers the same lifetime test, so it
+can tell whether PredPreyGrass grass poses a dilemma.

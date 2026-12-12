@@ -2,8 +2,11 @@
 
 **Status (2026-12-12): step 1 REPLICATED; step 2 (over-grazers arising by mutation): level 2 MET and level 1 MET**
 in the registered cell, with offspring next to the parent and placed at random. A post-hoc check (not registered)
-leaves open whether restraint has a lasting cost to the individual (a real dilemma) or is closer to mutual benefit. Details:
-[RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md).
+leaves open whether restraint has a lasting cost to the individual. **Step 3 (dilemma test): SHORT_RUN_TEMPTATION
+in both placements**: within-patch selection favours over-grazers over short windows, but switching to over-grazing
+lowers the forager's own lifetime offspring (by 0.6-0.8), so on these small patches restraint pays the individual
+over its life: closer to the easy case than to a dilemma solved by a mechanism. Details:
+[RESULTS.md](RESULTS.md); pre-registrations: [PREREG.md](PREREG.md), [PREREG_STEP2.md](PREREG_STEP2.md), [PREREG_STEP3.md](PREREG_STEP3.md).
 
 ## Question
 
@@ -42,6 +45,10 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
   from both starts. Post hoc (not registered): an over-grazer has more offspring than its restrained patch-mates in
   its first few hundred steps; by step 1,000 the edge is smaller or reversed, depending on offspring placement.
   Whether restraint has a lasting individual cost was not measured.
+- Step 3 (registered dilemma test, same cell): Price decomposition over 10-step windows: within patches +0.12
+  (random placement +0.30) for over-grazers, between patches −0.23 (−0.60). Lifetime: a forager switched to
+  over-grazing had 0.60 (0.78) fewer offspring than the same forager unswitched; a forager among over-grazers gained
+  about 1.0 by switching to restraint; in wide patches over-grazing paid (+3.2, +4.8). Verdict SHORT_RUN_TEMPTATION.
 
 ## Run
 
@@ -50,6 +57,7 @@ source leaves open are fixed in PREREG.md (R1-R9). Sources: Pepper's workshop su
 .conda/bin/python -m ecological_models.restrained_grazing.run step1 --out <new dir>
 .conda/bin/python -m ecological_models.restrained_grazing.run step2 --out <new dir>
 .conda/bin/python -m ecological_models.restrained_grazing.analysis.within_patch   # post-hoc, reads data/step2
+.conda/bin/python -m ecological_models.restrained_grazing.dilemma --out <new dir>     # step 3
 ```
 
 Each step takes under two minutes on 30 cores.
