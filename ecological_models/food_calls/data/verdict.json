@@ -1,0 +1,384 @@
+{
+ "setting": [
+  0.05,
+  1.0
+ ],
+ "setting_from_start": 64,
+ "screen_passes": false,
+ "patterns_rebuilt": false,
+ "kept": {
+  "met": true,
+  "evaluated": true,
+  "seeds": 18,
+  "needed": 15,
+  "bar": 0.05
+ },
+ "control_loses": {
+  "E2": {
+   "met": true,
+   "evaluated": true,
+   "seeds": 15,
+   "needed": 15
+  },
+  "E4": {
+   "met": false,
+   "evaluated": true,
+   "seeds": 13,
+   "needed": 15
+  }
+ },
+ "control_loses_met": false,
+ "cheating_pays_when_all_call": true,
+ "cheating_pays_at_level_reached": false,
+ "more_food": {
+  "met": true,
+  "evaluated": true,
+  "ratio": 14.163343695452454,
+  "lo": 12.46332400046347,
+  "hi": 15.96398270348507
+ },
+ "food": {
+  "all_call_no_cost": {
+   "seeds": 20,
+   "mean": 0.21556208190917775
+  },
+  "none_call": {
+   "seeds": 20,
+   "mean": 0.007844790649414063
+  },
+  "E1_final_after_cost": {
+   "seeds": 20,
+   "mean": 0.11110846618652304
+  },
+  "after_cost_vs_none": {
+   "met": true,
+   "evaluated": true,
+   "ratio": 14.163343695452454,
+   "lo": 12.46332400046347,
+   "hi": 15.96398270348507
+  },
+  "no_cost_all_call_vs_none": {
+   "met": true,
+   "evaluated": true,
+   "ratio": 27.478372788097072,
+   "lo": 27.194825598479643,
+   "hi": 27.75952441545733
+  }
+ },
+ "gain": {
+  "E1_final": {
+   "populations": 20,
+   "undefined": 0,
+   "evaluated": true,
+   "skipped_generations": 0,
+   "g": 0.01895091654402218,
+   "lo": -0.004687544780080552,
+   "hi": 0.03891919270474831,
+   "pays": false,
+   "calling_pays": false
+  },
+  "E3_final": {
+   "populations": 20,
+   "undefined": 0,
+   "evaluated": true,
+   "skipped_generations": 0,
+   "g": 0.03509064945401463,
+   "lo": 0.011709523606922408,
+   "hi": 0.05841129598911289,
+   "pays": true,
+   "calling_pays": false
+  },
+  "all_call": {
+   "populations": 20,
+   "undefined": 0,
+   "evaluated": true,
+   "skipped_generations": 0,
+   "g": 0.1187205763953755,
+   "lo": 0.10794607697601016,
+   "hi": 0.12973386051458982,
+   "pays": true,
+   "calling_pays": false
+  },
+  "rare_call": {
+   "populations": 20,
+   "undefined": 0,
+   "evaluated": true,
+   "skipped_generations": 0,
+   "g": -0.14904839453846333,
+   "lo": -0.17151589869120581,
+   "hi": -0.12562040286666798,
+   "pays": false,
+   "calling_pays": true
+  }
+ },
+ "level_2": {
+  "random": {
+   "valid": true,
+   "p_never_less": 1.0,
+   "p_half_less": 1.0,
+   "level_2a": false,
+   "p_never_more": 1.7264808579361732e-69,
+   "p_half_more": 1.0099732553370759e-33,
+   "level_2b": false,
+   "level_2b_seeds": 0,
+   "control_loses_calling": true,
+   "p_never_more_control": 2.431899329697113e-36,
+   "p_half_more_control": 7.053172627104086e-16,
+   "control_same_cheaters_spread": true,
+   "cheating_pays_at_level_reached": false,
+   "level_2": false,
+   "level_2_verdict": "not met",
+   "with_dilemma": false
+  },
+  "parent": {
+   "valid": true,
+   "p_never_less": 1.0,
+   "p_half_less": 1.0,
+   "level_2a": false,
+   "p_never_more": 2.8834914672318483e-68,
+   "p_half_more": 4.5916514377593425e-31,
+   "level_2b": false,
+   "level_2b_seeds": 0,
+   "control_loses_calling": false,
+   "p_never_more_control": 1.3377679557685699e-36,
+   "p_half_more_control": 3.0906225342948076e-13,
+   "control_same_cheaters_spread": true,
+   "cheating_pays_at_level_reached": true,
+   "level_2": false,
+   "level_2_verdict": "not met",
+   "with_dilemma": false
+  }
+ },
+ "rare_caller": {
+  "rises_from_zero": {
+   "E5_kept": {
+    "met": true,
+    "evaluated": true,
+    "seeds": 15,
+    "needed": 15,
+    "bar": 0.05
+   },
+   "E6_low": {
+    "met": true,
+    "evaluated": true,
+    "seeds": 20,
+    "needed": 15
+   },
+   "met": true
+  },
+  "single_caller_random": {
+   "p_more": 1.2774373566193116e-32,
+   "survives_more_often": true,
+   "p_less": 1.0,
+   "less_valid": true,
+   "survives_less_often": false
+  },
+  "single_caller_parent": {
+   "p_more": 2.8727714244503833e-33,
+   "survives_more_often": true,
+   "p_less": 1.0,
+   "less_valid": true,
+   "survives_less_often": false
+  }
+ },
+ "arms": {
+  "E1": {
+   "seeds": 20,
+   "mean_q_median": 0.062213941634695014,
+   "mean_q_min": 0.03876239206819577,
+   "mean_q_max": 0.42653913428347734,
+   "callers_median": 31.853538116963847,
+   "low_share_median": 0.9263769531249999
+  },
+  "E2": {
+   "seeds": 20,
+   "mean_q_median": 0.010473749445461152,
+   "mean_q_min": 0.0019901097089035018,
+   "mean_q_max": 0.9006556763676334,
+   "callers_median": 5.36255971607611,
+   "low_share_median": 0.99501953125
+  },
+  "E3": {
+   "seeds": 20,
+   "mean_q_median": 0.06513846684699662,
+   "mean_q_min": 0.025466721316485186,
+   "mean_q_max": 0.08197545334803186,
+   "callers_median": 33.35089502566227,
+   "low_share_median": 0.94078125
+  },
+  "E4": {
+   "seeds": 20,
+   "mean_q_median": 0.01362269694143098,
+   "mean_q_min": 0.0013116309020527286,
+   "mean_q_max": 0.9221419632968682,
+   "callers_median": 6.974820834012662,
+   "low_share_median": 0.995400390625
+  },
+  "E5": {
+   "seeds": 20,
+   "mean_q_median": 0.05900553672107245,
+   "mean_q_min": 0.03892189204975019,
+   "mean_q_max": 0.06979548087824636,
+   "callers_median": 30.210834801189094,
+   "low_share_median": 0.9456249999999999
+  },
+  "E6": {
+   "seeds": 20,
+   "mean_q_median": 0.005090124503231996,
+   "mean_q_min": 0.001387151223292844,
+   "mean_q_max": 0.023135686403975675,
+   "callers_median": 2.606143745654782,
+   "low_share_median": 0.997265625
+  }
+ },
+ "trials": {
+  "random|never": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1674,
+   "fixed": 7,
+   "present": 319,
+   "survives": 326,
+   "resolved_share": 0.8405
+  },
+  "random|half": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1801,
+   "fixed": 4,
+   "present": 195,
+   "survives": 199,
+   "resolved_share": 0.9025
+  },
+  "random|marked_caller": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1970,
+   "fixed": 0,
+   "present": 30,
+   "survives": 30,
+   "resolved_share": 0.985
+  },
+  "random|never_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1832,
+   "fixed": 122,
+   "present": 46,
+   "survives": 168,
+   "resolved_share": 0.977
+  },
+  "random|half_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1908,
+   "fixed": 9,
+   "present": 83,
+   "survives": 92,
+   "resolved_share": 0.9585
+  },
+  "random|marked_caller_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1986,
+   "fixed": 0,
+   "present": 14,
+   "survives": 14,
+   "resolved_share": 0.993
+  },
+  "random|caller": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1837,
+   "fixed": 0,
+   "present": 163,
+   "survives": 163,
+   "resolved_share": 0.9185
+  },
+  "random|marked_never": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1983,
+   "fixed": 0,
+   "present": 17,
+   "survives": 17,
+   "resolved_share": 0.9915
+  },
+  "parent|never": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1660,
+   "fixed": 3,
+   "present": 337,
+   "survives": 340,
+   "resolved_share": 0.8315
+  },
+  "parent|half": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1796,
+   "fixed": 7,
+   "present": 197,
+   "survives": 204,
+   "resolved_share": 0.9015
+  },
+  "parent|marked_caller": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1963,
+   "fixed": 0,
+   "present": 37,
+   "survives": 37,
+   "resolved_share": 0.9815
+  },
+  "parent|never_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1834,
+   "fixed": 109,
+   "present": 57,
+   "survives": 166,
+   "resolved_share": 0.9715
+  },
+  "parent|half_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1921,
+   "fixed": 8,
+   "present": 71,
+   "survives": 79,
+   "resolved_share": 0.9645
+  },
+  "parent|marked_caller_control": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1987,
+   "fixed": 0,
+   "present": 13,
+   "survives": 13,
+   "resolved_share": 0.9935
+  },
+  "parent|caller": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1832,
+   "fixed": 0,
+   "present": 168,
+   "survives": 168,
+   "resolved_share": 0.916
+  },
+  "parent|marked_never": {
+   "trials": 2000,
+   "complete": true,
+   "lost": 1982,
+   "fixed": 0,
+   "present": 18,
+   "survives": 18,
+   "resolved_share": 0.991
+  }
+ },
+ "level_1": "not tested (PREREG.md, What is not tested)",
+ "V2_all_present": true,
+ "part_b_run": true,
+ "minutes": 96.23511138359706
+}

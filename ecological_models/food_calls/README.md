@@ -1,7 +1,10 @@
 # Food calls
 
-**Status (2026-12-13): registered, not run yet.** One pre-registration ([PREREG.md](PREREG.md)), one round, hard
-stop after it. Results will be in [RESULTS.md](RESULTS.md).
+**Status (2026-12-13): screen not passed, line closed.** Calling lasted only as a small minority (average calling
+rate about 6%) in the one setting tested further; when everybody called, never-callers and half-callers spread, so
+level 2 (once calling is common, rare cheaters are selected out) is not met. One of four patterns from
+the paper was found in too few settings (2 of 8, 6 needed), and one control lost calling in too few seeds (13 of 20, 15 needed). Details: [RESULTS.md](RESULTS.md);
+registration: [PREREG.md](PREREG.md).
 
 ## Question
 

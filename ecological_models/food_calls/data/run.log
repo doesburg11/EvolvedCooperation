@@ -1,0 +1,221 @@
+Part A: 200/13600 tasks, 0.3 min since start
+Part A: 400/13600 tasks, 0.6 min since start
+Part A: 600/13600 tasks, 1.1 min since start
+Part A: 800/13600 tasks, 1.7 min since start
+Part A: 1000/13600 tasks, 2.4 min since start
+Part A: 1200/13600 tasks, 2.5 min since start
+Part A: 1400/13600 tasks, 2.8 min since start
+Part A: 1600/13600 tasks, 3.4 min since start
+Part A: 1800/13600 tasks, 4.1 min since start
+Part A: 2000/13600 tasks, 4.3 min since start
+Part A: 2200/13600 tasks, 4.8 min since start
+Part A: 2400/13600 tasks, 5.2 min since start
+Part A: 2600/13600 tasks, 5.5 min since start
+Part A: 2800/13600 tasks, 6.0 min since start
+Part A: 3000/13600 tasks, 6.4 min since start
+Part A: 3200/13600 tasks, 6.6 min since start
+Part A: 3400/13600 tasks, 6.9 min since start
+Part A: 3600/13600 tasks, 7.1 min since start
+Part A: 3800/13600 tasks, 7.5 min since start
+Part A: 4000/13600 tasks, 7.8 min since start
+Part A: 4200/13600 tasks, 8.1 min since start
+Part A: 4400/13600 tasks, 8.7 min since start
+Part A: 4600/13600 tasks, 9.2 min since start
+Part A: 4800/13600 tasks, 9.6 min since start
+Part A: 5000/13600 tasks, 9.8 min since start
+Part A: 5200/13600 tasks, 10.1 min since start
+Part A: 5400/13600 tasks, 10.6 min since start
+Part A: 5600/13600 tasks, 10.8 min since start
+Part A: 5800/13600 tasks, 11.2 min since start
+Part A: 6000/13600 tasks, 11.6 min since start
+Part A: 6200/13600 tasks, 12.0 min since start
+Part A: 6400/13600 tasks, 12.6 min since start
+Part A: 6600/13600 tasks, 12.9 min since start
+Part A: 6800/13600 tasks, 13.2 min since start
+Part A: 7000/13600 tasks, 13.7 min since start
+Part A: 7200/13600 tasks, 14.1 min since start
+Part A: 7400/13600 tasks, 14.4 min since start
+Part A: 7600/13600 tasks, 14.7 min since start
+Part A: 7800/13600 tasks, 15.1 min since start
+Part A: 8000/13600 tasks, 15.3 min since start
+Part A: 8200/13600 tasks, 15.6 min since start
+Part A: 8400/13600 tasks, 16.0 min since start
+Part A: 8600/13600 tasks, 16.4 min since start
+Part A: 8800/13600 tasks, 16.7 min since start
+Part A: 9000/13600 tasks, 17.1 min since start
+Part A: 9200/13600 tasks, 17.5 min since start
+Part A: 9400/13600 tasks, 18.0 min since start
+Part A: 9600/13600 tasks, 18.4 min since start
+Part A: 9800/13600 tasks, 18.9 min since start
+Part A: 10000/13600 tasks, 19.3 min since start
+Part A: 10200/13600 tasks, 19.9 min since start
+Part A: 10400/13600 tasks, 20.3 min since start
+Part A: 10600/13600 tasks, 21.0 min since start
+Part A: 10800/13600 tasks, 21.4 min since start
+Part A: 11000/13600 tasks, 21.8 min since start
+Part A: 11200/13600 tasks, 22.1 min since start
+Part A: 11400/13600 tasks, 22.5 min since start
+Part A: 11600/13600 tasks, 22.9 min since start
+Part A: 11800/13600 tasks, 23.7 min since start
+Part A: 12000/13600 tasks, 24.3 min since start
+Part A: 12200/13600 tasks, 24.8 min since start
+Part A: 12400/13600 tasks, 25.2 min since start
+Part A: 12600/13600 tasks, 25.8 min since start
+Part A: 12800/13600 tasks, 26.4 min since start
+Part A: 13000/13600 tasks, 26.8 min since start
+Part A: 13200/13600 tasks, 27.3 min since start
+Part A: 13400/13600 tasks, 27.7 min since start
+Part A: 13600/13600 tasks, 28.4 min since start
+{
+ "patterns_rebuilt": false,
+ "criteria": {
+  "P1": {
+   "met": false,
+   "settings": 2,
+   "needed": 6
+  },
+  "P2": {
+   "met": true,
+   "settings": 8,
+   "needed": 6
+  },
+  "P3": {
+   "met": true,
+   "settings": [
+    0
+   ]
+  },
+  "P4": {
+   "met": true,
+   "outside": {
+    "8": {
+     "from_8": true,
+     "from_64": true
+    },
+    "9": {
+     "from_8": true,
+     "from_64": true
+    }
+   }
+  }
+ },
+ "chosen_setting": [
+  0.05,
+  1.0
+ ],
+ "chosen_from_start": 64,
+ "kill": false
+}
+Part B1: 200/840 tasks, 44.4 min since start
+Part B1: 400/840 tasks, 60.6 min since start
+Part B1: 600/840 tasks, 75.5 min since start
+Part B1: 800/840 tasks, 91.7 min since start
+Part B1: 840/840 tasks, 95.5 min since start
+Part B2: 60/60 tasks, 96.2 min since start
+{
+ "part_b_run": true,
+ "screen_passes": false,
+ "patterns_rebuilt": false,
+ "kept": {
+  "met": true,
+  "evaluated": true,
+  "seeds": 18,
+  "needed": 15,
+  "bar": 0.05
+ },
+ "control_loses": {
+  "E2": {
+   "met": true,
+   "evaluated": true,
+   "seeds": 15,
+   "needed": 15
+  },
+  "E4": {
+   "met": false,
+   "evaluated": true,
+   "seeds": 13,
+   "needed": 15
+  }
+ },
+ "cheating_pays_when_all_call": true,
+ "cheating_pays_at_level_reached": false,
+ "more_food": {
+  "met": true,
+  "evaluated": true,
+  "ratio": 14.163343695452454,
+  "lo": 12.46332400046347,
+  "hi": 15.96398270348507
+ },
+ "level_2": {
+  "random": {
+   "valid": true,
+   "p_never_less": 1.0,
+   "p_half_less": 1.0,
+   "level_2a": false,
+   "p_never_more": 1.7264808579361732e-69,
+   "p_half_more": 1.0099732553370759e-33,
+   "level_2b": false,
+   "level_2b_seeds": 0,
+   "control_loses_calling": true,
+   "p_never_more_control": 2.431899329697113e-36,
+   "p_half_more_control": 7.053172627104086e-16,
+   "control_same_cheaters_spread": true,
+   "cheating_pays_at_level_reached": false,
+   "level_2": false,
+   "level_2_verdict": "not met",
+   "with_dilemma": false
+  },
+  "parent": {
+   "valid": true,
+   "p_never_less": 1.0,
+   "p_half_less": 1.0,
+   "level_2a": false,
+   "p_never_more": 2.8834914672318483e-68,
+   "p_half_more": 4.5916514377593425e-31,
+   "level_2b": false,
+   "level_2b_seeds": 0,
+   "control_loses_calling": false,
+   "p_never_more_control": 1.3377679557685699e-36,
+   "p_half_more_control": 3.0906225342948076e-13,
+   "control_same_cheaters_spread": true,
+   "cheating_pays_at_level_reached": true,
+   "level_2": false,
+   "level_2_verdict": "not met",
+   "with_dilemma": false
+  }
+ },
+ "rare_caller": {
+  "rises_from_zero": {
+   "E5_kept": {
+    "met": true,
+    "evaluated": true,
+    "seeds": 15,
+    "needed": 15,
+    "bar": 0.05
+   },
+   "E6_low": {
+    "met": true,
+    "evaluated": true,
+    "seeds": 20,
+    "needed": 15
+   },
+   "met": true
+  },
+  "single_caller_random": {
+   "p_more": 1.2774373566193116e-32,
+   "survives_more_often": true,
+   "p_less": 1.0,
+   "less_valid": true,
+   "survives_less_often": false
+  },
+  "single_caller_parent": {
+   "p_more": 2.8727714244503833e-33,
+   "survives_more_often": true,
+   "p_less": 1.0,
+   "less_valid": true,
+   "survives_less_often": false
+  }
+ },
+ "V2_all_present": true,
+ "minutes": 96.23511138359706
+}
