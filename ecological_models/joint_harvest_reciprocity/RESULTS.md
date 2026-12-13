@@ -116,3 +116,10 @@ Run 15:41 to 15:48, `data/diagnostic/` (`summary.json`, `results.jsonl.gz`):
 | Prediction | Chance | Outcome |
 | --- | --- | --- |
 | One clear cause (demand or forgiveness alone) | ~50% (the user was told ~65%) | no: both matter |
+
+## 3. How large was the benefit? (2026-12-13, calculated afterwards)
+
+At e\*, working instead of idling next to a worker is worth 1.5 to 27 times its cost to the partner (median 4.4), and at least 3 times in 48 of the 69 settings (`explore.py`). So work was
+lost although the benefit at e\* was mostly as large as the threefold benefit assumed on the reciprocity ladders. The ratio at the lower efforts that populations reached was not calculated; there the
+dilemma itself was mostly gone (section 1). Used in the comparison on the site
+([evidence so far](https://github.com/doesburg11/human-cooperation-site/blob/main/docs/evidence-so-far.md), "What wore the protection away").

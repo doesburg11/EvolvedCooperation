@@ -44,6 +44,13 @@ def main() -> None:
     for name, x in (("memory effort at least 0.5 e*", high), ("and lost when shuffled", only)):
         print(name, len(x), {q: round(mean(x, "memory", q), 3) for q in ("effort", "steady", "lose", "tempts", "forgive", "demand")},
               "ecologies", len({tuple(r["eco"]) for r in x}))
+    ratio = []  # what the partner gains when you work instead of idling, divided by what that costs you, at e*
+    for k, h, c in s.settings():
+        pay = s.pair_payoffs(k, h, s.COST[c])
+        e = s.best_effort(pay)
+        ratio.append((pay[e, e] - pay[e, 0]) / (pay[0, e] - pay[e, e]))
+    print("benefit to the partner / own cost: lowest, median, highest", np.quantile(ratio, [0, 0.5, 1]).round(2), "at least 3 in",
+          sum(x >= 3 for x in ratio), "of", len(ratio))
 
 
 if __name__ == "__main__":
