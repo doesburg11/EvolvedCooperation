@@ -1,0 +1,106 @@
+{
+ "share_held": {
+  "free": 0.0,
+  "demand": 0.002074688796680498,
+  "forgiveness": 0.0,
+  "both": 0.629460580912863
+ },
+ "gain_demand": [
+  0.002074688796680498,
+  0.000663716814159292,
+  0.0037038845486111085
+ ],
+ "gain_forgiveness": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "gain_both": [
+  0.629460580912863,
+  0.5807313518538773,
+  0.6763579566766691
+ ],
+ "reading": "only both",
+ "free_arm": {
+  "collapsed": 4820,
+  "loosened_first": 2959,
+  "median_collapse": 226.0,
+  "collapsed_before_50": 1176,
+  "demand_before": 0.863810057955674,
+  "forgive_before": 0.5047891511159898
+ },
+ "by_cell": {
+  "2_0.02_step": {
+   "free": 0.0,
+   "demand": 0.006666666666666667,
+   "forgiveness": 0.0,
+   "both": 0.5033333333333333
+  },
+  "2_0.02_any": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.48
+  },
+  "2_0.1_step": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.5454545454545454
+  },
+  "2_0.1_any": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.5363636363636364
+  },
+  "5_0.02_step": {
+   "free": 0.0,
+   "demand": 0.0058823529411764705,
+   "forgiveness": 0.0,
+   "both": 0.8745098039215686
+  },
+  "5_0.02_any": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.7980392156862746
+  },
+  "5_0.1_step": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.7921052631578948
+  },
+  "5_0.1_any": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.7631578947368421
+  },
+  "20_0.02_step": {
+   "free": 0.0,
+   "demand": 0.007142857142857143,
+   "forgiveness": 0.0,
+   "both": 0.9392857142857143
+  },
+  "20_0.02_any": {
+   "free": 0.0,
+   "demand": 0.0017857142857142857,
+   "forgiveness": 0.0,
+   "both": 0.9107142857142857
+  },
+  "20_0.1_step": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.045454545454545456
+  },
+  "20_0.1_any": {
+   "free": 0.0,
+   "demand": 0.0,
+   "forgiveness": 0.0,
+   "both": 0.0022727272727272726
+  }
+ }
+}

@@ -7,6 +7,9 @@ going when all of it can mutate: how hard to work, what counts as work, and how 
 the 16,560 runs, nor in any run from rare. Memory of the partner went with somewhat more work than the control, mostly where idling no longer clearly paid.
 `explore.py` holds the analysis made after the verdict.
 
+**Why it collapsed** ([DIAGNOSTIC.md](DIAGNOSTIC.md), RESULTS.md section 2, `diagnose.py`): work lasted in 63% of runs when both demand and forgiveness were frozen, and in
+0.2% or fewer when either could evolve. This is consistent with conditional work needing something that keeps partners strict (not tested).
+
 Finite populations (200), pairs, exact expected incomes; the control lets everybody respond to a random other member's last act
 instead of the partner's. Follows the scoping in [joint_harvest_partner_choice](../joint_harvest_partner_choice/) (RESULTS.md section 2).
 

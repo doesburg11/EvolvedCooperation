@@ -76,3 +76,43 @@ Joint harvest with this mechanism is closed. No retuning of the grid or the bars
 
 Random pairs, no space, kin, energy stores or starvation; memory of one round; population 200 with mutation 0.01 per child. Other population sizes, mutation rates or
 richer strategies were not tried, so this says nothing about reciprocity in general.
+
+## 2. Why it collapsed: the diagnostic (2026-12-13)
+
+**Why this round:** fixed residents held off slackers, evolving ones did not, and section 1 could not say why. Approved by the user ("Do both"), fixed beforehand in
+[DIAGNOSTIC.md](DIAGNOSTIC.md). It explains the failure; the verdict of section 1 stands.
+
+**Reading: only both.** Only freezing both demand (how much work a partner must do) and forgiveness met the bar. 241 settings in which the starting
+population keeps out every slacker, two kinds of mutation, 10 seeds: 4,820 runs per arm.
+
+| What was frozen | Runs in which work lasted | Gain over nothing frozen (95% interval) |
+| --- | --- | --- |
+| nothing | 0% | |
+| demand | 0.2% | 0.2 points (0.1 to 0.4) |
+| forgiveness | 0% | 0 |
+| both | 63% | 63 points (58 to 68) |
+
+- **Either one evolving was enough to lose work**, in nearly every run. That is what "only both" means: each is a separate way to fail.
+- **It went fast:** with nothing frozen, effort first fell below 0.75 e\* after a median of 226 generations, and in every run.
+- **Order of events:** 1,176 of the 4,820 runs collapsed within 50 generations, nearly all (1,169) before half of the population had loosened. Of the 3,644 later collapses, 2,952
+  (81%) came after it had. So a loosened majority usually came first, but was not needed. Fifty generations before these later collapses demand averaged 0.86 e\* and forgiveness 0.50,
+  against 1 and 0.33 at the start.
+- **Freezing both was not always enough:** work lasted in 80 to 94% of runs with few errors and partnerships of 5 or 20 rounds, about half with 2 rounds, and 0 to 5% with 20 rounds
+  and 10% errors, although the starting population kept out every slacker there too.
+
+**What it shows and what not.** The arms differ only in which traits can evolve, so within this model the evolution of the conditions people set is what removes lasting work in most of these settings.
+They do not show who invades. A likely reading: while nearly everybody works, strict and lenient partners earn almost the same, and lenient ones lose less after a failed
+round, so strictness is not kept up by selection; that was not tested.
+
+**Meaning for the goal.** In these settings, chosen because the start keeps out every slacker, that was not enough once demand or forgiveness could evolve. This is consistent with
+conditional work needing something that keeps partners strict; neither that remedy nor level 2 (once cooperation is common, rare defectors are selected out) was tested here.
+
+Run 15:41 to 15:48, `data/diagnostic/` (`summary.json`, `results.jsonl.gz`):
+
+```
+.conda/bin/python -m ecological_models.joint_harvest_reciprocity.diagnose --out ecological_models/joint_harvest_reciprocity/data/diagnostic
+```
+
+| Prediction | Chance | Outcome |
+| --- | --- | --- |
+| One clear cause (demand or forgiveness alone) | ~50% (the user was told ~65%) | no: both matter |
