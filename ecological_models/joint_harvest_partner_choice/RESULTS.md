@@ -71,3 +71,30 @@ reputation, efforts that respond to the partner, groups above two, space and sta
 
 **Decision (registered): joint harvest with leaving is closed; no simulation is proposed and the grid is not retuned.** The 9
 ecologies are not candidates: they were found after the fact and fail the registered rule.
+
+## 2. Scoping another mechanism: work that depends on the partner's last act (2026-12-13, not registered)
+
+**Why:** the user asked (2026-12-13) whether any joint-harvest setting differs enough from the two closed screens to be worth trying.
+Neither let work depend on what a partner did before; section 1 lists that as not covered. `scope_conditional.py` takes the same pairs, harvest and
+costs: residents work the best pair effort first, go on after a partner who worked as much, and otherwise stop (or work again with chance 1/3).
+Rare invaders: every effort level with each of 8 simple rules. Control: residents who always work. Raw output: `data/scope_conditional.json`.
+Of 72 settings, 53 pose a dilemma at the best effort (as registered in section 1) with joint work better than foraging alone.
+
+| Settings where every slacker loses, with 5% failed work | Partnership of 1.5 rounds on average | 2 | 5 | 30 |
+| --- | --- | --- | --- | --- |
+| Conditional work, of 53 | 47 | 48 | 49 | 48 |
+| the same at both neighbouring costs, of 48 cost positions | 23 | 24 | 26 | 26 |
+| Conditional work, of the 13 where even idling tempts | 8 | 9 | 11 | 11 |
+| Always working (control), of 53 | 0 | 0 | 0 | 0 |
+
+**Reading.** Unlike kinship and leaving, this holds off slackers over a broad range of costs on paper, already in short partnerships, and the
+benefit comes from the harvest itself instead of being assumed. It is a reason to propose a screen, not evidence that cooperation lasts:
+
+- **Temptation is often small.** The best slacker gains between 0.0003 and 0.085 of the patch's food per round (median 0.013). Only in 13 of the 53
+  does idling completely pay.
+- **Others can earn more than the residents.** When work sometimes fails, partners who work about as much but forgive more can earn more than the
+  residents. They are not slackers, but if they replace the conditional workers, slackers can return.
+- **Rare invaders only,** with simple rules and perfect sight of the partner's effort; no evolution, drift, search, space or starvation.
+- "Slacker" means at most 0.9 of a resident's work; it must earn at least 1% less. The better of the two forgiveness levels counts per setting.
+
+The verdict of section 1 is unchanged. A registered screen with this mechanism needs the user.
