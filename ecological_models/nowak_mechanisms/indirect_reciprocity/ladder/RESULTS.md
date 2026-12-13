@@ -589,3 +589,7 @@ modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued: 17c (
 predators, and a final PPG screen with random recipients and more information, the one cheap check left of whether
 sparse information was the obstacle. The more promising direction for cooperation in the predator-prey-grass world is
 the one this line ended on: help to neighbours consistent with kin selection or spatial assortment (see the kin ladder).
+
+## Diagnostic after closing: must the protection act often? (2026-12-13)
+
+Not a rung; the ladder stays closed. In rung 17a2's model helping was kept in 20 of 20 runs when neighbours saw at least 5% of acts, and in 0 of 20 at 2% or less; also lost when help came as one large act per step. Details and limits: [`diag_decisions_per_life/RESULTS.md`](diag_decisions_per_life/RESULTS.md).
