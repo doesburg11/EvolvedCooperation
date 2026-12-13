@@ -9,3 +9,4 @@ robust (65 needed). Leaving kept joint work in some settings (9 in all eight var
 
 **Scoping (2026-12-13, not registered):** work that depends on the partner's last act holds off slackers in most settings with a dilemma, against none when
 residents always work ([RESULTS.md](RESULTS.md) section 2). A reason to propose a screen, not a result; temptation is small in most settings.
+That screen did not pass (2026-12-13, [joint_harvest_reciprocity](../joint_harvest_reciprocity/)): with every trait evolving, work was kept in no run.

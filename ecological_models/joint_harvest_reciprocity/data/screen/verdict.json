@@ -1,0 +1,61 @@
+{
+ "ecologies": 414,
+ "needed": 83,
+ "good": 0,
+ "robust": 0,
+ "outcome": "NOT PASSED",
+ "spreads": 0,
+ "spreads_robust": 0,
+ "level1_on_paper": false,
+ "robust_list": [],
+ "by_variant": [
+  {
+   "variant": [
+    "step",
+    0.0
+   ],
+   "good": 0,
+   "spreads": 0,
+   "kept": 0,
+   "lost": 366
+  },
+  {
+   "variant": [
+    "step",
+    0.5
+   ],
+   "good": 0,
+   "spreads": 0,
+   "kept": 0,
+   "lost": 373
+  },
+  {
+   "variant": [
+    "any",
+    0.0
+   ],
+   "good": 0,
+   "spreads": 0,
+   "kept": 0,
+   "lost": 366
+  },
+  {
+   "variant": [
+    "any",
+    0.5
+   ],
+   "good": 0,
+   "spreads": 0,
+   "kept": 0,
+   "lost": 376
+  }
+ ],
+ "by_rounds_error": {
+  "2_0.02": 0,
+  "2_0.1": 0,
+  "5_0.02": 0,
+  "5_0.1": 0,
+  "20_0.02": 0,
+  "20_0.1": 0
+ }
+}
