@@ -18,6 +18,9 @@ met at the paper's 4,000 generations, but groups of 8 change about twice as fast
 their sons hardly changes the pace. The cause stays unknown and the verdict of step 1 stays. See [PREREG2.md](PREREG2.md) and
 [RESULTS.md section 5](RESULTS.md).
 
+**Step 3 (registered 2026-12-17, not yet run):** the test of random pairs (arm E, our own addition) repeated with the gene copies
+added. See [PREREG3.md](PREREG3.md).
+
 ## Why
 
 The project's goal is human cooperation. A line in the sibling repository PredPreyGrass asks whether
@@ -64,7 +67,8 @@ Groups of N males and N females. Each generation:
 Code: [model.py](model.py) (numba), settings in [config.py](config.py), runs with [run.py](run.py),
 verdicts with [analyze.py](analyze.py), unit tests in [tests/](tests/). The later check against the paper's
 figures: [digitise_paper_figures.py](digitise_paper_figures.py) and
-[check_against_paper.py](check_against_paper.py). Step 2: [variants.py](variants.py).
+[check_against_paper.py](check_against_paper.py). Step 2: [variants.py](variants.py); step 3:
+[variants_choice.py](variants_choice.py).
 
 ### Choices the paper leaves open
 
