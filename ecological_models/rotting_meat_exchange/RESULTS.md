@@ -22,8 +22,8 @@ gifts than it gave. So the type registered as "never-giver" never gives *first*,
 - **The control kept more giving than it should:** there limit-0 foragers made 22% (8 best) and 33% (the other 16) of all gifts. This may be part of why the control missed its bar in 7 ecologies.
 - **Not affected:** the population in which everybody has limit 0 (no gifts at all), and the calculation in `PredPreyGrass/research_notes/forager_nonlinear_food_value`, which is separate code.
 
-How a corrected screen would end is not known. Givers becoming stingy, the main change seen, concerns another trait, so it may well happen there too; that is a guess. `world.py` is unchanged, so that the runs can be reproduced. A corrected run needs
-the user: the line is at its hard stop. Below, *limit 0* is the type that pays back but never gives first, and *cheaters* are those
+How a corrected screen would end is not known. Givers becoming stingy, the main change seen, concerns another trait, so it may well happen there too; that is a guess. The runs of section 1 can be reproduced
+at `3739da6`. The fault has since been repaired and the screen run again, with the user's approval: section 2, also not passed. In section 1, *limit 0* is the type that pays back but never gives first, and *cheaters* are those
 with limit 0 or keeping at least six tenths of a carcass.
 
 ## 1. The registered screen (2026-12-17): NOT PASSED, level 1 and level 2, for the model as run
@@ -113,3 +113,123 @@ that reacts to a refusal seen, or the choice to leave a stingy partner, was not 
 **Decision (as registered):** the line is closed, no retuning of grid, rules or bars. Reopening, also with another response rule, needs the user.
 
 **Raw output:** `data/screen/verdict.json`, `data/screen/runs.jsonl.gz` (all runs without their final populations). The full file of 60 MB is not in git; the seeds reproduce it.
+
+## 2. The corrected screen, and entry check 6 put to the test (2026-12-17): NOT PASSED, level 1 and level 2; the check did not hold up
+
+**Why this round:** the first screen had no true never-givers (correction above), and the sentence added to entry check 6 after it had never been tested. Registered in [PREREG2.md](PREREG2.md) at `d88f1bb` and run at
+that commit on 2026-12-17, 07:20 to 08:27 (unit `rotting-meat-corrected`, 28 processes): the check 1,980 seconds, the screen 1,723, the single newcomers 269. No partial results were looked at.
+**This verdict replaces the one of section 1.**
+
+**In short:** with true never-givers giving wears down further than before, to 2 to 53% of the generous start, and never-givers come back. Following small steps in the traits did not foresee it: that check said
+*go on* for level 2, in 18 of 24 settings, and giving lasted in none.
+
+### The screen
+
+| Criterion (ecologies that met it, of 24) | Level 2 (start with givers) | Level 1 (start with never-givers) |
+| --- | --- | --- |
+| 1. Giving lasts in at least 16 of 20 runs | **0** | **0** |
+| 2. At least 5% more foragers | 8 | 7 |
+| 6. Control: giving is lost with shuffled memory | 22 | 23 |
+| 3, 4, 5. Trials with single newcomers | not needed for the verdict; for level 2 run afterwards, below | not run |
+| All six | 0 | 0 |
+| **Robust (5 needed)** | **0: NOT PASSED** | **0: NOT PASSED** |
+
+- All 3,360 runs lasted to the end. Giving held by the registered bar in none of the 480 runs from givers and none of the 480 from rare; no run in which traits could evolve kept cheaters at 25% or less.
+- An independent recount from the raw runs gave the same result for every criterion in every ecology, and none hangs on the rounding to four decimals.
+
+Means over 20 runs, second half; *giving* relative to a population of the *start* type, *more foragers* compared with never-givers. The last five columns are the memory runs that started with givers. *End of path*: giving where the check ended, in its two independent sets.
+
+| Carcass | Half-life (days) | Other deaths | Parting | Giving: end of path | Giving: memory | Giving: from rare | Giving: shuffled | More foragers | Cheaters | of which never-givers | Keep |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10 | 1 | 0% | 1% | 0.84, 0.93 | 0.12 | 0.14 | 0.02 | +3% | 89% | 78% | 5.1 |
+| 10 | 1 | 0% | 5% | 0.70, 0.70 | 0.02 | 0.02 | 0.02 | +1% | 99% | 94% | 5.0 |
+| 10 | 1 | 1% | 1% | 0.84, 0.81 | 0.10 | 0.08 | 0.03 | +2% | 92% | 80% | 5.3 |
+| 10 | 1 | 1% | 5% | 0.75, 0.75 | 0.03 | 0.03 | 0.03 | +1% | 98% | 91% | 4.9 |
+| 10 | 2 | 0% | 1% | 0.00, 0.00 | 0.02 | 0.02 | 0.02 | +0% | 99% | 94% | 5.2 |
+| 10 | 2 | 0% | 5% | 0.00, 0.00 | 0.02 | 0.02 | 0.02 | +0% | 99% | 95% | 5.2 |
+| 10 | 2 | 1% | 1% | 0.00, 0.00 | 0.02 | 0.03 | 0.03 | +0% | 99% | 94% | 5.0 |
+| 10 | 2 | 1% | 5% | 0.00, 0.00 | 0.02 | 0.02 | 0.02 | +0% | 99% | 93% | 5.0 |
+| 20 | 1 | 0% | 1% | 1.16, 1.15 | 0.33 | 0.34 | 0.07 | +9% | 79% | 33% | 6.5 |
+| 20 | 1 | 0% | 5% | 1.00, 0.99 | 0.13 | 0.12 | 0.05 | +4% | 91% | 67% | 6.0 |
+| 20 | 1 | 1% | 1% | 1.16, 1.15 | 0.29 | 0.29 | 0.07 | +8% | 82% | 43% | 6.2 |
+| 20 | 1 | 1% | 5% | 0.99, 0.99 | 0.14 | 0.13 | 0.07 | +4% | 91% | 65% | 6.0 |
+| 20 | 2 | 0% | 1% | 0.75, 0.75 | 0.06 | 0.06 | 0.05 | +1% | 97% | 80% | 5.8 |
+| 20 | 2 | 0% | 5% | 0.00, 0.00 | 0.05 | 0.04 | 0.04 | +1% | 98% | 85% | 5.4 |
+| 20 | 2 | 1% | 1% | 0.75, 0.75 | 0.07 | 0.07 | 0.06 | +2% | 97% | 78% | 5.6 |
+| 20 | 2 | 1% | 5% | 0.00, 0.00 | 0.06 | 0.06 | 0.06 | +2% | 97% | 80% | 5.6 |
+| 40 | 1 | 0% | 1% | 1.15, 1.15 | 0.53 | 0.52 | 0.25 | +15% | 70% | 14% | 6.5 |
+| 40 | 1 | 0% | 5% | 1.00, 1.00 | 0.31 | 0.31 | 0.16 | +9% | 83% | 34% | 6.8 |
+| 40 | 1 | 1% | 1% | 1.15, 1.15 | 0.48 | 0.49 | 0.24 | +14% | 74% | 19% | 6.5 |
+| 40 | 1 | 1% | 5% | 1.00, 1.00 | 0.31 | 0.34 | 0.22 | +9% | 84% | 36% | 6.6 |
+| 40 | 2 | 0% | 1% | 0.89, 0.89 | 0.23 | 0.22 | 0.14 | +5% | 90% | 49% | 6.6 |
+| 40 | 2 | 0% | 5% | 0.55, 0.55 | 0.17 | 0.16 | 0.12 | +4% | 94% | 58% | 6.5 |
+| 40 | 2 | 1% | 1% | 0.89, 0.89 | 0.26 | 0.26 | 0.18 | +6% | 90% | 47% | 6.4 |
+| 40 | 2 | 1% | 5% | 0.56, 0.56 | 0.18 | 0.17 | 0.17 | +5% | 94% | 56% | 6.6 |
+
+- **Never-givers came back.** In the 8 ecologies with the best prospects (half-life 1, carcass 20 or 40) 14 to 67% never gave, in the other 16 47 to 95% (in section 1, with repayers in their place: 3 to 13% in those 8).
+  Givers were stingy as well: of the foragers with a limit above 0, 52 to 87% kept at least six tenths of a carcass (mutation alone: 45%).
+- **Strictness:** the limit averaged 1.0 to 3.6 in the 8 best ecologies and 0.1 to 1.9 in the others (never-givers count as 0, always-givers left out; mutation alone: 4.0), forgetting 0.20 to 0.24 a day (mutation alone: 0.24). Always-givers made up 0.4 to
+  7.5% (mutation alone: 10%). Parent and child or siblings made up 0.5 to 0.9% of new pairs.
+- **Some giving persisted from rare in the better settings,** up to 52% of the start type's, next to a majority of cheaters. Runs from rare ended where the runs from givers did (within 0.03). That is below the registered bar
+  and is not counted as progress towards level 1.
+- **Memory went with more giving than shuffled memory in 22 of 24 ecologies,** by up to 0.28 of the start type's giving; in the other two (carcass 10, half-life 2) almost nobody gave in either.
+- **Mutation (reported arms, 10 runs each):** giving was higher with 5% than with 0.5% in all 24 ecologies. No ecology met the giving criterion with either.
+
+### Single cheaters in the populations that evolved (described, no bar)
+
+| Ecologies, of 24 | |
+| --- | --- |
+| Criterion 3: never-giver selected out | 0 |
+| Criterion 4: half-hearted giver selected out | 0 |
+| Criterion 5: both gain without memory (the dilemma) | 6 |
+
+- **With memory** a single never-giver took over more often than a neutral newcomer in 19 ecologies and less often in none (in the 8 best ecologies 1.3 to 2.4 times as often). So at the level of giving that was reached, memory did not keep never-givers out.
+- **Without memory** it did so in 20, and in the 8 best ecologies 2.1 to 5.8 times as often. Memory thus went with a smaller advantage of never-givers there, not with a disadvantage.
+- **The dilemma as registered** (both kinds of cheater gain in both measures) was found in 6 ecologies, all with parting at 1% a day: carcass 20 or 40 with half-life 1, and carcass 40 with half-life 2. Elsewhere the half-hearted giver mostly missed
+  it. Most residents there were cheaters already, so a further cheater differs little from them.
+- All trials were decided.
+
+### Entry check 6
+
+| | Said before the screen | Giving lasted in (of 24) | The check was |
+| --- | --- | --- | --- |
+| Level 2 | *go on*: cooperation left in 18 and 18 ecologies | 0 | **wrong** |
+| Level 1 | *stop*: 0 and 0 | 0 | right |
+
+**The rule does not hold up** (it had to be right at both levels). Level 1 was close to known beforehand (PREREG2.md). Per ecology it was right for level 2 in 6 of 24: those where the path led to never-givers. Changing one trait at a time did
+no better: cooperation left in 19 (keep), 18 (limit) and 24 (forget) ecologies.
+
+**What it leaves out.** Three things, of which these runs cannot say which mattered:
+
+1. **Steps that hardly matter.** The path stops where no step pays more than chance. But 34 of the 48 steps away from its end types in the 8 best ecologies (65 of 114 in the others) were within that threshold either way, so traits can wander there. In
+   those 8, *keep* and the limit rose first and never-givers followed: with 0.5% mutation *keep* averaged 1.3, 2.1 and 3.3 tenths in the first three stretches of 10,000 days, and never-givers 0, 3 and 8%. At residents with a limit of 4 never-givers did
+   about as well as the residents there (0.95 to 1.08, fixed types, `data/limit0_check.txt`), against 0.86 to 0.96 at the limit of 2 where the path starts.
+2. **Jumps.** Half of the mutations go to any level. In the other 16 ecologies a true never-giver among residents with limit 2 had 0.96 to 1.28 times their births; the path only tried limit 1 from there.
+3. **Mixed populations.** The check gives everybody one type. At the end of the runs the commonest type made up 36 to 50% (means per ecology; 62 to 87% with 0.5% mutation, where giving did not last either).
+
+It was also no cheaper: as run here, with the paths walked twice, it took longer than the screen itself.
+
+**Proposed instead** (the wording of check 6 is the user's): drop the sentence on small steps, and let the traits evolve in a few settings, with the screen's own mutation, before registering the full screen. In this model that would have shown the loss within minutes. That is hindsight, not a
+test: whether such a pilot lets a design pass in which cooperation does last is not known.
+
+### Prediction and outcome
+
+| | Predicted | Outcome |
+| --- | --- | --- |
+| Level 2 passes | ~7% | no |
+| Level 1 passes | ~2% | no |
+| The rule says stop for level 2 / level 1 | ~60% / ~97% | **go on** / stop |
+| The rule is right at both levels | ~60% | no |
+| Cheating pays without memory (criterion 5) in at least 12 of 24 ecologies | ~50% | no, 6 |
+| True never-givers are selected out with memory in at least 6 of the 8 best ecologies | ~60% | no, 0. Too optimistic: it leaned on fixed types with a limit of 2, and the populations did not stay there |
+| Most likely course: givers stingy again; the control loses giving in more ecologies | | both happened (control: 22 and 23 ecologies against 17 and 17). Not foreseen: never-givers came back as well |
+
+### What it shows, and what not
+
+In this model counting gifts with a partner goes with more giving, but was not shown to protect it: giving lasted in no setting, and at the level that was reached neither the cheater that never gives nor the one that gives seldom was selected out. With true never-givers the outcome is thus the same as in the first screen: not passed.
+Not shown: that no rule could protect such giving (a reaction to a refusal seen, or leaving a stingy partner, was not tested), and whether small steps or large jumps wore it down. All limits named in [PREREG.md](PREREG.md) hold.
+
+**Decision (as registered):** hard stop. The line is closed; anything further needs the user.
+
+**Raw output:** `data/rule/`, `data/screen_corrected/` (`runs.jsonl.gz`: all runs without their final populations; the full file is not in git, the seeds reproduce it), `data/newcomers/`, `data/corrected_run.log`. Figures of this section: `explore_corrected.py`, output in
+`data/corrected_explore.txt`, and `explore.py --data`.

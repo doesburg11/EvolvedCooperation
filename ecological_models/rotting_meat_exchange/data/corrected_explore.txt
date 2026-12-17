@@ -1,0 +1,80 @@
+1. Giving at the end of the path (set 1, set 2) and in the screen (from givers, from rare), start type = 1
+   (10, 1, 0.0, 0.01) ends [[2, 2, 2], [2, 1, 2]] [[3, 2, 2]] giving 0.84 0.93 | 0.12 0.14
+   (10, 1, 0.0, 0.05) ends [[3, 1, 2]] [[3, 1, 2]] giving 0.70 0.70 | 0.02 0.02
+   (10, 1, 0.01, 0.01) ends [[2, 2, 2], [2, 1, 2]] [[3, 2, 2], [3, 1, 2]] giving 0.84 0.81 | 0.10 0.08
+   (10, 1, 0.01, 0.05) ends [[1, 1, 2]] [[1, 1, 2]] giving 0.75 0.75 | 0.03 0.03
+   (10, 2, 0.0, 0.01) ends [[2, 0, 2]] [[2, 0, 2]] giving 0.00 0.00 | 0.02 0.02
+   (10, 2, 0.0, 0.05) ends [[2, 0, 2]] [[2, 0, 2]] giving 0.00 0.00 | 0.02 0.02
+   (10, 2, 0.01, 0.01) ends [[2, 0, 2]] [[2, 0, 2]] giving 0.00 0.00 | 0.02 0.03
+   (10, 2, 0.01, 0.05) ends [[2, 0, 2]] [[1, 0, 2]] giving 0.00 0.00 | 0.02 0.02
+   (20, 1, 0.0, 0.01) ends [[1, 3, 2]] [[2, 3, 2]] giving 1.16 1.15 | 0.33 0.34
+   (20, 1, 0.0, 0.05) ends [[1, 2, 2]] [[2, 2, 2]] giving 1.00 0.99 | 0.13 0.12
+   (20, 1, 0.01, 0.01) ends [[1, 3, 2]] [[2, 3, 2]] giving 1.16 1.15 | 0.29 0.29
+   (20, 1, 0.01, 0.05) ends [[2, 2, 2]] [[2, 2, 2]] giving 0.99 0.99 | 0.14 0.13
+   (20, 2, 0.0, 0.01) ends [[2, 2, 2], [2, 1, 2]] [[2, 2, 2], [2, 1, 2]] giving 0.75 0.75 | 0.06 0.06
+   (20, 2, 0.0, 0.05) ends [[1, 0, 2]] [[1, 0, 2]] giving 0.00 0.00 | 0.05 0.04
+   (20, 2, 0.01, 0.01) ends [[2, 2, 2], [2, 1, 2]] [[2, 2, 2], [2, 1, 2]] giving 0.75 0.75 | 0.07 0.07
+   (20, 2, 0.01, 0.05) ends [[1, 0, 2]] [[1, 0, 2]] giving 0.00 0.00 | 0.06 0.06
+   (40, 1, 0.0, 0.01) ends [[1, 3, 2]] [[1, 3, 2]] giving 1.15 1.15 | 0.53 0.52
+   (40, 1, 0.0, 0.05) ends [[1, 2, 2]] [[1, 2, 2]] giving 1.00 1.00 | 0.31 0.31
+   (40, 1, 0.01, 0.01) ends [[1, 3, 2]] [[1, 3, 2]] giving 1.15 1.15 | 0.48 0.49
+   (40, 1, 0.01, 0.05) ends [[1, 2, 2]] [[1, 2, 2]] giving 1.00 1.00 | 0.31 0.34
+   (40, 2, 0.0, 0.01) ends [[2, 2, 2]] [[2, 2, 2]] giving 0.89 0.89 | 0.23 0.22
+   (40, 2, 0.0, 0.05) ends [[2, 1, 2]] [[2, 1, 2]] giving 0.55 0.55 | 0.17 0.16
+   (40, 2, 0.01, 0.01) ends [[2, 2, 2]] [[2, 2, 2]] giving 0.89 0.89 | 0.26 0.26
+   (40, 2, 0.01, 0.05) ends [[2, 1, 2]] [[2, 1, 2]] giving 0.56 0.56 | 0.18 0.17
+
+2. Steps from the types where the judged paths from givers ended in set 1: advantage against 1 / (number of foragers)
+   8 best: 34 of 48 steps within the threshold either way
+   other 16: 65 of 114 steps within the threshold either way
+
+3. The first eight stretches of 10,000 days, and the judged half
+   8 best; giving of the start type 0.59
+      memory, mutation 0.005 taken [0.6  0.56 0.49 0.41 0.36 0.32 0.29 0.25 0.16]
+      memory, mutation 0.005 keep [1.26 2.08 3.3  4.35 4.99 5.47 5.95 6.34 6.19]
+      memory, mutation 0.005 limit [2.26 2.5  2.68 2.66 2.58 2.68 2.57 2.57 2.08]
+      memory, mutation 0.005 never [0.   0.03 0.08 0.13 0.17 0.18 0.21 0.24 0.45]
+      memory taken [0.52 0.32 0.24 0.2  0.19 0.18 0.19 0.18 0.18]
+      memory keep [2.61 5.55 6.41 6.48 6.3  6.45 6.6  6.41 6.39]
+      memory limit [2.57 2.86 2.71 2.5  2.3  2.34 2.43 2.18 2.31]
+      memory never [0.03 0.18 0.27 0.31 0.38 0.37 0.35 0.41 0.39]
+      memory, mutation 0.05 taken [0.42 0.23 0.22 0.23 0.23 0.23 0.24 0.23 0.22]
+      memory, mutation 0.05 keep [4.3  6.24 6.35 6.22 6.67 6.54 6.37 6.49 6.43]
+      memory, mutation 0.05 limit [2.95 2.75 2.89 2.79 3.11 2.69 2.94 2.95 2.77]
+      memory, mutation 0.05 never [0.09 0.28 0.28 0.27 0.22 0.28 0.26 0.25 0.29]
+   other 16; giving of the start type 0.55
+      memory, mutation 0.005 taken [0.39 0.23 0.17 0.15 0.12 0.11 0.09 0.08 0.03]
+      memory, mutation 0.005 keep [3.06 5.13 6.03 6.39 6.6  6.65 6.75 6.85 5.48]
+      memory, mutation 0.005 limit [1.88 1.76 1.67 1.63 1.53 1.41 1.43 1.4  0.53]
+      memory, mutation 0.005 never [0.09 0.22 0.3  0.38 0.46 0.51 0.56 0.58 0.85]
+      memory taken [0.26 0.1  0.07 0.05 0.05 0.04 0.04 0.04 0.05]
+      memory keep [4.49 6.05 6.04 6.05 5.85 5.8  5.55 5.47 5.57]
+      memory limit [1.76 1.36 1.2  0.99 0.87 0.79 0.69 0.69 0.75]
+      memory never [0.27 0.56 0.66 0.72 0.76 0.78 0.8  0.81 0.78]
+      memory, mutation 0.05 taken [0.2  0.08 0.07 0.07 0.07 0.07 0.07 0.07 0.08]
+      memory, mutation 0.05 keep [5.18 6.2  6.2  6.04 5.99 5.95 5.87 6.07 5.92]
+      memory, mutation 0.05 limit [1.86 1.41 1.3  1.27 1.14 1.24 1.2  1.25 1.19]
+      memory, mutation 0.05 never [0.37 0.61 0.64 0.65 0.67 0.66 0.67 0.67 0.66]
+   giving higher with 5% mutation than with 0.5% in 24 of 24 ecologies
+
+   Judged half, range over ecologies; stingy givers: share of those with a limit above 0 that keep at least six tenths
+   8 best: limit 1.041-3.574, forget 0.199-0.226, always 0.023-0.075, kin 0.006-0.008, stingy givers 0.650-0.753
+   other 16: limit 0.142-1.946, forget 0.204-0.241, always 0.004-0.044, kin 0.007-0.009, stingy givers 0.518-0.868
+   close kin among new pairs, all arms: 0.0046-0.0089
+
+4. Single newcomers in the populations that evolved, neutral newcomer = 1 (range over ecologies)
+   never; 8 best: while rare 0.96-1.05 (more in 1, less in 0); takeovers 1.33-2.40 (more in 7, less in 0)
+   never; other 16: while rare 1.00-1.11 (more in 9, less in 0); takeovers 1.00-2.02 (more in 12, less in 0)
+   half-hearted; 8 best: while rare 0.99-1.02 (more in 0, less in 0); takeovers 1.02-1.57 (more in 4, less in 0)
+   half-hearted; other 16: while rare 1.00-1.05 (more in 7, less in 0); takeovers 0.95-1.43 (more in 3, less in 0)
+   never, shuffled; 8 best: while rare 1.03-1.25 (more in 6, less in 0); takeovers 2.10-5.80 (more in 8, less in 0)
+   never, shuffled; other 16: while rare 1.01-1.15 (more in 15, less in 0); takeovers 1.02-4.08 (more in 12, less in 0)
+   half-hearted, shuffled; 8 best: while rare 0.99-1.13 (more in 6, less in 0); takeovers 1.17-3.02 (more in 7, less in 0)
+   half-hearted, shuffled; other 16: while rare 1.00-1.10 (more in 10, less in 0); takeovers 0.99-3.40 (more in 4, less in 0)
+   both cheaters gain without memory in: [(20, 1, 0.0, 0.01), (20, 1, 0.01, 0.01), (40, 1, 0.0, 0.01), (40, 1, 0.01, 0.01), (40, 2, 0.0, 0.01), (40, 2, 0.01, 0.01)]
+
+5. Final populations: number of types, share of the commonest: mean of the group, and range of the means per ecology
+   memory 8 best 12.3 0.40 | 11.6-13.3 0.36-0.45
+   memory other 16 10.5 0.46 | 9.2-11.4 0.40-0.50
+   memory, mutation 0.005 8 best 4.5 0.73 | 3.6-5.6 0.62-0.87
+   memory, mutation 0.005 other 16 4.1 0.72 | 3.3-5.1 0.63-0.83

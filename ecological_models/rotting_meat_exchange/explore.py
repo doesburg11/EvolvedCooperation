@@ -2,8 +2,7 @@
 
     ./.conda/bin/python -m ecological_models.rotting_meat_exchange.explore [--data <folder of the screen>]
 
-Reads data/screen/runs.jsonl.gz: the registered runs without their final populations (those only fed the newcomer trials, which were
-never reached). `--pack` makes that file from runs.jsonl, which is not in git (60 MB; the seeds reproduce it exactly).
+Reads data/screen/runs.jsonl.gz: the registered runs without their final populations (those only fed the newcomer trials). `--pack` makes that file from runs.jsonl, which is not in git (60 MB; the seeds reproduce it exactly).
 """
 import gzip
 import json

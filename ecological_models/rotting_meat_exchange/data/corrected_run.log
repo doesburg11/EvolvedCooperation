@@ -1,0 +1,75 @@
+set 1: 48 types evaluated, 302 s
+set 1: 39 types evaluated, 587 s
+set 1: 27 types evaluated, 779 s
+set 1: 16 types evaluated, 889 s
+set 1: 6 types evaluated, 933 s
+set 1: 5 types evaluated, 970 s
+set 1: 2 types evaluated, 983 s
+set 1: 2 types evaluated, 996 s
+set 1: 2 types evaluated, 1009 s
+set 1: 2 types evaluated, 1021 s
+set 2: 48 types evaluated, 1545 s
+set 2: 22 types evaluated, 1710 s
+set 2: 12 types evaluated, 1795 s
+set 2: 5 types evaluated, 1825 s
+ecologies in which cooperation is left, of 24, per set: {'from givers': [18, 18], 'from never-givers': [0, 0], 'only keep': [19], 'only limit': [18], 'only forget': [24]} 
+the rule says: {'level 2': 'go on', 'level 1': 'stop'} 
+done, 1980 s
+runs done, 1723 s
+level 2: NOT PASSED; met in 0 of 24 ecologies, robust in 0 (5 needed)
+   (10, 1, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 1, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (40, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: no
+   (40, 1, 0.0, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: no
+   (40, 1, 0.01, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 2, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (40, 2, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+level 1: NOT PASSED; met in 0 of 24 ecologies, robust in 0 (5 needed)
+   (10, 1, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 1, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (10, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 1, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.01, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (20, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (40, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.0, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: no
+   (40, 1, 0.01, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 2, 0.0, 0.01) giving lasts: no, more foragers: no, control loses it: yes
+   (40, 2, 0.0, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+   (40, 2, 0.01, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 2, 0.01, 0.05) giving lasts: no, more foragers: no, control loses it: yes
+done, 1723 s
+never-giver selected out: 0 of 24
+half-hearted giver selected out: 0 of 24
+cheating pays without memory: 6 of 24
+undecided trials: at most 0.0
+the rule said {'level 2': 'go on', 'level 1': 'stop'} | giving lasted in {'level 2': 0, 'level 1': 0} | the rule was {'level 2': 'wrong', 'level 1': 'right'} 
+done, 269 s

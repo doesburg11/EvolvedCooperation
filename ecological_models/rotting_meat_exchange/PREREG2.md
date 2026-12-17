@@ -1,6 +1,6 @@
 # The screen again, with true never-givers, and a test of entry check 6: pre-registration
 
-**Status:** registered 2026-12-17, before any of the runs below. Approved by the user the same day, past the hard stop of [PREREG.md](PREREG.md). Hard stop again after it, whatever comes out.
+**Status: run the same day: NOT PASSED at level 1 and 2, and the rule did not hold up ([RESULTS.md](RESULTS.md), section 2).** The text below is unchanged since registration (`d88f1bb`). Registered 2026-12-17, before any of the runs below. Approved by the user the same day, past the hard stop of [PREREG.md](PREREG.md). Hard stop again after it, whatever comes out.
 
 - **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2 (once giving is common, rare cheaters are selected out) and level 1 (giving that starts rare spreads and persists while cheaters
   keep arising), both with a dilemma; and an entry check (section 3, check 6) that has been tested.

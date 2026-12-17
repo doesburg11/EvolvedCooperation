@@ -1,0 +1,544 @@
+{
+ "level 2": {
+  "verdict": "NOT PASSED",
+  "met": 0,
+  "robust": [],
+  "criteria": [
+   {
+    "eco": [
+     10,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": false
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": false
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   }
+  ]
+ },
+ "level 1": {
+  "verdict": "NOT PASSED",
+  "met": 0,
+  "robust": [],
+  "criteria": [
+   {
+    "eco": [
+     10,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     10,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     20,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": false
+   },
+   {
+    "eco": [
+     40,
+     1,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.0,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.0,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.01,
+     0.01
+    ],
+    "giving lasts": false,
+    "more foragers": true,
+    "control loses it": true
+   },
+   {
+    "eco": [
+     40,
+     2,
+     0.01,
+     0.05
+    ],
+    "giving lasts": false,
+    "more foragers": false,
+    "control loses it": true
+   }
+  ]
+ }
+}

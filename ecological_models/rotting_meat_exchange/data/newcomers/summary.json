@@ -1,0 +1,280 @@
+{
+ "rule": {
+  "level 2": "go on",
+  "level 1": "stop"
+ },
+ "lasted": {
+  "level 2": 0,
+  "level 1": 0
+ },
+ "rule_was": {
+  "level 2": "wrong",
+  "level 1": "right"
+ },
+ "criteria": [
+  {
+   "eco": [
+    10,
+    1,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    1,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    1,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    1,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    2,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    2,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    2,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    10,
+    2,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    2,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    2,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    2,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    20,
+    2,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    40,
+    2,
+    0.0,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    40,
+    2,
+    0.0,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  },
+  {
+   "eco": [
+    40,
+    2,
+    0.01,
+    0.01
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": true
+  },
+  {
+   "eco": [
+    40,
+    2,
+    0.01,
+    0.05
+   ],
+   "never-giver selected out": false,
+   "half-hearted giver selected out": false,
+   "cheating pays without memory": false
+  }
+ ]
+}

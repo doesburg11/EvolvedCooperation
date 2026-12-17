@@ -1,0 +1,25 @@
+{
+ "left": {
+  "from givers": [
+   18,
+   18
+  ],
+  "from never-givers": [
+   0,
+   0
+  ],
+  "only keep": [
+   19
+  ],
+  "only limit": [
+   18
+  ],
+  "only forget": [
+   24
+  ]
+ },
+ "rule": {
+  "level 2": "go on",
+  "level 1": "stop"
+ }
+}
