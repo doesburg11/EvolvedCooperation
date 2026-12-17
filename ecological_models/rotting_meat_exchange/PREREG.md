@@ -1,6 +1,6 @@
 # Sharing meat that rots, with giving and strictness both evolving: pre-registration
 
-**Status: registered 2026-12-17; nothing evolved yet.** Seen before registering: a pilot and a theory screen with fixed types (below), unit tests,
+**Status: registered 2026-12-17, run the same day: NOT PASSED ([RESULTS.md](RESULTS.md)).** The text below is unchanged since registration (`3739da6`). Seen before registering: a pilot and a theory screen with fixed types (below), unit tests,
 and the running time of one evolving run whose outcome was not looked at. Approved by the user on 2026-12-17, this one screen only.
 
 **Revised before the run** after a Codex review: cheaters must also decline while rare (a cheater that settles as a minority is not selected out), the half-hearted giver must also gain
