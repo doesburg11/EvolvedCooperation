@@ -36,6 +36,11 @@ What the paper leaves open and this file decides (listed in the README as well):
   daughters, and placed in groups at random.
 - If no male in a group fights (all m = 0), the remaining paternity is shared equally.
 - The starting values of the traits (the paper does not state them).
+
+Two of these choices can be changed (PREREG2.md, 2026-12-17). Adding the two alleles instead of
+averaging them is the same model with twice the mutation width (`mut_w`), because alleles between
+0 and 0.5 that are added equal alleles between 0 and 1 that are averaged. `group_competition=True`
+gives productive groups more places for their sons (see `_source_groups`).
 """
 
 import numpy as np
@@ -128,11 +133,33 @@ def _draw_pairs(p, f, omega, N, psi, free_m, free_f, mate_row):
 
 
 @njit(cache=True)
+def _source_groups(n_sons_g, u, source):
+    """For each of the G places, the group whose sons fill it, in proportion to the groups' numbers
+    of sons. Evenly spaced points with one random shift u in [0, 1): a group with x times the
+    average number of sons gets floor(x) or ceil(x) places, x on average. Writes into source."""
+    G = len(n_sons_g)
+    total = n_sons_g.sum()
+    h = 0
+    acc = n_sons_g[0]
+    for k in range(G):
+        point = (k + u) * total / G
+        while point >= acc and h < G - 1:
+            h += 1
+            acc += n_sons_g[h]
+        source[k] = h
+
+
+@njit(cache=True)
 def simulate(seed, G, N, alpha, beta, gamma, sigma, omega, eps, mu, mut_w, generations,
-             record_every, rank_dependent, f_evolves, p_init, f_init):
+             record_every, rank_dependent, f_evolves, p_init, f_init, group_competition=False):
     """Run the model and return recorded means and the final genotypes.
 
     Rank index 0 is the weakest male of a group, N - 1 the strongest.
+
+    group_competition : False, as registered first: each group keeps N of its own sons. True: the
+    G places for groups of sons go to the old groups in proportion to their numbers of sons; the
+    N sons in a place still come from one group. So a productive group can split into two and an
+    unproductive one can disappear; a group with two places draws N sons for each from all its sons.
 
     Returns
     -------
@@ -182,6 +209,8 @@ def simulate(seed, G, N, alpha, beta, gamma, sigma, omega, eps, mu, mut_w, gener
     pool_g = np.zeros(G * N * max_kids, dtype=np.int64)
     pool_j = np.zeros(G * N * max_kids, dtype=np.int64)
     sons = np.zeros(N * max_kids, dtype=np.int64)
+    n_sons_g = np.zeros(G, dtype=np.int64)
+    source = np.arange(G)                       # group whose sons fill each place
 
     rec = 0
     for t in range(generations + 1):
@@ -242,17 +271,22 @@ def simulate(seed, G, N, alpha, beta, gamma, sigma, omega, eps, mu, mut_w, gener
         # ---- Offspring pool: one entry per son (and one per daughter) of every female.
         n_pool = 0
         for g in range(G):
+            n_before = n_pool
             for j in range(N):
                 for _ in range(n_kids[g, j]):
                     pool_g[n_pool] = g
                     pool_j[n_pool] = j
                     n_pool += 1
+            n_sons_g[g] = n_pool - n_before
+        if group_competition:
+            _source_groups(n_sons_g, np.random.random(), source)
 
         # ---- Sons stay: each group keeps N of its own sons, drawn at random.
         for g in range(G):
+            own = source[g]                     # g itself without group competition
             n_sons = 0
             for j in range(N):
-                for _ in range(n_kids[g, j]):
+                for _ in range(n_kids[own, j]):
                     sons[n_sons] = j
                     n_sons += 1
             for i in range(N):
@@ -261,7 +295,7 @@ def simulate(seed, G, N, alpha, beta, gamma, sigma, omega, eps, mu, mut_w, gener
                     tmp = sons[i]
                     sons[i] = sons[k]
                     sons[k] = tmp
-                    gg = g
+                    gg = own
                     jj = sons[i]
                 else:
                     k = np.random.randint(n_pool)

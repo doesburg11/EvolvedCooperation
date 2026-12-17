@@ -12,6 +12,9 @@ is slower than the paper (arms B and D and the low starts of the engine check), 
 it. The paper's supplement shows 162 runs; four of those settings were tested here. Details in
 [RESULTS.md section 4](RESULTS.md#4-check-against-the-papers-own-figures-2026-12-17).
 
+**Step 2 (registered 2026-12-17, running):** can one of two open choices explain the slower pace? How the two gene copies add up
+to a trait, and whether groups compete through their sons. See [PREREG2.md](PREREG2.md).
+
 ## Why
 
 The project's goal is human cooperation. A line in the sibling repository PredPreyGrass asks whether
