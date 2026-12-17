@@ -223,3 +223,71 @@ it lies outside the range of our runs. The counts in the first table were read b
 
 **Review.** Codex (gpt-6.1-sol, medium) checked the code, the numbers and the wording against the paper's text. It found
 no error in the code or the numbers and three statements that were too strong or misplaced; all three were changed.
+
+## 5. Step 2: two open choices tested as the reason for the slower pace (2026-12-17): neither meets the criteria
+
+Pre-registration: [PREREG2.md](PREREG2.md), commit bcb91fa. Run command:
+`./.conda/bin/python -m pair_bonding.gavrilets2012.variants`; 200 runs in 41 minutes (22:55 to 23:36). Raw output:
+[data/variants/](data/variants/), verdict in [data/verdict_variants.json](data/verdict_variants.json). Progress was checked
+during the run; no trait value was looked at before the job had ended.
+
+`sum`: the two gene copies are added instead of averaged, so a mutation has twice the effect on the trait. `group`: productive
+groups fill more places with their sons. `base`: the rebuild of step 1 (its engine check run again from the paper's starting values,
+0.1 and 0.9).
+
+| Test | Bar | `base` | `sum` | `group` |
+| --- | --- | --- | --- | --- |
+| 1. Engine, γ = 0.8: runs in band at generation 4,000 | 16 of 20 | 11 | **20** | **18** |
+| 1. Engine, γ = 0.6: the same | 16 of 20 | 10 | **20** | **16** |
+| 2. Arms A, B, C, D: seeds that count | 8 of 10 each | 10, 10, 10, 2 | **10, 10, 10, 10** | 9, 10, 10, 3 |
+| 3. Times with the paper's value in the range | 4 of 6, and at least 1 of 2 in each setting | 0 | 4 (engine 2, **arm B 0**, arm D 2) | 0 |
+| **Meets the repair criteria** | all three | no | **no** | **no** |
+
+First generation at which a level is passed: range of 10 seeds, and their median divided by the paper's value (below 1: faster than
+the paper). In the engine rows p is worked out from average fertility, for the paper and the runs alike, as registered.
+
+| Time | Paper | `base` | `sum` | `group` |
+| --- | --- | --- | --- | --- |
+| Engine, γ = 0.8, low start: p > 0.5 | 850 | 2,310 to never (3.8) | 780 to 1,330 (1.2) | 1,530 to 2,670 (2.8) |
+| the same: p > 0.8 | 1,470 | 3,970 to never | 1,180 to 1,990 (1.2) | 3,300 to never (2.6) |
+| Arm B (N = 8): f > 0.25 | 20,500 | 24,000 to 40,500 (1.5) | **8,500 to 14,000 (0.5)** | 24,500 to 40,500 (1.6) |
+| the same: f > 0.65 | 31,500 | 35,500 to 56,000 (1.5) | **13,000 to 19,500 (0.5)** | 44,000 to 59,500 (1.5) |
+| Arm D (N = 16): f > 0.25 | 26,500 | 54,500 to never (3.4) | 14,500 to 40,500 (0.9) | 40,000 to never (3.3) |
+| the same: f > 0.65 | 54,000 | 119,000 to never | 29,500 to 64,000 (0.8) | 102,500 to never |
+
+**Verdict: neither choice meets the criteria.** `sum` fails on one point: in arm B all 10 seeds are about twice as fast as the paper.
+`group` hardly changes the pace and misses tests 2 and 3.
+
+**The rule that decides this was added late.** The first draft of the registration asked only for 4 of 6 times, which `sum`
+would have met. "At least one in each setting" was added after Codex's review pointed out that a whole setting could stay
+unmatched. Both the review and the change came before any run (they are in the registered commit).
+
+What does agree with the paper under `sum`, so that the result is not read as "no effect":
+
+- all four runs of Figure 1 are reproduced in 10 of 10 seeds by step 1's own test R1, arm D with mean p 0.63 and f 0.74 (last 10%
+  of the run) against the paper's 0.65 and 0.70;
+- the engine check holds at the paper's 4,000 generations from both starts;
+- looked at afterwards, not registered: at γ = 0.6 the split into providers and fighters was nearly complete at generation 4,000 in
+  16 of 20 runs (less than 5% of the gene copies between 0.1 and 0.9), as in the paper's figure, against 0 of 20 in `base`; and arms B
+  and D both show step 1's rank pattern in 10 of 10 seeds.
+
+**Reading.** As registered: neither choice passes, so the cause of the different pace stays unknown. The paper's word "additive" fits
+added and averaged copies alike and does not say which was used. With added copies the engine check and groups of 16 agree with the
+paper on the registered tests, but groups of 8 are then too fast, where with averaged copies they were too slow. In the paper f passes 0.25 1.3
+times later with groups of 16 than with groups of 8; here the medians differ 2.3 times (`sum`), 2.7 (`group`) and 2.8 (`base`). So no
+version gives the paper's two speeds together; something else in the rebuild may differ. Also looked at afterwards: in arm D of
+`sum` provisioning rises too fast in the later part (mean p passes 0.5 at a median of about 51,000 generations, paper 84,500). The paper
+shows one run per setting, so its speed is a single draw.
+
+The verdict of step 1 is unchanged: the replication as registered was not met in full. That `sum` meets R1 is a result found
+afterwards, with a choice changed because the first one failed. Arm E (random pairs, our own addition) was not run with `sum`,
+so its result holds for averaged copies only.
+
+**Predictions against outcome:** `sum` 35%, `group` 7%, at least one 40%; none met. The registered worry that `sum` would
+overshoot in arm B is what happened.
+
+**Hard stop reached again.** No combination, no other values, no further run without the user.
+
+**Review.** Codex (gpt-6.1-sol, medium) checked section 5 against the registration and the runs: verdict, numbers and the note on the
+late rule are right. It found "repairs most of the difference" stronger than the registration allows when neither choice passes, and the
+engine's p not labelled as worked out from fertility; both were changed.

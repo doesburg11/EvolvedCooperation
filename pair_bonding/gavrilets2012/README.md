@@ -12,8 +12,11 @@ is slower than the paper (arms B and D and the low starts of the engine check), 
 it. The paper's supplement shows 162 runs; four of those settings were tested here. Details in
 [RESULTS.md section 4](RESULTS.md#4-check-against-the-papers-own-figures-2026-12-17).
 
-**Step 2 (registered 2026-12-17, running):** can one of two open choices explain the slower pace? How the two gene copies add up
-to a trait, and whether groups compete through their sons. See [PREREG2.md](PREREG2.md).
+**Step 2 (2026-12-17): neither of two open choices meets the registered criteria for explaining the slower pace; hard stop.**
+With the two gene copies added instead of averaged, all four runs of Figure 1 are reproduced in 10 of 10 seeds and the engine check is
+met at the paper's 4,000 generations, but groups of 8 change about twice as fast as in the paper. Letting groups compete through
+their sons hardly changes the pace. The cause stays unknown and the verdict of step 1 stays. See [PREREG2.md](PREREG2.md) and
+[RESULTS.md section 5](RESULTS.md).
 
 ## Why
 
@@ -61,7 +64,7 @@ Groups of N males and N females. Each generation:
 Code: [model.py](model.py) (numba), settings in [config.py](config.py), runs with [run.py](run.py),
 verdicts with [analyze.py](analyze.py), unit tests in [tests/](tests/). The later check against the paper's
 figures: [digitise_paper_figures.py](digitise_paper_figures.py) and
-[check_against_paper.py](check_against_paper.py).
+[check_against_paper.py](check_against_paper.py). Step 2: [variants.py](variants.py).
 
 ### Choices the paper leaves open
 
