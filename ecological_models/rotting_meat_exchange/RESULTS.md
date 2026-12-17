@@ -79,8 +79,9 @@ of a carcass kept before giving (start 1; mutation alone gives 5). *Held*: runs 
 
 ### What it shows, and what not
 
-In this model gifts of rotting meat bring in more food, and memory of the partner went with more giving, but it did not protect generous giving against small steps towards stinginess. The theory screen had looked at one step of
-stinginess (births 0.99 to 1.01 of the residents' at limits 1 to 3 in the 8 best ecologies) and at a jump of five steps, and did not flag that small steps might add up. The screen does not show that no rule could protect such giving: a rule
+In this model gifts of rotting meat bring in more food, and memory of the partner went with more giving, but it did not protect generous giving against stingier givers. The theory screen had looked at one step of
+stinginess (births 0.99 to 1.01 of the residents' at limits 1 to 3 in the 8 best ecologies) and at a jump of five steps, and did not follow further steps. Whether small steps or large jumps
+(half of the mutations go to any level) brought *keep* up was not measured (wording corrected 2026-12-17). The screen does not show that no rule could protect such giving: a rule
 that reacts to a refusal seen, or the choice to leave a stingy partner, was not tested. All limits named in [PREREG.md](PREREG.md) hold (no space, no hiding of food, a fixed supply of carcasses, settings far from PredPreyGrass).
 
 **Decision (as registered):** the line is closed, no retuning of grid, rules or bars. Reopening, also with another response rule, needs the user.
