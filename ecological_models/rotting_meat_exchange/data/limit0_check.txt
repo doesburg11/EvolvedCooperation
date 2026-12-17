@@ -1,0 +1,26 @@
+memory 8 best | share limit-0 0.08, they take 0.04 of their chances, everybody 0.23, share of all gifts from them 0.01
+memory other 16 | share limit-0 0.34, they take 0.02 of their chances, everybody 0.13, share of all gifts from them 0.05
+shuffled 8 best | share limit-0 0.52, they take 0.04 of their chances, everybody 0.13, share of all gifts from them 0.22
+shuffled other 16 | share limit-0 0.72, they take 0.02 of their chances, everybody 0.06, share of all gifts from them 0.33
+rare 8 best | share limit-0 0.07, they take 0.04 of their chances, everybody 0.23, share of all gifts from them 0.01
+rare other 16 | share limit-0 0.37, they take 0.02 of their chances, everybody 0.13, share of all gifts from them 0.06
+memory residents limit 1 8 best | newcomer never-giver : as run 0.88-0.94 (mean 0.92); fixed 0.81-0.91 (mean 0.87)
+memory residents limit 1 other 16 | newcomer never-giver : as run 0.94-1.08 (mean 1.00); fixed 0.86-1.10 (mean 0.99)
+memory residents limit 2 8 best | newcomer never-giver : as run 0.92-0.99 (mean 0.95); fixed 0.86-0.96 (mean 0.91)
+memory residents limit 2 other 16 | newcomer never-giver : as run 0.98-1.22 (mean 1.07); fixed 0.96-1.28 (mean 1.07)
+memory residents limit 3 8 best | newcomer never-giver : as run 0.96-1.03 (mean 0.99); fixed 0.91-1.02 (mean 0.96)
+memory residents limit 3 other 16 | newcomer never-giver : as run 1.02-1.33 (mean 1.12); fixed 1.01-1.43 (mean 1.15)
+memory residents limit 4 8 best | newcomer never-giver : as run 0.99-1.08 (mean 1.03); fixed 0.95-1.08 (mean 1.01)
+memory residents limit 4 other 16 | newcomer never-giver : as run 1.05-1.38 (mean 1.16); fixed 1.06-1.53 (mean 1.22)
+memory residents limit 0 8 best | newcomer givers : as run 1.13-1.67 (mean 1.31); fixed 0.86-0.98 (mean 0.94)
+memory residents limit 0 other 16 | newcomer givers : as run 1.00-1.62 (mean 1.15); fixed 0.67-0.97 (mean 0.86)
+shuffled residents limit 1 8 best | newcomer never-giver : as run 1.04-1.09 (mean 1.06); fixed 1.08-1.16 (mean 1.11)
+shuffled residents limit 1 other 16 | newcomer never-giver : as run 1.07-1.26 (mean 1.14); fixed 1.13-1.54 (mean 1.28)
+shuffled residents limit 2 8 best | newcomer never-giver : as run 1.04-1.11 (mean 1.07); fixed 1.08-1.18 (mean 1.12)
+shuffled residents limit 2 other 16 | newcomer never-giver : as run 1.08-1.33 (mean 1.17); fixed 1.15-1.61 (mean 1.32)
+shuffled residents limit 3 8 best | newcomer never-giver : as run 1.04-1.11 (mean 1.07); fixed 1.08-1.20 (mean 1.13)
+shuffled residents limit 3 other 16 | newcomer never-giver : as run 1.10-1.36 (mean 1.19); fixed 1.15-1.66 (mean 1.34)
+shuffled residents limit 4 8 best | newcomer never-giver : as run 1.04-1.13 (mean 1.07); fixed 1.08-1.20 (mean 1.13)
+shuffled residents limit 4 other 16 | newcomer never-giver : as run 1.10-1.37 (mean 1.20); fixed 1.17-1.68 (mean 1.35)
+shuffled residents limit 0 8 best | newcomer givers : as run 0.83-0.94 (mean 0.89); fixed 0.80-0.92 (mean 0.86)
+shuffled residents limit 0 other 16 | newcomer givers : as run 0.63-0.88 (mean 0.78); fixed 0.57-0.84 (mean 0.73)
