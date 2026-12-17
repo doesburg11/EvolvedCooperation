@@ -9,7 +9,7 @@ from numba import njit
 
 BIRTH, NEWBORN, BODY, GIFT = 12, 5, 24, 2
 KEEP = 11                                                    # levels 0 to 10: tenths of a carcass it keeps, beyond what it can eat today
-LIMIT = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 10**9])         # gives only while the partner is behind by fewer gifts; 0 never, last always
+LIMIT = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 10**9])         # gives only while the partner is behind by fewer gifts; last always
 FORGET = np.array([0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0])  # daily chance to strike one gift off the partner's debt
 LEVELS = np.array([KEEP, len(LIMIT), len(FORGET)])
 START = (1, 2, 2)                                            # keeps a tenth of a carcass, limit 2, forgets 0.02 a day
@@ -94,6 +94,8 @@ def live(pop, n, days, window, P, A, half, supply, mu, sep, fail, unseen, mutati
             if j < 0 or pop[j, Y] > 0 or pop[i, Y] < A + GIFT:
                 continue
             o[1] += 1
+            if pop[i, L] == 0:                               # never gives, also not when it received more than it gave
+                continue
             if pop[i, Y] >= A + pop[i, K] * P // 10 + GIFT and use[i] < LIMIT[pop[i, L]] and np.random.random() >= fail:
                 o[2] += 1
                 pop[i, Y] -= GIFT

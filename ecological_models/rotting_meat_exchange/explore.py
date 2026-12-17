@@ -1,6 +1,6 @@
 """What evolved in the registered screen. Made after the verdict; describes, does not judge (RESULTS.md).
 
-    ./.conda/bin/python -m ecological_models.rotting_meat_exchange.explore
+    ./.conda/bin/python -m ecological_models.rotting_meat_exchange.explore [--data <folder of the screen>]
 
 Reads data/screen/runs.jsonl.gz: the registered runs without their final populations (those only fed the newcomer trials, which were
 never reached). `--pack` makes that file from runs.jsonl, which is not in git (60 MB; the seeds reproduce it exactly).
@@ -39,6 +39,8 @@ def describe(runs, eco, arm):
 
 
 if __name__ == "__main__":
+    if "--data" in sys.argv:
+        DATA = Path(sys.argv[sys.argv.index("--data") + 1])
     if "--pack" in sys.argv:
         with open(DATA / "runs.jsonl") as f, gzip.GzipFile(DATA / "runs.jsonl.gz", "wb", mtime=0) as g:
             for r in map(json.loads, f):

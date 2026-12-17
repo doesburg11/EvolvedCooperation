@@ -80,6 +80,28 @@ def test_limit_stops_giving_until_the_partner_returns_a_gift():
         assert o[0, 2] == 1 and pop[0, w.DEBT] == limit - 1
 
 
+def test_a_never_giver_does_not_pay_back():
+    """The fault of the first screen: with limit 0 a forager that had received more than it gave did give."""
+    for shuffled in (False, True):
+        for limit, gives in ((0, 0), (1, 1)):
+            pop = w.population(4, (0, limit, 0), 0)
+            pop[:4, w.X], pop[:4, w.MATE] = 9, [1, 0, 3, 2]
+            pop[0, w.Y], pop[:4, w.DEBT] = 40, -3
+            _, _, o, _ = w.live(pop, 4, 1, 1, 20, 2, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, shuffled, False, w.NOBODY, 1)
+            assert o[0, 1] == 1 and o[0, 2] == gives
+
+
+def test_never_givers_among_givers_give_nothing():
+    """Givers who all become never-givers, with the debts they had, make no gift from then on."""
+    for shuffled in (False, True):
+        pop = w.population(200, w.START, 7)
+        n, _, o, _ = w.run(pop, 200, (20, 1, 0.0, 0.01), 2_000, 7, shuffled=shuffled)
+        assert o[0, 2] > 0 and (pop[:n, w.DEBT] < 0).any()
+        pop[:n, w.L] = 0                                     # all become never-givers, with the debts they had
+        n, _, o, _ = w.run(pop, n, (20, 1, 0.0, 0.01), 2_000, 8, shuffled=shuffled)
+        assert o[0, 1] > 100 and o[0, 2] == 0
+
+
 def test_shuffled_memory_looks_at_the_other_pair():
     for other, gives in ((5, 0), (-5, 1)):
         pop = w.population(4, (0, 1, 0), 0)

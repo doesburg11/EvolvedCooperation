@@ -8,6 +8,8 @@ gives first but pays back, so true never-givers were missing and the registered 
 giver or as such a repayer. Repayers stayed rare in the better settings, but givers became stingy: most came to give only when they had most of a carcass to spare. Memory of the partner went
 with more giving than shuffled memory in all 24 settings, at 11 to 59% of the generous start. Reopening needs the user.
 
+**2026-12-17: the fault is repaired and the same screen runs again, with a test of entry check 6 before it** ([PREREG2.md](PREREG2.md)); no result yet.
+
 - `world.py`: the population. Carcasses feed the foragers, carried meat rots, partners stay together for a while. Each forager keeps count of gifts with its partner and
   stops giving when the partner is too far behind.
 - `pilot.py`: fixed types only. Does the population last, and do neutral trials finish?
@@ -15,6 +17,7 @@ with more giving than shuffled memory in all 24 settings, at 11 to 59% of the ge
 - `screen.py`: the registered screen.
 - `explore.py`: what evolved, made after the verdict.
 - `limit0_check.py`: how much the fault in "never-givers" mattered.
+- `steps.py`: entry check 6 before the corrected screen (follow small steps in the traits), and single cheaters in the evolved populations after it.
 
 It follows a calculation in `PredPreyGrass/research_notes/forager_nonlinear_food_value` (section 9). In short: with meat that rots and a limit on what can be eaten in a day, a gift
 was worth several times its cost. The theory screen here already suggested that the protection is thin: with fixed types, repayers had fewer births than the residents in about a third of the settings,

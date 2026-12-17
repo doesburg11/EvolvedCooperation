@@ -3,7 +3,7 @@
 In world.py a forager gives while its partner's debt is below its limit. At limit 0 that is still true once it has received more gifts than it gave (debt below 0):
 the type registered as "never-giver" never gives first, but pays back. Here two altered copies of world.py are made in a temporary folder: one counts the
 gifts of limit-0 foragers in the final populations of the screen, the other has a limit 0 that really never gives. Fixed types and short runs only; nothing is re-run or judged.
-Works on world.py as it was in the screen (commit ef65e66); output in data/limit0_check.txt.
+Needs world.py as it was in the first screen (commit ef65e66); the fault was repaired afterwards. Output in data/limit0_check.txt.
 
     PYTHONPATH=. ./.conda/bin/python ecological_models/rotting_meat_exchange/limit0_check.py
 """
@@ -18,6 +18,7 @@ import numpy as np
 from ecological_models.rotting_meat_exchange import world as w
 
 HERE = Path(__file__).parent
+assert "never gives, also not when" not in (HERE / "world.py").read_text(), "the fault is repaired; check out world.py at ef65e66"
 s = (HERE / "world.py").read_text().replace("cache=True", "cache=False")
 c = s.replace("            o[1] += 1\n", "            o[1] += 1\n            o[13] += pop[i, L] == 0\n")
 c = c.replace("                o[2] += 1\n", "                o[2] += 1\n                o[14] += pop[i, L] == 0\n")
