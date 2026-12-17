@@ -1,8 +1,9 @@
 # Altruistic punishment and group selection
 
 **Status (2026-12-12): line closed.** Steps 1-3 done; step 4 (starvation and variable group size) stopped at
-the design stage for futility (predicted level 2 about 8%, below the 20% line). Step 1 replicated Boyd, Gintis, Bowles &
-Richerson (2003). Step 2 (a grass commons, types passed on by imitation): level 2 **not met** (9/20 seeds, 15
+the design stage for futility (predicted level 2 about 8%, below the 20% line). Step 1 replicated the pattern of Boyd, Gintis, Bowles &
+Richerson (2003); the levels match the paper's Figure 1 only at twice the stated conflict rate (checked 2026-12-17).
+Step 2 (a grass commons, types passed on by imitation): level 2 **not met** (9/20 seeds, 15
 needed). Step 3 (the same with births at an energy threshold): level 2 **not met** again (12/20); spread from
 one cooperative group **met** (16/20, control 0/20). In both steps punishment cut the defector share to about
 0.2 against 0.7-0.76 with punishment off. Step 4: see

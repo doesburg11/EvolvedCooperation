@@ -39,8 +39,35 @@ Long-run cooperation (C + P frequency, periods 1,001-2,000), mean of 20 seeds:
 - Descriptive, FIX (punishers pay a fixed cost) at n = 32: 0.09, as low as no punishment, in line with the
   paper's Fig. 4: punishment helps only because its cost falls as defectors become rare.
 
-The curves match the paper's qualitative claims (Fig. 1). The paper gives no table, so the numbers cannot
-be compared directly; W0 = 1 is a reconstruction choice.
+The curves match the paper's qualitative claims (Fig. 1). The paper gives no table; W0 = 1 is a reconstruction
+choice. The levels are lower than in the paper's figure at the stated conflict rate, see the check below.
+
+**Check against the printed Figure 1 (2026-12-17, not registered).** The six curves of the paper's Figure 1 were
+read from the printed figure and compared with new runs (seeds 100-109, 10 per cell), at the same conflict rate
+and at twice that rate:
+
+```bash
+OMP_NUM_THREADS=1 .conda/bin/python -m ecological_models.altruistic_punishment.check_paper_fig1
+```
+
+| Punishment | Conflict rate in the paper | Source | n = 4 | 8 | 16 | 32 | 64 | 128 | 256 | Mean difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| no | 0.015 | paper | 0.76 | 0.57 | 0.20 | 0.10 | 0.08 | | | |
+| | | same rate | 0.61 | 0.35 | 0.14 | 0.10 | 0.09 | | | 0.089 |
+| | | twice the rate | 0.76 | 0.57 | 0.19 | 0.10 | 0.09 | | | 0.006 |
+| yes | 0.015 | paper | 0.87 | 0.88 | 0.86 | 0.83 | 0.80 | 0.64 | 0.55 | |
+| | | same rate | 0.82 | 0.83 | 0.78 | 0.70 | 0.48 | 0.17 | 0.08 | 0.223 |
+| | | twice the rate | 0.88 | 0.89 | 0.87 | 0.84 | 0.73 | 0.61 | 0.48 | 0.029 |
+
+- At the stated rate the rebuild has the right pattern but too little cooperation: mean differences of 0.06 to
+  0.22 over the six curves (conflict rates 0.0075, 0.015 and 0.03, with and without punishment).
+- At **twice** the stated rate it follows all six curves, with mean differences of 0.006 to 0.040.
+- One plausible explanation is that the paper's program had about twice as many conflicts per group as a reading of
+  its text gives (for example, each group drawn once as attacker and once as opponent). That is not established; the
+  original program was not available.
+- The registered verdict stands: R1 and R2 asked for the pattern, not the levels. Steps 2 and 3 were judged against
+  their own same-batch controls at the stated rate. Whether more conflicts would change them was not tested, and the
+  line stays closed.
 
 ### Step 2: grass commons: level 2 **NOT MET**, level 1 from a foothold **NOT MET**
 

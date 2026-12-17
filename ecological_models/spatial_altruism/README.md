@@ -305,8 +305,39 @@ Conclusions from this sweep:
 2. In this parameter range, `uniform_culling` is more robust than `compact_swath` by both coexistence frequency and retained occupancy.
 3. `compact_swath` appears more sensitive to stronger disturbance: moving from fraction `0.25` to `0.50` drops its mean occupancy sharply, from about `0.593` to `0.207`.
 4. `uniform_culling` also loses occupancy when disturbance increases, but it still preserves broader coexistence support at fraction `0.50` than `compact_swath` does in this run.
+   (Conclusions 2 to 4 are about *coexistence*. For who wins, see the note of 2026-12-17 below.)
 5. The current evidence suggests that contiguous swath clearing creates a harsher recolonization bottleneck than spatially scattered clearing under the same interval and nominal cleared fraction.
 6. These are sweep-level observations for one fixed `harshness` and one fixed disturbance interval, not universal claims about the full model family.
+
+## Check Against The Paper (2026-12-17)
+
+**Table 2 (runs with empty sites).** The paper lists, for fifteen settings, the "stalemate" benefit: the one at which
+both types coexist for many generations, or each wins equally often. `utils/check_paper_table2.py` runs the model at
+0.7 to 1.3 times that benefit (200 x 200 sites, a third of each type at the start, up to 4,000 generations, 8 seeds per
+cell, about 7 minutes on 30 cores):
+
+```bash
+OMP_NUM_THREADS=1 .conda/bin/python -m ecological_models.spatial_altruism.utils.check_paper_table2
+```
+
+| Benefit, as a multiple of the paper's stalemate value | 0.7 | 0.8 | 0.9 | 0.95 | 1.0 | 1.05 | 1.1 | 1.2 | 1.3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Runs in which altruists end as the larger group (of 120) | 0 | 0 | 3 | 6 | 44 | 111 | 120 | 120 | 120 |
+
+- In all fifteen settings the advantage passes from selfish individuals to altruists between 0.9 and 1.1 times the
+  paper's value. This is consistent with a stalemate close to the paper's.
+- The measure is rougher than the paper's. Both types start with about equal numbers, so the larger one at the end is
+  the one that gained, but near the paper's value both are still present after 4,000 generations. Which one would win in
+  the end was not measured.
+- The demo setting above is not one of the paper's settings.
+
+**Who wins under the two kinds of clearing.** The paper (section 3.3) reports that clearing one compact block favours
+altruism *more* than scattered clearing of the same size, and even more than scattered clearing of 95% of the sites.
+The sweep above points the same way when it is read for the winner instead of for coexistence. Out of 168 settings per
+fraction, altruists ended as the larger group in 57 with compact and 54 with scattered clearing at fraction 0.25, and
+in 70 and 59 at fraction 0.50. In no setting did altruists win with scattered clearing and lose with compact clearing.
+Coexistence is lower with compact clearing partly because one type more often wins outright. This sweep is small (a
+51 x 51 grid, 5 runs per setting) and does not use the paper's settings.
 
 ## Live Grid Styling Note
 
