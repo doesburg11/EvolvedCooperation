@@ -10,7 +10,7 @@ never-givers at 14 to 95% and the givers stingy. Memory of the partner went with
 - **Run twice.** In the first screen ([PREREG.md](PREREG.md), section 1) the type registered as "never-giver" paid gifts back. That fault was found after the verdict, repaired, and the screen run again; section 2 counts.
 - **An entry check tested before the second run** (follow small steps in each trait and see whether cooperation is left) said *go on* for level 2, in 18 of 24 settings. It was wrong.
 
-Anything further needs the user.
+**2026-12-17: one short evolving trial with longer lives** ([PREREG3.md](PREREG3.md)), approved by the user: does giving last when a life holds 25 to 43 gifts instead of 2 to 4? No result yet. Anything further needs the user.
 
 - `world.py`: the population. Carcasses feed the foragers, carried meat rots, partners stay together for a while. Each forager keeps count of gifts with its partner and
   stops giving when the partner is too far behind.
@@ -19,6 +19,7 @@ Anything further needs the user.
 - `screen.py`: the registered screen.
 - `explore.py`, `explore_corrected.py`: what evolved, made after the verdicts.
 - `limit0_check.py`: how much the fault in "never-givers" mattered.
+- `long_lives.py`: the short trial with longer lives, and the pilot that set their length.
 - `steps.py`: entry check 6 before the corrected screen (follow small steps in the traits), and single cheaters in the evolved populations after it.
 
 It follows a calculation in `PredPreyGrass/research_notes/forager_nonlinear_food_value` (section 9). In short: with meat that rots and a limit on what can be eaten in a day, a gift

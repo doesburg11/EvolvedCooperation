@@ -48,15 +48,17 @@ def run(pop, n, eco, days, seed, window=None, mutation=0.0, shuffled=False, stop
 
 
 @njit(cache=True)
-def live(pop, n, days, window, P, A, half, supply, mu, sep, fail, unseen, mutation, shuffled, stop, cast, seed):
+def live(pop, n, days, window, P, A, half, supply, mu, sep, fail, unseen, mutation, shuffled, stop, cast, seed, size=1):
     """Runs `days` days on pop[:n] in place. Returns n, the days lived, one row of sums per window, and lives and births per cast member:
     0 forager-days, 1 chances to give, 2 gifts, 3 births, 4 deaths, 5 carcasses, 6 eaten, 7 sum of keep levels, 8 never-givers, 9 always-givers,
     10 sum of forget, 11 sum of limit over those who have one, 12 cheaters,
     13 pairs formed, 14 of those between parent and child or between siblings.
     stop: end when everybody or nobody has a tag.
+    size: how many times larger the body stores are (birth, newborn, most it can hold), so that lives are longer (long_lives.py).
     cast (rows: chance, keep, limit, forget): a newborn's type is drawn from these instead of inherited; its tag is the row number."""
     np.random.seed(seed)
     rho, cap = 0.5 ** (1 / half), 2 * P + GIFT
+    birth, newborn, body = size * BIRTH, size * NEWBORN, size * BODY
     out, tally = np.zeros((days // window, STATS)), np.zeros((max(1, len(cast)), 2))
     free, use = np.empty(MAXN, np.int64), np.empty(MAXN, np.int64)
     born = max(pop[:n, ID].max(), pop[:n, PARENT].max()) + 1    # never the number of a dead parent whose children live
@@ -108,18 +110,18 @@ def live(pop, n, days, window, P, A, half, supply, mu, sep, fail, unseen, mutati
             pop[free[a], Y] += GIFT
         old = n
         for i in range(old):
-            e = min(A, pop[i, Y], BODY - pop[i, X])
+            e = min(A, pop[i, Y], body - pop[i, X])
             o[6] += e
             pop[i, X] += e - 1
             z = (pop[i, Y] - e) * rho
             pop[i, Y] = int(z) + (np.random.random() < z - int(z))
             if pop[i, DEBT] > 0 and np.random.random() < FORGET[pop[i, F]]:
                 pop[i, DEBT] -= 1
-            if pop[i, X] >= BIRTH:
-                pop[i, X] -= NEWBORN
+            if pop[i, X] >= birth:
+                pop[i, X] -= newborn
                 o[3] += 1
                 pop[n] = pop[i]
-                pop[n, X], pop[n, Y], pop[n, MATE], pop[n, DEBT] = NEWBORN, 0, -1, 0
+                pop[n, X], pop[n, Y], pop[n, MATE], pop[n, DEBT] = newborn, 0, -1, 0
                 pop[n, PARENT], pop[n, ID] = pop[i, ID], born
                 born += 1
                 if len(cast):
@@ -134,12 +136,12 @@ def live(pop, n, days, window, P, A, half, supply, mu, sep, fail, unseen, mutati
                         pop[n, K + c] = int(cast[t, 1 + c])
                 if np.random.random() < mutation:
                     t = np.random.randint(3)
-                    c, size = pop[n, K + t], LEVELS[t]
+                    c, levels = pop[n, K + t], LEVELS[t]
                     if np.random.random() < 0.5:             # half of the mutations: one level up or down, the others any other level
                         c += 1 if np.random.random() < 0.5 else -1
-                        pop[n, K + t] = min(max(c, 0), size - 1)
+                        pop[n, K + t] = min(max(c, 0), levels - 1)
                     else:
-                        pop[n, K + t] = (c + 1 + np.random.randint(size - 1)) % size
+                        pop[n, K + t] = (c + 1 + np.random.randint(levels - 1)) % levels
                 n += 1
             if np.random.random() < mu:
                 pop[i, X] = 0
