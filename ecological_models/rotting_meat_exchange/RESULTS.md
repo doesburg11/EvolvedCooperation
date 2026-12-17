@@ -209,7 +209,7 @@ no better: cooperation left in 19 (keep), 18 (limit) and 24 (forget) ecologies.
 
 It was also no cheaper: as run here, with the paths walked twice, it took longer than the screen itself.
 
-**Proposed instead** (the wording of check 6 is the user's): drop the sentence on small steps, and let the traits evolve in a few settings, with the screen's own mutation, before registering the full screen. In this model that would have shown the loss within minutes. That is hindsight, not a
+**Proposed instead** (adopted by the user the same day): drop the sentence on small steps, and let the traits evolve in a few settings, with the screen's own mutation, before registering the full screen. In this model that would have shown the loss within minutes. That is hindsight, not a
 test: whether such a pilot lets a design pass in which cooperation does last is not known.
 
 ### Prediction and outcome
