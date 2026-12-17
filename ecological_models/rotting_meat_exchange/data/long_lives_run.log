@@ -1,0 +1,9 @@
+   (20, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.0, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.001, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (20, 1, 0.001, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.0, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.0, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.001, 0.01) giving lasts: no, more foragers: yes, control loses it: yes
+   (40, 1, 0.001, 0.05) giving lasts: no, more foragers: yes, control loses it: yes
+STOP: all three met in 0 of 8 ecologies (4 needed); 931 s

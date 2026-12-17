@@ -1,0 +1,94 @@
+{
+ "verdict": "STOP",
+ "met": 0,
+ "criteria": [
+  {
+   "eco": [
+    20,
+    1,
+    0.0,
+    0.01
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.0,
+    0.05
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.001,
+    0.01
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    20,
+    1,
+    0.001,
+    0.05
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.0,
+    0.01
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.0,
+    0.05
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.001,
+    0.01
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  },
+  {
+   "eco": [
+    40,
+    1,
+    0.001,
+    0.05
+   ],
+   "giving lasts": false,
+   "more foragers": true,
+   "control loses it": true
+  }
+ ]
+}

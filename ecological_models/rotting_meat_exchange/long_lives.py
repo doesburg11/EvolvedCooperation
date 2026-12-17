@@ -2,11 +2,13 @@
 
     ./.conda/bin/python -m ecological_models.rotting_meat_exchange.long_lives pilot
     ./.conda/bin/python -m ecological_models.rotting_meat_exchange.long_lives trial --out <folder>
+    ./.conda/bin/python -m ecological_models.rotting_meat_exchange.long_lives describe --out <folder>     (made after the verdict)
 
 The world of the corrected screen, with body stores four times as large. Everything that happens per day stays as it was; a life lasts about
 eleven times as long. Other deaths are ten times rarer, so that they remain as small a part of all deaths as before.
 """
 import argparse
+import gzip
 import json
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -105,11 +107,41 @@ def pilot():
         print(*jobs[i][:2], "start" if jobs[i][2] == w.START else "never", "|", all(x[0] for x in r[i:i + 2]), "%.0f %.0f %.1f %.0f" % tuple(np.mean([x[1:] for x in r[i:i + 2]], 0)))
 
 
+def describe(folder):
+    """What evolved, next to the same ecologies of the corrected screen (other deaths ten times as frequent there). Judges nothing."""
+    new, old = {}, {}
+    for r in json.loads((folder / "runs.json").read_text()):
+        new.setdefault((tuple(r["eco"]), r["arm"]), []).append(r)
+    with gzip.open(Path(__file__).with_name("data") / "screen_corrected" / "runs.jsonl.gz", "rt") as f:
+        for r in map(json.loads, f):
+            old.setdefault((tuple(r["eco"]), r["arm"]), []).append(r)
+    screen = dict(zip(ECOLOGIES, [e for e in w.ECOLOGIES if e[1] == 1 and e[0] >= 20]))
+    m = lambda v, k: np.mean([s.judged(r[k]).mean() for r in v])
+    print("giving (start type = 1), foragers (never-givers = 0), cheaters, never-givers, stingy among those with a limit above 0, always-givers, keep, limit, forget, close kin")
+    for e in ECOLOGIES:
+        print(e)
+        for name, runs, x in (("long", new, e), ("screen", old, screen[e])):
+            for arm in ("memory", "shuffled"):
+                v = runs[x, arm]
+                c, n = m(v, "cheaters"), m(v, "never")
+                print("   %-6s %-8s %.2f %+.0f%% | %.2f %.2f %.2f %.2f | %.1f %.1f %.2f | %.4f" % (name, arm, m(v, "taken") / m(runs[x, "all give"], "taken"), 100 * m(v, "N") / m(runs[x, "none give"], "N") - 100,
+                      c, n, (c - n) / (1 - n), m(v, "always"), m(v, "keep"), m(v, "limit"), m(v, "forget"), m(v, "kin")), "| gifts per life %.1f" % m(v, "gifts") if "gifts" in v[0] else "")
+        full, v = m(new[e, "all give"], "taken"), new[e, "memory"]
+        above = [s.judged(r["taken"]) >= s.LASTS * full for r in v]
+        few = [s.judged(r["cheaters"]).mean() <= s.CHEATERS for r in v]
+        held = [s.lasts(r, full, cheaters=False) for r in v]
+        print("   memory runs of 10: giving bar held %d, few cheaters %d, both (criterion 1) %d | stretches of 50 above the giving bar: %s; %d runs end above it" % (
+            sum(held), sum(few), sum(s.lasts(r, full) for r in v), [int(a.sum()) for a in above], sum(a[-1] for a in above)))
+    for sep in w.SEPARATE:
+        v = [r for e in ECOLOGIES if e[3] == sep for r in new[e, "memory"]]
+        print(f"memory, parting {sep}, first ten stretches of 100,000 days:", ", ".join("%s %s" % (k, np.round(np.mean([r[k][:10] for r in v], 0), 2)) for k in ("taken", "keep", "limit", "never")))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=("pilot", "trial"))
+    p.add_argument("stage", choices=("pilot", "trial", "describe"))
     p.add_argument("--out", type=Path)
     a = p.parse_args()
-    if a.stage == "trial" and not a.out:
-        p.error("trial needs --out")
-    pilot() if a.stage == "pilot" else trial(a.out)
+    if a.stage != "pilot" and not a.out:
+        p.error("needs --out")
+    pilot() if a.stage == "pilot" else trial(a.out) if a.stage == "trial" else describe(a.out)

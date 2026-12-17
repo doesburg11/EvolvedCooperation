@@ -233,3 +233,61 @@ Not shown: that no rule could protect such giving (a reaction to a refusal seen,
 
 **Raw output:** `data/rule/`, `data/screen_corrected/` (`runs.jsonl.gz`: all runs without their final populations; the full file is not in git, the seeds reproduce it), `data/newcomers/`, `data/corrected_run.log`. Figures of this section: `explore_corrected.py`, output in
 `data/corrected_explore.txt`, and `explore.py --data`.
+
+## 3. A short evolving trial with longer lives (2026-12-17): STOP by the registered criteria, though giving held up far better
+
+**Why this round:** a life in the screens held only 2 to 4 gifts, the weak point named before the first one and never tested. Registered in [PREREG3.md](PREREG3.md) at `0b373ab` and run at that commit on 2026-12-17, 10:36 to 10:52 (931 seconds, 28 processes,
+unit `rotting-meat-long-lives`). No partial results were looked at. Body stores four times as large; everything per day as before; 8 ecologies, 10 runs per arm.
+
+**In short:** with longer lives and partnerships of about two months, giving averaged about as much as among generous givers (0.94 to 1.05 of the *start* type), with shuffled memory next to nothing (0.01 to 0.06). But it came and went, and about a third of the foragers
+were cheaters, against the 25% allowed. Giving lasted by the registered bar in none of the 8 ecologies.
+
+| Criterion (ecologies that met it, of 8) | |
+| --- | --- |
+| 1. Giving lasts in at least 6 of 10 memory runs | **0** |
+| 2. At least 5% more foragers | 8 |
+| 3. Control: giving is lost with shuffled memory in at least 6 of 10 runs | 8 (in all 80 runs) |
+| All three (4 needed) | **0: STOP** |
+
+All 320 runs lasted to the end; an independent recount gave the same counts. Means over 10 runs, second half; giving relative to the *start* type; *screen*: the same ecology in section 2 (normal lives, other deaths ten times as frequent).
+
+| Carcass | Other deaths | Parting | Giving: memory (screen) | Giving: shuffled (screen) | More foragers | Cheaters (screen) | of which never-givers | Stingy among givers | Gifts per life | Runs: giving bar / few cheaters / both |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | 0% | 1% | 1.05 (0.33) | 0.01 (0.07) | +27% | 32% (79%) | 5% | 28% | 44 | 5 / 4 / 2 |
+| 20 | 0.1% | 1% | 1.01 (0.29) | 0.02 (0.07) | +26% | 35% (82%) | 7% | 30% | 35 | 5 / 2 / 2 |
+| 40 | 0% | 1% | 0.94 (0.53) | 0.05 (0.25) | +25% | 37% (70%) | 4% | 35% | 30 | 5 / 2 / 2 |
+| 40 | 0.1% | 1% | 0.94 (0.48) | 0.06 (0.24) | +24% | 35% (74%) | 6% | 31% | 26 | 4 / 1 / 0 |
+| 20 | 0% | 5% | 0.29 (0.13) | 0.01 (0.05) | +8% | 80% (91%) | 58% | 51% | 13 | 0 / 0 / 0 |
+| 20 | 0.1% | 5% | 0.34 (0.14) | 0.02 (0.07) | +9% | 73% (91%) | 52% | 45% | 13 | 0 / 0 / 0 |
+| 40 | 0% | 5% | 0.53 (0.31) | 0.04 (0.16) | +15% | 62% (83%) | 23% | 51% | 18 | 0 / 0 / 0 |
+| 40 | 0.1% | 5% | 0.54 (0.31) | 0.05 (0.22) | +15% | 62% (84%) | 22% | 51% | 16 | 0 / 0 / 0 |
+
+- **Parting made the difference within the trial.** Among generous givers a life holds about as many gifts at both values (25 to 38 at 1% a day, 28 to 43 at 5%), but a partnership lasts 58 to 66 days at 1% and 18 at 5% (measured with fixed types, `data/long_lives_pilot.txt`). Only parting differs between these
+  ecologies, so how long partners stay together matters here, not only the number of gifts in a life. The screens showed the same order.
+- **Giving came and went.** In the four ecologies with parting at 1% it was above the bar in 90% of the judged stretches. Each of the 40 runs fell below it in at least one, and 33 of 40 were above it in the last.
+- **How near was it?** In those four the giving bar was held in 4 or 5 of 10 runs, close to the 6 needed. The bar on cheaters was not close: 1 to 4 of 10, and both together 6 of 40 runs where 24 were needed. Bad luck is an unlikely explanation.
+- **Both kinds of cheater stayed.** At 1% mostly stingy givers, with 4 to 7% never-givers. Mutation alone would make 51% of foragers cheaters (10% never-givers).
+- **Givers were not strict.** The limit rose from 2 to 4.7 to 5.0 in those four; forgetting was 0.12 to 0.20 a day (mutation alone: 0.24); always-givers 4 to 9%. Close kin: 0.6 to 0.9% of new pairs in all arms.
+- **Not reported, though registered:** gifts per life of the evolved populations in the corrected screen, because that screen did not save them. With fixed generous types it was 2.5 to 3.6, against 25 to 43 here.
+
+### Prediction and outcome
+
+| | Predicted | Outcome |
+| --- | --- | --- |
+| GO ON | ~17% | no |
+| Giving lasts (criterion 1) in at least one ecology | ~35% | no |
+| Giving with memory is higher than in the corrected screen in at least 6 of the 8 | ~75% | yes, in 8 |
+| The control loses giving in at least 6 of the 8 | ~70% | yes, in 8 |
+| If GO ON: a full screen reaches level 2 in this model | ~40% | not tested |
+| Most likely course: more giving and fewer never-givers, but stingy givers stay the majority | | more giving and fewer never-givers in all 8; stingy givers were not the majority with parting at 1% (28 to 35% of givers), about half at 5% |
+
+### What it shows, and what not
+
+- In this model, memory of the partner went with much more giving when lives and partnerships were long, and giving that had run down often came back (in number of gifts; cheaters were not driven out). That corrects the impression left by sections 1 and 2 that counting gifts hardly helps: there lives were short.
+- **It is not level 2** (once giving is common, rare cheaters are selected out): cheaters stayed at about a third or more. Single cheaters were not tried, and neither was giving that starts rare (level 1).
+- **Why** longer lives helped is not separated: more gifts per life, longer partnerships, and larger stores that average out luck came together. With shuffled memory giving was lost more completely than in the screens; which of these changes did that is not separated either.
+- Lives of about 300 days with partnerships of about 60 are assumptions, and all limits named in [PREREG.md](PREREG.md) hold.
+
+**Decision (as registered):** STOP. The line closes, with no retuning of bars or settings after seeing this, and protection by counting gifts between partners is not proposed again. Overruling that is the user's choice alone.
+
+**Raw output:** `data/long_lives/` (`runs.json` rounded to 5 decimals after judging, `verdict.json`), `data/long_lives_run.log`, `data/long_lives_pilot.txt`. Description: `long_lives.py describe`, made after the verdict, output in `data/long_lives_describe.txt`.

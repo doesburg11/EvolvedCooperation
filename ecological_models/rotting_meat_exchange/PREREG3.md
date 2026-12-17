@@ -1,6 +1,6 @@
 # A short evolving trial with longer lives, so that a life holds many gifts: pre-registration
 
-**Status:** registered 2026-12-17, before the trial. Approved by the user the same day, past the hard stop of [PREREG2.md](PREREG2.md). Hard stop again after it, whatever comes out.
+**Status: run the same day: STOP ([RESULTS.md](RESULTS.md), section 3).** The text below is unchanged since registration (`0b373ab`). Registered 2026-12-17, before the trial. Approved by the user the same day, past the hard stop of [PREREG2.md](PREREG2.md). Hard stop again after it, whatever comes out.
 
 - **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2 (once giving is common, rare cheaters are selected out), with a benefit that the ecology produces. This trial cannot show level 2. It decides whether a full screen is worth
   proposing: it is the short evolving trial that entry check 6 (section 3 there) asks for before a screen is registered.
