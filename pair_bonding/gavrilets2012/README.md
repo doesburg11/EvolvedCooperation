@@ -18,8 +18,9 @@ met at the paper's 4,000 generations, but groups of 8 change about twice as fast
 their sons hardly changes the pace. The cause stays unknown and the verdict of step 1 stays. See [PREREG2.md](PREREG2.md) and
 [RESULTS.md section 5](RESULTS.md).
 
-**Step 3 (registered 2026-12-17, not yet run):** the test of random pairs (arm E, our own addition) repeated with the gene copies
-added. See [PREREG3.md](PREREG3.md).
+**Step 3 (2026-12-17): the test of random pairs (arm E, our own addition) is also met with the gene copies added; hard stop.**
+Faithfulness stayed low in 10 of 10 seeds (0.07 against 0.85 with the pairing preference) and mean provisioning was 0.40 lower (0.39
+against 0.79). One setting, groups of 8. See [PREREG3.md](PREREG3.md) and [RESULTS.md section 6](RESULTS.md).
 
 ## Why
 

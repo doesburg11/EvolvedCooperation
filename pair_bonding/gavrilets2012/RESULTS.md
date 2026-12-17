@@ -130,7 +130,9 @@ No group ever had to be filled with sons from outside, in any run.
   (p about 1.0) and the five stronger ranks stay at 0, where arm B has six ranks providing. Faithfulness
   stays near 0 and the paired male fathers about 0.2 of the offspring. So in this model weak males
   provision even without choice, because fighting gains them almost nothing; the pairing preference is what
-  lets faithfulness rise and what carries provisioning up the ranks.
+  lets faithfulness rise and what carries provisioning up the ranks. *(Corrected 2026-12-17: the two weakest
+  ranks switched in all 10 seeds, the third weakest in 7. In seeds 204, 207 and 209 it had mean p 0.07, 0.29
+  and 0.13.)*
 
 ### Reading, with its limits
 
@@ -280,8 +282,8 @@ version gives the paper's two speeds together; something else in the rebuild may
 shows one run per setting, so its speed is a single draw.
 
 The verdict of step 1 is unchanged: the replication as registered was not met in full. That `sum` meets R1 is a result found
-afterwards, with a choice changed because the first one failed. Arm E (random pairs, our own addition) was not run with `sum`,
-so its result holds for averaged copies only.
+afterwards, with a choice changed because the first one failed. Arm E (random pairs, our own addition) was not run with `sum`
+in this step; it was run later the same day, see section 6.
 
 **Predictions against outcome:** `sum` 35%, `group` 7%, at least one 40%; none met. The registered worry that `sum` would
 overshoot in arm B is what happened.
@@ -291,3 +293,35 @@ overshoot in arm B is what happened.
 **Review.** Codex (gpt-6.1-sol, medium) checked section 5 against the registration and the runs: verdict, numbers and the note on the
 late rule are right. It found "repairs most of the difference" stronger than the registration allows when neither choice passes, and the
 engine's p not labelled as worked out from fertility; both were changed.
+
+## 6. Step 3: the test of random pairs repeated with added gene copies (2026-12-17): H_choice met
+
+Pre-registration: [PREREG3.md](PREREG3.md), commit 5ce8ff0. Run command:
+`./.conda/bin/python -m pair_bonding.gavrilets2012.variants_choice`; 10 runs in about 5 minutes (23:46 to 23:51). Raw output:
+[data/variants/sum/](data/variants/sum/) (files `E_N8_...`), verdict in
+[data/verdict_variants_choice.json](data/verdict_variants_choice.json). The results were first looked at after all runs had ended.
+
+Arm E is arm B (N = 8, σ = 1) with pairs formed at random (ω = 0). Means over the last 10% of each run; in brackets the range over 10
+seeds. Added copies: this step, with arm B from step 2. Averaged copies: step 1.
+
+| | Bar | Added copies (`sum`) | Averaged copies (step 1) |
+| --- | --- | --- | --- |
+| Seeds with mean f below 0.25 in arm E | 8 of 10 | **10** | 10 |
+| Mean p of arm E below that of arm B | at least 0.20 | **0.40** | 0.44 |
+| **H_choice** | both | **met** | met |
+| Mean f, arm E against arm B | | 0.07 (0.05-0.09) against 0.85 | 0.06 (0.04-0.10) against 0.85 |
+| Mean p, arm E against arm B | | 0.39 (0.38-0.50) against 0.79 | 0.34 (0.26-0.38) against 0.78 |
+| Paired male's share of the offspring, arm E against arm B | | 0.25 against 0.91 | 0.22 against 0.91 |
+| Ranks with p above 0.5 at the end, arm E | | 3 in nine seeds, 4 in one (seed 209) | 3 in seven seeds, 2 in three |
+| the same, arm B | | 6 in all ten | 6 in all ten |
+| Highest f in any run of arm E | | 0.29 (seed 209, before generation 18,000) | 0.20 |
+
+The ranks that provide in arm E are always the weakest ones.
+
+**Verdict: H_choice met with added copies.** As registered, this means that both versions pass the bars at this one setting (N = 8, one
+value of each parameter). It does not show that the effect has the same size in both versions, or that other settings agree. The verdicts
+of steps 1 and 2 are unchanged: the replication is not met in full, and the cause of the different pace is unknown.
+
+**Prediction against outcome:** met, predicted at about 85%.
+
+**Hard stop reached again.** No further run without the user.
