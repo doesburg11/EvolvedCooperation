@@ -288,6 +288,6 @@ All 320 runs lasted to the end; an independent recount gave the same counts. Mea
 - **Why** longer lives helped is not separated: more gifts per life, longer partnerships, and larger stores that average out luck came together. With shuffled memory giving was lost more completely than in the screens; which of these changes did that is not separated either.
 - Lives of about 300 days with partnerships of about 60 are assumptions, and all limits named in [PREREG.md](PREREG.md) hold.
 
-**Decision (as registered):** STOP. The line closes, with no retuning of bars or settings after seeing this, and protection by counting gifts between partners is not proposed again. Overruling that is the user's choice alone.
+**Decision (as registered):** STOP. The line closes, with no retuning of bars or settings after seeing this, and protection by counting gifts between partners is not proposed again. Overruling that is the user's choice alone. The user confirmed the closing the same day.
 
 **Raw output:** `data/long_lives/` (`runs.json` rounded to 5 decimals after judging, `verdict.json`), `data/long_lives_run.log`, `data/long_lives_pilot.txt`. Description: `long_lives.py describe`, made after the verdict, output in `data/long_lives_describe.txt`.
