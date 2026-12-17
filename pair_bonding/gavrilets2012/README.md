@@ -1,11 +1,16 @@
 # Gavrilets (2012): from promiscuity to pair-bonding, a toy check
 
 **Status (2026-12-08): replication not met in full; hard stop.** The amended engine check was met (12 of 12
-runs). In the pair-bonding model three of the paper's four outcomes were reproduced in all 10 seeds (N = 8
-shift: p 0.78, f 0.85 against the paper's 0.80, 0.85); the N = 16 shift was under way but unfinished at the
-paper's number of generations (2 of 10 seeds counted, 8 needed). Our own test of choice was met: without the
-pairing preference faithfulness stays near 0 and only the weakest ranks provision. Details in
+runs). In the pair-bonding model three of the four runs in the paper's Figure 1 were reproduced in all 10 seeds
+(N = 8 shift: p 0.78, f 0.85 against the paper's 0.80, 0.85); the N = 16 shift was under way but far behind the
+paper at the same number of generations (2 of 10 seeds counted, 8 needed). Our own test of choice was met:
+without the pairing preference faithfulness stays near 0 and only the weakest ranks provision. Details in
 [RESULTS.md](RESULTS.md). The next step is the user's decision.
+
+**Check against the paper (2026-12-17, no new runs):** in all runs where a trait rises from a low start, the rebuild
+is slower than the paper (arms B and D and the low starts of the engine check), and starting values do not explain
+it. The paper's supplement shows 162 runs; four of those settings were tested here. Details in
+[RESULTS.md section 4](RESULTS.md#4-check-against-the-papers-own-figures-2026-12-17).
 
 ## Why
 
@@ -51,7 +56,9 @@ Groups of N males and N females. Each generation:
   uniform on [−0.05, 0.05]; for the provisioning gene the values at all ranks change independently.
 
 Code: [model.py](model.py) (numba), settings in [config.py](config.py), runs with [run.py](run.py),
-verdicts with [analyze.py](analyze.py), unit tests in [tests/](tests/).
+verdicts with [analyze.py](analyze.py), unit tests in [tests/](tests/). The later check against the paper's
+figures: [digitise_paper_figures.py](digitise_paper_figures.py) and
+[check_against_paper.py](check_against_paper.py).
 
 ### Choices the paper leaves open
 
@@ -69,6 +76,12 @@ changed afterwards.
 | Starting values in the main runs | p = 0 and f = 0 for everyone (the paper says both sexes start promiscuous) |
 | Starting values in the engine check | p = 0.2 and p = 0.8 (the paper says "different initial conditions") |
 | Seeds per setting | the paper shows single runs; here 10 (main) and 3 per start (engine check) |
+
+Added 2026-12-17, after the runs: the text of the paper gives no starting values, but its figures show them. In
+Figure 1 all traits start at about 0, as here. In Figure S3 the two starts are about 0.1 and 0.9 (worked out from
+the average fertility at generation 0), where the engine check used 0.2 and 0.8. The table also left out one
+statement of the supplement: "Selection was hard". Here each group keeps N of its own sons, so groups compete
+only through their daughters; the paper does not say how its groups were regulated.
 
 ## Pre-registration (2026-12-08, before any registered run)
 

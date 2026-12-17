@@ -39,6 +39,10 @@ starts identical here; the paper does not state its starting values, and a varie
 This reading was made after seeing the data. It is not a pass. The missing split at γ = 0.6 is a second
 difference from the paper that the reading does not explain.
 
+*Corrected 2026-12-17 (section 4): the paper's figure does show its starting values, about 0.1 and 0.9. Its low
+start was lower than ours and still arrived by about generation 1,500, so the low start does not explain the
+failure. The rebuild is slower than the paper.*
+
 **Open for the user's decision.** No amendment has been made. One option is to register an amended step 0
 that gives the low-start runs time to arrive (the same 12 runs to 20,000 generations, the same bands, means
 over the last 10% of the run), and to go on to step 1 only if that is met.
@@ -78,8 +82,8 @@ Reported, not tested:
 
 **Limits.** The amendment came after the first check's data, so this pass is weaker evidence than a pass of
 the first check would have been. The paper's runs reached these values within 4,000 generations and ours
-needed longer from the low start; the paper's starting values are not stated, and the difference is not
-explained here. Agreement on the simple model does not show that the pair-bonding rules are rebuilt
+needed longer from the low start; the paper's text does not state its starting values (its figure shows them, see
+section 4), and the difference is not explained here. Agreement on the simple model does not show that the pair-bonding rules are rebuilt
 correctly; that is what step 1 tests.
 
 ## 3. Step 1, the pair-bonding model (2026-12-08): R1 not met (three of four arms reproduced; arm D unfinished), R2 not met, H_choice met
@@ -116,7 +120,8 @@ No group ever had to be filled with sons from outside, in any run.
   paper, and its end state was not reached and not tested.
 - **The same slowness was seen in the engine check** (section 1): from a start without any variation our
   populations need more generations than the paper's figures show. The cause is not known; the paper does
-  not state its starting values.
+  not state its starting values. *(Corrected 2026-12-17: its figures show them. In Figure 1 they are the same
+  as ours, about 0; in the engine check its low start was about 0.1 and ours 0.2. See section 4.)*
 - **Arm B, order of switching** (reported as registered): the ranks pass p = 0.5 from the weakest upward,
   the first at about generation 30,000 to 45,000 and the sixth at about 70,000 to 90,000; the two strongest
   ranks never do (seeds 200 and 201; in seed 202 the second strongest switched and the third strongest did
@@ -130,7 +135,7 @@ No group ever had to be filled with sons from outside, in any run.
 ### Reading, with its limits
 
 The registered verdict stands: the replication (R1) is not met, because the paper's N = 16 shift was not
-reached within the paper's number of generations. Three of the paper's four published outcomes were
+reached within the paper's number of generations. Three of the four runs in the paper's Figure 1 were
 reproduced in every seed, the N = 8 shift to within 0.02 of the paper's values, and the fourth shows the
 same direction and the same rank order, unfinished. The arms differ from the paper in speed, consistently.
 The open choices were not tuned and arm D was not run longer; that would be a second amendment and is the
@@ -138,3 +143,83 @@ user's decision. H_choice is our own test, in a rebuild whose replication was no
 these settings only (N = 8, one value of each parameter). Nothing here says anything yet about PredPreyGrass.
 
 **Hard stop reached.** No further run without the user.
+
+## 4. Check against the paper's own figures (2026-12-17)
+
+Not registered and no new runs; the verdicts above do not change. The article and its supplement were read again
+next to the code, and the curves of Figure 1 and Figure S3a were read from the PDF (they are vector drawings, so
+every rank's curve can be followed). The curves end within 0.02 of the values printed above each panel. Commands:
+`./.conda/bin/python -m pair_bonding.gavrilets2012.digitise_paper_figures <pdf>`, then
+`./.conda/bin/python -m pair_bonding.gavrilets2012.check_against_paper`. Output:
+[data/check_against_paper.json](data/check_against_paper.json); curves:
+[data/paper_fig1_curves.csv](data/paper_fig1_curves.csv),
+[data/paper_figS3a_curve.csv](data/paper_figS3a_curve.csv).
+
+**What agrees.** All equations (paternity, fertility, contest, pairing), the parameter values, the number of groups,
+the mutation rule, the number of generations and the printed end values used in the registration are as in the
+paper. In arm B the same six of eight ranks end as providers, and in arms A and C faithfulness wanders between 0
+and about 0.3 as in the paper. The paper varied the pairing preference between 0.5 and 2 and never set it to 0, so
+arm E is an addition, as stated.
+
+**What was wrong in our text.**
+
+1. *"The paper's four published outcomes."* Figure 1 shows four runs, but the supplement shows 162 (three group
+   sizes, 54 settings each, one run per setting), and these four are among them. So four of 162 settings were
+   tested. Read by eye from the numbers printed above the 162 graphs:
+
+   | Differences in male strength | Runs | Shift to provisioning | In between (p 0.08 to 0.19) | No shift (p at most 0.02) |
+   | --- | --- | --- | --- | --- |
+   | small (σ = 0.25) | 54 | 14 | 1 | 39 |
+   | medium (σ = 0.50) | 54 | 45 | 2 | 7 |
+   | large (σ = 1) | 54 | 54 | 0 | 0 |
+
+   "No shift with small differences" (arms A and C) therefore holds at the settings tested here, and not in
+   general: in the paper the shift also comes with small differences in some settings where provisioning is more
+   effective (α = 2, or γ = 0.75 with α = 1).
+2. *"The paper does not state its starting values."* The text does not, the figures show them. In Figure 1 all
+   traits start at about 0, as here. In Figure S3 the runs start at about 0.1 and 0.9 (from the average fertility
+   at generation 0).
+3. *The reason given for the failed first engine check* (our low start needed more time). The paper's low start was
+   lower than ours and arrived much sooner, see below.
+4. *"Unfinished"* for arm D suggested that the paper's run was finished. It was not: at generation 145,000 nine of its
+   16 ranks provided fully, two more were on their way up (0.66 and 0.75) and average fitness was still rising.
+
+**The rebuild is slower in every rise from a low start that could be compared.** First generation at which the level is
+passed:
+
+| Setting | Level | Paper (one run) | Here |
+| --- | --- | --- | --- |
+| Engine check, γ = 0.8, low start | p > 0.5 | 850 | 2,000, 2,000, 3,000 |
+| | p > 0.8 | 1,470 | 3,500, 4,500, 5,000 |
+| Arm B, N = 8 | f > 0.25 | 20,500 | 24,000 to 40,500 (10 of 10 seeds) |
+| | f > 0.65 | 31,500 | 35,500 to 56,000 (10 of 10) |
+| Arm D, N = 16 | f > 0.25 | 26,500 | 54,500 to 141,000 (9 of 10; one seed never) |
+| | f > 0.65 | 54,000 | 119,000 to 141,500 (5 of 10; five never) |
+
+(Here one record per 500 generations. In the engine check p is worked out from average fertility in both columns.)
+In the other engine setting (γ = 0.6) only the values at generation 4,000 were compared: 0.31 to 0.40 here from the low
+start, 0.57 in the paper. Speed was not compared for the high starts.
+At the last generation arm D had mean p 0.30 (0.06 to 0.54) and mean f 0.53 (0.21 to 0.73), against 0.65 and 0.70.
+The engine check is also slower between p = 0.5 and p = 0.8 (1,500 to 2,500 generations against about 620), when
+the population already varies, so a start without variation is not enough to explain it either. In arm B most of the
+delay comes early: from f = 0.25 to f = 0.65 took 10,000 to 22,500 generations, against 11,000 in the paper. In arms A
+and C the paper prints p = 0.01 and the rebuild has 0.002 to 0.004, also a little lower in every seed.
+
+**Reading.** In the two engine settings and in arm B the rebuild ends where the paper ends; its speed differs.
+With groups of 16 the end was not reached, so whether it would be the same is not known. The cause is not known. Two of our choices could matter and were not
+tested:
+
+- *How the two gene copies make a trait.* Here the trait is their mean, so a mutation of at most 0.05 in one copy
+  changes the trait by at most 0.025. The supplement only says "additive". If the paper added the two copies, each
+  mutation had twice the effect on the trait, which could change how fast traits evolve.
+- *How groups are regulated.* The supplement says "Selection was hard". Here every group keeps N of its own sons,
+  which limits competition between groups to the daughters.
+
+Testing either means new runs after the hard stop, with a choice changed after seeing the result. That is the user's
+decision, and a match would be a repair made afterwards, not a pass of the registered test.
+
+**Limits.** The paper shows one run per setting, so its speed is one draw; in every row of the second table
+it lies outside the range of our runs. The counts in the first table were read by eye from small pictures.
+
+**Review.** Codex (gpt-6.1-sol, medium) checked the code, the numbers and the wording against the paper's text. It found
+no error in the code or the numbers and three statements that were too strong or misplaced; all three were changed.
