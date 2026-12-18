@@ -4,6 +4,22 @@ A collection of agent-based models of how cooperation and altruism can evolve. T
 dynamics only (see [Cross-Repo Mapping](#cross-repo-mapping)); the one exception is the `kin_selection/learning`
 follow-up, which tests learned helping.
 
+## Success Levels
+
+From 2026-12-19 cooperation results are graded by the two parts of the question "when does cooperation arise, and when
+does it last?" (full definitions: [research framework](https://github.com/doesburg11/PredPreyGrass/blob/main/RESEARCH_FRAMEWORK.md)):
+
+- **Level 3, arises:** rare cooperators' lineages grow faster than neutral markers introduced the same way, clearly
+  above a control; defectors may stay alongside.
+- **Level 2, lasts:** once cooperation is common, each named invader, introduced rare and repeatedly, grows no faster
+  than neutral markers and fixes less often than they do.
+- **Level 1, arises and lasts (the target):** both, in the same setting, while defectors keep arising by mutation or
+  immigration.
+
+Initiation is free here (fixed strategy types) and is not a level. A second label says whether there was a dilemma
+(with the mechanism switched off, defectors beat cooperators inside a mixed group, while cooperator groups beat defector
+groups); mutual benefit counts but is the easy case. Results recorded before 2026-12-19 keep their wording and verdicts.
+
 ## Main Achievements
 
 As of 2026-11-22. Every result holds only for the model and settings it was run with; details, controls and
