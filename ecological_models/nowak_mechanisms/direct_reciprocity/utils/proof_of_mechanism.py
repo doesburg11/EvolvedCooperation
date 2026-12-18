@@ -16,10 +16,10 @@ Tests the core predictions of ecological direct reciprocity:
   4. No direct reciprocity: both random partners AND memory off; complete ablation.
   5. Cost too high: helping cost overwhelms any partnership benefit; cooperation
      must decline regardless of mechanism.
-  6. Long partnerships: moderate persistence (0.97) amplifies productive coop-coop
-     pairs. Very high persistence (0.99) HURTS because cooperators cannot escape
+  6. Long partnerships: moderate persistence (0.97) gives about the same mean as the
+     baseline (lower in 4 of 5 seeds; README, check of 2026-12-18). Very high persistence (0.99) HURTS because cooperators cannot escape
      bad partnerships fast enough — the base persistence overwhelms differential
-     dissolution. This reveals an optimal partnership-length regime.
+     dissolution (an explanation, not measured). An optimal length is not shown.
   7. Short partnerships: even low persistence (0.65, ~3 steps average) does not
      kill the mechanism because fast turnover lets cooperators reach the partner
      market quickly.

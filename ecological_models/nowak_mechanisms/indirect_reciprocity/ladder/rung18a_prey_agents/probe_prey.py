@@ -139,7 +139,7 @@ def main():
     L = slice(1501, GENS + 1)
     lines = [__doc__.split("\n\n")[0], "", "GLOBAL BIRTH PLACEMENT: every offspring on a uniformly random empty cell (diagnostic)." if GLOBAL else "", f"{GENS} steps, seeds {SEEDS}, start {R.MAIN} (17a2 main). Columns: p_catch beta delta arm "
              "seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) "
-             "| mean g at 1000, late mean g | late disc / uncond / defector share"]
+             "| mean g at 1000, late mean g | late uncond / disc / defector share"]
     for r in res:
         gs = r["gs"]
         late = np.nanmean(gs[L], axis=0) if np.isfinite(gs[L, 0]).any() else np.full(6, np.nan)

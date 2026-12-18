@@ -47,9 +47,9 @@ The only structure is the dyadic partnership graph.
 
 Together, they show that direct reciprocity can maintain or modestly promote cooperation under a
 suitable partnership structure, but invasion from rare in the ecological model is weak and unreliable:
-it is not a reliable origin of cooperation there. The ecological model also suggests that partnership duration has an optimal range: too-long
-partnerships (very high base persistence) reduced cooperation in exploratory runs because high-cost
-initial encounters with non-cooperators persist too long before the differential-dissolution signal kicks in.
+it is not a reliable origin of cooperation there. In exploratory runs very long partnerships (very high base persistence) reduced cooperation; the offered reason,
+that costly first encounters with non-cooperators last too long before the partnership dissolves, was not measured.
+The runs do not show a best partnership length (see the check of 2026-12-18 below).
 
 ---
 
@@ -184,6 +184,25 @@ Results across 5 seeds per scenario (500 steps each):
 
 **10 / 10 scenarios pass.**
 
+**Check of 2026-12-18: the table gives means over 5 seeds, and the seeds differ more than the scenarios do.**
+Change in high-helper frequency (inv_Δ) per seed, from a rerun of the same configurations (the means reproduce
+the table to 3 decimals; per-seed output was not saved before):
+
+| Scenario | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| `direct_reciprocity_baseline` (persistence 0.92) | +0.114 | +0.115 | −0.128 | +0.080 | +0.021 | +0.041 |
+| `long_partnerships` (0.97) | +0.037 | +0.060 | −0.128 | +0.350 | −0.074 | +0.049 |
+| `short_partnerships` (0.65) | −0.068 | −0.117 | +0.132 | +0.307 | −0.049 | +0.041 |
+| `memory_off` | −0.048 | −0.022 | −0.046 | +0.155 | −0.049 | −0.002 |
+| `random_partners` | −0.078 | −0.017 | +0.019 | −0.067 | −0.044 | −0.038 |
+| persistence 0.99 (exploratory) | −0.033 | +0.003 | −0.060 | −0.092 | −0.026 | −0.042 |
+| benefit 0.40 (exploratory) | +0.009 | −0.100 | −0.063 | −0.037 | −0.064 | −0.051 |
+
+`long_partnerships` is below the baseline in 4 of the 5 seeds; its higher mean comes from seed 3. So the runs do not
+show an optimal partnership length, and "amplifies the mechanism" in Finding 3 is not supported. The findings below
+describe 5-seed means and offer explanations; none of the explanations was measured (the model saves no time spent
+with a non-reciprocating partner).
+
 ---
 
 ## Simulation Findings
@@ -217,12 +236,14 @@ The memory mechanism does double duty: it conditions cooperation (reduces exploi
 in bad partnerships) AND triggers faster dissolution (enables cooperators to seek
 better partners). Together these constitute the reciprocity mechanism.
 
-### Finding 3 — There is an optimal partnership length; too-long hurts
+### Finding 3 — Very long partnerships hurt; an optimal length is not shown
 
-`long_partnerships` (persistence = 0.97, mean ~33 steps) amplifies the mechanism:
-invasion frequency +0.049 vs. baseline +0.041. Moderate increases in partnership
-length help because coop-coop pairs accumulate more energy surplus per partnership
-cycle.
+*(Corrected 2026-12-18, see the check above: this heading said "There is an optimal partnership length".)*
+
+`long_partnerships` (persistence = 0.97, mean ~33 steps) has about the same mean as the baseline:
+invasion frequency +0.049 vs. baseline +0.041 (lower than the baseline in 4 of 5 seeds). The explanation first offered here, that moderate
+increases in partnership length help because coop-coop pairs accumulate more energy surplus per
+partnership cycle, is a hypothesis: it was not measured, and a gain is not shown.
 
 However, very high persistence (0.99, mean ~100 steps) causes cooperation to
 DECLINE (tested separately; not in the final proof table). This is because:
@@ -278,8 +299,8 @@ artifact, not a genuine signal of reciprocity quality.
   declines even when memory is intact.
 - Memory is also necessary: without it, cooperators cannot reduce exploitation
   or exit bad partnerships, and cooperation slowly declines.
-- There is an optimal partnership length: moderate persistence amplifies the
-  mechanism; very high persistence traps cooperators in bad partnerships.
+- Very high persistence (0.99) lowered cooperation in exploratory runs; an optimal partnership length is not
+  shown (corrected 2026-12-18), and the reason offered, cooperators trapped in bad partnerships, was not measured.
 
 **What the model does not show:**
 
@@ -357,9 +378,8 @@ Stepwise impact:
 4. The proof utility runs 10 scenarios across 5 seeds and achieves 10 / 10 passing.
 5. Key discovery: very high partnership persistence (0.99) and very high benefit (0.40)
    both hurt cooperation — they amplify non-reciprocating partner exploitation rather
-   than amplifying mutual benefit. This reveals that direct reciprocity has an
-   optimal operating regime, unlike the simple "more persistence = better" intuition
-   from the Moran model.
+   than amplifying mutual benefit. An optimal operating regime is not shown by these runs (corrected 2026-12-18, see the check
+   under the proof table); the explanation was not measured.
 6. This is the first ecological Nowak model without a spatial reproductive assortment
    channel. The genetic/blending-inheritance channel is present but weaker here;
    invasion frequency provides the signal rather than mean trait change.

@@ -1285,7 +1285,7 @@ all findings fixed.
   1,530, the control's near 480 (the screen's no-gift level), the p0 arm's near 1,730. Every death is now a
   starvation death; turnover is about 10 times rung 9a's in the test arm and about 27 times in the control, and
   reciprocators give from stores about 47 units above the line. In the registered unconditional-sharing arm ALLD
-  still took over from ALLC, but by the history entry at step 5,000 the population was reciprocal in every run
+  still took over from ALLC (in 98 of 100 runs; in seeds 1352 and 1312 it peaked at 0.17 and 0.48; added 2026-12-18), but by the history entry at step 5,000 the population was reciprocal in every run
   (100/100, rung 9a 42/100). These results are about the demographic package as registered; they do not attribute
   an effect to a variable population size as such or to any one of its four parts. Gifts still create energy
   (b > c), so the cooperative arms' larger populations partly reflect that imposed conversion. Space, movement and

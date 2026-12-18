@@ -2625,8 +2625,8 @@ cell with an energy cap), then re-implement the result in PredPreyGrass. Rung 14
 - **The change:** a donor turn takes place only if the donor caught a prey in the latest food phase; otherwise the
   turn has no act. Gift sizes ×1, ×2, ×4 of (cost 0.5, benefit 1.5) were piloted, 3 seeds per arm and size.
 - **Result: STOP.** With random births defectors took over at every size (ALLD 0.83 to 0.98 in the test arms, like
-  the shuffled arms). With births on the parent's cell the test arms kept more cooperation at the two smaller
-  sizes (one run of three met E1 at ×1), the shuffled arms did not; no size held the pattern. Donor turns fell to
+  the shuffled arms). With births on the parent's cell the test runs kept more cooperation than the shuffled
+  runs at ×1 (all three runs; one met E1) and in two of three runs at ×2; no size held the pattern. Donor turns fell to
   about one sixth of rung 13d's.
 - **Decision:** under the rule written before the run, rung 14a is not registered and no further size or gate is
   piloted without the user.

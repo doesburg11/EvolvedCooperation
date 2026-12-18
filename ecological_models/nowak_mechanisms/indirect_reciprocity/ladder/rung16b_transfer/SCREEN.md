@@ -18,7 +18,7 @@ receives per unit moved (1 = plain transfer; the ladder so far used 3). Raw outp
 Reading: with a plain transfer (BC = 1) cooperation collapsed in the test arm too, at every transfer size; reputations
 did not rescue it. The ecology as built (random catches, a store that halves each step, starvation at 1) does not by
 itself make a unit of food worth more to the recipient than to the donor. Cooperation held from about BC 2 and filled
-the grid from about 2.5. Shuffled cells were run only at BC 1 and 3. Not run as a registered test: the outcome at
+the grid from about 2.5. Shuffled cells are shown in the table only at BC 1 and 3 (corrected 2026-12-18: they were run at every BC; cooperators there were 0.003 to 0.017 at BC 1.25 to 2.5, see the raw output). Not run as a registered test: the outcome at
 BC = 1 looked predictable.
 
 ## 16b′: help from need (2026-12-02, user's choice of option 1; not registered)

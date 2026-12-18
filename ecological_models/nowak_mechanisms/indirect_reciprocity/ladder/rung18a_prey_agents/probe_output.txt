@@ -10,7 +10,7 @@ its cell with probability P_CATCH (8 units = one prey, which dies; otherwise the
 most stock) now moves towards prey. Start: prey on each cell with probability 0.5 (draws after the placement
 permutation). BETA and DELTA are passed through the unused food argument F = 8 * (10000 * round(100 P_CATCH) + 100 * round(100 BETA) + round(100 DELTA)).
 
-2000 steps, seeds (0, 1), start (0.1, 0.8, 0.1) (17a2 main). Columns: p_catch beta delta arm seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) | mean g at 1000, late mean g | late disc / uncond / defector share
+2000 steps, seeds (0, 1), start (0.1, 0.8, 0.1) (17a2 main). Columns: p_catch beta delta arm seed | extinct at | predators: mean (min) over steps 1501-2000 | prey eaten per step, late mean (16a: 250) | mean g at 1000, late mean g | late uncond / disc / defector share [header corrected 2026-12-18: it read 'disc / uncond / defector'; the numbers are unchanged]
 0.1  0.3  0.02 test     0 |    39 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (5s)
 0.1  0.3  0.02 test     1 |    27 |     0.0 (   0) |    0.0 | nan nan | nan nan nan  (5s)
 0.1  0.3  0.02 shuffled 0 |  1569 |    79.0 (   0) |    6.3 | 0.833 0.765 | 0.000 1.000 0.000  (190s)

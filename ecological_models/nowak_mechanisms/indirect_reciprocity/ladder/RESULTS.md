@@ -1,8 +1,8 @@
 # Indirect Reciprocity Ladder: Results
 
 > **CLOSED (2026-12-02, decided by the user).** The ladder met its registered contrast in the abstract setting
-> through rung 17a2; no step towards the predator-prey-grass ecology kept a reputation contrast (living prey,
-> surplus benefit, PPG port), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
+> through rung 17a2; no step towards the predator-prey-grass ecology established a reputation contrast (living prey: kept in one of two
+> prey settings of a screen, corrected 2026-12-18; surplus benefit and PPG port: none), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
 > Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
 > observation radius); the last would be the one remaining check of why reputations failed there.
 
@@ -551,7 +551,7 @@ Rung 17a2 started from 2% discriminators and 98% defectors; imitation (each step
 
 ## Rung 18a: prey as agents (2026-12-02, screens only)
 
-Rung 17a2 with the random catches replaced by prey agents (death δ, births into empty neighbour cells β, random movement; a predator on a prey's cell catches it with probability p_catch). With certain catches the full predator grid ate every prey within 10 steps and went extinct at step 26. With escape, runs coexisted mainly at β = 0.9 (plus one test run at β = 0.3); every coexisting test run ended with no discriminators and unconditional helpers dominant, and surviving shuffled runs kept helping (mean g 0.47-1.0). With global birth placement (diagnostic) shuffled arms died out within 54 steps and the one surviving test setting was still all unconditional, so these screens do not support local relatedness as a sufficient explanation. Two seeds per cell. **Stopped at the screen:** in this model, living prey did not preserve the discriminator-versus-shuffled contrast; 18b and 18c not started. Details: `rung18a_prey_agents/RESULTS.md`.
+Rung 17a2 with the random catches replaced by prey agents (death δ, births into empty neighbour cells β, random movement; a predator on a prey's cell catches it with probability p_catch). With certain catches the full predator grid ate every prey within 10 steps and went extinct at step 26. With escape, runs coexisted mainly at β = 0.9 (plus one test run at β = 0.3); every coexisting test run ended with discriminators at 99.9 to 100% (corrected 2026-12-18: two column labels in the probe's output were swapped, and this text said unconditional helpers were dominant). Surviving shuffled runs kept helping at p_catch 0.1 (mean g 0.88-1.0, no defectors) and ended with about half defectors and a third fewer predators at p_catch 0.3 (mean g 0.47). With global birth placement (diagnostic) shuffled arms died out within 54 steps and the one surviving test setting was all discriminators on a full grid. Two seeds per cell. **Stopped at the screen:** the reason recorded then, that living prey did not preserve the discriminator-versus-shuffled contrast, holds in one of the two prey settings only; 18b and 18c not started. Details: `rung18a_prey_agents/RESULTS.md`.
 
 ## Rung 18b: benefit from surplus (2026-12-02, theory screen)
 
@@ -565,7 +565,7 @@ The stack (heritable g and b, standing norm, private views, local observation, q
 
 The ladder is closed. In the abstract setting it met its registered contrast through rung 17a2: with help assumed to be worth three times its cost, reputation-based helping was maintained through rung 17a2 (evolving tendencies on a full 50 × 40 grid with local observation, energy, food, starvation and movement), against shuffled-reputation controls that failed. The steps towards a realistic ecology did not keep that result:
 
-- **Living prey (18a, screen):** in the screen, the difference between real and shuffled reputations was not preserved.
+- **Living prey (18a, screen):** in the screen, the difference between real and shuffled reputations was lost in one of the two prey settings and kept in the other (two seeds each; corrected 2026-12-18, when two swapped column labels were found: this line said it was not preserved).
 - **A benefit from the ecology (18b, theory screen):** giving away surplus food gives an effective benefit-to-cost ratio of only about 1.2-1.3, far below the assumed 3.
 - **The predator-prey-grass port (screens):** with the threefold benefit assumed, helping was maintained with real and with shuffled reputations alike. With help to random carnivores anywhere on the grid instead of neighbours, defectors took over with both. The donor-recipient trait-association statistic r (regression of the recipient's helping tendency on the donor's) was 0.88 with neighbours and 0.08 with random recipients, so helping there is consistent with kin selection or spatial assortment, and gives no evidence that reputations are required.
 

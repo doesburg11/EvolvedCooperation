@@ -58,6 +58,8 @@ Final values at history entry 50,000, ranges over the three seeds. E2 counts equ
   arms looked like the shuffled arms. This is the cell that isolates memory of the partner, and it failed.
 - **With births on the parent's cell, the test arms kept more cooperation at the two smaller sizes** (one run of
   three met E1 at ×1; cooperation up to 0.60 at ×1 and 0.54 at ×2) while the shuffled arms did not (at most 0.26).
+  *(Added 2026-12-18: per run this holds at ×1 in all three runs and at ×2 in two of three; the third ×2 test run
+  ended at cooperation 0.07 with ALLD 0.87, inside the shuffled range.)*
   Three runs per cell do not establish a difference, and no cell met the rule.
 - **Larger gifts did worse, not better.** At ×4 every arm ended with ALLD at 0.95 or more.
 - **Ecology:** every arm sat near rung 13d's collapsed controls: 398 to 428 predators, 318 to 356 prey standing,
