@@ -350,7 +350,8 @@ the share rule a step has few acts, so single values are coarse.)
   predators eat the prey down. No registered run of rungs 13b to 13d died out there; gifts created energy in
   those. Two of 36 runs show that this start can fail without that energy, not how often.
 - **What it means:** on the spatial predator-prey base, as on the two well-mixed bases before, conserved gifts did
-  not keep reciprocity against defectors under any rule piloted (five rules over the three pilots). Why is not
+  not keep reciprocity against defectors under any rule piloted (five rules over the three pilots; correction 2026-12-19: the first pilot, on rung 9a's
+  model, kept the 3 : 1 benefit, so conserved gifts were tested in the rung-10 and rung-13d pilots only). Why is not
   tested; the candidates named after the earlier pilots stand (a defector's gain at every first meeting, short
   partnerships, rare returns, failed help, mutation), and here the gain a single gift can bring is small against
   a catch of 20. Three seeds per cell show direction, not rates. By the kill rule rung 9b is recorded as not

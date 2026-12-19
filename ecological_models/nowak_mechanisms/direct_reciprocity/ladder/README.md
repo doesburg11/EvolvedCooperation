@@ -7,7 +7,7 @@
   collapsed with shuffled ones at every main rung from 0 to 13d, up to predators on a grid that live on prey that
   breed, move, eat grass and starve. All of these assume that a gift is worth three times its cost.
 - **Three things a PredPreyGrass world asks for, and what happened to each:**
-  1. *Gifts that only move food* (rung 9b): failed in three pilots. The benefit of a gift is still assumed.
+  1. *Gifts that only move food* (rung 9b): piloted three times, none kept reciprocity. The first pilot (rung 9a's model) tested gifts on need with the 3 : 1 benefit kept; only the two later pilots (rungs 10 and 13d) moved energy one to one, and both failed (corrected 2026-12-19). The benefit of a gift is still assumed.
   2. *Gifts tied to a catch* (rung 14a): gifts allowed only in the step after a catch failed in a pilot at three
      gift sizes; a window of 3 food phases failed with random births; a window of 7 held in a pilot (3 of 3
      runs per arm). The registered run was drafted and not made: a pass was predictable and would not have
@@ -78,7 +78,7 @@ of one cell's regrowth per step); N about 555 (test) and 400-405 (control), prey
 prey caught per step about 45 and 84, prey starved per step about 3 and 25-27; about 365-370 turnovers in the
 test arms. With it the plan's "prey dynamics" is complete in its simplest form. Rung 9b (conserved transfer) piloted a third time 2026-12-08, on
 rung 13d's model: no gift rule kept reciprocity (kill rule applied; stays deferred). **The ladder is closed (2026-12-08, the user's decision): rungs 0 to 13d are
-met with gifts that create energy (b / c = 3); gifts that only move energy failed in three pilots, so the goal row
+met with gifts that create energy (b / c = 3); gifts that only move energy failed in both pilots that tested them (rungs 10 and 13d; a third rung-9b pilot, on rung 9a's model, kept the 3 : 1 gift; corrected 2026-12-19), so the goal row
 (the PredPreyGrass implementation) is not built. Reopened the same day for the goal row with the 3 : 1 gift kept:
 its encounter screen in the PredPreyGrass world was not passed, so the goal rung was not attempted and the closing
 stands. See "Closing decision" below. Then continued from rung 13d one ingredient at a time, at the user's request: the pilot of
@@ -2572,7 +2572,8 @@ rung 9b).**
   and starve. From rung 11a on the result is reported as consistent with direct reciprocity, because space could
   add a contribution from clustering or relatives that no registered control rules out.
 - **What was not reached.** Rung 9b, gifts that only move energy, was screened twice and piloted three times
-  (on rung 9a's, rung 10's and rung 13d's models; five gift rules in all). No rule kept reciprocity against
+  (on rung 9a's, rung 10's and rung 13d's models; five gift rules in all; the first, on rung 9a's model, kept the
+  3 : 1 benefit and only the later two moved energy one to one, corrected 2026-12-19). No rule kept reciprocity against
   defectors. The benefit of a gift is therefore still imposed (b / c = 3) in every met rung. The pilots show that
   these conserved rules failed, not that creating energy is necessary.
 - **Why stop here.** The goal row (a PredPreyGrass implementation in which solo hunters share part of a catch)

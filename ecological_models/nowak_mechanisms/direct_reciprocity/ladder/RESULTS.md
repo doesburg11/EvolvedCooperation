@@ -2994,6 +2994,8 @@ registered: it was screened twice and piloted three times, last on rung 13d's mo
 (`rung9b_conserved_transfer/THEORY_SCREEN_RUNG9B.md`), and no gift rule kept reciprocity (0 of 36 runs met an
 endpoint in the last pilot; 2 of the 36 ended early because the predators died out). The goal row, a PredPreyGrass implementation, is not built.
 
+*Correction (2026-12-19, site fact check):* of the three rung-9b pilots, only the two on rung 10's and rung 13d's models used gifts that move energy one to one; the first, on rung 9a's model, tested gifts on need with the 3 : 1 benefit kept (near neutral at ν = 50, defectors won at ν = 75; `rung9b_conserved_transfer/THEORY_SCREEN_RUNG9B.md`). "Gifts that only move energy failed in three pilots" should read "in both pilots that tested them".
+
 ## Goal row: encounter screen in the PredPreyGrass world (2026-12-08): not passed, hard stop
 
 Reopened at the user's request after the closing, with the 3 : 1 gift kept; one screen and at most one registered
