@@ -111,7 +111,7 @@ pooled H_100 and M_100.
 
 **Compute.** Measured here (one process): 0.46 s per generation in T, 0.75 s in X. Burn-in 2 × 5,000 generations,
 about 1.3 CPU-hours; Stage 0 120 runs × 200 generations, about 4 CPU-hours; Stage 1 240 runs × 200 generations,
-about 7 CPU-hours; dilemma 20 runs × 100 generations, under 1 CPU-hour. Hard stop: one attempt.
+about 8 CPU-hours; dilemma 20 runs × 100 generations, under 1 CPU-hour. Hard stop: one attempt.
 
 **Forecast (R1, made after the disclosed pilot, which ran fixed dispersal).** Burn-in leaves b1 ≠ b2 (density
 dependence active): 90%. Stage 0 picks F = 500: 60% (X drifts more). (a) at n = 2: 85%; at n = 5: 35%. (c) given (a):
