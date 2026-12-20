@@ -174,3 +174,41 @@ entry is changed only after the user agrees with the reading.
 
 Lasts and level 1 for either model, other cells or starts, a port to PredPreyGrass. Each would need a separate
 proposal and the user's approval.
+
+## Disclosure and review findings (2026-12-20, after the draft and code, before any registered run)
+
+**Helper outcomes for Part A have been seen.** The independent review (a fresh agent standing in for Codex, asked
+only to review) wrote its own tagged copy of the model and ran about 30 runs with helper lineages (n = 2 and 5,
+c = 0.8, F = 250, seeds 1-16, outside every registered range; script `kgtag.py` in the session scratchpad, not
+committed). Reported to me and read: at t = 100, helpers / markers about 5-10 at n = 2 (e.g. 1,914 / 217), about
+1.00 at n = 5 (2,612 / 2,601 over 10 runs; about 1.2 at t = 200 over 6 runs); X at n = 2 (4 runs) scattered around
+1 (199/388, 172/138, 47/171, 387/46). Those runs used this draft's resident dispersal genes (b1 = b2 = z*), i.e.
+fixed dispersal (finding 1 below), so they are runs of a different dispersal rule than the authors' model, but
+they are informative about Part A. Any change of horizon, cells or bars for Part A made from now on is made after
+seeing outcomes and must be reported as such. Part B: no outcome has been seen.
+
+**Findings that change the design (to be resolved with the user before registration):**
+1. b1 = b2 = z* with mutation off makes the dispersal rule D = (P − k/2)(b2 − b1)/(k/2) + b1 equal b1 at every
+   density (`kg_model.py`, step 3): Part A as drafted tests fixed dispersal, not the authors' density-dependent
+   model. Needs evolved resident b1, b2 (e.g. a burn-in at z = 0 with mutation on b1, b2 only) or relabelling.
+2. In X the helper's cost (1 − z)·zbar vanishes with zbar near 0, so helpers are neutral by construction: criterion
+   (b) passes almost automatically and dilemma part (ii) is close to a coin flip; dilemma part (i) is 1.00 for any
+   z_h above about 0.01 (clonal siblings). The control's work is done by (c); the dilemma needs a separate measure
+   with the mechanism off and helpers common.
+3. Stage 0 calibrates F in T only; drift in X is several times larger. Calibrate in both arms.
+4. The rationale "z rose to 0.355 in 1,000 generations, so selection is strong" is wrong: mutation alone pulls z
+   towards 0.5. Forecasts for Part A to be restated (with the disclosure above).
+5. This README is behind the code (commit c60e131): founder ids 1..2F, placement from a separate generator, the
+   Stage 0 zero-interval check report-only, and Part B's block-position calibration (Stage 0, seeds 5900-5999).
+6. Part B dilemma part 2 not implemented as written (mean population over all runs, no A vs S comparison), and it
+   is a mechanism-on measure.
+7. Part B's runner skips rung 17b's validator (its start check assumes ALLC = (1, 1)); port it with the start row
+   changed for markers.
+8. Part B shows growth from a 2% group of 40 interacting discriminators, not from single lineages; say so.
+9. Part A's interim rule (stop only if R_T ≤ 1 in both cells) is nearly inert; needs a per-cell rule.
+10-13 (minor): zero-marker rule folded into Stage 0; bootstrap resamples with zero markers dropped and counted;
+   Part B (b) is a non-significance criterion, (c) is the control; the Fisher test ignores shared starting layouts
+   (conservative).
+Confirmed by the review: on the genes branch labels are bookkeeping only (behaviour from g, b; survival per block
+binomial); the shuffled arm with imit_p = 0 differs from the test arm in one thing; the quoted numbers (z_h, refill
+count, speeds, rung 17b and 17a2 figures, kg_model.py hash) are correct.
