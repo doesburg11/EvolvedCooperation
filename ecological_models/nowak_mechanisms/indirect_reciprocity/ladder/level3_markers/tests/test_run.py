@@ -33,3 +33,16 @@ def test_1b_refuses_after_stop(small):
     R.STAGE = "1b"
     with pytest.raises(RuntimeError):
         R.main()
+
+
+def test_validate_run_rejects_bad_start(small):
+    import numpy as np
+    R.STAGE = "0"
+    R.main()
+    d = np.load(small / "raw" / "stage0" / "test_1.npz")
+    R.validate_run(d["counts"], d["genestate"], d["ghist"], True)
+    with pytest.raises(ValueError):
+        R.validate_run(d["counts"], d["genestate"], d["ghist"], False)     # calibration start is not the test start
+    bad = d["counts"].copy(); bad[3, 0] = bad[3, 2] + 1
+    with pytest.raises(ValueError):
+        R.validate_run(bad, d["genestate"], d["ghist"], True)

@@ -67,13 +67,39 @@ def _job(stage, arm, seed, path):
                     grid=GRID, ro=R17.RO, fcap=R17.FCAP, share=R17.SHARE, forage=R17.FORAGE, pdeath=R17.PDEATH,
                     catch=R17.CATCH, genes=True, sigma=R17.SIGMA, rand_place=R17.RAND_PLACE, imit_p=0.0,
                     markers=True, disc_defect=(stage == "0"))
-    counts, genestate = np.asarray(out[0]), np.asarray(out[17])
+    counts, genestate, ghist = np.asarray(out[0]), np.asarray(out[17]), np.asarray(out[18])
+    validate_run(counts, genestate, ghist, stage == "0")
     meta = dict(stage=stage, arm=arm, seed=seed, gens=GENS, code_sha=code_sha(), commit=git_commit(),
                 wall_s=time.time() - t0)
     tmp = path.with_suffix(".tmp.npz")
-    np.savez_compressed(tmp, counts=counts, genestate=genestate, meta=json.dumps(meta))
+    np.savez_compressed(tmp, counts=counts, genestate=genestate, ghist=ghist, meta=json.dumps(meta))
     os.replace(tmp, path)
     return path.name
+
+
+def validate_run(counts, gs, gh, calibration):
+    """Reduced validation (registered in the README instead of rung 17b's full validator, whose start check assumes
+    ALLC = (1, 1)): the model's own in-run checks plus the checks below; raises ValueError on a failure."""
+    counts, gs, gh = np.asarray(counts), np.asarray(gs, float), np.asarray(gh)
+    if counts.shape != (GENS + 1, 3) or gs.shape != (GENS + 1, 6) or gh.shape != (GENS, 8):
+        raise ValueError("shapes")
+    na, nc, n = counts.T
+    if (counts < 0).any() or (na + nc > n).any() or (n > N).any():
+        raise ValueError("label counts inconsistent")
+    dead = np.nonzero(n == 0)[0]
+    live = slice(0, dead[0]) if len(dead) else slice(0, GENS + 1)
+    if len(dead) and ((n[dead[0]:] != 0).any() or not np.isnan(gs[dead[0]:]).all()):
+        raise ValueError("states after extinction not empty / NaN")
+    L = gs[live]
+    if np.isnan(L).any() or (L < 0).any() or (L > 1).any() or (np.abs(L[:, 2:].sum(1) - 1.0) > 1e-9).any():
+        raise ValueError("gene states not in [0, 1] or class shares not summing to 1")
+    nd = round(START[1] * N)
+    row0 = [0.0, 0.0, 0.0, 0.0, 1.0, 0.0] if calibration else [nd / N, 0.0, nd / N, 0.0, 1.0 - nd / N, 0.0]
+    if not np.allclose(gs[0], row0, rtol=0, atol=1e-12):
+        raise ValueError("gene state 0 is not the registered start")
+    mut, elig, cons, ref, una, intd, hlp, efl = gh.T
+    if (mut > elig).any() or (cons > intd + ref).any() or (hlp + efl != intd).any():
+        raise ValueError("gene audit inconsistent")
 
 
 def load(path):
@@ -83,6 +109,13 @@ def load(path):
     if meta["code_sha"] != code_sha() or c.shape != (GENS + 1, 3) or tuple(c[0]) != (round(START[2] * N), round(START[0] * N), N):
         raise RuntimeError(f"{path.name}: other code, length or start")
     return d, meta
+
+
+def took_over(gs):
+    """Rung 17b's takeover rule on the last 100 states: mean g >= 0.8 and discriminator share >= 0.8 (averages over
+    states), no extinction."""
+    w = np.asarray(gs, float)[-100:]
+    return bool(not np.isnan(w).any() and w[:, 0].mean() >= 0.8 and w[:, 2].mean() >= 0.8)
 
 
 def DM(counts, t):
@@ -143,9 +176,16 @@ def analyse():
                         p_D_gt_M=binomtest(gt, gt + lt, 0.5, alternative="greater").pvalue if gt + lt else 1.0,
                         p_M_gt_D=binomtest(lt, gt + lt, 0.5, alternative="greater").pvalue if gt + lt else 1.0,
                         report={str(t): tally("stage1", arm, seeds, t)[1:] for t in T_REPORT},
-                        mean_n_late=float(np.mean([load(RAW / "stage1" / f"{arm}_{s}.npz")[0]["counts"][-100:, 2].mean()
-                                                   for s in seeds])))
+                        late_n=[float(load(RAW / "stage1" / f"{arm}_{s}.npz")[0]["counts"][-100:, 2].mean())
+                                for s in seeds],
+                        took_over=[took_over(load(RAW / "stage1" / f"{arm}_{s}.npz")[0]["genestate"]) for s in seeds])
     A, S = res["test"], res["shuffled"]
+    late_A = [v for v, t in zip(A.pop("late_n"), A["took_over"]) if t]
+    late_S = S.pop("late_n")
+    A["took_over"], S["took_over"] = int(sum(A["took_over"])), int(sum(S["took_over"]))
+    group = dict(note="measured with the mechanism on (descriptive)", mean_late_n_test_takeover_runs=(
+        float(np.mean(late_A)) if late_A else None), mean_late_n_shuffled=float(np.mean(late_S)),
+        larger=bool(late_A and np.mean(late_A) > np.mean(late_S)))
     a = A["D_gt_M"] >= A_MIN and A["p_D_gt_M"] < P_A
     b = S["p_D_gt_M"] >= P_S
     nr = len(seeds)
@@ -155,7 +195,8 @@ def analyse():
     pf = float(pf)
     dilemma = bool(S["p_M_gt_D"] < 0.05)
     out = dict(verdict="arises: passed" if (a and b and c) else "arises: failed", a=a, b=b, c=c, p_fisher=pf,
-               dilemma_part_shuffled_markers_beat_discriminators=dilemma, arms=res, code_sha=code_sha(),
+               dilemma_part_shuffled_markers_beat_discriminators=dilemma, group_comparison_mechanism_on=group,
+               dilemma_yes=bool(dilemma and group["larger"]), arms=res, code_sha=code_sha(),
                commit=git_commit())
     (DATA / "stage1_summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

@@ -1,8 +1,10 @@
 # Level 3 ("arises") by the full test: Kanwal & Gardner and indirect-reciprocity rung 17b, pre-registration
 
-**Status: DRAFT (2026-12-20), not agreed. No code written, no run made, nothing new seen.** Needs the user's
-approval (CLAUDE.md section 3, point 8: both lines are at a hard stop) and a Codex review before it is called
-done (section 4). It reopens two finished tests for one purpose only: adding the comparisons the research framework
+**Status: DRAFT, revision R1 (2026-12-20), not agreed.** Code and tests written (commits on branch
+`claude/magical-lovelace-svzi0q`); no registered run made. **Part A helper outcomes were seen in a reviewer's
+pilot** (section "Disclosure and review findings"); Part B outcomes were not. Needs the user's approval of this
+revision (CLAUDE.md section 3, point 8: both lines are at a hard stop) and a Codex review before it is called done
+(section 4); the review so far was by an independent agent standing in for Codex. It reopens two finished tests for one purpose only: adding the comparisons the research framework
 (PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4, "Evolution") requires for **arises** that the original
 registrations lacked. It changes no earlier verdict.
 
@@ -39,129 +41,136 @@ finish): met in both originals; the neutral-marker trials here end at a fixed ho
 
 ## Part A: Kanwal & Gardner, rare helper lineages against neutral markers
 
-**Model.** `density_dependent_dispersal/kg_model.py` at the Stage M commit (0ec0c0f), the authors' life cycle: 50,000
-breeders, n per patch, k = 100 clonal offspring each, survival 0.5 + 0.5(1 − z)·zbar times a patch factor
-U(0.5, 1), density-dependent dispersal with cost c, breeders drawn from residents and immigrants.
+**Model and code.** `density_dependent_dispersal/kg_lineage.py` (runner `run_lineage_test.py`, tests
+`tests/test_kg_lineage.py`, `tests/test_run_lineage_test.py`): `kg_model.step` (hash 0b0df2bb174d5bf8, the Stage M
+code) with a fourth column on every row, the **founder id** (0 resident, 1..F helper founders, F+1..2F marker
+founders), copied to offspring and moved with the row through shuffle, survival, dispersal and breeder selection.
+Every random draw is made in the same order as `kg_model.step`; a test checks that the first three columns follow
+`kg_model.step` exactly on the same seed, T and X paths, with and without mutation. b1 and b2 mutate at rate m, z at
+a separate rate m_z. An empty-patch refill keeps its random draw but gives z = 0 and id 0, and is counted.
 
-**Changes (one flag, `lineage = True`; with it off the code must stay byte-identical to 0ec0c0f on the Stage M
-paths, checked by test):**
-1. A fourth juvenile and breeder column, the founder tag (0 resident, 1 helper founder, 2 marker founder), copied to
-   offspring unchanged and moved with the row through the X shuffle, dispersal and breeder selection.
-2. Mutation off (m = 0 for z, b1 and b2), so a lineage's z is its founder's z and later mutants cannot feed either
-   class. The original runs had mutation on; this is the framework's "later mutation switched off" for invasion
-   measures.
-3. Empty-patch refill (the authors' rule draws a random z) gives z = 0 and tag 0 under this flag, and is counted.
-   Expected about none (one refill in the 60 Stage M runs).
-4. Per generation, record the number of breeders with tag 1 and with tag 2, and the net-cost share (Stage M's
-   rec[5] / rec[6]) restricted to tag-1 juveniles.
+**Burn-in (R1, review finding 1).** One per cell: from b1 = b2 = z*(n, c), z = 0 and id 0 everywhere, 5,000
+generations with b1 and b2 mutating at the authors' rate (0.01, steps of ±0.05) and z not mutating, under the authors'
+density-dependent dispersal rule. Seeds 400 (n = 2) and 401 (n = 5). The final state is the resident population of
+every run of the cell, both arms (with z = 0 everywhere, shuffling juveniles changes nothing, so one burn-in serves
+both). Reported, not tested: mean b1 and b2 in the two halves of the last 1,000 generations, the dispersal rate,
+refills and the spread of b1 and b2. Residents keep their individual b1 and b2 values.
 
-**Start.** All residents z = 0, b1 = b2 = the authors' z*(n, c), tag 0. Then F helper founders (tag 1, z = z_h) and
-F marker founders (tag 2, z = 0) replace breeder slot 0 in 2F distinct patches drawn uniformly at random without
-replacement (seeded, first draws of the run), so every founder is alone in its patch among resident breeders.
-Founders of both kinds are introduced at generation 0, the same number, the same placement rule, the same age.
+**Start of a test run.** The cell's burn-in state, all mutation off. F helper founders (z = z_h) and F marker founders
+(z = 0) take over the z and id of breeder slot 0 in 2F distinct patches drawn uniformly without replacement from a
+separate generator (seed + 2,000,003); each keeps the b1 and b2 of the breeder it replaces. The first F drawn patches
+get the helpers, the next F the markers. Founders of both kinds: same number, same placement rule, same age, same
+dispersal-gene distribution. Placements are identical across arms and z values for the same seed.
 
-**Cells.** (n, c) = (2, 0.8) and (5, 0.8), as Stage M.
+**Cells.** (n, c) = (2, 0.8) and (5, 0.8). **Helper value z_h.** Primary: the cell's Stage M T-arm endpoint mean z
+(equal-weight mean of the ten runs' zbar, three decimals, read from `data/stage_m_summary.json` by the runner): 0.384
+at n = 2, 0.307 at n = 5. Secondary (reported, does not change the verdict): z_h = 0.1.
 
-**Helper value z_h.** Primary: the cell's Stage M T-arm endpoint mean z (equal-weight mean of the ten runs' zbar):
-0.384 at n = 2 and 0.307 at n = 5 (computed from `data/stage_m_summary.json` when the code is written; the numbers
-here are rounded and will be frozen to three decimals in the amendment that registers the code). Secondary (reported,
-does not change the verdict): z_h = 0.1, a small step from no helping.
+**Arms.** T (the authors' model) and X (juveniles permuted across patches before survival, Stage M's shuffle). X
+removes relatedness among patch-mates and, because a helper's cost is (1 − z)·zbar with zbar near 0 when helpers are
+rare and scattered, **it removes the cost and the benefit together**: rare helpers are close to neutral in X by
+construction (review finding 2). X also changes kin competition and drift (finding 3).
 
-**Arms.** T (authors' model) and X (juveniles permuted across patches before survival, Stage M's shuffle). X removes
-relatedness among patch-mates; as recorded for Stage M it also changes local genotype mix, competition and dispersal
-evolution, here with dispersal genes frozen (no mutation), so the last of these does not apply.
+**Stage 0, calibration of F (sees no helper values).** Two marker groups only (ids 1..500 and 501..1000, all z = 0),
+**both arms**, both cells, seeds 200-229, 200 generations, F = 500. For each candidate F in {100, 250, 500} (the
+first F ids of each group), the 95% run-bootstrap interval of ln(Σ group-1 breeders / Σ group-2 breeders) at
+generation 100 (10,000 resamples, generator seed 0; resamples with an empty group dropped and counted). **Rule:** F
+= the smallest candidate whose half-width is at most 0.20 in all four cell-arm combinations; if none, F = 500 and the
+half-widths are reported. Whether each interval contains 0 and the number of runs with an empty group are reported
+only (twelve nested intervals; the tagging is checked by unit tests).
 
-**Stage 0, calibration of F (before Stage 1, sees no helper values).** Runs with two marker groups only (tags 1 and 2
-both z = 0; no helpers), T arm, both cells, seeds 200-229, 200 generations, F = 500. For each candidate F in {100,
-250, 500} (using the first F founders of each group, in draw order), compute the 95% run-bootstrap interval of
-ln(Σ tag-1 breeders / Σ tag-2 breeders) at generation 100 (10,000 resamples, seed 0). **Rule:** F = the smallest
-candidate whose interval half-width is at most 0.20 in both cells; if none, F = 500 and the half-width is reported.
-The interval must contain 0 (a check of the tagging code; if it does not, stop and report).
+**Stage 1 (the test).** For each cell, arm and z_h: 30 runs, seeds 300-329, 200 generations, F from Stage 0. Run in
+two halves (seeds 300-314, then 315-329) around the interim check.
 
-**Stage 1 (the test).** For each cell, arm and z_h: 30 runs, seeds 300-329 (shared across arms and z values by label;
-not paired draw by draw), 200 generations, F from Stage 0.
-
-**Measures.** H_t and M_t = number of breeders with tag 1 and tag 2 at generation t. R = Σ_runs H_100 / Σ_runs M_100
-(pooled over the 30 runs). 95% intervals by bootstrap over runs (10,000 resamples, seed 0), for R and for
-R_T / R_X (runs resampled independently within each arm). Primary horizon t = 100; t = 25, 50 and 200 reported.
+**Measures.** H_t and M_t = breeders descending from helper and marker founders at generation t. R = Σ_runs H_100 /
+Σ_runs M_100. 95% intervals by run bootstrap (10,000 resamples, generator seed 0; resamples with Σ M = 0 dropped and
+counted), for R in each arm and for R_T / R_X (arms resampled independently). Primary horizon t = 100 (unchanged
+from the first draft); t = 25, 50 and 200 reported.
 
 **Criteria, per cell (primary z_h):**
-- (a) T: lower 95% bound of R_T above 1 (helper lineages grew faster than markers);
-- (b) X: lower 95% bound of R_X at or below 1 (not shown to grow faster than markers);
-- (c) lower 95% bound of R_T / R_X above 1.
+- (a) T: lower 95% bound of R_T above 1;
+- (b) X: lower 95% bound of R_X at or below 1 (the framework's literal "they do not"; near-automatic here, see Arms);
+- (c) lower 95% bound of R_T / R_X above 1 (the substantive control).
 
-A cell **passes** if (a), (b) and (c) hold. **Arises: passed** if both cells pass; **passed at one setting** if one
-does; **failed** if neither. If a T or X run's marker total is 0 at t = 100 in more than 5 of 30 runs, the cell is
-**inconclusive** (markers lost; the measure is unstable), whatever the ratio.
+A cell **passes** if (a), (b) and (c) hold. **Arises: passed** if both cells pass, **passed at one setting** if one,
+**failed** if neither. A cell with more than 5 of 30 runs ending with no marker breeders at t = 100 in either arm
+is **inconclusive**.
 
-**Dilemma (reported with the level).** Registered as **yes** in a cell if (i) the net-cost share among helper
-juveniles in T is at least 0.95 over generations 1-100 (inside a mixed patch a helper's own survival is lower than a
-non-helper's), and (ii) in the X arm, R_X point estimate is at most 1 (with the mechanism off, helping does not pay);
-the group benefit is built into the survival rule (a patch of helpers has higher survival). Otherwise "not shown".
-Part (ii) does not establish a within-group disadvantage over the whole life cycle; (i) is the direct measure.
+**Dilemma (R1, review finding 2), measured with the mechanism off and helpers common.** Per cell, 10 runs (seeds
+500-509, 100 generations) of the X arm from the burn-in state with half of all breeders, drawn uniformly (generator
+seed + 3,000,017), turned into helpers (z = z_h primary), all mutation off. **Within-group disadvantage:** the
+helper share of breeders at generation 100, averaged over the 10 runs, has a run-bootstrap upper 95% bound below 0.5.
+**Group benefit:** from the survival rule, a patch of helpers survives at 0.5 + 0.5(1 − z_h)z_h > 0.5, the rate of a
+patch without helping (holds for any z_h in (0, 1); recorded, not simulated). **Dilemma: yes** if both hold.
+The earlier net-cost share (1.00 for any z_h above about 0.01, because of clonal siblings) is reported only.
 
-**Interim and kill rule.** After seeds 300-314 of every arm-cell-z combination: stop for futility if R_T (primary
-z_h) is at or below 1.0 in both cells (pooled over those 15 runs; the reference is the same batch's markers). Stop for
-error if any run crashed, or marker or helper totals are 0 at generation 0 (placement bug). The interim reads only
-pooled H_100 and M_100 of the 15 runs.
+**Interim and kill rule (R1, finding 9).** After seeds 300-314 of every combination: for each cell, if R_T (primary
+z_h, pooled over those 15 runs, the same batch's markers as reference) is at or below 1.0, that cell stops (its
+remaining runs are not made; it counts as not passing). If both cells stop, the part stops. The check reads only
+pooled H_100 and M_100.
 
-**Compute.** About 0.35 s per generation for T and 0.75 s for X under load (Stage M): Stage 0 about 1 CPU-hour,
-Stage 1 (240 runs × 200 generations) about 8 CPU-hours. Hard stop: one attempt.
+**Compute.** Measured here (one process): 0.46 s per generation in T, 0.75 s in X. Burn-in 2 × 5,000 generations,
+about 1.3 CPU-hours; Stage 0 120 runs × 200 generations, about 4 CPU-hours; Stage 1 240 runs × 200 generations,
+about 7 CPU-hours; dilemma 20 runs × 100 generations, under 1 CPU-hour. Hard stop: one attempt.
 
-**Forecast (before any data).** Stage 0 picks F = 250 or 500: 70%. (a) in both cells: 70% (the mean z rose from 0 to
-0.355 within 1,000 generations in Stage M, so selection is strong; the risk is that a lone founder in its patch
-gains less than the mutation-fed population did, through kin competition). (b) in both cells: 90%. Arises passed in
-both cells: 60%. Dilemma yes in both cells: 85%.
+**Forecast (R1, made after the disclosed pilot, which ran fixed dispersal).** Burn-in leaves b1 ≠ b2 (density
+dependence active): 90%. Stage 0 picks F = 500: 60% (X drifts more). (a) at n = 2: 85%; at n = 5: 35%. (c) given (a):
+80%. Arises passed in both cells: 25%; in at least one: 70%. Dilemma yes in both cells: 85%.
 
 ## Part B: indirect reciprocity rung 17b, neutral markers and a single-change control
 
-**Model.** `rung17b_imitation/model.py` at the 17b commit (eb3ea16), imitation off (`imit_p = 0`), which reproduces
-rung 17a2 exactly: grid, energy, food, starvation, heritable help genes (g, b) with μ = 0.001 and σ = 0.05, offspring
-placed in random order, q = 0.8, b / c = 3. Founder labels are lineages, never mutated.
+**Model and code.** `nowak_mechanisms/indirect_reciprocity/ladder/level3_markers/` (`model.py`, a copy of rung 17b's
+model with two flags; runner `run.py`; tests in `tests/`). Rung 17b's setting with imitation off (`imit_p = 0`, which
+is rung 17a2 exactly): grid 50 × 40, energy, food, starvation, heritable help genes (g, b) with μ = 0.001 and σ = 0.05,
+offspring placed in random order, q = 0.8, b / c = 3. Founder labels are lineages, never mutated. Flag `markers`:
+the ALLC label block starts with genes (0, 0). With both flags off, outputs equal rung 17b's model on the same seed
+(test). **Labels are bookkeeping only** on this branch (review, item 14: behaviour from g and b; survival a binomial
+per block; labels used for counters). Because individuals are indexed by label block, a run with markers and the same
+run without them use the same random draws on different individuals from the second step on, so index order could
+still favour a block; the calibration stage tests this.
 
-**Change (one flag; with it off the outputs must equal 17b's on the same seeds, checked by test):** 17b's start has no
-ALLC-labelled individuals. Under the flag, the ALLC label block is used as the **marker lineage**: 40 individuals with
-genes (0, 0), identical to the resident defectors except for the label. The start is 40 discriminators (genes (1, 0),
-DISC label), 40 markers (genes (0, 0), ALLC label) and 1,920 defectors (genes (0, 0), ALLD label), positions uniformly
-random as in 17b. **Before coding, verify that on the genes branch the label affects nothing but the lineage
-bookkeeping** (behaviour from genes only; a first read found labels used in audit counters, e.g. unable helps by
-former-ALLD donors, and inability set by the energy store); start-consistency checks that tie the ALLC label to genes (1, 1) are
-changed for this flag only and tested.
+**Start.** 40 discriminators (genes (1, 0), DISC label), 40 markers (genes (0, 0), ALLC label) and 1,920 defectors
+(genes (0, 0), ALLD label), positions uniformly random as in 17b. The 40 discriminators interact with each other:
+this is growth from a 2% group placed at random, not from single lineages (17b's screens found takeover in 0-2 of 4
+runs from 0.5%).
 
-**Arms (both without imitation, so they differ only in the reputation information):**
-- **A (test):** reputations intact.
-- **S (shuffled):** 17b's shuffled arm (a discriminator consults the view of a uniformly random other individual
-  instead of the recipient's), with imit_p = 0.
+**Stage 0, calibration (R1).** Flag `disc_defect`: the DISC block also starts as defectors, so both tagged groups
+are neutral. Test arm, 100 runs, seeds 5900-5999, 1,000 states. **Rule:** a two-sided exact sign test of D against M
+at state 1,000 (ties excluded) with p < 0.05 stops Part B (block position biases the comparison).
 
-100 runs each, **seeds 5800-5899** (fresh), 1,000 states (17b's takeover was complete by state 1,000 in every run
-that took over; median first state with mean g ≥ 0.8 was 45).
+**Arms (both without imitation, so they differ only in the reputation information):** A (test, reputations intact)
+and S (17b's shuffled arm: a discriminator consults the view of a uniformly random other individual instead of the
+recipient's). 100 runs each, seeds 5800-5899, 1,000 states, in two halves (5800-5849, then 5850-5899) around the
+interim check.
 
-**Measures.** D_t and M_t = numbers of living DISC-label and ALLC-label (marker) individuals at state t. Primary
-t = 1,000; t = 100 and 300 reported. Per run, the comparison is D_1000 against M_1000 (equal founder numbers, so
-counts compare growth directly); ties (including both 0) are excluded.
+**Measures.** D_t and M_t = living DISC-label and ALLC-label individuals at state t; primary t = 1,000, t = 100 and
+300 reported. Per run, D_1000 against M_1000; ties (including both 0, and extinct runs) excluded.
 
-**Criteria:**
-- (a) A: D > M in at least 60 of 100 runs and an exact one-sided sign test (D > M against D < M, ties excluded)
-  gives p < 0.01;
-- (b) S: the same sign test gives p ≥ 0.05 (not shown to grow faster than markers);
-- (c) the number of runs with D > M is larger in A than in S, exact one-sided Fisher test p < 0.01.
+**Criteria:** (a) A: D > M in at least 60 of 100 runs and an exact one-sided sign test p < 0.01; (b) S: the same
+test p ≥ 0.05 (non-significance; S is expected to favour markers); (c) runs with D > M more frequent in A than in S,
+exact one-sided Fisher test p < 0.01 (the arms share seeds and starting layouts, which the test ignores; conservative).
+**Arises: passed** if (a), (b) and (c) hold; otherwise **failed**.
 
-**Arises: passed** if (a), (b) and (c) hold; otherwise **failed**. An extinct run (population below 3) counts as a
-tie. Runs that end early by error invalidate the arm (one repair, as 17a2).
+**Dilemma.** **Yes** if in S markers out-grow discriminators (one-sided sign test M > D, p < 0.05: with the
+mechanism off, defectors living among discriminators do better) **and** the mean population over the last 100 states
+of A runs in which discriminators took over (17b's rule on the last 100 states: mean g ≥ 0.8 and discriminator share
+≥ 0.8) exceeds that of S runs. The second part is measured with the mechanism on and is reported as such.
 
-**Dilemma (reported with the level).** Registered as **yes** if in S markers out-grow discriminators (sign test
-M > D, p < 0.05; with the mechanism off, defectors living among discriminators do better), and the late mean
-population in runs where discriminators took over in A exceeds that of S runs (all-defector groups smaller; 17b:
-1,621 against 625). Otherwise "not shown".
+**Validation (R1, review finding 7): reduced, registered here.** Rung 17b's full validator is tied to its own run
+records (its start check assumes ALLC = (1, 1)). Each run passes the model's own in-run checks (including the label
+mutation check) and `validate_run`: shapes; label counts non-negative, ALLD + ALLC ≤ n ≤ capacity; after an
+extinction all counts 0 and gene states NaN; live gene states in [0, 1] with class shares summing to 1; state 0
+equal to the registered start (or the calibration start); gene audit consistent (mutants ≤ eligible births,
+consultations ≤ encounters, helps + execution failures = intended helps).
 
-**Interim and kill rule.** After seeds 5800-5849 in both arms: stop for futility if D > M in fewer than 25 of the 50
-A runs; stop for error on any crash or a start that does not hold 40 / 40 / 1,920.
+**Interim and kill rule.** After seeds 5800-5849 in both arms: stop for futility if D > M in fewer than 25 of the
+50 A runs. Any crash or failed validation stops the stage.
 
-**Compute.** Rung 17a2's test runs took about 760 s per 4,000 states (17b: 38.1 CPU-hours for 300 runs); 1,000 states
-about 190 s, so A about 5 CPU-hours and S less. Hard stop: one attempt; no other starts, fractions or seeds.
+**Compute.** Measured here (one process, first 100 states): about 0.18 s per state in A, 0.03 s in S. About 5
+CPU-hours for A, 1 for S, about 1 for the calibration. Hard stop: one attempt; no other starts, fractions or seeds.
 
-**Forecast (before any data).** (a): 85% (17b A took over in 73/100 from the same start, and markers are defectors,
-which lose in those runs). (b): 90% (17b's shuffled arm: 0/100 takeovers). Arises passed: 80%. Dilemma yes: 85%.
+**Forecast (before any Part B data).** Calibration passes: 85%. (a): 85%. (b): 90%. Arises passed: 75% (including the
+calibration). Dilemma yes: 85%.
 
 ## Reporting
 
@@ -212,3 +221,13 @@ seeing outcomes and must be reported as such. Part B: no outcome has been seen.
 Confirmed by the review: on the genes branch labels are bookkeeping only (behaviour from g, b; survival per block
 binomial); the shuffled arm with imit_p = 0 differs from the test arm in one thing; the quoted numbers (z_h, refill
 count, speeds, rung 17b and 17a2 figures, kg_model.py hash) are correct.
+
+## Revision R1 (2026-12-20, the user chose option 1: keep Part A with full disclosure)
+
+Changes from the first draft, all made after the disclosed Part A pilot: burn-in of the dispersal genes (finding 1);
+X described as removing cost and benefit together, (c) named the substantive control, dilemma measured in a separate
+common-helper X run (finding 2); Stage 0 in both arms (finding 3); forecasts restated and the wrong rationale removed
+(finding 4); text synced with the code (finding 5); Part B dilemma implemented as written and labelled (finding 6);
+reduced validation registered (finding 7); group start stated (finding 8); per-cell interim rule (finding 9); bootstrap
+drops and counts empty-marker resamples (finding 11). **Unchanged:** cells, helper values, seeds, founder rule,
+primary horizon t = 100 and the bars of (a)-(c) in both parts.
