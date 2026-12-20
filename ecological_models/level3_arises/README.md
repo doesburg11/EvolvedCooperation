@@ -1,9 +1,8 @@
 # Level 3 ("arises") by the full test: Kanwal & Gardner and indirect-reciprocity rung 17b, pre-registration
 
-**Status: revision R1 registered (agreed with the user 2026-12-20), before any registered run.** Code and tests on
-branch `claude/magical-lovelace-svzi0q` (commit 0e3f2e7 and its parents). **Part A helper outcomes were seen in a
-reviewer's pilot** (section "Disclosure and review findings"); Part B outcomes were not. Runs go on the user's machine,
-after a Codex review of R1 (CLAUDE.md section 4; the review so far was by an independent agent standing in for Codex).
+**Status: revision R1 registered (agreed with the user 2026-12-20), with amendment A1 (code fixes after the Codex
+review, no design change; end of this file). No registered run made before A1.** **Part A helper outcomes were seen in a
+reviewer's pilot** (section "Disclosure and review findings"); Part B outcomes were not. Runs on the user's machine.
 A Codex finding that changes the design is recorded as a dated amendment before any run. It reopens two finished tests
 for one purpose only: adding the comparisons the research framework (PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4,
 "Evolution") requires for **arises** that the original registrations lacked. It changes no earlier verdict.
@@ -172,19 +171,16 @@ CPU-hours for A, 1 for S, about 1 for the calibration. Hard stop: one attempt; n
 **Forecast (before any Part B data).** Calibration passes: 85%. (a): 85%. (b): 90%. Arises passed: 75% (including the
 calibration). Dilemma yes: 85%.
 
-## How to run (user's machine, repo root, after the Codex review)
+## How to run (user's machine, repo root; amended in A1)
 
 1. `./.conda/bin/python -m pytest -n 8 ecological_models/density_dependent_dispersal/tests
    ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/level3_markers/tests
-   ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17b_imitation/tests` (all must pass; the
-   checks so far ran on Python 3.13, the pinned environment is 3.11).
-2. Part B (outcomes unseen, run first): in `ladder/level3_markers/run.py` set `STAGE` in turn to `"0"`, `"1a"`,
-   `"interim"`, `"1b"`, `"analyse"`, each time running
-   `./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level3_markers.run`.
-   Stop where a stage says STOP. `WORKERS = 28`.
-3. Part A: in `density_dependent_dispersal/run_lineage_test.py` set `STAGE` in turn to `"burnin"`, `"0"`, `"1a"`,
-   `"interim"`, `"1b"`, `"dilemma"`, `"analyse"`, each time running
-   `./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_lineage_test`. `WORKERS = 30`.
+   ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17b_imitation/tests` (exit code 0).
+2. Part A: `./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_lineage_test <stage>` for the
+   stages `burnin`, `0`, `1a`, `interim`, `1b`, `dilemma`, `analyse` in this order (the stage is a command-line
+   argument; no file is edited between stages). `1b` refuses to run if the interim check stopped both cells.
+3. Part B: `./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level3_markers.run
+   <stage>` for `0`, `1a`, `interim`, `1b`, `analyse`.
 4. Commit the summaries in `data/` (raw output stays under `~/simulation_results/`); results go to `RESULTS.md` in
    this folder.
 
@@ -247,3 +243,21 @@ common-helper X run (finding 2); Stage 0 in both arms (finding 3); forecasts res
 reduced validation registered (finding 7); group start stated (finding 8); per-cell interim rule (finding 9); bootstrap
 drops and counts empty-marker resamples (finding 11). **Unchanged:** cells, helper values, seeds, founder rule,
 primary horizon t = 100 and the bars of (a)-(c) in both parts.
+
+## Amendment A1 (2026-12-20, before any registered run): code fixes after the Codex review
+
+Codex review of R1 (gpt-6.1-sol, medium), one full review and two targeted re-reviews. Findings and fixes, none of them
+a change to the registered design:
+1. Part B's provenance hash covered the whole runner, including the stage setting, so outputs of one stage were
+   rejected by the next. Now: the model code, every registered setting (including rung 17b's parameters) and the
+   source of the job function; not the stage, workers or paths. The stage is a command-line argument in both parts.
+2. Part A's analysis could crash when every marker was lost, before reaching the registered "inconclusive"; now
+   inconclusive is decided first, on marker loss only (as registered). R_X = 0 with R_T > 0 gives (c) passed.
+3. Part B's Fisher test (criterion c) counted ties as non-wins; the registration excludes ties (as in the sign tests).
+   Now the 2 × 2 table is wins and losses per arm. Codex's example where this changes the verdict is a unit test.
+4. Both job queues kept launching after a failure. Now at most WORKERS jobs are in flight and a new one is submitted
+   only after every finished job succeeded, so a failure stops all launching (running jobs finish).
+Tests: 47 for the two parts and 594 of rung 17b pass on the pinned Python 3.11 (exit code 0).
+
+**Order of the parts (the user's choice, 2026-12-20):** Part A is run first. Part B, whose outcomes are unseen, has not
+been run; an earlier note that its summaries were committed was mistaken (no Part B run was made).

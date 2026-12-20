@@ -1,7 +1,7 @@
 """Runner and analysis for the level-3 "arises" test, Part A (ecological_models/level3_arises/README.md).
 
-Edit STAGE below, then run from the repo root:
-    ./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_lineage_test
+From the repo root, per stage:
+    ./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_lineage_test <stage>
 
 Stages, in this order (each refuses to start without the previous one's summary in data/level3/):
   "burnin"   one burn-in per cell (no helping; b1, b2 evolve under the authors' rule), G_BURN generations, seeds
@@ -24,7 +24,7 @@ import json
 import os
 import subprocess
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 
 import numpy as np
@@ -153,10 +153,20 @@ def jobs_for(stage, F=None, cells=None):
 
 
 def _pool(todo, fn):
+    """Run jobs with at most WORKERS in flight; a new job is submitted only after one finishes without error, so
+    the first failure stops all launching (jobs already running finish) and is re-raised."""
+    todo = list(todo)
     with ProcessPoolExecutor(WORKERS) as ex:
-        futs = [ex.submit(fn, *args) for args in todo]
-        for f in as_completed(futs):
-            print("finished", f.result(), flush=True)      # raises (stops the stage) if a run crashed
+        live = {ex.submit(fn, *args) for args in todo[:WORKERS]}
+        nxt = len(live)
+        while live:
+            done, live = wait(live, return_when=FIRST_COMPLETED)
+            names = [f.result() for f in done]              # any failure raises here, before any new submission
+            for name in names:
+                print("finished", name, flush=True)
+                if nxt < len(todo):
+                    live.add(ex.submit(fn, *todo[nxt]))
+                    nxt += 1
 
 
 def execute(stage_dir, jobs):
@@ -200,6 +210,8 @@ def ratio_interval(H, M, rng):
     hs, ms = H[idx].sum(1), M[idx].sum(1)
     keep = ms > 0
     r = hs[keep] / ms[keep]
+    if len(r) == 0:
+        return None, None, r, int((~keep).sum())
     lo, hi = np.percentile(r, [2.5, 97.5])
     return float(lo), float(hi), r, int((~keep).sum())
 
@@ -315,10 +327,21 @@ def analyse():
                                                          max(1.0, sum(d["M"][t] for _, d in runs))) for t in SNAPS},
                                 refills=int(sum(np.nansum(d["empty"]) for _, d in runs)))
             bt, bx = res["T"].pop("boots"), res["X"].pop("boots")
-            m = min(len(bt), len(bx))
-            r_lo = float(np.percentile(bt[:m] / bx[:m], 2.5))
-            a, b, cc = res["T"]["lo"] > 1.0, res["X"]["lo"] <= 1.0, r_lo > 1.0
-            inconclusive = max(res["T"]["zero_marker_runs"], res["X"]["zero_marker_runs"]) > ZERO_MARKER_LIMIT
+            # registered: more than ZERO_MARKER_LIMIT runs without markers in either arm -> inconclusive, whatever the
+            # ratio; decided before any ratio is used, so an undefined ratio cannot stop the analysis
+            # (len 0 means every resample of that arm had no markers: R undefined, so also marker loss)
+            inconclusive = (max(res["T"]["zero_marker_runs"], res["X"]["zero_marker_runs"]) > ZERO_MARKER_LIMIT
+                            or len(bt) == 0 or len(bx) == 0)
+            if inconclusive:
+                r_lo, a, b, cc = None, False, False, False
+            else:
+                m = min(len(bt), len(bx))
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    q = bt[:m] / bx[:m]                       # R_X = 0 with R_T > 0 gives inf (T above X)
+                q = q[~np.isnan(q)]                           # 0 / 0: no helpers in either arm's resample
+                q = np.minimum(q, np.finfo(float).max)        # percentile interpolation is undefined at inf
+                r_lo = float(np.percentile(q, 2.5)) if len(q) else None
+                a, b, cc = res["T"]["lo"] > 1.0, res["X"]["lo"] <= 1.0, r_lo is not None and r_lo > 1.0
             cells[key] = dict(primary=(zh != Z_SECONDARY), stopped_at_interim=False, T=res["T"], X=res["X"],
                               ratio_T_over_X_lo=r_lo, a=bool(a), b=bool(b), c=bool(cc),
                               passes=bool(a and b and cc and not inconclusive), inconclusive=bool(inconclusive))
@@ -335,7 +358,10 @@ def analyse():
     print(json.dumps(summary, indent=1))
 
 
-def main():
+def main(stage=None):
+    global STAGE
+    if stage is not None:
+        STAGE = stage
     if STAGE == "burnin":
         burnin()
         return
@@ -364,4 +390,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

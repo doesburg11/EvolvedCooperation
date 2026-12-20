@@ -44,3 +44,41 @@ def test_stage1b_refuses_when_every_cell_stopped(small):
     R.STAGE = "1b"
     with pytest.raises(RuntimeError):
         R.main()
+
+
+def test_all_markers_lost_is_inconclusive_not_a_crash():
+    import numpy as np
+    rng = np.random.default_rng(0)
+    lo, hi, r, dropped = R.ratio_interval(np.full(30, 5.0), np.zeros(30), rng)
+    assert lo is None and hi is None and len(r) == 0 and dropped == R.BOOT
+
+
+def _mark(i, d):
+    import pathlib
+    import time
+    pathlib.Path(d, f"{i}").touch()
+    if i == 0:
+        raise RuntimeError("fast failure")
+    time.sleep(0.2)
+    return i
+
+
+def test_pool_stops_launching_after_failure(monkeypatch, tmp_path):
+    monkeypatch.setattr(R, "WORKERS", 2)
+    with pytest.raises(RuntimeError):
+        R._pool([(i, str(tmp_path)) for i in range(20)], _mark)
+    # job 0 fails at once; only the job already in flight (1) may have started, nothing after it
+    assert {p.name for p in tmp_path.iterdir()} <= {"0", "1"}
+
+
+def test_x_helpers_lost_is_not_inconclusive(small, monkeypatch):
+    """R_X = 0 (X helpers gone, markers alive) must give (c) passed, not inconclusive (registered rule: marker loss)."""
+    import numpy as np
+    rng = np.random.default_rng(0)
+    lo, hi, bx, _ = R.ratio_interval(np.zeros(30), np.full(30, 5.0), rng)
+    assert lo == 0.0 and len(bx) == R.BOOT
+    lo_t, _, bt, _ = R.ratio_interval(np.full(30, 9.0), np.full(30, 5.0), rng)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        q = bt / bx
+    q = np.minimum(q[~np.isnan(q)], np.finfo(float).max)     # as in analyse()
+    assert np.percentile(q, 2.5) > 1.0

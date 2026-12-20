@@ -46,3 +46,64 @@ def test_validate_run_rejects_bad_start(small):
     bad = d["counts"].copy(); bad[3, 0] = bad[3, 2] + 1
     with pytest.raises(ValueError):
         R.validate_run(bad, d["genestate"], d["ghist"], True)
+
+
+def test_code_sha_ignores_execution_controls(monkeypatch):
+    sha = R.code_sha()
+    monkeypatch.setattr(R, "STAGE", "analyse")
+    monkeypatch.setattr(R, "WORKERS", 3)
+    assert R.code_sha() == sha
+    monkeypatch.setattr(R, "GENS", 999)                  # a registered setting does change it
+    assert R.code_sha() != sha
+    monkeypatch.setattr(R, "GENS", 1000)
+    assert R.code_sha() == sha
+    monkeypatch.setattr(R.R17, "PDEATH", 0.2)            # so does a rung-17b parameter used by the job
+    assert R.code_sha() != sha
+
+
+def test_fisher_excludes_ties(monkeypatch):
+    # Codex's case: A 65 wins / 35 losses, S 13 wins / 7 losses / 80 ties -> tie-excluded Fisher p ~ 0.595, (c) fails
+    import numpy as np
+    seeds = list(range(100))
+    monkeypatch.setattr(R, "SEEDS_1A", seeds[:50]); monkeypatch.setattr(R, "SEEDS_1B", seeds[50:])
+    table = {"test": [(5, 1)] * 65 + [(1, 5)] * 35, "shuffled": [(5, 1)] * 13 + [(1, 5)] * 7 + [(0, 0)] * 80}
+
+    def fake_tally(stage_dir, arm, sd, t):
+        rows = table[arm]
+        gt = sum(d > m for d, m in rows); lt = sum(d < m for d, m in rows)
+        return rows, gt, lt, len(rows) - gt - lt
+
+    class D(dict):
+        pass
+
+    def fake_load(path):
+        d = D(counts=np.full((R.GENS + 1, 3), 10), genestate=np.zeros((R.GENS + 1, 6)))
+        return d, {}
+
+    monkeypatch.setattr(R, "tally", fake_tally)
+    monkeypatch.setattr(R, "load", fake_load)
+    written = {}
+    monkeypatch.setattr(R, "DATA", type("P", (), {"__truediv__": lambda self, n: type("F", (), {
+        "write_text": lambda self2, t: written.setdefault("s", t)})()})())
+    R.analyse()
+    import json
+    s = json.loads(written["s"])
+    assert s["a"] and s["b"] and not s["c"] and abs(s["p_fisher"] - 0.595) < 0.01 and s["verdict"] == "arises: failed"
+
+
+def _mark(i, d):
+    import pathlib
+    import time
+    pathlib.Path(d, f"{i}").touch()
+    if i == 0:
+        raise RuntimeError("fast failure")
+    time.sleep(0.2)
+    return i
+
+
+def test_pool_stops_launching_after_failure(monkeypatch, tmp_path):
+    monkeypatch.setattr(R, "WORKERS", 2)
+    with pytest.raises(RuntimeError):
+        R._pool([(i, str(tmp_path)) for i in range(20)], _mark)
+    # job 0 fails at once; only the job already in flight (1) may have started, nothing after it
+    assert {p.name for p in tmp_path.iterdir()} <= {"0", "1"}

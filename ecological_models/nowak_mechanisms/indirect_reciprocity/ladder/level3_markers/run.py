@@ -1,8 +1,8 @@
 """Runner and analysis for the level-3 "arises" test, Part B (ecological_models/level3_arises/README.md).
 
 Rung 17b's setting (its runner's constants), imitation off, start 40 discriminators (DISC label), 40 markers
-(ALLC label, genes (0, 0)) and 1,920 defectors (ALLD label), 1,000 states. Edit STAGE, then from the repo root:
-    ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level3_markers.run
+(ALLC label, genes (0, 0)) and 1,920 defectors (ALLD label), 1,000 states. From the repo root, per stage:
+    ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level3_markers.run <stage>
 
 Stages, in order (each refuses to start without the previous summary in data/):
   "0"        calibration: the DISC block also starts as defectors (disc_defect), test arm, seeds 5900-5999;
@@ -17,11 +17,12 @@ Raw output: ~/simulation_results/ir_level3/ (one .npz per run, outside the repos
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import os
 import subprocess
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 
 import numpy as np
@@ -50,7 +51,15 @@ A_MIN, P_A, P_S, P_FISHER, P_CAL = 60, 0.01, 0.05, 0.01, 0.05
 
 
 def code_sha():
-    return hashlib.sha256((HERE / "model.py").read_bytes() + Path(__file__).read_bytes()).hexdigest()[:16]
+    """Provenance: the model code and the registered settings, not execution controls (STAGE, WORKERS, paths)."""
+    r17 = {k: getattr(R17, k) for k in ("Q", "O", "E", "A", "K", "B_", "C_", "S_", "P_EMP", "R_REP", "MEMORY", "LAM",
+                                        "KAPPA", "STARVE", "THETA", "FREE_SPACE", "SPACE", "RO", "FCAP", "SHARE",
+                                        "FORAGE", "PDEATH", "CATCH", "SIGMA", "RAND_PLACE")}
+    settings = json.dumps(dict(GENS=GENS, T_PRIMARY=T_PRIMARY, START=START, MU=MU, ARMS=ARMS, SEEDS_0=SEEDS_0,
+                               SEEDS_1A=SEEDS_1A, SEEDS_1B=SEEDS_1B, N=N, GRID=GRID, FOOD=FOOD, R17=r17),
+                          sort_keys=True)
+    job_src = inspect.getsource(_job)                     # the call into the model (flags, imit_p)
+    return hashlib.sha256((HERE / "model.py").read_bytes() + settings.encode() + job_src.encode()).hexdigest()[:16]
 
 
 def git_commit():
@@ -136,9 +145,24 @@ def execute(stage, arms, seeds):
             else:
                 todo.append((stage[0], arm, s, p))
     print(f"stage {stage}: {len(todo)} runs to do on {WORKERS} workers")
+    _pool(todo, _job)
+
+
+def _pool(todo, fn):
+    """Run jobs with at most WORKERS in flight; a new job is submitted only after one finishes without error, so
+    the first failure stops all launching (jobs already running finish) and is re-raised."""
+    todo = list(todo)
     with ProcessPoolExecutor(WORKERS) as ex:
-        for f in as_completed([ex.submit(_job, *j) for j in todo]):
-            print("finished", f.result(), flush=True)
+        live = {ex.submit(fn, *args) for args in todo[:WORKERS]}
+        nxt = len(live)
+        while live:
+            done, live = wait(live, return_when=FIRST_COMPLETED)
+            names = [f.result() for f in done]              # any failure raises here, before any new submission
+            for name in names:
+                print("finished", name, flush=True)
+                if nxt < len(todo):
+                    live.add(ex.submit(fn, *todo[nxt]))
+                    nxt += 1
 
 
 def tally(stage_dir, arm, seeds, t):
@@ -188,8 +212,8 @@ def analyse():
         larger=bool(late_A and np.mean(late_A) > np.mean(late_S)))
     a = A["D_gt_M"] >= A_MIN and A["p_D_gt_M"] < P_A
     b = S["p_D_gt_M"] >= P_S
-    nr = len(seeds)
-    pf = fisher_exact([[A["D_gt_M"], nr - A["D_gt_M"]], [S["D_gt_M"], nr - S["D_gt_M"]]],
+    # registered: ties (including both 0 and extinct runs) are excluded, as in the sign tests
+    pf = fisher_exact([[A["D_gt_M"], A["D_lt_M"]], [S["D_gt_M"], S["D_lt_M"]]],
                       alternative="greater")[1]
     a, b, c = bool(a), bool(b), bool(pf < P_FISHER)
     pf = float(pf)
@@ -202,7 +226,10 @@ def analyse():
     print(json.dumps(out, indent=1))
 
 
-def main():
+def main(stage=None):
+    global STAGE
+    if stage is not None:
+        STAGE = stage
     if STAGE == "0":
         calibrate()
         return
@@ -223,4 +250,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
