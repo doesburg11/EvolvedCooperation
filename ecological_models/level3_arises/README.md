@@ -1,12 +1,12 @@
 # Level 3 ("arises") by the full test: Kanwal & Gardner and indirect-reciprocity rung 17b, pre-registration
 
-**Status: DRAFT, revision R1 (2026-12-20), not agreed.** Code and tests written (commits on branch
-`claude/magical-lovelace-svzi0q`); no registered run made. **Part A helper outcomes were seen in a reviewer's
-pilot** (section "Disclosure and review findings"); Part B outcomes were not. Needs the user's approval of this
-revision (CLAUDE.md section 3, point 8: both lines are at a hard stop) and a Codex review before it is called done
-(section 4); the review so far was by an independent agent standing in for Codex. It reopens two finished tests for one purpose only: adding the comparisons the research framework
-(PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4, "Evolution") requires for **arises** that the original
-registrations lacked. It changes no earlier verdict.
+**Status: revision R1 registered (agreed with the user 2026-12-20), before any registered run.** Code and tests on
+branch `claude/magical-lovelace-svzi0q` (commit 0e3f2e7 and its parents). **Part A helper outcomes were seen in a
+reviewer's pilot** (section "Disclosure and review findings"); Part B outcomes were not. Runs go on the user's machine,
+after a Codex review of R1 (CLAUDE.md section 4; the review so far was by an independent agent standing in for Codex).
+A Codex finding that changes the design is recorded as a dated amendment before any run. It reopens two finished tests
+for one purpose only: adding the comparisons the research framework (PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4,
+"Evolution") requires for **arises** that the original registrations lacked. It changes no earlier verdict.
 
 ## Why
 
@@ -171,6 +171,22 @@ CPU-hours for A, 1 for S, about 1 for the calibration. Hard stop: one attempt; n
 
 **Forecast (before any Part B data).** Calibration passes: 85%. (a): 85%. (b): 90%. Arises passed: 75% (including the
 calibration). Dilemma yes: 85%.
+
+## How to run (user's machine, repo root, after the Codex review)
+
+1. `./.conda/bin/python -m pytest -n 8 ecological_models/density_dependent_dispersal/tests
+   ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/level3_markers/tests
+   ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17b_imitation/tests` (all must pass; the
+   checks so far ran on Python 3.13, the pinned environment is 3.11).
+2. Part B (outcomes unseen, run first): in `ladder/level3_markers/run.py` set `STAGE` in turn to `"0"`, `"1a"`,
+   `"interim"`, `"1b"`, `"analyse"`, each time running
+   `./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level3_markers.run`.
+   Stop where a stage says STOP. `WORKERS = 28`.
+3. Part A: in `density_dependent_dispersal/run_lineage_test.py` set `STAGE` in turn to `"burnin"`, `"0"`, `"1a"`,
+   `"interim"`, `"1b"`, `"dilemma"`, `"analyse"`, each time running
+   `./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_lineage_test`. `WORKERS = 30`.
+4. Commit the summaries in `data/` (raw output stays under `~/simulation_results/`); results go to `RESULTS.md` in
+   this folder.
 
 ## Reporting
 
