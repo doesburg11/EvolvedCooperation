@@ -30,9 +30,15 @@ A registered lasts test for Kanwal & Gardner at 1,000 breeders
 (2026-12-21; the first was inconclusive, stopped at its budget check): in the primary cell (two breeders per patch)
 unconditional defectors and half-helpers each fixed less often and grew more slowly than neutral markers (D0: 0 against
 64 fixations; Dhalf: 12 against 60), and with juveniles shuffled across patches both spread. So Kanwal & Gardner is
-**level 2 at 1,000 breeders, dilemma** (the dilemma shown in the level-3 test); not level 1 (arises and lasts at
-different sizes; no run with defectors arising by mutation). The shuffle changes more than relatedness.
-A level-1 test at 1,000 breeders is registered and coded, not yet run ([`ecological_models/level1_kg/`](ecological_models/level1_kg/README.md)).
+level 2 at 1,000 breeders, dilemma. **Level 1 passed (2026-12-22,
+[`ecological_models/level1_kg/`](ecological_models/level1_kg/RESULTS.md), one attempt):** at 1,000 breeders a rare
+helper left more descendants than neutral markers (5.9 times by generation 50; 12,215 against 47 fixations; with the
+shuffle 0.75, none fixed), helpers lost ground
+in mixed groups without kin structure (dilemma), and in 20 of 20 runs of 200,000 generations helping rose from zero to
+about 0.38 and its 1,000-generation moving average stayed above the floor of 0.24 while D0 and Dhalf immigrants kept arriving and mutation went on (shuffle:
+about 0.10 in 20 of 20). So Kanwal & Gardner is **level 1 at 1,000 breeders (n = 2, c = 0.8), dilemma**, against the
+two named invaders, the first entry at level 1; an island model, not predators in PredPreyGrass. The shuffle changes
+more than relatedness.
 
 ## Main Achievements
 

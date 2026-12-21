@@ -1,0 +1,2368 @@
+{
+ "code_sha": "f96d7e27add930df",
+ "commit": "678a5839c38e0b44a8821d4a15757c31b2a65a57",
+ "label": "level 1 at 1,000 breeders (n = 2, c = 0.8), against D0 and Dhalf, over 200,000 generations on the registered smoothed floor; lasts passed at the second attempt; dilemma",
+ "cells": {
+  "n2_c0.8": {
+   "n": 2,
+   "c": 0.8,
+   "primary": true,
+   "partA": {
+    "verdict": "passed",
+    "criteria": {
+     "a": "passed",
+     "b": "passed",
+     "b2": "passed",
+     "c1": "passed",
+     "c2": "passed"
+    },
+    "T": {
+     "K": 64000,
+     "K_registered": 64000,
+     "fH": 12215,
+     "fM": 47,
+     "u": 0,
+     "lost": 51738,
+     "R50": 5.869899161247762,
+     "R100": 30.788250149746645,
+     "lo_a": 5.670453675323769,
+     "lo_c1": 5.670453675323769,
+     "undefined_resamples": 0,
+     "p_more": 0.0,
+     "p_more_censored_as_marker": 0.0,
+     "helper_rate_cp": [
+      0.18782105273325322,
+      0.19392575259395103
+     ],
+     "by_burnin": {
+      "650": {
+       "trials": 12800,
+       "fH": 2379,
+       "fM": 7,
+       "R50": 5.419130153073621
+      },
+      "651": {
+       "trials": 12800,
+       "fH": 2299,
+       "fM": 7,
+       "R50": 5.1375904704463204
+      },
+      "652": {
+       "trials": 12800,
+       "fH": 2553,
+       "fM": 9,
+       "R50": 5.913222196848595
+      },
+      "653": {
+       "trials": 12800,
+       "fH": 2554,
+       "fM": 9,
+       "R50": 7.029746209624259
+      },
+      "654": {
+       "trials": 12800,
+       "fH": 2430,
+       "fM": 15,
+       "R50": 5.919496166484119
+      }
+     },
+     "refill_trials": 0,
+     "refill_note": false,
+     "cpu_h": 7.440507620262779,
+     "lo_c2": 6.705303014267005
+    },
+    "X": {
+     "K": 61000,
+     "K_registered": 61000,
+     "fH": 0,
+     "fM": 74,
+     "u": 2,
+     "lost": 60924,
+     "R50": 0.7543741808650065,
+     "R100": 0.3954288414120982,
+     "lo_a": 0.6515458087290215,
+     "lo_c1": 0.6515458087290215,
+     "undefined_resamples": 0,
+     "p_more": 1.0,
+     "p_more_censored_as_marker": 1.0,
+     "helper_rate_cp": [
+      0.0,
+      6.0471605192767154e-05
+     ],
+     "by_burnin": {
+      "650": {
+       "trials": 12200,
+       "fH": 0,
+       "fM": 14,
+       "R50": 0.7680678466076696
+      },
+      "651": {
+       "trials": 12200,
+       "fH": 0,
+       "fM": 14,
+       "R50": 0.815179891572203
+      },
+      "652": {
+       "trials": 12200,
+       "fH": 0,
+       "fM": 14,
+       "R50": 0.7359281939434611
+      },
+      "653": {
+       "trials": 12200,
+       "fH": 0,
+       "fM": 17,
+       "R50": 0.7355048859934853
+      },
+      "654": {
+       "trials": 12200,
+       "fH": 0,
+       "fM": 15,
+       "R50": 0.7145569620253165
+      }
+     },
+     "refill_trials": 0,
+     "refill_note": false,
+     "cpu_h": 5.0030460892452835
+    },
+    "status": {
+     "T": null,
+     "X": null
+    },
+    "r2_invader_rates": {
+     "D0": {
+      "fI": 0,
+      "u": 0,
+      "trials": 59000,
+      "upper": 6.252142603237798e-05
+     },
+     "Dhalf": {
+      "fI": 12,
+      "u": 0,
+      "trials": 59000,
+      "upper": 0.00035525412055833355
+     }
+    }
+   },
+   "partB": {
+    "shares_g100": [
+     0.019,
+     0.091,
+     0.0,
+     0.0,
+     0.044,
+     0.0,
+     0.0,
+     0.274,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0428,
+    "upper95": 0.10010000000000001,
+    "within_group_disadvantage": true,
+    "helper_patch_survival": 0.618272,
+    "group_benefit": true,
+    "dilemma": "yes",
+    "crashed_runs": 0,
+    "refills": 0
+   },
+   "partC": {
+    "verdict": "passed",
+    "criteria": {
+     "L1": "passed",
+     "L2": "passed",
+     "L3": "passed"
+    },
+    "floor": 0.24,
+    "T_holds": 20,
+    "X_below": 20,
+    "pairs_T_above": 20,
+    "runs": {
+     "800": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3591330649022784,
+       "terminal_mean": 0.37836155213391637,
+       "mean_last5000": 0.38182326469531724,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.368,
+         "max_generations": 458
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.352,
+         "max_generations": 122801
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08859120856656136,
+       "terminal_mean": 0.1130936331979417,
+       "mean_last5000": 0.1052766486247246,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.192,
+         "max_generations": 95401
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.158,
+         "max_generations": 935
+        }
+       }
+      }
+     },
+     "801": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.35257208035750953,
+       "terminal_mean": 0.37921578352044777,
+       "mean_last5000": 0.3825680728843728,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.382,
+         "max_generations": 390
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.38,
+         "max_generations": 717
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08607719394192827,
+       "terminal_mean": 0.10303469229005657,
+       "mean_last5000": 0.10269216482556953,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.2,
+         "max_generations": 491
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.15,
+         "max_generations": 118801
+        }
+       }
+      }
+     },
+     "802": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3609212049175403,
+       "terminal_mean": 0.3794521099565247,
+       "mean_last5000": 0.38282924286207215,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.364,
+         "max_generations": 74091
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.378,
+         "max_generations": 53601
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08901637555192975,
+       "terminal_mean": 0.1219085030854556,
+       "mean_last5000": 0.11248866157813454,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.174,
+         "max_generations": 28037
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.15,
+         "max_generations": 71601
+        }
+       }
+      }
+     },
+     "803": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.36207569333078754,
+       "terminal_mean": 0.3863425548164941,
+       "mean_last5000": 0.38306306841122695,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.358,
+         "max_generations": 1631
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.39,
+         "max_generations": 481
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09004229708185085,
+       "terminal_mean": 0.10281838286611616,
+       "mean_last5000": 0.10322788496367562,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.178,
+         "max_generations": 32371
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 44101
+        }
+       }
+      }
+     },
+     "804": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3551849515143185,
+       "terminal_mean": 0.39010580880583684,
+       "mean_last5000": 0.3804661644986746,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.326,
+         "max_generations": 1588
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 6.0,
+         "share_10_or_more": 0.414,
+         "max_generations": 3289
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09127413441569569,
+       "terminal_mean": 0.09632201881852262,
+       "mean_last5000": 0.1002289583865834,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.158,
+         "max_generations": 1132
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.152,
+         "max_generations": 126401
+        }
+       }
+      }
+     },
+     "805": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3611033613903637,
+       "terminal_mean": 0.37162369285216784,
+       "mean_last5000": 0.3811604961211579,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 6.0,
+         "share_10_or_more": 0.406,
+         "max_generations": 1172
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.382,
+         "max_generations": 44001
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08929727790546713,
+       "terminal_mean": 0.10117076384572049,
+       "mean_last5000": 0.10260770717077985,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.184,
+         "max_generations": 122963
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 859
+        }
+       }
+      }
+     },
+     "806": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.35387766745873706,
+       "terminal_mean": 0.3956438208864379,
+       "mean_last5000": 0.38674844611280723,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.334,
+         "max_generations": 4028
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.352,
+         "max_generations": 1722
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09113249696651747,
+       "terminal_mean": 0.10136843696405468,
+       "mean_last5000": 0.10664482690968359,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.18,
+         "max_generations": 195001
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.17,
+         "max_generations": 442
+        }
+       }
+      }
+     },
+     "807": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.35787861111979874,
+       "terminal_mean": 0.38016512527120255,
+       "mean_last5000": 0.3864595579588901,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.338,
+         "max_generations": 1116
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.5,
+         "share_10_or_more": 0.39,
+         "max_generations": 146001
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08893618428571244,
+       "terminal_mean": 0.11144547470920418,
+       "mean_last5000": 0.1004483267045925,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.202,
+         "max_generations": 1112
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.156,
+         "max_generations": 1379
+        }
+       }
+      }
+     },
+     "808": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3599578595157145,
+       "terminal_mean": 0.37367140559069073,
+       "mean_last5000": 0.3850248322347015,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.388,
+         "max_generations": 487
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.382,
+         "max_generations": 147201
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.0895315166867017,
+       "terminal_mean": 0.10577094122064153,
+       "mean_last5000": 0.10183014089747892,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.184,
+         "max_generations": 961
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.164,
+         "max_generations": 104401
+        }
+       }
+      }
+     },
+     "809": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3556513446589961,
+       "terminal_mean": 0.3573885686847111,
+       "mean_last5000": 0.3869074099718696,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.376,
+         "max_generations": 739
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.366,
+         "max_generations": 1042
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08849187634331519,
+       "terminal_mean": 0.1306900266422649,
+       "mean_last5000": 0.10623603731999005,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.184,
+         "max_generations": 3404
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.134,
+         "max_generations": 301
+        }
+       }
+      }
+     },
+     "810": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3605995710331481,
+       "terminal_mean": 0.39567978180237,
+       "mean_last5000": 0.3837000631487001,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.356,
+         "max_generations": 7350
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.386,
+         "max_generations": 3220
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09157054982980481,
+       "terminal_mean": 0.10391828128342048,
+       "mean_last5000": 0.10453321071523088,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.182,
+         "max_generations": 148201
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.158,
+         "max_generations": 334
+        }
+       }
+      }
+     },
+     "811": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3587619229656193,
+       "terminal_mean": 0.3916842568860775,
+       "mean_last5000": 0.39495748769850864,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.358,
+         "max_generations": 163
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.392,
+         "max_generations": 2080
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08848391831207618,
+       "terminal_mean": 0.10937605977298807,
+       "mean_last5000": 0.10953179370017242,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.174,
+         "max_generations": 899
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.166,
+         "max_generations": 75601
+        }
+       }
+      }
+     },
+     "812": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3618820195189546,
+       "terminal_mean": 0.38327843795751904,
+       "mean_last5000": 0.3899734663524258,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.342,
+         "max_generations": 2105
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.346,
+         "max_generations": 1541
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08963504323387406,
+       "terminal_mean": 0.1089475955183035,
+       "mean_last5000": 0.10054903209308097,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.182,
+         "max_generations": 56201
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.166,
+         "max_generations": 232
+        }
+       }
+      }
+     },
+     "813": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3568388896050674,
+       "terminal_mean": 0.37072238948364017,
+       "mean_last5000": 0.38607382158708153,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.368,
+         "max_generations": 3184
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.356,
+         "max_generations": 2261
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08986423406903304,
+       "terminal_mean": 0.09273396550279606,
+       "mean_last5000": 0.10580279736987432,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.202,
+         "max_generations": 89809
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.182,
+         "max_generations": 110401
+        }
+       }
+      }
+     },
+     "814": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3613011202594862,
+       "terminal_mean": 0.38662956947530097,
+       "mean_last5000": 0.3852468860494669,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.392,
+         "max_generations": 455
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.376,
+         "max_generations": 162801
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09048606300635584,
+       "terminal_mean": 0.09071055948798211,
+       "mean_last5000": 0.1016834776128719,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.168,
+         "max_generations": 720
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.204,
+         "max_generations": 32801
+        }
+       }
+      }
+     },
+     "815": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.35809076103477855,
+       "terminal_mean": 0.3733264469332323,
+       "mean_last5000": 0.39019651056986665,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.5,
+         "share_10_or_more": 0.358,
+         "max_generations": 379
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.378,
+         "max_generations": 2138
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.0884631384062086,
+       "terminal_mean": 0.12175549775889952,
+       "mean_last5000": 0.11369850868931339,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.18,
+         "max_generations": 173401
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.166,
+         "max_generations": 780
+        }
+       }
+      }
+     },
+     "816": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3496395206546722,
+       "terminal_mean": 0.40616749636704846,
+       "mean_last5000": 0.3833351384979166,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.376,
+         "max_generations": 244
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.388,
+         "max_generations": 4370
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09018360639235834,
+       "terminal_mean": 0.10451605041636619,
+       "mean_last5000": 0.10219071062159962,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.184,
+         "max_generations": 124419
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.172,
+         "max_generations": 18215
+        }
+       }
+      }
+     },
+     "817": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3579483883865323,
+       "terminal_mean": 0.3948328125836567,
+       "mean_last5000": 0.38243915565679515,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.382,
+         "max_generations": 388
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.34,
+         "max_generations": 19201
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08969413910171715,
+       "terminal_mean": 0.09461827029992681,
+       "mean_last5000": 0.10273148603420452,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.168,
+         "max_generations": 47132
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 45345
+        }
+       }
+      }
+     },
+     "818": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.3581548890010745,
+       "terminal_mean": 0.4043504864026,
+       "mean_last5000": 0.38743499648219093,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 5.0,
+         "share_10_or_more": 0.386,
+         "max_generations": 336
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.346,
+         "max_generations": 188001
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09075687377975737,
+       "terminal_mean": 0.09137855426473569,
+       "mean_last5000": 0.09952506237879809,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 47541
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.186,
+         "max_generations": 61601
+        }
+       }
+      }
+     },
+     "819": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.36144458759579723,
+       "terminal_mean": 0.349732064705761,
+       "mean_last5000": 0.3787397886204472,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.37,
+         "max_generations": 419
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.372,
+         "max_generations": 3352
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08931643371516793,
+       "terminal_mean": 0.11526363874835681,
+       "mean_last5000": 0.09847903891723159,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.188,
+         "max_generations": 105772
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.166,
+         "max_generations": 409
+        }
+       }
+      }
+     }
+    },
+    "hard_failure": false
+   },
+   "label": "level 1 at 1,000 breeders (n = 2, c = 0.8), against D0 and Dhalf, over 200,000 generations on the registered smoothed floor; lasts passed at the second attempt; dilemma"
+  },
+  "n5_c0.8": {
+   "n": 5,
+   "c": 0.8,
+   "primary": false,
+   "partA": {
+    "verdict": "passed",
+    "criteria": {
+     "a": "passed",
+     "b": "passed",
+     "b2": "passed",
+     "c1": "passed",
+     "c2": "passed"
+    },
+    "T": {
+     "K": 32000,
+     "K_registered": 32000,
+     "fH": 2830,
+     "fM": 29,
+     "u": 0,
+     "lost": 29141,
+     "R50": 2.1092802201238197,
+     "R100": 5.167327492485771,
+     "lo_a": 1.9950439880704223,
+     "lo_c1": 1.9950439880704223,
+     "undefined_resamples": 0,
+     "p_more": 0.0,
+     "p_more_censored_as_marker": 0.0,
+     "helper_rate_cp": [
+      0.08534844262512961,
+      0.09160149817395011
+     ],
+     "by_burnin": {
+      "660": {
+       "trials": 6400,
+       "fH": 643,
+       "fM": 9,
+       "R50": 2.7059419311276165
+      },
+      "661": {
+       "trials": 6400,
+       "fH": 487,
+       "fM": 2,
+       "R50": 1.800155159038014
+      },
+      "662": {
+       "trials": 6400,
+       "fH": 626,
+       "fM": 5,
+       "R50": 2.1398385913426266
+      },
+      "663": {
+       "trials": 6400,
+       "fH": 551,
+       "fM": 8,
+       "R50": 1.9165157004830917
+      },
+      "664": {
+       "trials": 6400,
+       "fH": 523,
+       "fM": 5,
+       "R50": 2.032555879494655
+      }
+     },
+     "refill_trials": 0,
+     "refill_note": false,
+     "cpu_h": 4.011433613787782,
+     "lo_c2": 2.0291207920074545
+    },
+    "X": {
+     "K": 52000,
+     "K_registered": 52000,
+     "fH": 0,
+     "fM": 47,
+     "u": 2,
+     "lost": 51951,
+     "R50": 0.9248261642949547,
+     "R100": 0.6031237564663748,
+     "lo_a": 0.8337785743393056,
+     "lo_c1": 0.8337785743393056,
+     "undefined_resamples": 0,
+     "p_more": 1.0,
+     "p_more_censored_as_marker": 1.0,
+     "helper_rate_cp": [
+      0.0,
+      7.093747332063543e-05
+     ],
+     "by_burnin": {
+      "660": {
+       "trials": 10400,
+       "fH": 0,
+       "fM": 7,
+       "R50": 0.8118250045762402
+      },
+      "661": {
+       "trials": 10400,
+       "fH": 0,
+       "fM": 5,
+       "R50": 0.8873009391588403
+      },
+      "662": {
+       "trials": 10400,
+       "fH": 0,
+       "fM": 10,
+       "R50": 0.9429399420405716
+      },
+      "663": {
+       "trials": 10400,
+       "fH": 0,
+       "fM": 14,
+       "R50": 0.9733467945482079
+      },
+      "664": {
+       "trials": 10400,
+       "fH": 0,
+       "fM": 11,
+       "R50": 1.0312287847929396
+      }
+     },
+     "refill_trials": 0,
+     "refill_note": false,
+     "cpu_h": 3.840471067462225
+    },
+    "status": {
+     "T": null,
+     "X": null
+    },
+    "r2_invader_rates": {
+     "D0": {
+      "fI": 0,
+      "u": 0,
+      "trials": 52000,
+      "upper": 7.093747332063543e-05
+     },
+     "Dhalf": {
+      "fI": 16,
+      "u": 0,
+      "trials": 52000,
+      "upper": 0.0004996250665534545
+     }
+    }
+   },
+   "partB": {
+    "shares_g100": [
+     0.08,
+     0.19,
+     0.157,
+     0.094,
+     0.067,
+     0.068,
+     0.128,
+     0.237,
+     0.046,
+     0.037
+    ],
+    "mean": 0.11039999999999998,
+    "upper95": 0.15070249999999996,
+    "within_group_disadvantage": true,
+    "helper_patch_survival": 0.606182,
+    "group_benefit": true,
+    "dilemma": "yes",
+    "crashed_runs": 0,
+    "refills": 0
+   },
+   "partC": {
+    "verdict": "passed",
+    "criteria": {
+     "L1": "passed",
+     "L2": "passed",
+     "L3": "passed"
+    },
+    "floor": 0.2,
+    "T_holds": 20,
+    "X_below": 20,
+    "pairs_T_above": 20,
+    "runs": {
+     "820": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.273033688931956,
+       "terminal_mean": 0.33341767404859474,
+       "mean_last5000": 0.3094078521610751,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.252,
+         "max_generations": 3416
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.258,
+         "max_generations": 931
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08766854771772478,
+       "terminal_mean": 0.09759086027077478,
+       "mean_last5000": 0.10526336777960255,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.246,
+         "max_generations": 12415
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.182,
+         "max_generations": 64116
+        }
+       }
+      }
+     },
+     "821": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2660768266035375,
+       "terminal_mean": 0.3217979852733872,
+       "mean_last5000": 0.30839553939119013,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.296,
+         "max_generations": 4856
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.294,
+         "max_generations": 4778
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08980840438436644,
+       "terminal_mean": 0.09465962417809883,
+       "mean_last5000": 0.09658945915962544,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.142,
+         "max_generations": 54201
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.17,
+         "max_generations": 90413
+        }
+       }
+      }
+     },
+     "822": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2810634257178608,
+       "terminal_mean": 0.33889467966155196,
+       "mean_last5000": 0.31732372129251935,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.272,
+         "max_generations": 120601
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.302,
+         "max_generations": 2500
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09250521695264524,
+       "terminal_mean": 0.11439989234275555,
+       "mean_last5000": 0.0996677705722275,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.162,
+         "max_generations": 1424
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.176,
+         "max_generations": 3834
+        }
+       }
+      }
+     },
+     "823": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27496975078266406,
+       "terminal_mean": 0.3143618343068005,
+       "mean_last5000": 0.3048574103462457,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.284,
+         "max_generations": 1609
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.284,
+         "max_generations": 3416
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08939613433860631,
+       "terminal_mean": 0.10725770747457357,
+       "mean_last5000": 0.1024150930688096,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.164,
+         "max_generations": 95801
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 2401
+        }
+       }
+      }
+     },
+     "824": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27988962549921415,
+       "terminal_mean": 0.2996459506954972,
+       "mean_last5000": 0.30616259722492734,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.266,
+         "max_generations": 1228
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.286,
+         "max_generations": 4644
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08916154036090301,
+       "terminal_mean": 0.10303622114614132,
+       "mean_last5000": 0.10237733176954723,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.188,
+         "max_generations": 114601
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.152,
+         "max_generations": 1135
+        }
+       }
+      }
+     },
+     "825": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2762340042876167,
+       "terminal_mean": 0.306141544064722,
+       "mean_last5000": 0.29980997596401915,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.29,
+         "max_generations": 842
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.292,
+         "max_generations": 19201
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09169374134826376,
+       "terminal_mean": 0.1179889618750222,
+       "mean_last5000": 0.10140687793090504,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 45401
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.196,
+         "max_generations": 1130
+        }
+       }
+      }
+     },
+     "826": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27274210507498353,
+       "terminal_mean": 0.3046207428730828,
+       "mean_last5000": 0.3072690043525527,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.27,
+         "max_generations": 1594
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.232,
+         "max_generations": 626
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08709462734161934,
+       "terminal_mean": 0.08463349424392815,
+       "mean_last5000": 0.10551691908048592,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.192,
+         "max_generations": 149801
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.162,
+         "max_generations": 21911
+        }
+       }
+      }
+     },
+     "827": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27865305923029793,
+       "terminal_mean": 0.29774713653437346,
+       "mean_last5000": 0.29946570631053626,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.284,
+         "max_generations": 3252
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.266,
+         "max_generations": 1416
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.0888075945589826,
+       "terminal_mean": 0.11075163294037878,
+       "mean_last5000": 0.1017566835392546,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 159478
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.148,
+         "max_generations": 1071
+        }
+       }
+      }
+     },
+     "828": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27124288769567645,
+       "terminal_mean": 0.3137884104639849,
+       "mean_last5000": 0.30790550884714446,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.304,
+         "max_generations": 1262
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.264,
+         "max_generations": 2135
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08908949316220606,
+       "terminal_mean": 0.09967075975144542,
+       "mean_last5000": 0.1036560204333581,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.172,
+         "max_generations": 92601
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.156,
+         "max_generations": 1049
+        }
+       }
+      }
+     },
+     "829": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27454135408811364,
+       "terminal_mean": 0.29146064556403717,
+       "mean_last5000": 0.303702964771993,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.27,
+         "max_generations": 920
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.27,
+         "max_generations": 1267
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08917044951690332,
+       "terminal_mean": 0.09644018954594864,
+       "mean_last5000": 0.1016762463585017,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.182,
+         "max_generations": 50601
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.218,
+         "max_generations": 83687
+        }
+       }
+      }
+     },
+     "830": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.26640538157922494,
+       "terminal_mean": 0.2986696551209409,
+       "mean_last5000": 0.3174839974528563,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.306,
+         "max_generations": 1329
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.27,
+         "max_generations": 85201
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.09103406274537337,
+       "terminal_mean": 0.09519467562658898,
+       "mean_last5000": 0.10199746145780736,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.202,
+         "max_generations": 42189
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.19,
+         "max_generations": 119201
+        }
+       }
+      }
+     },
+     "831": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2818400130426744,
+       "terminal_mean": 0.32080609430907303,
+       "mean_last5000": 0.30324708095906555,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.262,
+         "max_generations": 6909
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 4.0,
+         "share_10_or_more": 0.308,
+         "max_generations": 116801
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08929776953965302,
+       "terminal_mean": 0.09629271308327546,
+       "mean_last5000": 0.10405964213340435,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.204,
+         "max_generations": 72160
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.198,
+         "max_generations": 6753
+        }
+       }
+      }
+     },
+     "832": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.270747104395341,
+       "terminal_mean": 0.311325766699884,
+       "mean_last5000": 0.30295134817177816,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.294,
+         "max_generations": 7946
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.246,
+         "max_generations": 2116
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08857045698782531,
+       "terminal_mean": 0.11777081467414403,
+       "mean_last5000": 0.10986015206547602,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.196,
+         "max_generations": 1200
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.194,
+         "max_generations": 489
+        }
+       }
+      }
+     },
+     "833": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2807522548898851,
+       "terminal_mean": 0.29586662539758796,
+       "mean_last5000": 0.2988461391619432,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.29,
+         "max_generations": 2651
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.28,
+         "max_generations": 82001
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08806058151377874,
+       "terminal_mean": 0.08745407141914367,
+       "mean_last5000": 0.09922776560513151,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.174,
+         "max_generations": 407
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.152,
+         "max_generations": 546
+        }
+       }
+      }
+     },
+     "834": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2735501414320897,
+       "terminal_mean": 0.2979819455367911,
+       "mean_last5000": 0.2987778643774652,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.276,
+         "max_generations": 1266
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.276,
+         "max_generations": 4759
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08956216841394417,
+       "terminal_mean": 0.09975012256671457,
+       "mean_last5000": 0.1050672578983053,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.196,
+         "max_generations": 121497
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.178,
+         "max_generations": 76001
+        }
+       }
+      }
+     },
+     "835": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.277281259114774,
+       "terminal_mean": 0.30767769180395677,
+       "mean_last5000": 0.31072804105510066,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.244,
+         "max_generations": 3387
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.252,
+         "max_generations": 2118
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.0906167301026262,
+       "terminal_mean": 0.10442736673790819,
+       "mean_last5000": 0.0988216162681279,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.18,
+         "max_generations": 70201
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.162,
+         "max_generations": 53221
+        }
+       }
+      }
+     },
+     "836": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27865850571943157,
+       "terminal_mean": 0.31796267698837577,
+       "mean_last5000": 0.32147681766717273,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.268,
+         "max_generations": 96601
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.282,
+         "max_generations": 11013
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08885440402497716,
+       "terminal_mean": 0.12197757113913436,
+       "mean_last5000": 0.10346567142954,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.174,
+         "max_generations": 129373
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.202,
+         "max_generations": 972
+        }
+       }
+      }
+     },
+     "837": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.27953469208730164,
+       "terminal_mean": 0.31705251888985475,
+       "mean_last5000": 0.3159464063144089,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.29,
+         "max_generations": 629
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.294,
+         "max_generations": 5834
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08972025632395525,
+       "terminal_mean": 0.08922967384558403,
+       "mean_last5000": 0.10068025803654145,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.178,
+         "max_generations": 135334
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.194,
+         "max_generations": 5201
+        }
+       }
+      }
+     },
+     "838": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2784363101182316,
+       "terminal_mean": 0.3078679755570206,
+       "mean_last5000": 0.30513411975934607,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.27,
+         "max_generations": 149801
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.276,
+         "max_generations": 1361
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08914830626880849,
+       "terminal_mean": 0.09630248146224064,
+       "mean_last5000": 0.10044055176292555,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.192,
+         "max_generations": 48201
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.174,
+         "max_generations": 10951
+        }
+       }
+      }
+     },
+     "839": {
+      "T": {
+       "holds": true,
+       "w_min_from_5000": 0.2750727610152899,
+       "terminal_mean": 0.31717934878585574,
+       "mean_last5000": 0.3146208798497517,
+       "dips": [],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.316,
+         "max_generations": 98444
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 3.0,
+         "share_10_or_more": 0.29,
+         "max_generations": 86001
+        }
+       }
+      },
+      "X": {
+       "holds": false,
+       "w_min_from_5000": 0.08967346372040083,
+       "terminal_mean": 0.09189394867084878,
+       "mean_last5000": 0.10762770446651891,
+       "dips": [
+        [
+         5000,
+         195001,
+         false
+        ]
+       ],
+       "exposure": {
+        "D0": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.178,
+         "max_generations": 74795
+        },
+        "Dhalf": {
+         "immigrants": 500,
+         "median_generations": 2.0,
+         "share_10_or_more": 0.168,
+         "max_generations": 71379
+        }
+       }
+      }
+     }
+    },
+    "hard_failure": false
+   },
+   "label": "secondary cell: reported only, no label (lasts failed against Dhalf at n = 5)"
+  }
+ },
+ "budget_stop": false
+}

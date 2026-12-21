@@ -1,0 +1,38 @@
+{
+ "code_sha": "f96d7e27add930df",
+ "checks": {
+  "n5_c0.8_T": {
+   "trials": 16000,
+   "fH": 1447,
+   "fM": 15,
+   "u": 0,
+   "R_T50": 2.0610177865612647,
+   "decision": "CONTINUE",
+   "cpu_h_used": 15.9702968202175,
+   "cpu_h_projected": 70.23312664520355
+  },
+  "n2_c0.8_T": {
+   "trials": 32000,
+   "fH": 6125,
+   "fM": 22,
+   "u": 0,
+   "R_T50": 5.91234693230125,
+   "decision": "CONTINUE",
+   "cpu_h_used": 16.36876346018639,
+   "cpu_h_projected": 70.16643034527456
+  }
+ },
+ "budget_stop": false,
+ "partC": {
+  "n2_c0.8": {
+   "T_runs_breached_by_100k": 0,
+   "seeds": [],
+   "decision": "CONTINUE"
+  },
+  "n5_c0.8": {
+   "T_runs_breached_by_100k": 0,
+   "seeds": [],
+   "decision": "CONTINUE"
+  }
+ }
+}

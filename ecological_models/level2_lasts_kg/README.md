@@ -8,7 +8,8 @@ fixations, growth 0.26 of the markers'; Dhalf: 12 against 60, growth 0.90), and 
 both spread. Secondary cell (n = 5): passed against D0, failed against Dhalf on growth (R 1.05). Not level 1: arises
 passed at 50,000 breeders ([`../level3_arises/`](../level3_arises/RESULTS.md), 2026-12-20, with a dilemma), lasts at
 1,000, and no run had defectors arising by mutation. Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the
-Kanwal & Gardner line is past its hard stop).
+Kanwal & Gardner line is past its hard stop). **Follow-up (2026-12-22):** the level-1 test at 1,000 breeders
+([`../level1_kg/`](../level1_kg/RESULTS.md)) passed in the primary cell, so the model's grade is now level 1, dilemma.
 
 ## Registration R2: second attempt (drafted 2026-12-21, after attempt 1)
 
