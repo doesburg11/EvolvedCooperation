@@ -23,10 +23,11 @@ groups); mutual benefit counts but is the easy case. Results recorded before 202
 **First entries at a level by the full test (2026-12-20):** [`ecological_models/level3_arises/`](ecological_models/level3_arises/RESULTS.md)
 re-tested two models with neutral markers and a mechanism-off control. Kanwal & Gardner (help to patch-mates):
 **level 3, dilemma** (500 helper founders, each alone in its patch, out-grew 500 neutral marker founders 64x and 7.7x at
-generation 100; with juveniles shuffled 1.8x and 1.25x, not shown above 1; the shuffle changes more than relatedness). Indirect reciprocity, rung 17b's model: **level 3**, dilemma not shown in that test (discriminators from 2%
+generation 100; with juveniles shuffled 1.8x and 1.25x, with 95% intervals that include 1 (lower bounds 0.58 and 0.90); the shuffle changes more than relatedness). Indirect reciprocity, rung 17b's model: **level 3**, dilemma not shown in that test (discriminators from 2%
 took over in 62/100 runs, 0/100 with shuffled reputations; markers mostly lost by drift). Lasts not tested in either.
-A lasts test for Kanwal & Gardner at 1,000 breeders is registered (2026-12-21,
-[`ecological_models/level2_lasts_kg/`](ecological_models/level2_lasts_kg/README.md)): code written and reviewed, not yet run.
+A registered lasts test for Kanwal & Gardner at 1,000 breeders (2026-12-21,
+[`ecological_models/level2_lasts_kg/`](ecological_models/level2_lasts_kg/RESULTS.md)) was **inconclusive**: stopped at its
+budget check (censored control trials cost more than planned); no level-2 label.
 
 ## Main Achievements
 

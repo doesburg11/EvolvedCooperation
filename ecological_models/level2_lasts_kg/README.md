@@ -1,10 +1,12 @@
 # Kanwal & Gardner: does helping last? Level 2 ("lasts") by the full test, pre-registration
 
-**Status: REGISTERED (D2, approved by the user 2026-12-21). Code written the same day
-(`density_dependent_dispersal/kg_lasts.py`, `run_lasts_test.py`, tests); no registered run made, nothing seen.** D1 was
-reviewed by Codex (gpt-6.1-sol, medium); D2 addresses its findings and a targeted re-review's one remaining point (list
-at the end). Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the Kanwal & Gardner line is past its hard
-stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
+**Status: RUN 2026-12-21, verdict INCONCLUSIVE (stopped at the registered budget check), no level-2 label; details in
+[RESULTS.md](RESULTS.md).** Registered as D2 (approved by the user 2026-12-21); code written and reviewed the same day.
+All three gates passed (size, stationarity, Stage 0). At half K of the first T combination, the budget check projected
+163 CPU-hours (limit 150), because censored control trials (n = 2, shuffled, unconditional defectors) cost far more than
+the neutral trials the budget was planned from. On the trials run, the numbers point the registered way in the primary
+cell (descriptive only). Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the Kanwal & Gardner line is past its
+hard stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
 level 3 with a dilemma at 50,000 breeders (2026-12-20).
 
 **Duration and chance first.** Compute at most 150 CPU-hours, expected 60-100; about 2-5 hours wall time on 30

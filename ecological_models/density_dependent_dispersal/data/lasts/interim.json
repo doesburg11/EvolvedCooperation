@@ -1,0 +1,16 @@
+{
+ "code_sha": "8b5deadeb330d956",
+ "checks": {
+  "n2_c0.8_T_D0": {
+   "trials": 36500,
+   "fI": 0,
+   "fM": 35,
+   "u": 0,
+   "R_T50": 0.24225352112676057,
+   "decision": "CONTINUE",
+   "cpu_h_used": 74.3982138908561,
+   "cpu_h_projected": 163.41538172937086
+  }
+ },
+ "budget_stop": true
+}

@@ -1,0 +1,216 @@
+{
+ "code_sha": "8b5deadeb330d956",
+ "commit": "1fa17da0f8142b93d6bfd970cd63d98d894d4c05",
+ "label": "no level-2 label (parts reported with their values)",
+ "cells": {
+  "n2_c0.8_D0": {
+   "n": 2,
+   "c": 0.8,
+   "invader": "D0",
+   "primary": true,
+   "verdict": "inconclusive",
+   "criteria": {
+    "a": "inconclusive (stopped at the budget check)",
+    "b": "inconclusive (stopped at the budget check)",
+    "c1": "inconclusive (stopped at the budget check)",
+    "c2": "inconclusive (stopped at the budget check)"
+   },
+   "T": {
+    "trials": 36700,
+    "fI": 0,
+    "fM": 35,
+    "u": 0,
+    "lost": 36665,
+    "R50": 0.24329957512759534,
+    "R50_lo": 0.22844296436794356,
+    "R50_hi": 0.2585094051443561,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 2.2483284108908688,
+    "p_fewer": 2.9103830456733704e-11,
+    "p_more": 1.0,
+    "K_registered": 73000
+   },
+   "X": {
+    "trials": 27900,
+    "fI": 400,
+    "fM": 24,
+    "u": 63,
+    "lost": 27413,
+    "R50": 8.884512683578103,
+    "R50_lo": 7.407264594275189,
+    "R50_hi": 10.773013526911594,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 57.124241889205294,
+    "p_fewer": 1.0,
+    "p_more": 2.3227852377809753e-89,
+    "K_registered": 55000
+   },
+   "status": {
+    "T": "stopped: budget",
+    "X": "stopped: budget"
+   },
+   "resident_stationary": true
+  },
+  "n2_c0.8_Dhalf": {
+   "n": 2,
+   "c": 0.8,
+   "invader": "Dhalf",
+   "primary": true,
+   "verdict": "inconclusive",
+   "criteria": {
+    "a": "inconclusive (stopped at the budget check)",
+    "b": "inconclusive (stopped at the budget check)",
+    "c1": "inconclusive (stopped at the budget check)",
+    "c2": "inconclusive (stopped at the budget check)"
+   },
+   "T": {
+    "trials": 32400,
+    "fI": 5,
+    "fM": 28,
+    "u": 0,
+    "lost": 32367,
+    "R50": 0.8077381862670133,
+    "R50_lo": 0.7616786150508181,
+    "R50_hi": 0.8568575001896898,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 2.6032419942186547,
+    "p_fewer": 3.309384919703007e-05,
+    "p_more": 0.9999945356976241,
+    "K_registered": 73000
+   },
+   "X": {
+    "trials": 25200,
+    "fI": 96,
+    "fM": 24,
+    "u": 2,
+    "lost": 25078,
+    "R50": 2.5829179259724455,
+    "R50_lo": 2.073887662805345,
+    "R50_hi": 3.2464865807245555,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 4.720176234598604,
+    "p_fewer": 0.9999999999973682,
+    "p_more": 1.081114086264977e-11,
+    "K_registered": 55000
+   },
+   "status": {
+    "T": "stopped: budget",
+    "X": "stopped: budget"
+   },
+   "resident_stationary": true
+  },
+  "n5_c0.8_D0": {
+   "n": 5,
+   "c": 0.8,
+   "invader": "D0",
+   "primary": false,
+   "verdict": "inconclusive",
+   "criteria": {
+    "a": "inconclusive (stopped at the budget check)",
+    "b": "inconclusive (stopped at the budget check)",
+    "c1": "inconclusive (stopped at the budget check)",
+    "c2": "inconclusive (stopped at the budget check)"
+   },
+   "T": {
+    "trials": 26500,
+    "fI": 0,
+    "fM": 33,
+    "u": 0,
+    "lost": 26467,
+    "R50": 0.6508878033651236,
+    "R50_lo": 0.6125426848820603,
+    "R50_hi": 0.6909607214703141,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 1.7381587907699507,
+    "p_fewer": 1.1641532182693481e-10,
+    "p_more": 1.0,
+    "K_registered": 61000
+   },
+   "X": {
+    "trials": 28000,
+    "fI": 411,
+    "fM": 24,
+    "u": 0,
+    "lost": 27565,
+    "R50": 6.284969810235768,
+    "R50_lo": 5.4806396517348945,
+    "R50_hi": 7.266964413843973,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 4.760379467313887,
+    "p_fewer": 1.0,
+    "p_more": 2.1297485805022506e-92,
+    "K_registered": 58000
+   },
+   "status": {
+    "T": "stopped: budget",
+    "X": "stopped: budget"
+   },
+   "resident_stationary": true
+  },
+  "n5_c0.8_Dhalf": {
+   "n": 5,
+   "c": 0.8,
+   "invader": "Dhalf",
+   "primary": false,
+   "verdict": "inconclusive",
+   "criteria": {
+    "a": "inconclusive (stopped at the budget check)",
+    "b": "inconclusive (stopped at the budget check)",
+    "c1": "inconclusive (stopped at the budget check)",
+    "c2": "inconclusive (stopped at the budget check)"
+   },
+   "T": {
+    "trials": 29200,
+    "fI": 12,
+    "fM": 32,
+    "u": 0,
+    "lost": 29156,
+    "R50": 0.9970256202257824,
+    "R50_lo": 0.9417908547499827,
+    "R50_hi": 1.0560162167425617,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 2.380957215286357,
+    "p_fewer": 0.001828883413963922,
+    "p_more": 0.9993699830918672,
+    "K_registered": 61000
+   },
+   "X": {
+    "trials": 29200,
+    "fI": 64,
+    "fM": 26,
+    "u": 0,
+    "lost": 29110,
+    "R50": 2.2478203150227833,
+    "R50_lo": 1.948441250257428,
+    "R50_hi": 2.6138962727627377,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 2.3031799977291714,
+    "p_fewer": 0.9999851677353874,
+    "p_more": 3.828536465524171e-05,
+    "K_registered": 58000
+   },
+   "status": {
+    "T": "stopped: budget",
+    "X": "stopped: budget"
+   },
+   "resident_stationary": true
+  }
+ },
+ "budget_stop": true
+}
