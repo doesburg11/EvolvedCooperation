@@ -1,9 +1,9 @@
 # Kanwal & Gardner: level 1 at 1,000 breeders, pre-registration
 
-**Status: DRAFT, revision R1 (2026-12-21), not approved, no code, no data.** Asked for by the user on 2026-12-21,
-after the lasts test passed at its second attempt ([`../level2_lasts_kg/`](../level2_lasts_kg/RESULTS.md)). The
-Kanwal & Gardner line is past its hard stop, so this needs the user's approval (PredPreyGrass CLAUDE.md section 3,
-point 8). R1 revises the first draft after a Codex review; the changes are listed at the end.
+**Status: REGISTERED (revision R1, approved by the user with the defaults on 2026-12-21: decisions 1-4 below as
+drafted); code written and reviewed the same day (implementation notes at the end); not yet run.** The Kanwal &
+Gardner line is past its hard stop; this test was approved under PredPreyGrass CLAUDE.md section 3, point 8. R1
+revised the first draft after a Codex review; the changes are listed at the end.
 
 **Duration and chance first.** About 60-150 CPU-hours, with a budget threshold of 200 CPU-hours. That threshold is a
 projection checked at registered points, not a hard cap. Wall time is about 3-7 hours on 30 workers. Chance of the
@@ -91,7 +91,8 @@ without helping.
 - **One helper founder** (z = z_h) and **one marker founder** (z = 0; only the id changes).
 - Placement: two distinct patches drawn uniformly, then one slot within each (generator seed + 2,000,003, the rule of
   `kg_lasts.place`). Each founder keeps the b1 and b2 of the breeder it replaces.
-- z_h = the cell's Stage M endpoint mean: 0.384 (n = 2) and 0.307 (n = 5), as in the level-3 test.
+- z_h = the cell's Stage M endpoint mean: 0.384 (n = 2) and 0.306 (n = 5), as in the level-3 test (see
+  implementation note 1).
 - Each trial runs to fixation of one lineage, loss of both, or G_max = 200,000 generations (censored).
 
 **Arms.**
@@ -324,3 +325,50 @@ cells, sizes, floors, seeds, schedules or mutation rates.
 10. **Density gate:** it was close to meaningless (any nonzero mean passes). Now reported only.
 11. **Compute:** a benchmark before launch; the budget stated as a projection, not a cap.
 12. **Wording:** the label's scope is stated; the Stage M rise is described per cell.
+
+## Implementation notes (2026-12-21, at coding, before any registered run)
+
+Choices the registration left open, fixed in code before any data. Codex reviewed the code (gpt-6.1-sol, medium); its
+findings were fixed with tests (notes 2-9). It found no defect in the mutation kernel, the immigration or the segment
+reseeding.
+
+1. **z_h at n = 5 is 0.306**, as computed by `run_lineage_test.z_primary` from the Stage M summary. That is the value
+   the level-3 runner and the lasts test used. The level-3 README and R1's first draft wrote 0.307. This is the
+   secondary cell only; the primary value, 0.384, is unchanged.
+2. **Part B uses the closed refill.** R1 names `kg_lineage.run_common`, but that function refills an empty patch with
+   untagged z = 0 breeders, while R1 also says that every test run uses the closed refill. `kg_level1.run_common_closed`
+   keeps run_common's placement (generator seed + 3,000,017, half of all breeders) and uses the closed-refill kernel.
+   Refills are counted and reported.
+3. **Crashed runs.**
+   - A crashed Part B run counts as helper share 1.
+   - A crashed Part C run counts against (L1), (L2) and (L3). It is recorded in a `.crashed.json` file and not retried.
+   - At 3 crashes the stage stops launching, also on a restart.
+   - A crash in a Part A trial stops the stage, as in the lasts test.
+4. **Part C scheduling.** Up to a quarter of the workers. The run with the fewest launched segments goes first, so runs
+   advance evenly and the first look (generation 20,000) and the hard-failure check (generation 100,000) come at
+   their points. When Part A has nothing left to launch, idle workers go to Part C. This changes resources only;
+   every segment has its own seed.
+5. **Part C segments.** Each run is computed in segments of 10,000 generations. Each segment reseeds the numba
+   generator with run seed × 1,000 + segment number and saves its state, so a run can restart from any segment with
+   the same result.
+6. **Bootstrap seeds.** T arm resamples use generator seed 0 and X arm seed 1, independent for R_T / R_X. Resamples
+   are stratified by burn-in (trial i mod 5).
+7. **Exposure** counts the arrival generation: last generation seen − arrival + 1.
+8. **Safety.**
+   - Summary JSON files are written atomically.
+   - The budget projection after a restart uses every finished segment's measured CPU time.
+   - A lock file allows one runner at a time.
+   - The code hash covers the whole runner, including the scheduler, stop rules and verdicts.
+9. **Labels** are given for the primary cell only; n = 5 is reported only. Level 1 needs Parts A and C; Part B sets the
+   dilemma mark (the "Label" section).
+10. **K reduction.** "As in the lasts test": if Part A is projected to exceed the budget left after Part C's
+    benchmark projection, every K is scaled by the same factor and rounded down to whole jobs of 100. The achieved
+    power is reported. This is the lasts test's registered rule (its D2, step 3, and implementation note 5).
+11. **Benchmark.** A 2-generation warm-up first, so compilation is not timed. A check at coding (speed only, no trait
+    value read) gave about 0.004 s per generation in T and 0.006 in X at 1,000 breeders, as assumed.
+
+**How to run** (repo root):
+
+    ./.conda/bin/python -m pytest -n 8 ecological_models/density_dependent_dispersal/tests      # exit code 0
+    for st in prep stage0 main analyse; do
+      ./.conda/bin/python -m ecological_models.density_dependent_dispersal.run_level1_test $st; done
