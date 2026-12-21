@@ -1,0 +1,216 @@
+{
+ "code_sha": "00cf0ffceb971305",
+ "commit": "740d15c0cab6333c66fe75dcb2096b621a618ccc",
+ "label": "level 2 at 1,000 breeders (lasts passed against D0 and Dhalf, n = 2, c = 0.8)",
+ "cells": {
+  "n2_c0.8_D0": {
+   "n": 2,
+   "c": 0.8,
+   "invader": "D0",
+   "primary": true,
+   "verdict": "passed",
+   "criteria": {
+    "a": "passed",
+    "b": "passed",
+    "c1": "passed",
+    "c2": "passed"
+   },
+   "T": {
+    "trials": 59000,
+    "fI": 0,
+    "fM": 64,
+    "u": 0,
+    "lost": 58936,
+    "R50": 0.2588635340789759,
+    "R50_lo": 0.24683096925342046,
+    "R50_hi": 0.27189735574573903,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 3.5913175338772256,
+    "p_fewer": 5.421010862427522e-20,
+    "p_more": 1.0,
+    "K_registered": 59000
+   },
+   "X": {
+    "trials": 35000,
+    "fI": 407,
+    "fM": 38,
+    "u": 54,
+    "lost": 34501,
+    "R50": 9.285335364252324,
+    "R50_lo": 7.785951289106184,
+    "R50_hi": 11.240177766841333,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 47.171247610443096,
+    "p_fewer": 1.0,
+    "p_more": 1.981183026655106e-79,
+    "K_registered": 35000
+   },
+   "status": {
+    "T": null,
+    "X": null
+   },
+   "resident_stationary": true
+  },
+  "n2_c0.8_Dhalf": {
+   "n": 2,
+   "c": 0.8,
+   "invader": "Dhalf",
+   "primary": true,
+   "verdict": "passed",
+   "criteria": {
+    "a": "passed",
+    "b": "passed",
+    "c1": "passed",
+    "c2": "passed"
+   },
+   "T": {
+    "trials": 59000,
+    "fI": 12,
+    "fM": 60,
+    "u": 0,
+    "lost": 58928,
+    "R50": 0.9001491346720771,
+    "R50_lo": 0.8613608311279325,
+    "R50_hi": 0.9403054441167832,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 4.494477751018608,
+    "p_fewer": 4.0277492633705524e-09,
+    "p_more": 0.9999999992255527,
+    "K_registered": 59000
+   },
+   "X": {
+    "trials": 35000,
+    "fI": 126,
+    "fM": 34,
+    "u": 5,
+    "lost": 34835,
+    "R50": 2.6360455414098456,
+    "R50_lo": 2.160840142238745,
+    "R50_hi": 3.251094537202553,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 6.1417706945300035,
+    "p_fewer": 0.9999999999999835,
+    "p_more": 6.260496649243689e-14,
+    "K_registered": 35000
+   },
+   "status": {
+    "T": null,
+    "X": null
+   },
+   "resident_stationary": true
+  },
+  "n5_c0.8_D0": {
+   "n": 5,
+   "c": 0.8,
+   "invader": "D0",
+   "primary": false,
+   "verdict": "passed",
+   "criteria": {
+    "a": "passed",
+    "b": "passed",
+    "c1": "passed",
+    "c2": "passed"
+   },
+   "T": {
+    "trials": 52000,
+    "fI": 0,
+    "fM": 51,
+    "u": 0,
+    "lost": 51949,
+    "R50": 0.6235734365982164,
+    "R50_lo": 0.597229168847927,
+    "R50_hi": 0.6509031123477257,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 3.424161656155057,
+    "p_fewer": 4.440892098500626e-16,
+    "p_more": 1.0,
+    "K_registered": 52000
+   },
+   "X": {
+    "trials": 70000,
+    "fI": 1444,
+    "fM": 82,
+    "u": 0,
+    "lost": 68474,
+    "R50": 6.717417800864796,
+    "R50_lo": 6.216885236876774,
+    "R50_hi": 7.273574585762465,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 13.011898772310257,
+    "p_fewer": 1.0,
+    "p_more": 1.2e-322,
+    "K_registered": 70000
+   },
+   "status": {
+    "T": null,
+    "X": null
+   },
+   "resident_stationary": true
+  },
+  "n5_c0.8_Dhalf": {
+   "n": 5,
+   "c": 0.8,
+   "invader": "Dhalf",
+   "primary": false,
+   "verdict": "failed: a",
+   "criteria": {
+    "a": "failed",
+    "b": "passed",
+    "c1": "passed",
+    "c2": "passed"
+   },
+   "T": {
+    "trials": 52000,
+    "fI": 16,
+    "fM": 54,
+    "u": 0,
+    "lost": 51930,
+    "R50": 1.0536882249491177,
+    "R50_lo": 1.0076148847900726,
+    "R50_hi": 1.1013084400501592,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 4.071594251620851,
+    "p_fewer": 2.926977764694055e-06,
+    "p_more": 0.9999991737400761,
+    "K_registered": 52000
+   },
+   "X": {
+    "trials": 70000,
+    "fI": 284,
+    "fM": 61,
+    "u": 0,
+    "lost": 69655,
+    "R50": 2.323410754423376,
+    "R50_lo": 2.1276230323458205,
+    "R50_hi": 2.544264366321841,
+    "resamples_dropped": 0,
+    "refill_trials": 0,
+    "refill_note": false,
+    "cpu_h": 6.145471304618573,
+    "p_fewer": 1.0,
+    "p_more": 7.916965180048274e-36,
+    "K_registered": 70000
+   },
+   "status": {
+    "T": null,
+    "X": null
+   },
+   "resident_stationary": true
+  }
+ },
+ "budget_stop": false
+}

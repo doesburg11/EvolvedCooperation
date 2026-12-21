@@ -1,17 +1,18 @@
 # Kanwal & Gardner: does helping last? Level 2 ("lasts") by the full test, pre-registration
 
-**Status: RUN 2026-12-21, verdict INCONCLUSIVE (stopped at the registered budget check), no level-2 label; details in
-[RESULTS.md](RESULTS.md).** Registered as D2 (approved by the user 2026-12-21); code written and reviewed the same day.
-All three gates passed (size, stationarity, Stage 0). At half K of the first T combination, the budget check projected
-163 CPU-hours (limit 150), because censored control trials (n = 2, shuffled, unconditional defectors) cost far more than
-the neutral trials the budget was planned from. On the trials run, the numbers point the registered way in the primary
-cell (descriptive only). Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the Kanwal & Gardner line is past its
-hard stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
-level 3 with a dilemma at 50,000 breeders (2026-12-20).
+**Status: lasts PASSED at the second attempt (registration R2, run 2026-12-21): level 2 at 1,000 breeders in the
+primary cell (n = 2, c = 0.8), against unconditional defectors (D0) and half-helpers (Dhalf); details in
+[RESULTS.md](RESULTS.md).** Attempt 1 (registration D2, same day) was inconclusive: stopped at its budget check. In R2,
+in the authors' model both invaders fixed less often and grew more slowly than neutral markers (D0: 0 against 64
+fixations, growth 0.26 of the markers'; Dhalf: 12 against 60, growth 0.90), and with juveniles shuffled across patches
+both spread. Secondary cell (n = 5): passed against D0, failed against Dhalf on growth (R 1.05). Not level 1: arises
+passed at 50,000 breeders ([`../level3_arises/`](../level3_arises/RESULTS.md), 2026-12-20, with a dilemma), lasts at
+1,000, and no run had defectors arising by mutation. Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the
+Kanwal & Gardner line is past its hard stop).
 
 ## Registration R2: second attempt (drafted 2026-12-21, after attempt 1)
 
-**Status: REGISTERED (approved by the user 2026-12-21); launched the same day.** The user asked for a fresh run with a larger budget (2026-12-21), after
+**Status: REGISTERED (approved by the user 2026-12-21); run the same day: PASSED in the primary cell ([RESULTS.md](RESULTS.md)).** The user asked for a fresh run with a larger budget (2026-12-21), after
 attempt 1 (registration D2 below) stopped at its budget check with every criterion inconclusive ([RESULTS.md](RESULTS.md)).
 
 **Duration and chance first.** Expected about 170 CPU-hours; the new budget threshold is 250 (as in D2 it is checked
