@@ -32,7 +32,7 @@ unconditional defectors and half-helpers each fixed less often and grew more slo
 64 fixations; Dhalf: 12 against 60), and with juveniles shuffled across patches both spread. So Kanwal & Gardner is
 **level 2 at 1,000 breeders, dilemma** (the dilemma shown in the level-3 test); not level 1 (arises and lasts at
 different sizes; no run with defectors arising by mutation). The shuffle changes more than relatedness.
-A level-1 test at 1,000 breeders is drafted, not approved ([`ecological_models/level1_kg/`](ecological_models/level1_kg/README.md)).
+A level-1 test at 1,000 breeders is registered and coded, not yet run ([`ecological_models/level1_kg/`](ecological_models/level1_kg/README.md)).
 
 ## Main Achievements
 
