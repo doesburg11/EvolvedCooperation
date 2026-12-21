@@ -11,7 +11,7 @@ level 3 with a dilemma at 50,000 breeders (2026-12-20).
 
 ## Registration R2: second attempt (drafted 2026-12-21, after attempt 1)
 
-**Status: DRAFT, not yet agreed; nothing run.** The user asked for a fresh run with a larger budget (2026-12-21), after
+**Status: REGISTERED (approved by the user 2026-12-21); launched the same day.** The user asked for a fresh run with a larger budget (2026-12-21), after
 attempt 1 (registration D2 below) stopped at its budget check with every criterion inconclusive ([RESULTS.md](RESULTS.md)).
 
 **Duration and chance first.** Expected about 170 CPU-hours; the new budget threshold is 250 (as in D2 it is checked
