@@ -25,6 +25,8 @@ re-tested two models with neutral markers and a mechanism-off control. Kanwal & 
 **level 3, dilemma** (500 helper founders, each alone in its patch, out-grew 500 neutral marker founders 64x and 7.7x at
 generation 100; with juveniles shuffled 1.8x and 1.25x, not shown above 1; the shuffle changes more than relatedness). Indirect reciprocity, rung 17b's model: **level 3**, dilemma not shown in that test (discriminators from 2%
 took over in 62/100 runs, 0/100 with shuffled reputations; markers mostly lost by drift). Lasts not tested in either.
+A lasts test for Kanwal & Gardner at 1,000 breeders is registered (2026-12-21,
+[`ecological_models/level2_lasts_kg/`](ecological_models/level2_lasts_kg/README.md)): code written and reviewed, not yet run.
 
 ## Main Achievements
 

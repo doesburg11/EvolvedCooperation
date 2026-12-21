@@ -1,8 +1,10 @@
 # Kanwal & Gardner: does helping last? Level 2 ("lasts") by the full test, pre-registration
 
-**Status: DRAFT, revision D2 (2026-12-21), not agreed. No code written, no run made, nothing seen.** D1 (same day) was
-reviewed by Codex (gpt-6.1-sol, medium); D2 addresses its findings, and a targeted re-review's one remaining point (list at the end).
-Needs the user's approval (PredPreyGrass CLAUDE.md section 3, point 8: the Kanwal & Gardner line is past its hard stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
+**Status: REGISTERED (D2, approved by the user 2026-12-21). Code written the same day
+(`density_dependent_dispersal/kg_lasts.py`, `run_lasts_test.py`, tests); no registered run made, nothing seen.** D1 was
+reviewed by Codex (gpt-6.1-sol, medium); D2 addresses its findings and a targeted re-review's one remaining point (list
+at the end). Approved under PredPreyGrass CLAUDE.md section 3, point 8 (the Kanwal & Gardner line is past its hard
+stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
 level 3 with a dilemma at 50,000 breeders (2026-12-20).
 
 **Duration and chance first.** Compute at most 150 CPU-hours, expected 60-100; about 2-5 hours wall time on 30
@@ -30,7 +32,7 @@ level 1; arises at 1,000 breeders is not tested here.
 **Cells.** **Primary: (n, c) = (2, 0.8)**, the cell with the larger arises effect; the label comes from this cell only.
 Secondary, reported, does not change the label: (5, 0.8).
 
-## Code (to be written after approval)
+## Code
 
 `density_dependent_dispersal/kg_lasts.py` and `run_lasts_test.py`, with tests, built on `kg_lineage.py` (founder ids
 travel with their rows; mutation rates set separately for b1, b2 and z). Two changes, both registered here:
@@ -161,6 +163,36 @@ decides otherwise.
 Size gate passes: 80%. Residents stationary in T: 75%. Stage 0 resolves (at most 1% censored, at least 10 fixations):
 75%. In the primary cell: (a) for D0 85%, for Dhalf 75%; (b) given resolution, D0 80%, Dhalf 60%; (c1) and (c2) 85%.
 Lasts passed against D0 and Dhalf in the primary cell: 25%; against D0: 40%.
+
+## Implementation notes (2026-12-21, at coding, before any registered run)
+
+Choices the registration left open, fixed in code before any data. Codex reviewed the code (gpt-6.1-sol, medium)
+and found 8 issues; all were fixed with tests before any registered run (items 3-9 below come from that review). A
+targeted re-review found a chunk-size bug introduced by the fixes and a remaining completion-order bias in the budget
+projection; both fixed.
+1. **Seeds.** Burn-ins: the registered seeds. Stationarity references: burn-in seed + 5,000,011. Stage 0 trial i of every
+   cell-arm: seed 1,000,000 + i. Part 2 trial i of every combination: seed 2,000,000 + i. Founder placement: seed +
+   2,000,003. Trial i uses burn-in i mod 5.
+2. **Refill rule.** Refills above 1% of a combination's trials are a note with the verdict (as in "Code" above), not
+   an inconclusive verdict. The criteria section's word "refill" in the list of reasons for inconclusive is read this way.
+3. **Stationarity floor** on every sliding 1,000-generation window (not only disjoint blocks).
+4. **Stage 0** runs in jobs of 20 trials, at most WORKERS/4 jobs in flight per cell-arm. The stop rule is applied to
+   finished jobs; jobs in flight at the stop are finished and kept (every launched trial stays in the accounting).
+   ρ_M: exact (Clopper-Pearson) 95% interval for the share of trials in which either marker fixed (the two
+   fixations exclude each other), halved per founder. Stage 0 stops on a fixation count, so this coverage is approximate.
+5. **K and budget.** The remaining budget is 150 CPU-hours minus the CPU time of the burn-ins, references and Stage 0.
+   If Part 2 is projected to exceed it, every K is multiplied by the same factor and rounded down to whole jobs of 100
+   trials; a combination left with K = 0 is not run (verdict "not tested").
+6. **Futility and budget check at half K** use a set fixed before any outcome: the first half, in the registered
+   random launch order, of the T combination's jobs. The check fires when every job of that set has finished. The
+   budget projection there estimates each combination's CPU per trial from its finished jobs that form an unbroken
+   start of its launch order (Stage 0's neutral rate while there are none), not from whichever jobs finished first.
+   The first look likewise uses the first 10% of jobs in launch order.
+7. **Bootstrap.** A resample with no invader and no marker breeders at generation 50 (0/0) is kept and counted against
+   a pass: as +∞ for the upper bound (criterion a), as 0 for the lower bound (criterion c1).
+8. **Budget stop.** An arm stopped at the budget check has fewer than K trials. Its criteria are inconclusive, never failed.
+9. **Restart.** Every job is written to a launch ledger before it starts; on restart, launched jobs without output are
+   run first (same seeds, same trials), whatever the stop rules say.
 
 ## Changes from D1 after the Codex review (2026-12-21)
 
