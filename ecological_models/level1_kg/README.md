@@ -1,7 +1,7 @@
 # Kanwal & Gardner: level 1 at 1,000 breeders, pre-registration
 
 **Status: REGISTERED (revision R1, approved by the user with the defaults on 2026-12-21: decisions 1-4 below as
-drafted); code written and reviewed the same day (implementation notes at the end); not yet run.** The Kanwal &
+drafted); code written and reviewed the same day (implementation notes at the end); launched 2026-12-21 22:02 as user unit `kg-level1`.** The Kanwal &
 Gardner line is past its hard stop; this test was approved under PredPreyGrass CLAUDE.md section 3, point 8. R1
 revised the first draft after a Codex review; the changes are listed at the end.
 
