@@ -21,6 +21,7 @@ import hashlib
 import inspect
 import json
 import math
+import multiprocessing
 import os
 import subprocess
 import time
@@ -256,7 +257,7 @@ def chunk_stats(a):
 def _adaptive(next_job, on_done):
     """Keep at most WORKERS jobs in flight. next_job() gives (fn, args) or None (nothing to launch now). Every
     finished result is checked (a failure raises, so launching stops) and passed to on_done before new launches."""
-    with ProcessPoolExecutor(WORKERS) as ex:
+    with ProcessPoolExecutor(WORKERS, mp_context=multiprocessing.get_context("fork")) as ex:   # workers inherit settings
         live = set()
 
         def fill():
@@ -766,8 +767,28 @@ def analyse():
     print(json.dumps(res, indent=1))
 
 
-def main(stage=None):
+# Registered attempts (README): attempt 1 = registration D2 (run 2026-12-21, stopped at its budget check);
+# attempt 2 = registration R2: the same design with new seeds, a budget planned from attempt 1's measured costs, and
+# its own output directories. Attempt 1's settings are the module defaults above, so its code_sha is unchanged.
+ATTEMPTS = {
+    2: dict(BURN_SEEDS={2: [630, 631, 632, 633, 634], 5: [640, 641, 642, 643, 644]},
+            STAGE0_SEED0=3_000_000, PART2_SEED0=4_000_000, ORDER_SEED=1, BUDGET_H=250.0,
+            RAW=Path.home() / "simulation_results" / "kg_lasts_r2", DATA=HERE / "data" / "lasts_r2"),
+}
+ATTEMPTS[1] = {k: globals()[k] for k in ATTEMPTS[2]}      # attempt 1 = the module defaults, restorable
+
+
+def use_attempt(a):
+    """Set the module settings of a registered attempt (call once, before any stage; workers inherit them by fork)."""
+    g = globals()
+    for k, v in ATTEMPTS[a].items():
+        g[k] = v
+
+
+def main(stage=None, attempt=None):
     global STAGE
+    if attempt is not None:
+        use_attempt(attempt)
     if stage is not None:
         STAGE = stage
     {"burnin": burnin, "stage0": stage0, "part2": part2, "analyse": analyse}[STAGE]()
@@ -775,4 +796,5 @@ def main(stage=None):
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    # usage: run_lasts_test <stage> [attempt]; attempt 1 (default) is registration D2, attempt 2 registration R2
+    main(sys.argv[1] if len(sys.argv) > 1 else None, int(sys.argv[2]) if len(sys.argv) > 2 else 1)

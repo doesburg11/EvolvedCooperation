@@ -9,6 +9,54 @@ cell (descriptive only). Approved under PredPreyGrass CLAUDE.md section 3, point
 hard stop). Follow-up to [`../level3_arises/`](../level3_arises/RESULTS.md), where this model reached
 level 3 with a dilemma at 50,000 breeders (2026-12-20).
 
+## Registration R2: second attempt (drafted 2026-12-21, after attempt 1)
+
+**Status: DRAFT, not yet agreed; nothing run.** The user asked for a fresh run with a larger budget (2026-12-21), after
+attempt 1 (registration D2 below) stopped at its budget check with every criterion inconclusive ([RESULTS.md](RESULTS.md)).
+
+**Duration and chance first.** Expected about 170 CPU-hours; the new budget threshold is 250 (as in D2 it is checked
+as a projection at each T combination's half-K point, not a hard cap: jobs already running finish, and costs after the
+last check are not capped); about 6-8 hours of wall time on 30 workers, most of it in one control combination (n = 2, shuffled, D0) whose slowest trials run up to
+200,000 generations. Chance that lasts passes against D0 and Dhalf in the primary cell: about 55%; against D0: about
+65%. Chance that this moves the project's target (level 1 among predators in PredPreyGrass): about 5%; what else it is
+for is as in D2 (the project's first lasts test by the full protocol).
+
+**What is the same.** Everything in D2 and its implementation notes: model, 1,000 breeders, cells, arms, invaders
+(D0, Dhalf), markers, closed refills (refills a note), gates (size, stationarity, Stage 0), K rule (40 expected marker
+fixations at Stage 0's lower bound, multiples of 1,000), G_max 200,000, criteria (a), (b), (c1), (c2) with censoring
+bounds, verdict words, primary cell (n = 2) for the label, futility rule at half K, budget check at half K, first look
+at 10%. Code: `run_lasts_test.py` with attempt 2 (`... run_lasts_test <stage> 2`); attempt 1's settings and code hash
+are unchanged. Codex reviewed this draft and the code change (gpt-6.1-sol, medium, 2026-12-21): no blocking error; the
+budget wording, an explicit fork start method for workers and a restorable attempt 1 were fixed, with tests.
+
+**What changes (only these).**
+1. **Budget 250 CPU-hours** (was 150), set from attempt 1's measured cost per trial per combination, not from neutral
+   trials: with K as in attempt 1 (73,000 / 55,000 / 61,000 / 58,000), Part 2 is projected at about 157 CPU-hours
+   (n = 2, X, D0 alone about 113, at 7.4 CPU-seconds per trial), plus about 8 for burn-ins, references and Stage 0. The
+   margin covers the heavy tail of that combination's trial lengths (63 censored trials in 27,900 at attempt 1).
+2. **New seeds throughout:** burn-ins 630-634 (n = 2) and 640-644 (n = 5); Stage 0 trials from 3,000,000; Part 2 trials
+   from 4,000,000; launch-order generator seed 1. New residents, new Stage 0, new K.
+3. **Own output:** raw `~/simulation_results/kg_lasts_r2/`, summaries `density_dependent_dispersal/data/lasts_r2/`.
+
+**What was seen before this registration (disclosed).** Attempt 1's first look, its futility check and all its
+partial counts (RESULTS.md); they point the registered way in the primary cell. The decision to run again was made
+after seeing them. Attempt 2 is independent (new residents and trials), but because a second attempt was chosen after
+favourable partial data, both attempts are reported together: attempt 1 stays "inconclusive (budget stop)", and a pass
+of attempt 2 is reported as "passed at the second attempt".
+
+**Hard stop.** This is the last attempt. A stop at the new budget check, a failed or an inconclusive verdict ends the
+Kanwal & Gardner line; no further attempt, budget, seed, cell or invader.
+
+**Forecast (before any attempt-2 data; informed by attempt 1; subjective judgements, not calibrated).** Size gate 95% (10/10 passed in attempt 1);
+stationarity in the primary cell 80% (one attempt-1 reference passed with a margin of 0.002); Stage 0 resolves 95%;
+no budget stop at 250 CPU-hours 85% (a judgement: attempt 1's launch-order prefix estimate for its costliest combination ran about 19% above its overall cost, which would still give about 186 CPU-hours at attempt-1 K). In the primary cell, given the gates: D0 (a) 98%, (b) 95%, (c1) and (c2) 98%;
+Dhalf (a) 90%, (b) 90%, (c1) and (c2) 95%. Lasts passed against D0 and Dhalf in the primary cell: about 55%;
+against D0: about 65%.
+
+---
+
+# Registration D2 (attempt 1)
+
 **Duration and chance first.** Compute at most 150 CPU-hours, expected 60-100; about 2-5 hours wall time on 30
 workers. Chance that lasts passes against both named invaders in the primary cell about 25%; against unconditional
 defectors there about 40%. A pass gives the model **level 2 at 1,000 breeders** (lasts), next to "arises: passed" at

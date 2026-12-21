@@ -153,3 +153,42 @@ def test_size_gate_stops(small, monkeypatch):
     assert not b["size_gate"] and "references" not in b["cells"]["n2_c0.8"]
     with pytest.raises(RuntimeError):
         R.main("stage0")
+
+
+def test_attempt1_provenance_unchanged():
+    """Attempt 1's summaries were made with code_sha 8b5deadeb330d956; the default settings must still give it."""
+    s = json.loads((R.HERE / "data" / "lasts" / "verdict.json").read_text())
+    assert R.code_sha() == s["code_sha"] == "8b5deadeb330d956"
+
+
+def test_attempt2_settings(monkeypatch):
+    for k in ("BURN_SEEDS", "STAGE0_SEED0", "PART2_SEED0", "ORDER_SEED", "BUDGET_H", "RAW", "DATA"):
+        monkeypatch.setattr(R, k, getattr(R, k))             # restored after the test
+    sha1 = R.code_sha()
+    R.use_attempt(2)
+    assert R.code_sha() != sha1 and R.BUDGET_H == 250.0 and R.DATA.name == "lasts_r2" and R.RAW.name == "kg_lasts_r2"
+    seeds1 = {610, 611, 612, 613, 614, 620, 621, 622, 623, 624}
+    assert not seeds1 & {s for v in R.BURN_SEEDS.values() for s in v}
+    # new trial seeds do not overlap attempt 1's (stage 0 from 1,000,000; part 2 from 2,000,000; at most ~100,000 each)
+    assert R.STAGE0_SEED0 >= 3_000_000 and R.PART2_SEED0 >= 4_000_000
+
+
+def test_attempt_switch_restores_attempt1(monkeypatch):
+    for k in R.ATTEMPTS[2]:
+        monkeypatch.setattr(R, k, getattr(R, k))
+    sha1 = R.code_sha()
+    R.use_attempt(2)
+    R.use_attempt(1)
+    assert R.code_sha() == sha1 and R.BUDGET_H == 150.0 and R.DATA.name == "lasts"
+
+
+def test_attempt2_settings_reach_workers(tmp_path, monkeypatch):
+    """Workers (fork) see attempt 2's settings: a burn-in job writes to attempt 2's directory with attempt 2's hash."""
+    for k in R.ATTEMPTS[2]:
+        monkeypatch.setattr(R, k, getattr(R, k))
+    R.use_attempt(2)
+    for name, val in dict(RAW=tmp_path / "raw", TOTAL=40, G_BURN=5, WORKERS=2).items():
+        monkeypatch.setattr(R, name, val)
+    R._simple([(2, 0.8, 630)], R._burn_job)
+    d, meta = R._load(R.burn_path(2, 630), seed=630)
+    assert meta["code_sha"] == R.code_sha()
