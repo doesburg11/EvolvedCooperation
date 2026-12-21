@@ -1,0 +1,69 @@
+{
+ "verdict": "arises: passed",
+ "a": true,
+ "b": true,
+ "c": true,
+ "p_fisher": 0.00020874647740319388,
+ "dilemma_part_shuffled_markers_beat_discriminators": false,
+ "group_comparison_mechanism_on": {
+  "note": "measured with the mechanism on (descriptive)",
+  "mean_late_n_test_takeover_runs": 2000.0,
+  "mean_late_n_shuffled": 601.1066,
+  "larger": true
+ },
+ "dilemma_yes": false,
+ "arms": {
+  "test": {
+   "D_gt_M": 62,
+   "D_lt_M": 2,
+   "ties": 36,
+   "p_D_gt_M": 1.1281123604711674e-16,
+   "p_M_gt_D": 1.0,
+   "report": {
+    "100": [
+     62,
+     5,
+     33
+    ],
+    "300": [
+     62,
+     5,
+     33
+    ],
+    "1000": [
+     62,
+     2,
+     36
+    ]
+   },
+   "took_over": 62
+  },
+  "shuffled": {
+   "D_gt_M": 0,
+   "D_lt_M": 3,
+   "ties": 97,
+   "p_D_gt_M": 1.0,
+   "p_M_gt_D": 0.125,
+   "report": {
+    "100": [
+     7,
+     14,
+     79
+    ],
+    "300": [
+     0,
+     4,
+     96
+    ],
+    "1000": [
+     0,
+     3,
+     97
+    ]
+   },
+   "took_over": 0
+  }
+ },
+ "code_sha": "d88bccb2f9bc4f08",
+ "commit": "d5511d002b5a48a0455419d9cb3a74a5a53c430f"
+}

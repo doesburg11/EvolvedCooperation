@@ -1,0 +1,22 @@
+{
+ "cells": {
+  "n2_c0.8": {
+   "R_T_primary_first_15": 65.8408435072142,
+   "decision": "CONTINUE"
+  },
+  "n5_c0.8": {
+   "R_T_primary_first_15": 7.846302162236607,
+   "decision": "CONTINUE"
+  }
+ },
+ "continue_cells": [
+  [
+   2,
+   0.8
+  ],
+  [
+   5,
+   0.8
+  ]
+ ]
+}

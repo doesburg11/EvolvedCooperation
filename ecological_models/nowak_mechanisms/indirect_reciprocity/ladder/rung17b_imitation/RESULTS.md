@@ -48,3 +48,10 @@ maintenance, emergence from zero, recovery or stability.
 
 **What follows.** Hard stop: rung 17b (imitation by energy) is closed on this model; no other P, scales, starts or
 seeds. Any next rung (e.g. the port to PPG) needs a proposal and the user's agreement.
+
+## Level-3 follow-up (2026-12-20)
+
+Rung 17b's start (2% discriminators) without imitation, with 40 neutral markers and a single-change shuffled arm:
+**arises passed** (discriminators out-grew markers in 62/100 runs, 0/100 with shuffled reputations); the test's own
+dilemma measure was inconclusive (markers mostly lost by drift). Registration and results in
+[`../../../../level3_arises/`](../../../../level3_arises/RESULTS.md) (code in `../level3_markers/`). The verdict above is unchanged.

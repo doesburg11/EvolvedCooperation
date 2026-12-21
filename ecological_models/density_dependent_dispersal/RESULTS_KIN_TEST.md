@@ -70,3 +70,9 @@ so in these runs fixed dispersal did not bring helping down to the cancellation 
 above the endpoint at 3.5-6.5% of the run, X near the floor. None were read for n = 5; the completed rerun gave the
 same classification there. The fixed-population setting keeps this result in the first block of the site's table
 (a reference row, not a step).
+
+## Level-3 follow-up (2026-12-20)
+
+Rare helper lineages against neutral markers, with the authors' density-dependent dispersal (burn-in) and the shuffle
+control: **arises passed in both cells, dilemma yes (level 3, dilemma)**. Code `kg_lineage.py`, `run_lineage_test.py`;
+registration and results in [`../level3_arises/`](../level3_arises/RESULTS.md). The verdict above is unchanged.

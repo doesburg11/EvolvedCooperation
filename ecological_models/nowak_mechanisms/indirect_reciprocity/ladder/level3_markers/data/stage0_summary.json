@@ -1,0 +1,9 @@
+{
+ "verdict": "OK",
+ "D_gt_M": 6,
+ "D_lt_M": 3,
+ "ties": 91,
+ "p_two_sided": 0.5078125,
+ "code_sha": "d88bccb2f9bc4f08",
+ "commit": "d5511d002b5a48a0455419d9cb3a74a5a53c430f"
+}

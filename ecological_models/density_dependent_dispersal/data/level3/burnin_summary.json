@@ -1,0 +1,30 @@
+{
+ "cells": {
+  "n2_c0.8": {
+   "seed": 400,
+   "G_burn": 5000,
+   "b1_mean_first_half_of_last_1000": 0.4357579713314936,
+   "b1_mean_second_half": 0.44663202333149365,
+   "b2_mean_first_half_of_last_1000": 1.139068507331494,
+   "b2_mean_second_half": 1.1821863973314943,
+   "d_last_1000": 0.2640890894711438,
+   "refills": 0,
+   "final_b1_sd": 0.07660513506939334,
+   "final_b2_sd": 0.24754087983805848
+  },
+  "n5_c0.8": {
+   "seed": 401,
+   "G_burn": 5000,
+   "b1_mean_first_half_of_last_1000": 0.24784369855032098,
+   "b1_mean_second_half": 0.261198630550321,
+   "b2_mean_first_half_of_last_1000": 0.9567223665503214,
+   "b2_mean_second_half": 1.0559490985503217,
+   "d_last_1000": 0.09898624141613589,
+   "refills": 0,
+   "final_b1_sd": 0.07900684957014802,
+   "final_b2_sd": 0.2845565789504789
+  }
+ },
+ "code_sha": "1aaee084e1594804",
+ "commit": "d5511d002b5a48a0455419d9cb3a74a5a53c430f"
+}

@@ -1,0 +1,16 @@
+{
+ "n2_c0.8": {
+  "z_h": 0.384,
+  "mean_share_t100": 0.084552,
+  "upper_95": 0.11358085,
+  "within_group_disadvantage": true,
+  "group_benefit": true
+ },
+ "n5_c0.8": {
+  "z_h": 0.306,
+  "mean_share_t100": 0.11584799999999999,
+  "upper_95": 0.122024,
+  "within_group_disadvantage": true,
+  "group_benefit": true
+ }
+}

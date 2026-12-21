@@ -20,6 +20,12 @@ Initiation is free here (fixed strategy types) and is not a level. A second labe
 (with the mechanism switched off, defectors beat cooperators inside a mixed group, while cooperator groups beat defector
 groups); mutual benefit counts but is the easy case. Results recorded before 2026-12-19 keep their wording and verdicts.
 
+**First entries at a level by the full test (2026-12-20):** [`ecological_models/level3_arises/`](ecological_models/level3_arises/RESULTS.md)
+re-tested two models with neutral markers and a mechanism-off control. Kanwal & Gardner (help to patch-mates):
+**level 3, dilemma** (500 helper founders, each alone in its patch, out-grew 500 neutral marker founders 64x and 7.7x at
+generation 100; with juveniles shuffled 1.8x and 1.25x, not shown above 1; the shuffle changes more than relatedness). Indirect reciprocity, rung 17b's model: **level 3**, dilemma not shown in that test (discriminators from 2%
+took over in 62/100 runs, 0/100 with shuffled reputations; markers mostly lost by drift). Lasts not tested in either.
+
 ## Main Achievements
 
 As of 2026-11-22. Every result holds only for the model and settings it was run with; details, controls and

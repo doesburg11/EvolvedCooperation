@@ -1,11 +1,12 @@
 # Level 3 ("arises") by the full test: Kanwal & Gardner and indirect-reciprocity rung 17b, pre-registration
 
-**Status: revision R1 registered (agreed with the user 2026-12-20), with amendment A1 (code fixes after the Codex
-review, no design change; end of this file). No registered run made before A1.** **Part A helper outcomes were seen in a
-reviewer's pilot** (section "Disclosure and review findings"); Part B outcomes were not. Runs on the user's machine.
-A Codex finding that changes the design is recorded as a dated amendment before any run. It reopens two finished tests
-for one purpose only: adding the comparisons the research framework (PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4,
-"Evolution") requires for **arises** that the original registrations lacked. It changes no earlier verdict.
+**Status: done (run 2026-12-20). Part A (Kanwal & Gardner): arises passed in both cells, dilemma yes: level 3,
+dilemma. Part B (IR rung 17b's model): arises passed, dilemma not shown in this test: level 3. Details: `RESULTS.md`.**
+Registered as revision R1 (agreed with the user 2026-12-20) with amendment A1 (code fixes after the Codex review, no
+design change; end of this file), before any registered run. Part A helper outcomes were seen in a reviewer's pilot
+(section "Disclosure and review findings"); Part B outcomes were not. It reopened two finished tests for one purpose
+only: adding the comparisons the research framework (PredPreyGrass `RESEARCH_FRAMEWORK.md`, section 4, "Evolution")
+requires for **arises** that the original registrations lacked. It changes no earlier verdict.
 
 ## Why
 
