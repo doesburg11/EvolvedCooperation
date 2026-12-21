@@ -174,7 +174,7 @@ projection; both fixed.
    cell-arm: seed 1,000,000 + i. Part 2 trial i of every combination: seed 2,000,000 + i. Founder placement: seed +
    2,000,003. Trial i uses burn-in i mod 5.
 2. **Refill rule.** Refills above 1% of a combination's trials are a note with the verdict (as in "Code" above), not
-   an inconclusive verdict. The criteria section's word "refill" in the list of reasons for inconclusive is read this way.
+   an inconclusive verdict. The criteria section's word "refill" in the list of reasons for inconclusive is read this way. Confirmed by the user before launch (2026-12-21).
 3. **Stationarity floor** on every sliding 1,000-generation window (not only disjoint blocks).
 4. **Stage 0** runs in jobs of 20 trials, at most WORKERS/4 jobs in flight per cell-arm. The stop rule is applied to
    finished jobs; jobs in flight at the stop are finished and kept (every launched trial stays in the accounting).
