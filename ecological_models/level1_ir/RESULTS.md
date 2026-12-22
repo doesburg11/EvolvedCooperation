@@ -147,6 +147,22 @@ The legend gives both readings: 30 of 30 risen runs held (the user's reading), 1
 rises in C are the unregistered emergence described above. The same image is Display 9 on the site's indirect
 reciprocity progress page.
 
+## Animation of one run (2026-12-22, after the verdict)
+
+[`grid_animation.gif`](grid_animation.gif) (still: [`grid_animation_still.png`](grid_animation_still.png)) shows
+Part C's run with seed 1005 over its first 700 states: the 20 × 16 grid with reputations intact next to the same seed
+with reputations shuffled, and below, mean g and the population of both arms.
+- **Colours:** each individual is coloured by its help gene g; empty cells are grey; descendants of D0 and Dhalf
+  immigrants are ringed.
+- **How it was made:** `ladder/level1/animate_level1.py` replays the run one state at a time with Part C's procedure,
+  checks the replayed mean g against the registered run's saved output, and stops if they differ (they match). It
+  runs no new experiment and is outside the experiment hash.
+- **Not a typical run:** seed 1005 is one of the 30 of 200 runs in which helping rose from the rare start. In most
+  runs the 6 discriminators were lost.
+- **What it shows:** with reputations intact, discriminators took the grid within about 60 states, and the population
+  grew from about 50 after the start's crash to the full 320. A Dhalf immigrant's lineage (state 400) grew to about 8
+  and was then lost. With reputations shuffled, helping did not start, and the population stayed near 100.
+
 ## Prediction against outcome
 
 | Item | Registered forecast | Outcome |
