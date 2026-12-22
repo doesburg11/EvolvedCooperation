@@ -1,6 +1,6 @@
 # Indirect reciprocity: does helping last? Level 2 ("lasts") by the full test, pre-registration
 
-**Result (2026-12-22): PASSED, level 2 at 320 cells against D0 and Dhalf** (in the intact world 0 invader fixations against 46 and 42 neutral-marker fixations; with reputations shuffled both spread); ALLC selected against in the intact world (partial test). Details: [`RESULTS.md`](RESULTS.md).
+**Result (2026-12-22): PASSED, level 2 at 320 cells against D0 and Dhalf** (in the intact world 0 invader fixations against 46 and 42 neutral-marker fixations; with reputations shuffled both spread); ALLC selected against in the intact world (partial test). Details and a four-panel figure: [`RESULTS.md`](RESULTS.md).
 
 **Status: REGISTERED 2026-12-22, after the Codex review below and before any registered run.** Approved as a line by the user on 2026-12-22 ("go ahead with the
 indirect reciprocity lasts test"), after the proposal that ranked it first among older entries to re-test under the

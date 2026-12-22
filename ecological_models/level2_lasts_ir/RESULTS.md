@@ -74,6 +74,20 @@ f_I > f_M). No trial was censored and none died out, so the censoring bounds coi
 
 (The p values below 10⁻³⁰⁰ are reported by the code as 0.0.)
 
+## Figure (2026-12-22, after the verdict)
+
+![Indirect reciprocity lasts test at 320 cells](lasts_figure.png)
+
+Drawn from the raw output of the registered run (`~/simulation_results/ir_lasts/part2/`) and the committed summary of
+rung 17a2 by [`plot_lasts.py`](../nowak_mechanisms/indirect_reciprocity/ladder/level2_lasts/plot_lasts.py). It only
+reads; no simulation was run for it, and the script is outside the experiment hash. A and B: mean lineage size of the
+invader (D0, Dhalf) and of its neutral marker at states 0, 50, 100, 200 and 400, all trials, reputations intact (T) and
+shuffled (X). C: fixations, invader against marker. D: the dilemma measure behind the mark, from rung 17a2 (grid of 2,000
+cells, not this test): share descended from the discriminator founders in states 3,001-4,000, 100 runs per arm. ALLC (a
+partial test) is not drawn. The script prints the figures it draws; they match the table above (R at state 200: 0.0,
+0.0001, 95.3 and 100.3; fixations 0/46, 0/42, 8,415/20 and 5,515/34) and rung 17a2's RESULTS.md (mean inherited help tendency g 0.9995 and
+0.091). The same image is Display 8 on the site's indirect reciprocity progress page.
+
 ## Verdict against each registered criterion
 
 | Invader | (a) T growth: upper bound of R_T < 1 | (b) T fixation: f_I < f_M, p < 0.05, ≥ 10 marker fixations | (c1) X growth: lower bound of R_X > 1 | (c2) X fixation: f_I > f_M, p < 0.05 | Verdict |
