@@ -42,6 +42,15 @@ more than relatedness.
 
 **Indirect reciprocity, lasts (2026-12-22, [`ecological_models/level2_lasts_ir/`](ecological_models/level2_lasts_ir/RESULTS.md), one attempt): passed, level 2 at 320 cells, dilemma.** In rung 17a2's model shrunk to 320 cells (arises was tested at 2,000), single unconditional defectors and half-helpers, introduced rare in 12,700 trials each, never fixed (0 against 46 and 42 neutral-marker fixations) and their lineages stayed far smaller than the markers'; with reputations shuffled both spread (fixed in 51% and 34% of trials). Unconditional cooperators were also selected against in the intact world (partial test, no control). Not level 1: arises and lasts at different sizes, no run with defectors arising; help worth 3 times its cost by assumption.
 
+**Indirect reciprocity, level 1 (2026-12-22, [`ecological_models/level1_ir/`](ecological_models/level1_ir/RESULTS.md),
+one attempt): passed at 320 cells, against D0 and Dhalf, dilemma**, under the user's reading that helping must hold once
+it has risen from a rare start. 6 discriminators scattered among defectors took over in 413 of 2,500 trials against 36
+for neutral markers (none with reputations shuffled); with reputations shuffled discriminators lost everything in mixed
+groups, while a world of them held 320 individuals against 97 for defectors; in 200 runs of 100,000 states with
+mutation and 499 D0 and Dhalf immigrants each, helping rose from the rare start in 30 and held in all 30 (0 of 200
+shuffled). Only 15% of rare starts rose; helping also rose later by mutation in 63 more runs (unregistered). The benefit
+of help is assumed (3 times its cost); not PredPreyGrass.
+
 ## Main Achievements
 
 As of 2026-11-22. Every result holds only for the model and settings it was run with; details, controls and

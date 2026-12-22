@@ -1,0 +1,1 @@
+{"arms": {"T": {"outcomes": {"inv_fix": 223, "mark_fix": 12, "both_lost": 1065, "extinct": 0, "censored": 0}, "R": 63.150442477876105, "stopped": null}, "X": {"outcomes": {"inv_fix": 0, "mark_fix": 21, "both_lost": 1279, "extinct": 0, "censored": 0}, "R": 0.0, "stopped": null}}, "projected_total_cpu_h": 45.33120818182547, "budget_stop": false, "code_sha": "06c919103f196149"}

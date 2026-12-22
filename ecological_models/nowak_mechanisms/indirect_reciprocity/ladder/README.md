@@ -6,7 +6,9 @@
 > Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
 > observation radius); the last would be the one remaining check of why reputations failed there.
 >
-> Later tests by the framework of 2026-12-19, not rungs: **arises passed** (level 3, 2,000 cells; [`level3_markers/`](level3_markers/), results in `ecological_models/level3_arises/RESULTS.md`) and **lasts passed** (level 2 at 320 cells against unconditional defectors and half-helpers, 2026-12-22; [`level2_lasts/`](level2_lasts/), results in [`ecological_models/level2_lasts_ir/RESULTS.md`](../../../level2_lasts_ir/RESULTS.md)).
+> Later tests by the framework of 2026-12-19, not rungs: **arises passed** (level 3, 2,000 cells; [`level3_markers/`](level3_markers/), results in `ecological_models/level3_arises/RESULTS.md`) and **lasts passed** (level 2 at 320 cells against unconditional defectors and half-helpers, 2026-12-22; [`level2_lasts/`](level2_lasts/), results in [`ecological_models/level2_lasts_ir/RESULTS.md`](../../../level2_lasts_ir/RESULTS.md)), and then **level 1 at 320 cells**
+> (2026-12-22, helping holds once risen from a rare start, under the user's reading; [`level1/`](level1/), results in
+> [`ecological_models/level1_ir/RESULTS.md`](../../../level1_ir/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

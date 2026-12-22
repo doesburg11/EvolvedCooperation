@@ -1,5 +1,9 @@
 # Indirect reciprocity: level 1 at 320 cells, pre-registration
 
+**Result (2026-12-22): PASSED, level 1 at 320 cells against D0 and Dhalf, dilemma: yes**, under the user's reading
+(L1: helping holds once it has risen from the rare start; it rose in 30 of 200 runs and held in all 30, against 0 of
+200 with shuffled reputations). Details: [`RESULTS.md`](RESULTS.md).
+
 **Status: REGISTERED 2026-12-22, after the Codex review below and before any registered run.** Approved as a test by the user
 on 2026-12-22 ("go ahead with the indirect reciprocity level-1 test"), after the lasts test passed at 320 cells
 ([`../level2_lasts_ir/`](../level2_lasts_ir/RESULTS.md)). Reopens the indirect-reciprocity ladder for this one test
