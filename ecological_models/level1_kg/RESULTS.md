@@ -30,6 +30,19 @@ Compute: about 71 CPU-hours in all (systemd accounting), against the 200 CPU-hou
 generation 20,000 at 23:00. The half-K checks for Part A (22:43-22:44) and the Part C checks at generation 100,000
 (23:41-23:43) all said CONTINUE. No test, bar or setting was changed.
 
+## Figure (2026-12-22, after the verdict)
+
+![Kanwal & Gardner level-1 test, n = 2, c = 0.8](level1_figure.png)
+
+The primary cell (n = 2, c = 0.8), drawn from the raw output of the registered run by
+[`plot_level1.py`](../density_dependent_dispersal/plot_level1.py). It only reads; no simulation was run for it. Blue: T
+(patch-mates related); red: X (juveniles shuffled). A: Part A, mean descendant breeders of the helper and marker
+founders, all trials. B: Part B, helper share in the 10 X runs; the group benefit is written in from the survival rule.
+C: Part C, the 1,000-generation moving average of mean z in all 20 runs per arm, with the floor 0.24. D: the first
+5,000 generations of C, unsmoothed. The script prints the figures it draws; they match the tables above (R at
+generation 50: 5.87 in T, 0.75 in X; Part B mean share at generation 100: 0.043; the lowest moving average in any T run
+after generation 5,000: 0.350). Panel C shows the moving-average part of (L1) only; the terminal 100-generation check is in the Part C table. The same image is Display 12 on the site's kin selection progress page.
+
 ## Gates and residents
 
 Burn-ins: 650-654 (n = 2) and 660-664 (n = 5), 5,000 generations each at 1,000 breeders.
