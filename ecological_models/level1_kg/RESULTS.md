@@ -145,8 +145,9 @@ invaders were kept out of a helping population at this size and spread under the
 The label rests on these registered measures and holds only within these limits:
 - **Tested invaders only.** The label means resistance to D0 and Dhalf, the invaders named in advance. It is not a
   general stability (ESS) claim.
-- **Defection pressure is modest.** One exact immigrant every 200 generations, plus mutation. A stream of invaders
-  that is denser, clustered or kin-structured was not tested.
+- **Defectors from two sources.** Exact D0 and Dhalf immigrants arrived one every 200 generations. Mutation added
+  far more near-defectors: about 50 juveniles per generation with z below 0.05. The full run held with both sources present;
+  their effects were not separated. A denser, clustered or kin-structured stream of the named invaders was not tested.
 - **The control does not isolate relatedness.** The shuffle removes relatedness among patch-mates, but it also
   changes kin competition and drift, and with rare, scattered helpers it removes their cost and their benefit
   together. The results are consistent with kin structure protecting helping. They do not
@@ -160,6 +161,14 @@ The label rests on these registered measures and holds only within these limits:
 - **Lasts at the second attempt.** Lasts at this size passed only at its second attempt, and that attempt was
   registered after the first attempt's partial counts had been seen (disclosed in R2).
 - **The secondary cell is not level 1.** At n = 5 Dhalf was not shown to grow more slowly than markers.
+- **The benefit of helping is assumed, not produced by the ecology.** Help raises a patch-mate's survival through
+  a fixed rule of the model, 0.5 + 0.5(1 − z)·zbar, so the benefit is set by that rule (it grows with
+  the patch's mean helping, zbar), not produced by the ecology. This is the side of the
+  problem that earlier lines also solved: where costly cooperation held against its control, the benefit was assumed;
+  where the ecology had to produce it (food, energy, births), cooperation failed at least one registered test
+  (human-cooperation-site, evidence page, "What wore the protection away"). The registration's entry check 2
+  ("ecology produces the benefit: met") was therefore generous. This result completes the assumed-benefit side by
+  the full test; it does not address the open problem of a benefit the ecology must produce.
 - **The model.** It has a fixed number of breeders, no energy, no movement and no learning. It does not show that
   cooperation can reach level 1 among predators in PredPreyGrass, the project's target.
 
