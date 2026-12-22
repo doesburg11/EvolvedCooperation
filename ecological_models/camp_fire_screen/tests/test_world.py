@@ -6,12 +6,12 @@ import pytest
 from ecological_models.camp_fire_screen import world as w
 
 
-def run(k=0.0, fire=w.OWN, birth=w.OWN, start=0.0, evolve=False, steps=6000, seed=1, places=w.PLACES):
-    return dict(zip(w.FIELDS, np.nanmean(w.simulate(seed, k, 3, places, fire, birth, start, False, evolve, steps, 1000)[2:], axis=0)))
+def run(k=0.0, fire=w.OWN, birth=w.OWN, start=0.0, evolve=False, steps=6000, seed=1, places=w.PLACES, follow=True):
+    return dict(zip(w.FIELDS, np.nanmean(w.simulate(seed, k, 3, places, fire, birth, start, False, evolve, follow, steps, 1000)[2:], axis=0)))
 
 
 def test_same_seed_same_run():
-    a, b = (w.simulate(5, w.G0, 3, w.PLACES, 0, 0, 0.5, False, True, 3000, 1000) for _ in range(2))
+    a, b = (w.simulate(5, w.G0, 3, w.PLACES, 0, 0, 0.5, False, True, True, 3000, 1000) for _ in range(2))
     assert np.array_equal(a, b)
 
 
@@ -43,11 +43,12 @@ def test_random_fire_still_warms_and_keeps_relatedness():
 
 
 def test_relatedness_by_hand():
-    out = np.zeros(13)
+    out = np.zeros(len(w.FIELDS))
     camp, anc = np.array([0, 0, 1, 1]), np.array([7, 7, 8, 9])
-    w._measure(4, camp, np.zeros(4), np.zeros(4), anc, np.zeros(w.CAMPS), 0.01, 3, out)
+    w._measure(4, camp, np.array([1.0, 1.0, 0.0, 0.0]), np.zeros(4), anc, np.zeros(w.CAMPS), 0.01, 3, out)
     p = 2 / 12                                    # 1 of 6 pairs shares an ancestor
     assert out[4] == 1 and out[5] == pytest.approx((0.5 - p) / (1 - p))
+    assert out[13] == pytest.approx(1)            # a helper's one camp-mate helps, a non-helper's does not
     assert out[10] == pytest.approx(w.G0 * (0.5 - p) / (1 - p))
 
 
@@ -67,3 +68,8 @@ def test_screen_judge_finds_the_widest_run_of_passing_costs():
     assert widest([False, True, True, True, True, True, False, True, False, False]) == pytest.approx(1.5)
     assert widest([True, True, False, True, True, True, True, False, False, False]) == pytest.approx(1.5 ** 0.75)
     assert widest([False] * 10) == 0
+
+
+def test_without_following_nobody_follows():
+    m = run(start=0.5, evolve=True, follow=False)
+    assert m["move"] == 0 and m["fuel"] != 0.5

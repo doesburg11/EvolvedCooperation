@@ -32,7 +32,7 @@ SPACE = 20000
 PLACES = 14                              # twice the seven helpers that a full fire needs
 OWN, RANDOM_CAMP = 0, 1
 FIELDS = ("predators", "fuel", "move", "never", "camp_mates", "r", "r_c", "below_ceiling", "b", "c", "rb", "warmth",
-          "births")
+          "births", "sorting")
 
 
 @njit(cache=True)
@@ -96,13 +96,20 @@ def _measure(n, camp, fuel, move, anc, heat, k, hunt, out):
     out[7] = below / n
     out[8] = G0 * mates_below / n                             # b: energy saved by the others per unit of fuel trait
     out[9] = k - G0 * below / n                               # c: net cost to the helper
+    total = np.zeros(CAMPS)
+    for i in range(n):
+        total[camp[i]] += fuel[i]
+    mates = np.array([total[camp[i]] - fuel[i] for i in range(n)])
+    spread = fuel[:n].var()                                   # sorting: rise in camp-mates' summed fuel per unit of own fuel
+    out[13] = ((fuel[:n] - out[1]) * (mates - mates.mean())).mean() / spread if spread > 1e-12 else np.nan
     out[10] = G0 * (kin_below - p * mates_below) / (1 - p) / n  # sum over the others of r x saving
 
 
 @njit(cache=True)
-def simulate(seed, k, hunt, places, fire, birth, start_fuel, mixed, evolve, steps, every):
+def simulate(seed, k, hunt, places, fire, birth, start_fuel, mixed, evolve, follow, steps, every):
     """Returns one row of FIELDS per `every` steps (a multiple of DEPTH); stops early if the predators die out.
-    mixed: 3 of the 7 founders of every camp never help (to follow two fixed types with evolve = False)."""
+    mixed: 3 of the 7 founders of every camp never help (to follow two fixed types with evolve = False).
+    follow: False keeps `move` at 0, so nobody follows warm camps."""
     np.random.seed(seed)
     camp, alive = np.zeros(SPACE, np.int64), np.zeros(SPACE, np.bool_)
     energy, fuel, move = np.zeros(SPACE), np.zeros(SPACE), np.zeros(SPACE)
@@ -114,7 +121,7 @@ def simulate(seed, k, hunt, places, fire, birth, start_fuel, mixed, evolve, step
     prey = np.full(CAMPS, 0.6 * PREY_MAX)
     heat, extra = np.zeros(CAMPS), np.zeros(CAMPS)
     order, size = np.arange(SPACE), np.full(CAMPS, 7)
-    rows = np.full((steps // every, 13), np.nan)
+    rows = np.full((steps // every, len(FIELDS)), np.nan)
     births, warmth, eaters = 0, 0.0, 0
     top = SAVE * UPKEEP
     for t in range(1, steps + 1):
@@ -159,7 +166,7 @@ def simulate(seed, k, hunt, places, fire, birth, start_fuel, mixed, evolve, step
                     reach += 1
                 size[camp[n]] += 1
                 fuel[n] = _mutate(fuel[i]) if evolve else fuel[i]
-                move[n] = _mutate(move[i]) if evolve else move[i]
+                move[n] = _mutate(move[i]) if evolve and follow else move[i]
                 births += 1
                 n += 1
             if move[i] > 0 and np.random.random() < LOOK and np.random.random() < move[i]:

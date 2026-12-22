@@ -19,3 +19,14 @@ or 1. Predators that follow warmth gathered in camps of about 130 to 240, where 
 starts and both seeds:
 - **Go on** to a registered screen if, at two neighbouring costs at least a factor 1.3 apart, fuel is at least 0.25 and at least 0.15 above **both** controls.
 - **Stop** otherwise: the screen is not registered, and the line ends here.
+
+**Trial 2** (2026-12-22, `data/pilot2.json`): **go on.** Mean fuel, over both starts and both seeds:
+
+| Cost | Own camp | Random fire | Random birth |
+|---|---|---|---|
+| 1.1 | 0.56 | 0.29 | 0.48 |
+| 1.5 | 0.51 | 0.09 | 0.25 |
+| 2 | 0.46 | 0.05 | 0.05 |
+| 3 | 0.06 | 0.02 | 0.02 |
+
+The rule was met at 1.5 and 2. The registered screen: [PREREG.md](PREREG.md).

@@ -22,13 +22,13 @@ OUT = Path(__file__).parent / "data" / "pilot2.json"
 
 def one(job):
     cost, arm, start, seed = job
-    rows = simulate(seed, cost * G0, HUNT, PLACES, *ARMS[arm], start, False, True, STEPS, EVERY)
+    rows = simulate(seed, cost * G0, HUNT, PLACES, *ARMS[arm], start, False, True, True, STEPS, EVERY)
     late = hamilton(rows[len(rows) // 2:])
     return {"cost": cost, "arm": arm, "start": start, "seed": seed, "fuel over time": np.round(rows[::4, 1], 3).tolist(), **late}
 
 
 if __name__ == "__main__":
-    simulate(0, G0, HUNT, PLACES, 0, 0, 0.0, False, True, 1000, 1000)
+    simulate(0, G0, HUNT, PLACES, 0, 0, 0.0, False, True, True, 1000, 1000)
     jobs = [(c, a, s, e) for c in COSTS for a in ARMS for s in STARTS for e in SEEDS]
     with Pool(WORKERS) as pool:
         rows = pool.map(one, jobs, chunksize=1)
