@@ -45,6 +45,9 @@ during the collapse of a helping population, not into a stable one (as registere
 structure protecting helping, without isolating relatedness as the cause. The second attempt was chosen after attempt 1's partial counts pointed
 the same way (disclosed in R2). The model has a fixed number of breeders, no energy and no movement.
 
+A figure of the T arm's invader-to-marker ratio in both cells, next to the level-1 test, is in
+[`../level1_kg/RESULTS.md`](../level1_kg/RESULTS.md) (contrast with five breeders per patch; site Display 13).
+
 ## Gates
 
 | Gate | Registered | Outcome |

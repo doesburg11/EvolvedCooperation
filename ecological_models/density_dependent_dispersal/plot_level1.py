@@ -30,12 +30,14 @@ import matplotlib.ticker as mticker  # noqa: E402
 import numpy as np  # noqa: E402
 
 RAW = Path.home() / "simulation_results" / "kg_level1"
-CELL = "n2_c0.8"
 N = 2
 Z_H = 0.384                 # Part A / Part B helper value at n = 2 (README, Part A)
 FLOOR = 0.24                # registered Part C floor at n = 2 (run_level1_test.Z_FLOOR)
 SMOOTH = 1_000              # registered smoothing window of Part C
 EXPECT = dict(A_T=64_000, A_X=61_000, B=10, C=20)    # registered run's counts (RESULTS.md); a shortfall is an error
+# per cell: helper value z_h, registered Part C floor, and the registered run's counts (RESULTS.md)
+CELLS = {2: dict(z_h=0.384, floor=0.24, expect=EXPECT),
+         5: dict(z_h=0.306, floor=0.20, expect=dict(A_T=32_000, A_X=52_000, B=10, C=20))}
 T_COL, X_COL = "#1f6fb4", "#c0504d"
 T_LAB = "patch-mates related (T)"
 X_LAB = "control: juveniles shuffled (X)"
@@ -48,38 +50,39 @@ def _files(pattern):
     return files
 
 
-def part_a(arm):
-    """Mean helper- and marker-descended breeders per generation (0..100) over all trials of the arm."""
+def part_a(arm, nb=N):
+    """Mean helper- and marker-descended breeders per generation (0..100) over all trials of the arm (nb per patch)."""
+    exp = CELLS[nb]["expect"]
     I = M = 0.0
     n = 0
-    for f in _files(f"partA/{CELL}_{arm}_H/chunk*.npz"):
+    for f in _files(f"partA/n{nb}_c0.8_{arm}_H/chunk*.npz"):
         d = np.load(f)
         I = I + d["I"].astype(float).sum(0)
         M = M + d["M"].astype(float).sum(0)
         n += d["I"].shape[0]
-    if n != EXPECT[f"A_{arm}"]:
-        raise ValueError(f"Part A {arm}: {n} trials, expected {EXPECT[f'A_{arm}']}")
+    if n != exp[f"A_{arm}"]:
+        raise ValueError(f"Part A n{nb} {arm}: {n} trials, expected {exp[f'A_{arm}']}")
     return I / n, M / n, n
 
 
-def part_b():
-    sh = np.array([np.load(f)["share"] for f in _files(f"partB/n{N}_seed7*.npz")])
-    if len(sh) != EXPECT["B"]:
-        raise ValueError(f"Part B: {len(sh)} runs, expected {EXPECT['B']}")
+def part_b(nb=N):
+    sh = np.array([np.load(f)["share"] for f in _files(f"partB/n{nb}_seed7*.npz")])
+    if len(sh) != CELLS[nb]["expect"]["B"]:
+        raise ValueError(f"Part B n{nb}: {len(sh)} runs, expected {CELLS[nb]['expect']['B']}")
     return sh
 
 
-def part_c(arm):
+def part_c(arm, nb=N):
     """Per-generation mean z of each run (generations 1..200,000), segments concatenated in order."""
     runs = []
-    for sd in sorted(glob.glob(str(RAW / f"partC/{CELL}_{arm}/seed*"))):
+    for sd in sorted(glob.glob(str(RAW / f"partC/n{nb}_c0.8_{arm}/seed*"))):
         segs = sorted(glob.glob(sd + "/seg*.npz"))
         z = np.concatenate([np.load(s)["z"] for s in segs])
         if len(segs) != 20 or len(z) != 200_000:
             raise ValueError(f"{sd}: {len(segs)} segments, {len(z)} generations")
         runs.append(z)
-    if len(runs) != EXPECT["C"]:
-        raise ValueError(f"Part C {arm}: {len(runs)} runs, expected {EXPECT['C']}")
+    if len(runs) != CELLS[nb]["expect"]["C"]:
+        raise ValueError(f"Part C n{nb} {arm}: {len(runs)} runs, expected {CELLS[nb]['expect']['C']}")
     return runs
 
 

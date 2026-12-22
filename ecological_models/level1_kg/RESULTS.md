@@ -43,6 +43,21 @@ C: Part C, the 1,000-generation moving average of mean z in all 20 runs per arm,
 generation 50: 5.87 in T, 0.75 in X; Part B mean share at generation 100: 0.043; the lowest moving average in any T run
 after generation 5,000: 0.350). Panel C shows the moving-average part of (L1) only; the terminal 100-generation check is in the Part C table. The same image is Display 12 on the site's kin selection progress page.
 
+**Contrast with five breeders per patch** (2026-12-22, after the verdict):
+
+![Two against five breeders per patch](contrast_n2_n5.png)
+
+Drawn by [`plot_contrast.py`](../density_dependent_dispersal/plot_contrast.py), read-only, from the same raw output and
+from the lasts test's second attempt (`~/simulation_results/kg_lasts_r2/`, verdict in
+[`../level2_lasts_kg/RESULTS.md`](../level2_lasts_kg/RESULTS.md)). Rows: n = 2 (level 1, dilemma) and n = 5 (not level
+1). Columns 1-3 are Parts A, B and C of this test as above. Column 4 is the lasts test's T arm: invader-descended over
+marker-descended breeders summed over all trials, generations 0-100, for D0 and Dhalf, with the registered R at
+generation 50 and its interval read from `data/lasts_r2/verdict.json`; the script stops if the plotted ratio at
+generation 50 differs from that R. At n = 5 the Dhalf curve stays above 1 at generation 50 (R 1.05 [1.008, 1.10]):
+criterion (a) failed, although Dhalf fixed less often than markers (16 against 54). Printed values match the tables
+(Part A R 2.11 and 0.92 at n = 5; Part B 0.110; lowest T moving average from generation 5,000 at n = 5: 0.266 against the
+floor 0.20). The same image is Display 13 on the site.
+
 ## Gates and residents
 
 Burn-ins: 650-654 (n = 2) and 660-664 (n = 5), 5,000 generations each at 1,000 breeders.
