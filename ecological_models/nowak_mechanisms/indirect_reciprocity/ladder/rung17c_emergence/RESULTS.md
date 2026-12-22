@@ -45,7 +45,34 @@ the registered forecast. **Advice to the user:** continue. No rule applies, and 
 
 ## Interim (state 300,000)
 
-To be added.
+Written by the runner on 2026-12-22 at 22:10 CET (`data/interim.json`); seg2 ran from 19:43 to 22:10 CET. **No rule
+applied, and the run went on to seg3.**
+
+| Rule | Bar | Value | Applies? |
+|---|---|---|---|
+| Futility (T): runs established by 300,000 and above the floor since | stop if fewer than 110 | 144 | no |
+| Control (X): runs with w(300,000) ≥ 0.5 | stop if more than 20 | 0 | no |
+| Budget: CPU-hours spent plus projected | stop if above 350 | 76.0 + 133.5 = 209.5 | no |
+
+No run died out in either arm.
+
+**Looked at by the assistant (not registered, informs the prediction only).** Establishment times of the T runs, from
+the checkpoints at 300,000:
+
+| State | 50k | 75k | 100k | 125k | 150k | 175k | 200k | 225k | 250k | 275k | 300k |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Established (of 200) | 4 | 19 | 39 | 56 | 68 | 85 | 99 | 111 | 123 | 133 | 144 |
+
+- From 100,000 on, 8-16% of the runs not yet established became established in each 25,000 states, with no downward
+  trend.
+- None of the 144 established runs has fallen below 0.5 since.
+- If the rate stays at 10-15% per 25,000 states, about 170-179 runs will be established by 450,000. (E1) needs 160 that
+  hold to the end.
+
+**New prediction:** pass about 80%, up from 35%. The reasons: the establishment rate has not slowed (the main risk in
+the forecast), and no established run has fallen back. The remaining risk is falls after establishment over the
+second half. **Advice to the user:** continue.
+
 
 ## Verdict
 
