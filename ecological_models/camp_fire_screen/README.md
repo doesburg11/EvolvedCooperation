@@ -1,0 +1,21 @@
+# Camp fire screen: can fuel for a shared fire be costly help that lasts?
+
+A predator pays energy for fuel; everybody resting in its camp then loses less energy. Predators hunt living prey over a wide range around the
+camp. Fuel and following warm camps are inherited and evolve. The model is described in [world.py](world.py).
+
+- **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2 first, then level 1, with a dilemma, for a benefit that comes from saving energy.
+- **Origin:** candidate A of `PredPreyGrass/research_notes/kin_help_that_saves_energy`. Approved by the user on 2026-12-22 as **one screen with a
+  hard stop**; the user accepted a fixed rule for warmth per unit of fuel as "produced by the ecology".
+
+## Before registration: short evolving trials (entry check 6)
+
+**Trial 1** (2026-12-22, `data/pilot1.json`; two seeds, 200,000 steps): **helping wore down.** Fuel ended at 0.02 to 0.10, whether it started at 0
+or 1. Predators that follow warmth gathered in camps of about 130 to 240, where relatedness was 0.03 to 0.07.
+
+**One repair, before trial 2.** The approved design assumed about six camp-mates, but the world let one fire warm any number. Now a camp has
+14 places (twice the seven helpers that a full fire needs). Nothing else changed in the world. There is no further repair.
+
+**Rule, written before trial 2 ran.** Costs k = 1.1, 1.5, 2 and 3 times the warmth a helper gives itself; mean fuel over the second half, averaged over both
+starts and both seeds:
+- **Go on** to a registered screen if, at two neighbouring costs at least a factor 1.3 apart, fuel is at least 0.25 and at least 0.15 above **both** controls.
+- **Stop** otherwise: the screen is not registered, and the line ends here.
