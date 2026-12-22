@@ -5,6 +5,8 @@
 > prey settings of a screen, corrected 2026-12-18; surplus benefit and PPG port: none), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
 > Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
 > observation radius); the last would be the one remaining check of why reputations failed there.
+>
+> Later tests by the framework of 2026-12-19, not rungs: **arises passed** (level 3, 2,000 cells; [`level3_markers/`](level3_markers/), results in `ecological_models/level3_arises/RESULTS.md`) and **lasts passed** (level 2 at 320 cells against unconditional defectors and half-helpers, 2026-12-22; [`level2_lasts/`](level2_lasts/), results in [`ecological_models/level2_lasts_ir/RESULTS.md`](../../../level2_lasts_ir/RESULTS.md)).
 
 ## Rung 1: sampled encounters, oracle-label baseline (2026-11-26)
 

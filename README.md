@@ -40,6 +40,8 @@ about 0.10 in 20 of 20). So Kanwal & Gardner is **level 1 at 1,000 breeders (n =
 two named invaders, the first entry at level 1; an island model, not predators in PredPreyGrass. The shuffle changes
 more than relatedness.
 
+**Indirect reciprocity, lasts (2026-12-22, [`ecological_models/level2_lasts_ir/`](ecological_models/level2_lasts_ir/RESULTS.md), one attempt): passed, level 2 at 320 cells, dilemma.** In rung 17a2's model shrunk to 320 cells (arises was tested at 2,000), single unconditional defectors and half-helpers, introduced rare in 12,700 trials each, never fixed (0 against 46 and 42 neutral-marker fixations) and their lineages stayed far smaller than the markers'; with reputations shuffled both spread (fixed in 51% and 34% of trials). Unconditional cooperators were also selected against in the intact world (partial test, no control). Not level 1: arises and lasts at different sizes, no run with defectors arising; help worth 3 times its cost by assumption.
+
 ## Main Achievements
 
 As of 2026-11-22. Every result holds only for the model and settings it was run with; details, controls and
