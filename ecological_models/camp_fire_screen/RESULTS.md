@@ -57,7 +57,7 @@ The last two columns were reported, not judged (5 seeds per start instead of 10)
 - That it carries over to PredPreyGrass. Warmth per fuel, the 30% saving and the 14 places were set by hand, and the places were added after the first trial.
 - The bars were set after a two-seed trial of the same world, with new seeds.
 
-**Decision (registered): the line is closed.** Going on, for instance with a cost of moving or with camps that can refuse newcomers, would be a new line and needs the user.
+**Decision (registered): the line is closed. Closure confirmed by the owner on 2026-12-22.** Going on, for instance with a cost of moving or with camps that can refuse newcomers, would be a new line and needs the user.
 
 **Review.** An independent Claude reviewer checked code and registration before the run; Codex was not available then. Codex (gpt-6.1-sol, medium) reviewed this write-up
 after the run: it recomputed all six checks from the raw runs and confirmed the verdict and every table entry. Fixed after it: the range of the runs without following (about 2.5-fold, not "at least"),

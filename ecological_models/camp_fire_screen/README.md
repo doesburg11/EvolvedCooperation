@@ -3,7 +3,7 @@
 A predator pays energy for fuel; everybody resting in its camp then loses less energy. Predators hunt living prey over a wide range around the
 camp. Fuel and following warm camps are inherited and evolve. The model is described in [world.py](world.py).
 
-**Status: NOT PASSED, closed 2026-12-22** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). Helping arose, stayed and was lost in both controls at fuel costs over a factor 1.36; 1.5 was needed.
+**Status: NOT PASSED, closed 2026-12-22 (confirmed by the owner)** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). Helping arose, stayed and was lost in both controls at fuel costs over a factor 1.36; 1.5 was needed.
 Predators that follow warm camps went with the narrow range.
 
 - **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2 first, then level 1, with a dilemma, for a benefit that comes from saving energy.
