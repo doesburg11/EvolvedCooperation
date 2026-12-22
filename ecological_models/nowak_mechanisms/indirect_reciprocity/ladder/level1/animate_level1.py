@@ -12,7 +12,10 @@ and population over time for both arms.
 
 From the repo root:
     ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level1.animate_level1 \
-        [--seed 1005] [--states 700] [--every 2]
+        [--seed 1005] [--states 700] [--every 2] [--name grid_animation] [--still 62]
+Seed 1005 rose (one of 30 of 200); seed 1123 is a typical failed start (all 6 discriminators died in the first
+state, as in most runs whose helping never rose):
+    ... animate_level1 --seed 1123 --name grid_animation_failed --still 0
 """
 
 from __future__ import annotations
@@ -55,6 +58,9 @@ def replay(arm, seed, states, every):
             ring[pos[: na + nc]] = True
         frames.append((tt, cells.reshape(H_, W_), ring.reshape(H_, W_)))
 
+    out0 = M.run_sp(R17.Q, R17.O, R17.E, R17.A, V.MU, V.START_C, V._arm(arm), seed, V.GRID, return_state=True,
+                    **L._kw(0))                      # the start (state 0); a separate call, reseeded, draws nothing more
+    snap(L.state_of(out0), 0)
     while t < states:
         if state is None:
             out = M.run_sp(R17.Q, R17.O, R17.E, R17.A, V.MU, V.START_C, V._arm(arm), seed, V.GRID,
@@ -89,6 +95,8 @@ def main():
     ap.add_argument("--states", type=int, default=700)
     ap.add_argument("--every", type=int, default=2)
     ap.add_argument("--fps", type=int, default=12)
+    ap.add_argument("--name", default="grid_animation", help="output file stem in ecological_models/level1_ir/")
+    ap.add_argument("--still", type=int, default=62, help="state shown in the still PNG")
     a = ap.parse_args()
     runs = {arm: replay(arm, a.seed, a.states, a.every) for arm in ("T", "X")}
     print("replay matches the registered runs")
@@ -160,10 +168,10 @@ def main():
     title.set_fontsize(10.5)
     anim = FuncAnimation(fig, draw, frames=nfr, interval=1000 / a.fps, blit=False)
     OUT.mkdir(parents=True, exist_ok=True)
-    gif = OUT / "grid_animation.gif"
+    gif = OUT / f"{a.name}.gif"
     anim.save(gif, writer=PillowWriter(fps=a.fps), dpi=72)
-    draw(min(nfr - 1, 60 // a.every))
-    fig.savefig(OUT / "grid_animation_still.png", dpi=110, facecolor=SURFACE)
+    draw(min(nfr - 1, a.still // a.every))
+    fig.savefig(OUT / f"{a.name}_still.png", dpi=110, facecolor=SURFACE)
     print("wrote", gif, f"({gif.stat().st_size / 1e6:.1f} MB, {nfr} frames)")
 
 

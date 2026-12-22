@@ -150,7 +150,7 @@ reciprocity progress page.
 ## Animation of one run (2026-12-22, after the verdict)
 
 [`grid_animation.gif`](grid_animation.gif) (still: [`grid_animation_still.png`](grid_animation_still.png)) shows
-Part C's run with seed 1005 over its first 700 states: the 20 × 16 grid with reputations intact next to the same seed
+Part C's run with seed 1005 over its first 700 states (from state 0, every second state): the 20 × 16 grid with reputations intact next to the same seed
 with reputations shuffled, and below, mean g and the population of both arms.
 - **Colours:** each individual is coloured by its help gene g; empty cells are grey; descendants of D0 and Dhalf
   immigrants are ringed.
@@ -162,6 +162,20 @@ with reputations shuffled, and below, mean g and the population of both arms.
 - **What it shows:** with reputations intact, discriminators took the grid within about 60 states, and the population
   grew from about 50 after the start's crash to the full 320. A Dhalf immigrant's lineage (state 400) grew to about 8
   and was then lost. With reputations shuffled, helping did not start, and the population stayed near 100.
+
+**A typical failed start:** [`grid_animation_failed.gif`](grid_animation_failed.gif) (still at state 0:
+[`grid_animation_failed_still.png`](grid_animation_failed_still.png)), the same view for seed 1123. It was made by the
+same script, with `--seed 1123 --name grid_animation_failed --still 0`, and its replay also matches the saved output.
+- **Why this seed:** helping never rose here in 100,000 states, as in 107 of the 200 runs.
+- **What happened:** in the first state the population crashed, and all 6 discriminators were among those that
+  died. With no stored food
+  the start crashed, and in both arms the population settled near 100 defectors. Mean g was 0 at state 1 and stayed
+  below 0.002 over the first 700 states (rare mutants only).
+- **How typical:** among the 107 runs that never rose, mean g first reached 0 at state 1 in 65, by state 4 in 99, and
+  at the latest at state 36.
+- **What it says:** in most failed runs the discriminators were gone within the first few states, during the crash,
+  before reputations had much chance to act. This is timing, not a tested cause. With reputations
+  intact and shuffled, this run looks the same.
 
 ## Prediction against outcome
 
