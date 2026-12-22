@@ -1,7 +1,7 @@
 # Rung 17c: helping by reputation arising from no helping at all
 
-**Status: pre-registration DRAFT (2026-12-22), revised after a Codex review; not approved, no code, no run.** Running
-it needs the user's approval: the indirect-reciprocity ladder is closed.
+**Status: REGISTERED and RUNNING (2026-12-22), approved by the user.** It reopens the closed indirect-reciprocity ladder
+for this one test. Results: [`RESULTS.md`](RESULTS.md).
 
 **Question.** In rung 17a2's grid model at 320 cells, does helping by reputation arise from a population with **no
 helping at all**, by mutation alone, become established and then hold without a break in most runs, while
@@ -19,6 +19,7 @@ There is a first look at 10% of the run and an interim kill check at half. Detai
 left to the user are in [`PREREGISTRATION.md`](PREREGISTRATION.md).
 
 **Files:**
-- `PREREGISTRATION.md`: the draft.
+- `PREREGISTRATION.md`: the registration. `RESULTS.md`: results.
+- `emergence.py`, `run_emergence.py`, `run_all.sh`, `tests/`: the code.
 - `pilot_from_level1_partC.py`: the disclosed pilot, which reads the level-1 test's Part C output and runs no
   simulation.

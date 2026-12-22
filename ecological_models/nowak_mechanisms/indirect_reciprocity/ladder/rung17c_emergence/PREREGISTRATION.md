@@ -1,11 +1,12 @@
-# Rung 17c: helping by reputation arising from no helping at all, pre-registration (draft, 2026-12-22)
+# Rung 17c: helping by reputation arising from no helping at all, pre-registration (2026-12-22)
 
-**Status: DRAFT, written 2026-12-22 at the user's request ("write the pre-registration for the rung 17c emergence
-test"), revised the same day after a Codex review (below). Not approved, no code, no run.** The indirect-reciprocity
-ladder is closed (2026-12-02); this rung reopens it for one test and needs the user's approval (PredPreyGrass
-CLAUDE.md section 3, point 8). It becomes registered only when the user has approved it, the code and tests exist, a
-Codex review of the code is addressed, and the experiment hash is fixed, all before any registered run. One attempt,
-hard stop after it.
+**Status: REGISTERED 2026-12-22, before any registered run.** Written at the user's request ("write the
+pre-registration for the rung 17c emergence test") and revised after a Codex review (below). **Approved by the user on
+2026-12-22 ("run")**, with the draft's defaults for the four open decisions: 600,000 states, an 80% bar, the crash
+start, and a pass replacing "under the user's reading" in the level-1 label. This reopens the closed
+indirect-reciprocity ladder for this one test (PredPreyGrass CLAUDE.md section 3, point 8). The code (`emergence.py`,
+`run_emergence.py`, `run_all.sh`, `tests/`) was reviewed by Codex and its findings fixed before registration. The
+experiment hash is in `RESULTS.md` and on every output file. One attempt, hard stop after it.
 
 **Duration and chance first.**
 - **Duration:** about 150-270 CPU-hours (budget threshold 350), about 6-9 hours of wall time on 30 workers. That is
@@ -108,7 +109,7 @@ the arms diverge.
 - mean g at every state;
 - every 100 states, the gene-state row (mean g, mean b, shares of discriminators, unconditional cooperators,
   defectors and others), the sizes of the D0 and Dhalf immigrant lineages, and the population;
-- the immigrant log, the extinction state, and the CPU time per block.
+- the immigrant log, the extinction state, and the CPU time of every block (kept in the checkpoint).
 
 ## Measures
 
@@ -201,9 +202,9 @@ After every run has reached state 300,000:
 - **Control (X), a heuristic:** if more than 20 of the 200 X runs have w(300,000) ≥ 0.5, stop. The verdict is failed
   (stopped: the control gained helping). (E2) allows at most 20 X runs above the floor at the end. Such runs could
   still fall later, so this rule judges early, which is why it is called a heuristic.
-- **Budget:** project the cost of the second half. Take the first half's cost per state for runs that are not
-  established, and for established runs **6.8 CPU-seconds per 1,000 states** (the early risers of Part C, established
-  for most of their runs: 684 s per 100,000 states). Count every T run as established from state 300,000. If the CPU
+- **Budget:** project the cost of the second half. Count every living T run, and every established X run, at
+  **6.8 CPU-seconds per 1,000 states** (the early risers of Part C, established for most of their runs: 684 s per
+  100,000 states). Count the other living X runs at the X arm's first-half cost per state. If the CPU
   time spent plus this projection exceeds 350 CPU-hours, stop. The verdict is inconclusive.
 - **Reference:** the interim uses only this run's own T and X arms (same batch, same code version).
 
@@ -214,8 +215,14 @@ After every run has reached state 300,000:
 3. Blocks 3-14 (to 300,000), then the interim check.
 4. Blocks 15-29 (to 600,000), then the analysis.
 
-- Each stage refuses to start until the stages before it are complete.
+- Each stage refuses to start until the stages before it are complete. It checks the summaries and also the
+  checkpoints of every run.
 - The user may stop the run after the first look, or at any time; the run continues only if they do not.
+  - A stop is recorded as `data/user_stop.json`. Every run then halts at its next block boundary, and no later stage
+    starts except the analysis.
+  - After a stop, each run is analysed to the state it reached.
+- The first look's numbers are written by the runner (`data/look.json`). The new prediction and the advice are given
+  to the user by the assistant, who watches the run.
 - Raw output goes to `~/simulation_results/ir_rung17c/`, summaries to `rung17c_emergence/data/`.
 - **Experiment hash:** the model, the lasts settings, the rung-17b runner whose constants the model is called with,
   `level1.py`, `emergence.py` and the whole runner. Every output file and summary carries it and is checked.
@@ -357,6 +364,21 @@ Nine findings, all addressed in this revision.
 Codex also confirmed the T futility arithmetic (about 72% projected; chance of 160 about 0.03%). It noted that (E3) is
 redundant once (E1) and (E2) pass, and that the X kill rule is a heuristic. Both are now stated.
 
-**Targeted re-review (same model and effort, same day):** all nine fixes addressed, no new material defect. It noted
+**Code review (Codex, gpt-6.1-sol, medium, 2026-12-22, before registration).** Five findings, all fixed:
+1. A user stop did not halt the workers. Now every run halts at its next block boundary and later stages refuse to
+   start; tests cover this.
+2. The budget used 6.84 instead of 6.8 and costed established X runs at the low X rate. Both now follow the rule
+   above.
+3. The stage gates trusted the summary files alone. They now also require the earlier segments' checkpoints, and a
+   missing checkpoint is an error after the first segment.
+4. Analysis after a user stop cut every run at the slowest run's state. Each run is now analysed to its own state.
+5. Some registered descriptive outputs were missing: recovery, population at low and established helping, the
+   relaxed hold, and the CPU time per block. They were added.
+
+It also found a test assertion that was never evaluated (fixed) and coverage gaps: an X restart through the production
+checkpoint files, rejection of a checkpoint from other code, the stage gates, and exact cases at 450,000 and at
+350 CPU-hours. Tests for all of these were added (26 tests). A targeted re-review found two minor defects outside E1-E3, fixed before the run (`RESULTS.md`).
+
+**Targeted re-review of the draft (same model and effort, same day):** all nine fixes addressed, no new material defect. It noted
 that equality across a fresh-process restart still has to be shown by the promised test. A review of the code follows
 before registration.
