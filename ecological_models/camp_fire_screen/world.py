@@ -100,15 +100,17 @@ def _measure(n, camp, fuel, move, anc, heat, k, hunt, out):
 
 
 @njit(cache=True)
-def simulate(seed, k, hunt, places, fire, birth, start_fuel, evolve, steps, every):
-    """Returns one row of FIELDS per `every` steps (a multiple of DEPTH); stops early if the predators die out."""
+def simulate(seed, k, hunt, places, fire, birth, start_fuel, mixed, evolve, steps, every):
+    """Returns one row of FIELDS per `every` steps (a multiple of DEPTH); stops early if the predators die out.
+    mixed: 3 of the 7 founders of every camp never help (to follow two fixed types with evolve = False)."""
     np.random.seed(seed)
     camp, alive = np.zeros(SPACE, np.int64), np.zeros(SPACE, np.bool_)
     energy, fuel, move = np.zeros(SPACE), np.zeros(SPACE), np.zeros(SPACE)
     anc = np.zeros(SPACE, np.int64)
     n = 7 * CAMPS
     for i in range(n):
-        camp[i], energy[i], fuel[i], anc[i] = i % CAMPS, CHILD + np.random.random() * (BIRTH - CHILD), start_fuel, i
+        camp[i], energy[i], anc[i] = i % CAMPS, CHILD + np.random.random() * (BIRTH - CHILD), i
+        fuel[i] = 0.0 if mixed and (i // CAMPS) % 2 == 1 else start_fuel
     prey = np.full(CAMPS, 0.6 * PREY_MAX)
     heat, extra = np.zeros(CAMPS), np.zeros(CAMPS)
     order, size = np.arange(SPACE), np.full(CAMPS, 7)

@@ -7,11 +7,11 @@ from ecological_models.camp_fire_screen import world as w
 
 
 def run(k=0.0, fire=w.OWN, birth=w.OWN, start=0.0, evolve=False, steps=6000, seed=1, places=w.PLACES):
-    return dict(zip(w.FIELDS, np.nanmean(w.simulate(seed, k, 3, places, fire, birth, start, evolve, steps, 1000)[2:], axis=0)))
+    return dict(zip(w.FIELDS, np.nanmean(w.simulate(seed, k, 3, places, fire, birth, start, False, evolve, steps, 1000)[2:], axis=0)))
 
 
 def test_same_seed_same_run():
-    a, b = (w.simulate(5, w.G0, 3, w.PLACES, 0, 0, 0.5, True, 3000, 1000) for _ in range(2))
+    a, b = (w.simulate(5, w.G0, 3, w.PLACES, 0, 0, 0.5, False, True, 3000, 1000) for _ in range(2))
     assert np.array_equal(a, b)
 
 
@@ -59,3 +59,11 @@ def test_overlap_of_hunting_grounds():
 def test_camps_never_hold_more_than_their_places():
     m = run(start=1.0, evolve=True, places=9)
     assert m["camp_mates"] <= 8 and m["predators"] <= 9 * w.CAMPS
+
+
+def test_screen_judge_finds_the_widest_run_of_passing_costs():
+    from ecological_models.camp_fire_screen.screen import COSTS, widest
+    assert COSTS[4] / COSTS[0] == pytest.approx(1.5)
+    assert widest([False, True, True, True, True, True, False, True, False, False]) == pytest.approx(1.5)
+    assert widest([True, True, False, True, True, True, True, False, False, False]) == pytest.approx(1.5 ** 0.75)
+    assert widest([False] * 10) == 0
