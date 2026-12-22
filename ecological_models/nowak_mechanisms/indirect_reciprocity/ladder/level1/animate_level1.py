@@ -12,7 +12,7 @@ and population over time for both arms.
 
 From the repo root:
     ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.level1.animate_level1 \
-        [--seed 1005] [--states 700] [--every 2] [--name grid_animation] [--still 62]
+        [--seed 1005] [--states 50] [--every 1] [--fps 4] [--name grid_animation] [--still 25]
 Seed 1005 rose (one of 30 of 200); seed 1123 is a typical failed start (all 6 discriminators died in the first
 state, as in most runs whose helping never rose):
     ... animate_level1 --seed 1123 --name grid_animation_failed --still 0
@@ -92,11 +92,11 @@ def replay(arm, seed, states, every):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1005)
-    ap.add_argument("--states", type=int, default=700)
-    ap.add_argument("--every", type=int, default=2)
-    ap.add_argument("--fps", type=int, default=12)
+    ap.add_argument("--states", type=int, default=50)
+    ap.add_argument("--every", type=int, default=1)
+    ap.add_argument("--fps", type=int, default=4)
     ap.add_argument("--name", default="grid_animation", help="output file stem in ecological_models/level1_ir/")
-    ap.add_argument("--still", type=int, default=62, help="state shown in the still PNG")
+    ap.add_argument("--still", type=int, default=25, help="state shown in the still PNG")
     a = ap.parse_args()
     runs = {arm: replay(arm, a.seed, a.states, a.every) for arm in ("T", "X")}
     print("replay matches the registered runs")
@@ -125,8 +125,9 @@ def main():
         ax.set_title(names[arm], loc="left", color=BLUE_T if arm == "T" else ORANGE_X, fontsize=11)
     cb = fig.colorbar(imgs["T"], ax=[fig.axes[0], fig.axes[1]], orientation="horizontal", fraction=0.035, pad=0.02,
                       aspect=50)
-    cb.set_label("help gene g of an individual (0: never helps, 1: helps those seen as good); grey: empty cell; "
-                 "ring: descended from an immigrant (defector or half-helper)", color=INK2, fontsize=8.5)
+    imm_txt = "; ring: descended from an immigrant (defector or half-helper)" if a.states > V.IMM_EVERY else ""
+    cb.set_label("help gene g of an individual (0: never helps, 1: helps those seen as good); grey: empty cell"
+                 + imm_txt, color=INK2, fontsize=8.5)
     cb.outline.set_visible(False)
 
     t_axis = np.arange(1, a.states + 1)
@@ -148,7 +149,7 @@ def main():
             ax.set_xlabel("state (time step)")
         else:
             ax.tick_params(labelbottom=False)
-            ax.legend(loc="center right", frameon=False, fontsize=9)
+            ax.legend(loc="upper left", frameon=False, fontsize=9)
 
     nfr = len(runs["T"][0])
 
@@ -161,8 +162,9 @@ def main():
         for c in cursors:
             c.set_xdata([t, t])
         title.set_text(f"Indirect reciprocity on a 320-cell grid, seed {a.seed}, state {t:,}\n"
-                       f"Start: 6 discriminators among 314 defectors, no stored food.\n"
-                       f"Every 200 states an immigrant arrives, alternately a defector and a half-helper.")
+                       f"Start: 6 discriminators among 314 defectors, no stored food."
+                       + ("\nEvery 200 states an immigrant arrives, alternately a defector and a half-helper."
+                          if a.states > V.IMM_EVERY else ""))
         return list(imgs.values()) + list(rings.values()) + cursors + [title]
 
     title.set_fontsize(10.5)
