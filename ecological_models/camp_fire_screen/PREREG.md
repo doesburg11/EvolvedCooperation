@@ -1,6 +1,6 @@
 # Camp fire screen: pre-registration
 
-**Status: registered 2026-12-22, before the run.** Approved by the user on 2026-12-22: one screen, hard stop after it, whatever comes out.
+**Status: run the same day: NOT PASSED ([RESULTS.md](RESULTS.md)). The text below is unchanged since registration (`36e3976`).** Registered 2026-12-22, before the run. Approved by the user on 2026-12-22: one screen, hard stop after it, whatever comes out.
 
 - **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2, then level 1, with a dilemma. This screen decides whether a camp fire is worth proposing for PredPreyGrass. It is not a test of a level.
 - **Question:** over which range of fuel costs does helping arise and stay, while it costs the helper, and is lost both when the warmth goes to a random camp and when newborns start in a random camp?
