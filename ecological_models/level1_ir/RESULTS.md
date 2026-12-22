@@ -133,6 +133,20 @@ markers were placed for it, and the registered criteria do not use it. It sugges
 understates how often helping by reputation ends up established in these runs when mutation continues. A registered
 test of emergence from defection would be needed before it counts.
 
+## Figure (2026-12-22, after the verdict)
+
+![Indirect reciprocity level-1 test at 320 cells](level1_figure.png)
+
+Drawn by [`plot_level1.py`](../nowak_mechanisms/indirect_reciprocity/ladder/level1/plot_level1.py), read-only, from
+the raw output (`~/simulation_results/ir_level1/`) and the committed `partB.json`; outside the experiment hash. A: mean
+discriminator-group and marker-group sizes at states 0-1,000, all Part A trials. B: Part B, discriminators' share at
+state 200 in the 20 mixed runs and mean population of the 10 + 10 pure worlds. C: w(s) of all 200 + 200 Part C runs,
+with the floor 0.5. D: the first 5,000 states of C. The script recomputes R at state 200 and Part C's risen and held
+counts and stops if they differ from `data/analysis.json` (they match: R 39.5 and 0; 30 risen, 30 held in T, 0 in X).
+The legend gives both readings: 30 of 30 risen runs held (the user's reading), 15% of all T runs (strict). The later
+rises in C are the unregistered emergence described above. The same image is Display 9 on the site's indirect
+reciprocity progress page.
+
 ## Prediction against outcome
 
 | Item | Registered forecast | Outcome |
