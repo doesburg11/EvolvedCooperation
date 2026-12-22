@@ -23,7 +23,25 @@ user on 2026-12-22. No outcome has been seen yet.
 
 ## First look (state 60,000)
 
-To be added.
+Looked at by the assistant and reported to the user on 2026-12-22 at 19:44 CET (`data/look.json`). Seg1 ran 19:25-19:43
+CET. This look informs the user only; nothing registered was changed because of it.
+
+| | T (reputations intact) | X (shuffled) |
+|---|---|---|
+| Runs with a first rise (w ≥ 0.5) | 35 of 200 | 0 |
+| w ≥ 0.5 at state 60,000 | 30 | 0 |
+| Established (w ≥ 0.9) | 10 (all at 320 individuals) | 0 |
+| Died out | 0 | 0 |
+
+**Comparison with the pilot:** the level-1 test's Part C runs that had not risen by 5,000 had, at state 60,000,
+23% first rises, 19% above the floor and 3.5% established. Here the figures are 17.5%, 15% and 5%: the same range.
+
+**Cost:** 8.1 CPU-hours so far. Projected total: 81 CPU-hours at the current rate, 247 if every T run were
+established from now on. Both are below the budget threshold of 350.
+
+**New prediction:** pass about 35%, unchanged. The rise of helping from none follows the pilot, which was the basis of
+the registered forecast. **Advice to the user:** continue. No rule applies, and the run is cheap.
+
 
 ## Interim (state 300,000)
 
