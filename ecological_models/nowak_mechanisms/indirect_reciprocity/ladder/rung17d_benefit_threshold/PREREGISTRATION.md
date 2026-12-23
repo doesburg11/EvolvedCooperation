@@ -1,10 +1,13 @@
-# Rung 17d: how much must help be worth? Pre-registration (DRAFT, 2026-12-23)
+# Rung 17d: how much must help be worth? Pre-registration (2026-12-23)
 
-**Status: DRAFT, not approved, not run.** Written at the user's request ("write the pre-registration for the benefit
-threshold test", 2026-12-23), after the proposal of the same day (rerun rung 17c at b / c = 2 and 1.5 with pass bars).
-Revised after a Codex review of the first draft (below). Running it needs the user's approval: the
-indirect-reciprocity ladder is closed, and the user's stop on new cooperation tests holds (PredPreyGrass CLAUDE.md
-section 3, point 8). One attempt, hard stop after it.
+**Status: REGISTERED 2026-12-23, before any registered run.** Written at the user's request ("write the
+pre-registration for the benefit threshold test", 2026-12-23), after the proposal of the same day (rerun rung 17c at
+b / c = 2 and 1.5 with pass bars), and revised after a Codex review of the first draft (below). **Approved by the user
+on 2026-12-23 ("run the full design")**, with the draft's defaults for the open decisions: Part 2 at 200,000 states,
+settings as drafted (no 2.75). This reopens the closed indirect-reciprocity ladder for this one test (PredPreyGrass
+CLAUDE.md section 3, point 8). The code (`threshold.py`, `run_threshold.py`, `run_all.sh`, `tests/`) was reviewed by
+Codex and its findings fixed before the run; one fix corrected the budget rule (section "Budget check"). One attempt,
+hard stop after it.
 
 **The proposal was changed by a pilot (disclosed below, run before this draft).** From no helping at all, helping
 became established in **0 of 10** pilot runs at each of b / c = 2.5, 2, 1.5 and 1.25 within 160,000 states, against
@@ -159,20 +162,30 @@ Part 1 and Part B start first. When every Part 1 run has reached state 60,000 (a
 expected total CPU time), report T and X counts of first rises and establishments per setting, Part B, the CPU time and
 the projected total, a new prediction for C1 and C2, and advice to continue or stop. Part 2 starts after the look.
 
-## Budget check (Part 1 at state 300,000)
+## Budget check (after Part 1 has reached state 300,000 and Part 2 has finished)
 
-Project the cost of the rest: every living Part 1 T run and every established X run at 6.8 CPU-seconds per 1,000
-states, the other X runs at their own first-half rate (rung 17c's rule), and Part 2's remaining runs at 5.6 CPU-seconds
-per 1,000 states (the pilot's established rate at b / c = 3, the highest seen). If the total exceeds **250 CPU-hours**,
-stop: inconclusive. This is a checkpoint rule, not a hard cap. No futility rule: a failure to arise is a result here.
+Project the cost of the rest of Part 1: each living run that is established (w ≥ 0.9 by then) at 6.8 CPU-seconds per
+1,000 states, each other living run at its own CPU time per state so far. Add the CPU time spent (Part B, Part 1 and
+Part 2). If the total exceeds **250 CPU-hours**, stop: inconclusive. The check is made once and not repeated. This is a
+checkpoint rule, not a hard cap. No futility rule: a failure to arise is a result here.
+
+**Corrected before the run (disclosed).** The approved draft projected *every* living Part 1 T run at the established
+rate, and Part 2's unfinished runs at 5.6 CPU-seconds per 1,000 states, at state 300,000 of Part 1. The code review
+showed what that implies: runs with little helping cost about 1 CPU-second per 1,000 states, so the rule would have
+projected about 230-320 CPU-hours for a run expected to cost about 150, and would probably have stopped, as
+"inconclusive", a run that was within budget. Rung 17c's rule, copied here, fitted a run in which most T runs became
+established; this one expects few to. The correction projects each run at its own rate unless established, and moves
+the check to after Part 2, so that Part 2 enters with its actual cost. It was made before any registered run and touches
+no claim, bar or classification.
 
 ## Order and files
 
 1. Tests (pytest exit code 0): the b = 3 reproduction of the whole block-0 checkpoint, b passed to every model call, a
    fresh-process restart, the inherited-file check.
-2. Part 1 to 60,000 and Part B, on 30 workers; the first look.
-3. Part 1 to 300,000, with Part 2 filling free workers; the budget check. Part 1 to 600,000 and the rest of Part 2;
-   the analysis.
+2. Part B, then Part 1 to 60,000, on 30 workers; the first look (with Part B).
+3. Part 1 to 300,000 and all of Part 2, in one queue (Part 1 first); the budget check. Part 1 to 600,000; the analysis.
+4. A user stop (`data/user_stop.json`) halts every run at its next block boundary; the analysis then reports counts to
+   each run's own state, gives no classification and no verdict ("incomplete").
 
 Raw output to `~/simulation_results/ir_rung17d/`, summaries to `data/`. Experiment hash over the inherited files and
 this rung's code, on every output.
@@ -263,6 +276,8 @@ tests: 20 of 100 has a 95% interval of about 13-29%).
 
 ## Decisions for the user before approval
 
+**Decided by the user on 2026-12-23 ("run the full design"):** 1, this design; 2, 200,000 states; 3, as drafted.
+
 1. **This design** (failure claims, about 4-6.5 hours); **the proposal as first made** (pass bars at 2 and 1.5;
    predicted pass under 10%, so not recommended); **Part 2 and Part B only** (about 2 hours; answers "lasts", not
    "arises"); or **no run** (the pilot already shows the pattern informally, and it could be reported on the site as a
@@ -297,3 +312,16 @@ continuation from saved end states worked as described.
 fixed: the extinction rule now names every setting and arm each claim uses, including Part 2's reference; and the
 consequence wording now gives the counts (at most 20 of 100, not none) and says that 1.2-1.33 lies around 1.25, not
 below it.
+
+**Code review (Codex, gpt-6.3-astra, medium, 2026-12-23, before the run).** Four material findings, all fixed:
+1. The budget check came after Part 2 but projected rates as if before; and (found with it) the registered projection
+   was miscalibrated. Corrected as disclosed in "Budget check".
+2. X runs were projected at their setting's pooled rate instead of each run's own rate. Now each run's own rate.
+3. A stopped run would still have received final classifications. Now "not classified (incomplete)".
+4. The budget check could be rerun after the last segment and overwrite its decision. It now refuses to run twice.
+
+Minor findings, also fixed: the first look now includes Part B and a combined projection; "came back above 0.5" now
+counts any return after the first fall, not only the last state; 95% intervals added for X's never-established count
+and for holds. Tests were added for each (19 tests, pytest exit code 0). Codex confirmed that seeds, lengths, Part 2's
+sources and continuation, the establishment and lasting measures, the classification bars and the C1 and C2 verdict
+logic match this registration.

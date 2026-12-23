@@ -13,7 +13,7 @@
 > (2026-12-23)**: from 320 defectors, helping arose and held without a break to state 600,000 in 177 of 200 runs (bar
 > 160), with shuffled reputations in none; the level-1 label at 320 cells now holds under the strict reading as well
 > ([`rung17c_emergence/RESULTS.md`](rung17c_emergence/RESULTS.md)).
-> Rung 17d (how much must help be worth?, draft pre-registration 2026-12-23, **not approved, not run**): a disclosed pilot
+> Rung 17d (how much must help be worth?, registered and approved by the user 2026-12-23, **running**): a disclosed pilot
 > found that, from no helping at all, helping became established in 0 of 10 runs at b / c = 2.5 and below, against 6 of
 > 10 at 3, and that established helping fell in 7 of 10 runs when b / c was lowered to 2 and in all at 1.5
 > ([`rung17d_benefit_threshold/PREREGISTRATION.md`](rung17d_benefit_threshold/PREREGISTRATION.md)).

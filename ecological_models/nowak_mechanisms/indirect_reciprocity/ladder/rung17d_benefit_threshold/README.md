@@ -1,7 +1,7 @@
 # Rung 17d: how much must help be worth?
 
-**Status: DRAFT pre-registration (2026-12-23), not approved, not run.** The indirect-reciprocity ladder is closed; a
-run needs the user's approval.
+**Status: REGISTERED and approved by the user (2026-12-23, "run the full design"); running.** It reopens the closed
+indirect-reciprocity ladder for this one test. Results will be in `RESULTS.md`.
 
 **Question.** In the grid model where helping by reputation reached level 1 (help worth 3 times its cost, assumed), how
 far can the benefit fall before helping (1) no longer arises from none and (2) no longer lasts once established? The
@@ -20,5 +20,6 @@ established helping does not last (C2). Both are about the tested values only. D
 [`PREREGISTRATION.md`](PREREGISTRATION.md).
 
 **Files:**
-- `PREREGISTRATION.md`: the draft.
+- `PREREGISTRATION.md`: the registration. `RESULTS.md`: results.
+- `threshold.py`, `run_threshold.py`, `run_all.sh`, `tests/`: the code.
 - `pilot_threshold.py`, `pilot2_threshold.py`, `pilot3_same_seeds_b3.py`: the disclosed pilots; output in `data/`.
