@@ -3,12 +3,16 @@
 > **CLOSED (2026-12-02, decided by the user).** The ladder met its registered contrast in the abstract setting
 > through rung 17a2; no step towards the predator-prey-grass ecology established a reputation contrast (living prey: kept in one of two
 > prey settings of a screen, corrected 2026-12-18; surplus benefit and PPG port: none), and helping in the PPG port is consistent with kin selection or spatial assortment. See "Conclusion of the ladder" at the end.
-> Not pursued: emergence from zero (17c), learning predators, and a PPG screen with more information (e.g. a larger
+> Not pursued at closing: emergence from zero (17c, later run, see below), learning predators, and a PPG screen with more information (e.g. a larger
 > observation radius); the last would be the one remaining check of why reputations failed there.
 >
 > Later tests by the framework of 2026-12-19, not rungs: **arises passed** (level 3, 2,000 cells; [`level3_markers/`](level3_markers/), results in `ecological_models/level3_arises/RESULTS.md`) and **lasts passed** (level 2 at 320 cells against unconditional defectors and half-helpers, 2026-12-22; [`level2_lasts/`](level2_lasts/), results in [`ecological_models/level2_lasts_ir/RESULTS.md`](../../../level2_lasts_ir/RESULTS.md)), and then **level 1 at 320 cells**
 > (2026-12-22, helping holds once risen from a rare start, under the user's reading; [`level1/`](level1/), results in
 > [`ecological_models/level1_ir/RESULTS.md`](../../../level1_ir/RESULTS.md)).
+> Rung 17c (emergence from no helping at all, the strict reading of level 1, approved by the user): **passed
+> (2026-12-23)**: from 320 defectors, helping arose and held without a break to state 600,000 in 177 of 200 runs (bar
+> 160), with shuffled reputations in none; the level-1 label at 320 cells now holds under the strict reading as well
+> ([`rung17c_emergence/RESULTS.md`](rung17c_emergence/RESULTS.md)).
 
 ## Rung 1: sampled encounters, oracle-label baseline (2026-11-26)
 
@@ -583,13 +587,13 @@ The ladder is closed. In the abstract setting it met its registered contrast thr
 
 Even comparing the ladder's lower bound with the predator-prey-grass upper bound, donors in the predator-prey-grass world had fewer direct observations of the individuals they met. This is a plausible reason, not a tested cause, why reputations had little to work with there.
 
-**In short:** indirect reciprocity was maintained in a dense world where help is valuable and acts are seen often. In the predator-prey-grass world, the modelled ecological benefit of help was far below the assumed threefold benefit, acts are rarely seen, and helping is consistent with local assortment, including help to relatives, rather than dependence on reputations. Not tested: emergence from no discrimination at all (17c, left open), and the planned step to learning predators, which was not started because fixed rules showed no role for reputations in that world.
+**In short:** indirect reciprocity was maintained in a dense world where help is valuable and acts are seen often. In the predator-prey-grass world, the modelled ecological benefit of help was far below the assumed threefold benefit, acts are rarely seen, and helping is consistent with local assortment, including help to relatives, rather than dependence on reputations. Not tested: emergence from no discrimination at all (17c, left open at closing; run later and passed on 2026-12-23, see the note at the top), and the planned step to learning predators, which was not started because fixed rules showed no role for reputations in that world.
 
 **Closing decision (2026-12-02, the user's decision).** The ladder is closed. Reasons: the core question is answered
 for this project (indirect reciprocity is maintained in a dense abstract world; in the predator-prey-grass world it
 showed no detectable role in five checks); making reputations work there would need further added ingredients
 (observation at a distance, gossip, higher density), and the benefit of help would still have to be assumed, since the
-modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued: 17c (emergence from zero), learning
+modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued at closing: 17c (emergence from zero; run later and passed, 2026-12-23), learning
 predators, and a final PPG screen with random recipients and more information, the one cheap check left of whether
 sparse information was the obstacle. The more promising direction for cooperation in the predator-prey-grass world is
 the one this line ended on: help to neighbours consistent with kin selection or spatial assortment (see the kin ladder).

@@ -1,7 +1,8 @@
 # Rung 17c: helping by reputation arising from no helping at all, results
 
-**Status: RUNNING (launched 2026-12-22).** Pre-registration: [`PREREGISTRATION.md`](PREREGISTRATION.md), approved by the
-user on 2026-12-22. No outcome has been seen yet.
+**Status: PASSED (2026-12-23).** Helping by reputation arose from no helping at all and held without a break to state
+600,000 in 177 of 200 runs (bar 160); with shuffled reputations it rose in none (bar: at least 180 of 200 low). Pre-registration:
+[`PREREGISTRATION.md`](PREREGISTRATION.md), approved by the user on 2026-12-22.
 
 ## Run
 
@@ -74,6 +75,48 @@ the forecast), and no established run has fallen back. The remaining risk is fal
 second half. **Advice to the user:** continue.
 
 
-## Verdict
+## Verdict (2026-12-23): PASSED
 
-To be added.
+The run finished on 2026-12-23 at 02:34 CET (seg3 ran from 22:10 CET). Analysis: `data/analysis.json`, written by the
+runner; experiment hash `0d5a52efcbe82f51` (unchanged from the launch; the `commit` field differs from the interim's
+only because unrelated stub READMEs were committed during the run). 201.5 CPU-hours (budget 350). No run died out in
+either arm, so the verdict order goes straight to the criteria.
+
+| Criterion | Bar | Result | Met? |
+|---|---|---|---|
+| (E1) T runs that hold | at least 160 of 200 | **177** (88.5%) | yes |
+| (E2) X runs alive at 600,000 with mean g of the last 5,000 states below 0.5 | at least 180 of 200 | **200** | yes |
+| (E3) T holds against X holds, one-sided Fisher | p < 0.01 | 177 vs 0, p ≈ 1.2 × 10⁻⁸⁸ | yes |
+
+**Rung 17c passed.** By the registered label rule, the indirect-reciprocity grid model's level-1 label at 320 cells
+(against D0 and Dhalf, dilemma) holds under the strict reading as well: starting from 320 defectors with no helping at
+all, helping arose by mutation, became established and held without a break to state 600,000 in 177 of 200 runs, while
+D0 and Dhalf kept arriving. This is a fact about this model with b / c = 3 assumed, not about PredPreyGrass.
+Resistance to unconditional cooperators and other mutants is not part of the label.
+
+**How the 200 T runs ended:**
+
+| Outcome | Runs |
+|---|---|
+| Established (w ≥ 0.9) by 450,000 and unbroken to the end: **hold** | 177 |
+| Established by 450,000, then fell below 0.5 and did not recover | 2 (seeds 2050, 2066) |
+| Established only after 450,000 (too late to count) | 11 |
+| Never established | 10 (highest w 0.36-0.69) |
+
+**Reported, not criteria:**
+- Established by 60,000 / 150,000 / 300,000 / 450,000 / 600,000: 10 / 68 / 144 / 179 / 190 of 200.
+- Establishment state s_E (190 runs): median 187,000, quartiles 113,000 and 293,000. First rise (193 runs): median
+  146,000.
+- False starts (a rise above 0.5 that fell back before establishment): 129 in 63 runs.
+- In the 177 runs that hold, w never went below 0.896 after establishment. The two runs that fell (established at
+  207,500 and 144,300) collapsed to near zero helping (w at the end 0.12) and did not recover; no run recovered after
+  a fall (entry check 7 was not shown here).
+- Population: about 103 individuals on average while helping is low, 320 (the grid full) once established.
+- X arm: highest w in any run 0.489, so no X run ever reached the floor; mean g over the last 5,000 states at most about 0.40 (0.401),
+  median 0.17.
+- The relaxed hold (descriptive, s_E ≤ 599,000): 188 of 200.
+
+**Prediction against outcome:** registered forecast pass about 35%; first look (60,000) about 35%; after the interim
+(300,000) about 80%. Outcome: passed. A single outcome does not show whether the 35% was miscalibrated; the
+establishment rate did not slow over the run, which the registration had named as the main risk. The partial results at the first look and the interim were looked at (sections
+above); they informed the predictions and the advice only, and nothing registered was changed because of them.

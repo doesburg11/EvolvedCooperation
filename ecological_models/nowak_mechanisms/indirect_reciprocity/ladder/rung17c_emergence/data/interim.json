@@ -1,0 +1,12 @@
+{
+ "established_unbroken_T": 144,
+ "x_above_floor": 0,
+ "projected_total_cpu_h": 209.5071365164505,
+ "budget_stop": false,
+ "kill": null,
+ "cpu_h_spent": 75.97743510094855,
+ "extinct_T": 0,
+ "extinct_X": 0,
+ "code_sha": "0d5a52efcbe82f51",
+ "commit": "c1234e2b4c976a1af4f81990faa8fb1eceaddf1d"
+}

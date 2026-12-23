@@ -1,5 +1,7 @@
 # Indirect reciprocity: level 1 at 320 cells, pre-registration
 
+**Later (2026-12-23): the strict reading passed as well** in rung 17c (from no helping at all, helping arose and held to state 600,000 in 177 of 200 runs; [`../nowak_mechanisms/indirect_reciprocity/ladder/rung17c_emergence/RESULTS.md`](../nowak_mechanisms/indirect_reciprocity/ladder/rung17c_emergence/RESULTS.md)).
+
 **Result (2026-12-22): PASSED, level 1 at 320 cells against D0 and Dhalf, dilemma: yes**, under the user's reading
 (L1: helping holds once it has risen from the rare start; it rose in 30 of 200 runs and held in all 30, against 0 of
 200 with shuffled reputations). Details: [`RESULTS.md`](RESULTS.md).

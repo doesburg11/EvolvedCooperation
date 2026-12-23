@@ -1,0 +1,35 @@
+{
+ "state": 60000,
+ "arms": {
+  "T": {
+   "first_rise": 35,
+   "above_floor_now": 30,
+   "established": 10,
+   "extinct": 0,
+   "n_end_established": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320
+   ]
+  },
+  "X": {
+   "first_rise": 0,
+   "above_floor_now": 0,
+   "established": 0,
+   "extinct": 0,
+   "n_end_established": []
+  }
+ },
+ "cpu_h_spent": 8.101181936488612,
+ "projected_cpu_h_at_current_rate": 81.01181936488611,
+ "projected_cpu_h_all_T_established": 246.58210262233112,
+ "code_sha": "0d5a52efcbe82f51",
+ "commit": "adaa2ce1438618153913809e26e362128180cff8"
+}

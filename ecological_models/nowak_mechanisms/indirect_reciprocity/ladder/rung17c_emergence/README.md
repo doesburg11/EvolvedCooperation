@@ -1,7 +1,9 @@
 # Rung 17c: helping by reputation arising from no helping at all
 
-**Status: REGISTERED and RUNNING (2026-12-22), approved by the user.** It reopens the closed indirect-reciprocity ladder
-for this one test. Results: [`RESULTS.md`](RESULTS.md).
+**Status: PASSED (2026-12-23).** From no helping at all, helping arose and held without a break to state 600,000 in
+177 of 200 runs (bar 160); with shuffled reputations in none. The level-1 label at 320 cells therefore holds under the
+strict reading as well. It reopened the closed indirect-reciprocity ladder for this one test only. Results:
+[`RESULTS.md`](RESULTS.md).
 
 **Question.** In rung 17a2's grid model at 320 cells, does helping by reputation arise from a population with **no
 helping at all**, by mutation alone, become established and then hold without a break in most runs, while

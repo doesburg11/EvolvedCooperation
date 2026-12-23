@@ -128,7 +128,7 @@ happened in none of the 200 X runs.
 - By the end, mean g over the last 5,000 states was at least 0.5 in 85 of 200 T runs and at least 0.9 in 67 of 200,
   against 0 of 200 in X (highest 0.41).
 
-This resembles emergence from zero (the ladder's rung 17c, never run). It was not a registered test: no neutral
+This resembles emergence from zero (the ladder's rung 17c, not run at the time; registered and passed on 2026-12-23). It was not a registered test: no neutral
 markers were placed for it, and the registered criteria do not use it. It suggests that the strict share (15%)
 understates how often helping by reputation ends up established in these runs when mutation continues. A registered
 test of emergence from defection would be needed before it counts.
