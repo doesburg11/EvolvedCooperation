@@ -71,3 +71,10 @@ CPU so far: 39 h for Part 1, 42 h for Part 2; about 180 CPU-hours expected in to
 
 **New prediction:** C1 supported about 90% (was 80%: 2 of the 20 allowed are used at half time), C2 about 97%
 (was 93%: the reference holds and neither 1.5 nor 1.25 has a lasting run), both about 87%. **Advice:** continue.
+
+## Second status look (2026-12-23, 19:58 CET, not registered)
+
+Read-only, nothing changed. The budget check passed at 18:41 (`data/budget.json`: 137 CPU-h spent, 182 projected,
+budget 250). Part 2 finished; lasting runs out of 100: 99 at b / c 3, 87 at 2.5, 37 at 2, 0 at 1.5, 0 at 1.25; none
+died out. Part 1 runs finished at 600,000: established 3 of 76 at b / c 2 (T), 0 of 76 (X); 18 of 67 at 2.5 (T),
+0 of 76 (X). New prediction: C1 about 97%, C2 about 99%, both about 96%. Advice: continue.
