@@ -1,7 +1,14 @@
 # Rung 17d: how much must help be worth?
 
-**Status: REGISTERED and approved by the user (2026-12-23, "run the full design"); running.** It reopens the closed
-indirect-reciprocity ladder for this one test. Results will be in `RESULTS.md`.
+**Status: FINISHED 2026-12-23. Both registered claims SUPPORTED.** Approved by the user (2026-12-23, "run the full
+design"); it reopened the closed indirect-reciprocity ladder for this one test. Details in [`RESULTS.md`](RESULTS.md).
+
+**Result (100 runs per setting, no run died out):** from no helping at all, helping became established within 600,000
+states in 39 of 100 runs at b / c = 2.5 and 5 of 100 at 2 (shuffled reputations: 0 of 100 at both); C1 supported.
+Established helping, with the benefit cut from 3, lasted 200,000 states in 99 of 100 runs at 3, 87 at 2.5, 37 at 2 and
+0 at 1.5 and 1.25; C2 supported. A dilemma was present at every value. The value modelled for predator-prey-grass
+(about 1.2-1.33) lies below 1.5 and 2 and around 1.25 (only 1.25 tested inside that range, and only for lasting): consistent with a too-small benefit being enough to
+explain why reputation did not work there, but not showing it (the worlds differ in much more).
 
 **Question.** In the grid model where helping by reputation reached level 1 (help worth 3 times its cost, assumed), how
 far can the benefit fall before helping (1) no longer arises from none and (2) no longer lasts once established? The

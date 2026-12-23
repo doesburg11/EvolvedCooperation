@@ -1,6 +1,6 @@
 # Rung 17d: how much must help be worth? Results
 
-**Status: RUNNING (started 2026-12-23).** Pre-registration: [`PREREGISTRATION.md`](PREREGISTRATION.md), approved by the
+**Status: FINISHED 2026-12-23 (20:36 CET). C1 supported, C2 supported** (verdict below). Pre-registration: [`PREREGISTRATION.md`](PREREGISTRATION.md), approved by the
 user on 2026-12-23 ("run the full design").
 
 ## Run
@@ -78,3 +78,81 @@ Read-only, nothing changed. The budget check passed at 18:41 (`data/budget.json`
 budget 250). Part 2 finished; lasting runs out of 100: 99 at b / c 3, 87 at 2.5, 37 at 2, 0 at 1.5, 0 at 1.25; none
 died out. Part 1 runs finished at 600,000: established 3 of 76 at b / c 2 (T), 0 of 76 (X); 18 of 67 at 2.5 (T),
 0 of 76 (X). New prediction: C1 about 97%, C2 about 99%, both about 96%. Advice: continue.
+
+## Verdict (registered, 2026-12-23, analysis at 20:36 CET)
+
+Run 13:58-20:36 CET (6 h 38 min), 186 CPU-hours (budget 250; the budget check at state 300,000 projected 182, no
+stop). No user stop. No run died out anywhere. Summaries: `data/analysis.json` (written by the runner at commit
+`7788e4d`, experiment hash `699bd691a077d6f8`).
+
+**C1 (at b / c = 2, helping does not become established from none): SUPPORTED.** Part 1 at 2 is classified
+**fails to arise**: 5 of 100 T runs established within 600,000 states (95% interval 2-11%; at most 20 allowed); 0 of
+100 X runs (shuffled reputations) ever established. No run died out (T and X).
+
+**C2 (after a cut from 3 to 1.5 or to 1.25, established helping does not last): SUPPORTED.** Part 2 is valid (the
+reference at 3 lasts in 99 of 100 runs, at least 90 needed); helping lasted 200,000 states in 0 of 100 runs at 1.5 and
+0 of 100 at 1.25 (95% interval 0-3.7% each; at most 20 allowed). No run died out.
+
+### Part 1: from no helping at all (600,000 states, 100 runs per arm)
+
+| | b / c = 2.5, T | 2.5, X | 2, T | 2, X |
+|---|---|---|---|---|
+| Established (w ≥ 0.9) | **39** (30-49%) | 0 | **5** (2-11%) | 0 |
+| Classification | undecided | | fails to arise | |
+| Holds (rung 17c's rule, reported only) | 28 | | 1 | |
+| Runs with a first rise (w ≥ 0.5) | 70 | | 34 | |
+| False starts (falls back after a first rise, total) | 81 | | 53 | |
+| Median state of establishment | 325,021 | | 302,697 | |
+| Highest w in any X run | | 0.52 | | 0.58 |
+| Died out | 0 | 0 | 0 | 0 |
+
+For comparison, rung 17c at b / c = 3 with the same rules: 177 of 200 held to state 600,000.
+
+### Part 2: established helping, benefit cut (200,000 states, 100 runs each, T only)
+
+| b / c | 3 (reference) | 2.5 | 2 | 1.5 | 1.25 |
+|---|---|---|---|---|---|
+| Lasts | **99** | **87** | **37** | **0** | **0** |
+| Classification | lasts | lasts | undecided | fails to last | fails to last |
+| Runs with a fall below w 0.5 | 1 | 13 | 63 | 100 | 100 |
+| Median state of the first fall | 95,893 | 61,742 | 86,697 | 7,784 | 7,423 |
+| w back above 0.5 after the fall (entry check 7) | 0 | 1 | 5 | 22 | 18 |
+| Mean population | 319 | 302 | 140 | 95 | 94 |
+
+At 1.5 and 1.25 helping fell in every run, half of them within about 7,500 states; in about a fifth w later rose above
+0.5 again, but none of those runs met the lasting rule. The populations of 94-95 are close to the 97 of an all-defector
+world (Part B).
+
+### Part B (dilemma)
+
+Table above: dilemma "yes" at every b / c (defectors win inside mixed groups; a group of helpers is larger than a group
+of defectors, by a lower bound of 1.1 individuals at 1.25).
+
+### Prediction against outcome
+
+| Event | Predicted (registration) | Outcome |
+|---|---|---|
+| Part 1 at 2 fails to arise | 80% | yes (5 of 100) |
+| Part 1 at 2.5: fails / undecided / arises | 50% / 40% / 10% | undecided (39 of 100) |
+| Part 2 valid | 97% | yes (99 of 100) |
+| Part 2 at 2.5: fails / undecided / lasts | 25% / 40% / 35% | lasts (87 of 100) |
+| Part 2 at 2: fails / undecided / lasts | 55% / 43% / 2% | undecided (37 of 100) |
+| Part 2 at 1.5 and 1.25 both fail | 93% | yes (0 and 0) |
+| Part B group-benefit test not passed at 1.25 | 60% | missed: passed (lower bound 1.1) |
+| C1 and C2 both supported | about 70% | yes |
+
+The forecast was too pessimistic about 2.5: helping arose there more often (39 against a pilot 0 of 10 within 160,000
+states) and lasted in 87 of 100 runs. The pilot's shorter runs may have missed later arisings: in the main run most establishments came after state
+160,000 (median about 325,000).
+
+### What it means (as registered)
+
+In this model, at b / c = 2, helping by reputation became established from none in 5 of 100 runs within 600,000
+states, and after a cut from 3 to 1.5 or 1.25 helping lasted 200,000 states in none of 100 runs. The value modelled for
+predator-prey-grass (about 1.2-1.33, rung 18b) lies below 1.5 and 2 and around 1.25. This is **consistent with** a
+too-small benefit being enough to explain why reputation did not work in predator-prey-grass, **but does not show
+it**: the two worlds differ in much more than the benefit. If failure at 2 also implies failure at every lower value
+(an assumption, not tested), C1 also suggests that the simple model's threshold of about 1.6, used in rung 18b's
+screen, understates what arising from none needs in this model. Between 2 and 2.5 the picture changes (arising 5 to
+39 of 100, lasting 37 to 87 of 100), but no threshold was registered or is claimed. No level label changes; no count in
+the re-grade changes.

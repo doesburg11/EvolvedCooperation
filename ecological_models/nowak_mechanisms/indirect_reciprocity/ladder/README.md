@@ -13,10 +13,12 @@
 > (2026-12-23)**: from 320 defectors, helping arose and held without a break to state 600,000 in 177 of 200 runs (bar
 > 160), with shuffled reputations in none; the level-1 label at 320 cells now holds under the strict reading as well
 > ([`rung17c_emergence/RESULTS.md`](rung17c_emergence/RESULTS.md)).
-> Rung 17d (how much must help be worth?, registered and approved by the user 2026-12-23, **running**): a disclosed pilot
-> found that, from no helping at all, helping became established in 0 of 10 runs at b / c = 2.5 and below, against 6 of
-> 10 at 3, and that established helping fell in 7 of 10 runs when b / c was lowered to 2 and in all at 1.5
-> ([`rung17d_benefit_threshold/PREREGISTRATION.md`](rung17d_benefit_threshold/PREREGISTRATION.md)).
+> Rung 17d (how much must help be worth?, approved by the user 2026-12-23): **both claims supported (2026-12-23)**.
+> From no helping at all, helping became established within 600,000 states in 5 of 100 runs at b / c = 2 and 39 of 100
+> at 2.5 (shuffled: 0); with the benefit cut from 3, established helping lasted 200,000 states in 99, 87, 37, 0 and 0 of
+> 100 runs at 3, 2.5, 2, 1.5 and 1.25. The predator-prey-grass value of about 1.2-1.33 lies below 1.5 and 2 and around 1.25
+> (consistent with, not showing, a too-small benefit as the reason reputation failed there;
+> [`rung17d_benefit_threshold/RESULTS.md`](rung17d_benefit_threshold/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
