@@ -12,7 +12,7 @@ mean g and population over time for both arms.
 
 From the repo root:
     ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung17c_emergence.animate_emergence \
-        [--seed 2086] [--states 32000] [--every 400] [--fps 8] [--still 26000]
+        [--seed 2086] [--states 32000] [--every 400] [--fps 6] [--still 26000]
 Seed 2086 is one of the fastest rises among the 177 runs that held (smoothed mean g from below 0.1 to above 0.9 in
 about 24,000 states; the fastest took about 22,500), and the earliest of those.
 """
@@ -98,7 +98,7 @@ def main():
     ap.add_argument("--seed", type=int, default=2086)
     ap.add_argument("--states", type=int, default=32_000)
     ap.add_argument("--every", type=int, default=400, help="states per frame, a multiple of 200")
-    ap.add_argument("--fps", type=int, default=8)
+    ap.add_argument("--fps", type=int, default=6)
     ap.add_argument("--name", default="emergence_animation")
     ap.add_argument("--still", type=int, default=26_000, help="state shown in the still PNG")
     a = ap.parse_args()
