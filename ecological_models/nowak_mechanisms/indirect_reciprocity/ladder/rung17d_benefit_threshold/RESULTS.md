@@ -52,3 +52,22 @@ expected) the total comes to about 130-150 CPU-hours, below the budget of 250.
 
 **New prediction:** C1 supported about 80%, C2 about 93% (no new evidence on Part 2), both about 70%: unchanged.
 **Advice to the user:** continue. No rule applies, and the run is cheap.
+
+## Status look (2026-12-23, 16:45 CET, not registered)
+
+At the user's request for a status, the assistant read the checkpoints while the run went on (read-only script,
+nothing registered changed). Part 1 had reached state 300,000 in all 400 runs; Part 2 had 36-46 of 100 runs finished
+per setting.
+
+| | Count |
+|---|---|
+| Part 1, established by 300,000: b / c 2.5 T, X | 18 of 100, 0 |
+| Part 1, established by 300,000: b / c 2 T, X | 2 of 100, 0 |
+| Part 2, lasts (finished runs): b / c 3, 2.5, 2 | 36 of 36, 33 of 38, 16 of 44 |
+| Part 2, lasts (finished runs): b / c 1.5, 1.25 | 0 of 46, 0 of 45 |
+| Died out, anywhere | 0 |
+
+CPU so far: 39 h for Part 1, 42 h for Part 2; about 180 CPU-hours expected in total (budget 250).
+
+**New prediction:** C1 supported about 90% (was 80%: 2 of the 20 allowed are used at half time), C2 about 97%
+(was 93%: the reference holds and neither 1.5 nor 1.25 has a lasting run), both about 87%. **Advice:** continue.
