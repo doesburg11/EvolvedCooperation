@@ -1,10 +1,12 @@
 # Rung 17e: does helping by reputation need a gain to the population? Pre-registration (2026-12-23)
 
-**Status: DRAFT, not registered, not approved.** Written at the user's request ("write the pre-registration for the moved
-benefit test", 2026-12-23), after the paper comparison `PredPreyGrass/research_notes/benefit_needed_vs_found/README.md`.
-No code has been written and nothing has been run. It would reopen the closed indirect-reciprocity ladder for this one
-test (PredPreyGrass CLAUDE.md section 3, point 8), so running it needs the user's approval. Open decisions for the user are
-listed at the end. Revised after a Codex review of the first draft (section "Review").
+**Status: REGISTERED 2026-12-23, after a disclosed pilot; not yet approved to run.** Written at the user's request ("write
+the pre-registration for the moved benefit test", 2026-12-23), after the paper comparison
+`PredPreyGrass/research_notes/benefit_needed_vs_found/README.md`; revised after a Codex review of the draft (section
+"Review"); then, at the user's request ("run the pilot first, then register"), a pilot was run (section "Pilot") and the
+claims were set from it, as for rung 17d. Running it would reopen the closed indirect-reciprocity ladder for this one test
+(PredPreyGrass CLAUDE.md section 3, point 8) and needs the user's approval. The model copy and its run_block are built and
+tested (11 tests, pytest exit code 0); the registered runner is built after approval. One attempt, hard stop after it.
 
 ## Why
 
@@ -24,18 +26,20 @@ listed at the end. Revised after a Codex review of the first draft (section "Rev
 - **Where:**
   - Documents and code in this folder,
     `EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit/`.
-  - Code, after approval: `model.py`, a copy of
+  - Code: `model.py`, a copy of
     `EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/level2_lasts/model.py` with one
-    flag, `moved` (default False: identical to the original, tested); `moved_run.py` and `run_moved.py` (runner), cloned
+    flag, `moved` (default False: identical to the original, tested); `moved_run.py` (built, tested) and `run_moved.py`
+    (registered runner, after approval), cloned
     from `.../ladder/rung17d_benefit_threshold/` (`threshold.py`, `run_threshold.py`), because that is the run being
     varied and its stages, checks and analysis are already tested.
   - Inherited files are imported unedited and checked byte-identical to their versions at the commit of rung 17d's
     verdict (`0a96fda`).
-- **Chance:**
-  - The test gives a clear answer (Part 2 valid and not undecided): about 65%.
-  - Established helping lasts with the moved benefit, without a gain to the population: about 35%. If so, a reputation test in a PPG
-    design with a high ratio (rescue gifts or rotting meat) becomes worth proposing; level 1 for predators in PPG from
-    there about 5%.
+- **Chance (after the pilot):**
+  - Both registered claims supported (under the bystander charge, helping is established from none in at most 20 of 100
+    runs; the charge lowers how often established helping lasts, paired by start): about 80%.
+  - If so, a reputation test in a PPG design that only moves energy (rescue gifts) is not proposed on the strength of its
+    ratio alone; the next step would be a design whose cooperation brings in more food. Level 1 for predators in PPG from
+    there: about 3%.
   - Chance that this test itself moves the project's target (level 1 among predators in PPG: cooperation starting rare
     arises and lasts while defectors keep arising): about 0-1%. It lies outside PPG.
 
@@ -54,8 +58,10 @@ for the moved benefit:
 b / k (b = 3, c = 1). Immediately after, the amount d = (b − c) / k is collected from bystanders:
 - **Pool:** every individual alive in this state other than the helper and the receiver of this act. If the pool is
   empty, all of d is unpaid.
-- **Order:** bystanders are taken in a random order drawn without replacement from the pool (a partial Fisher-Yates
-  shuffle, drawn only as far as needed); each gives min(its store, what remains of d). Collection stops when d is paid or
+- **Order:** bystanders are drawn uniformly without replacement from the pool, only as far as needed (as built: repeated
+  draws of an index that is neither helper, receiver nor already drawn; after 4n rejected draws (n: the population in this state), the remaining candidates
+  in an order drawn by one Fisher-Yates pass; both give the same distribution); each gives min(its store, what remains of
+  d). Collection stops when d is paid or
   the pool is exhausted; what remains is recorded as **unpaid**.
 - **Bookkeeping:** a payer's store falls by its payment x at once, so a later encounter in the same state sees the lower
   store (a payer may become unable to help); its net falls by k × x, so the existing check that reproduction energy equals
@@ -71,7 +77,7 @@ the same ratio of 3 as before.
   does **not** make the payment neutral between types: helpers and receivers are exempt from paying for their own act, how
   often an individual is a bystander depends on its encounters, payers can become unable to help, and the lower population
   means fewer encounters and observations. These effects are measured (payments per individual by type, unable donors per
-  state, encounters and decisions per life, in M and R) and reported. A local bystander is an alternative (decision 2).
+  state, encounters and decisions per life, in M and R) and reported. A local bystander was an alternative, not chosen (section "Decisions").
 - **What this does not do:** it does not copy any PPG design. It asks whether helping by reputation persists, or arises,
   in the grid model with a ratio of 3 between helper and receiver when the energy an act creates is taken from others in
   this way.
@@ -114,7 +120,7 @@ runs (all discriminators: seeds 8020-8029; all defectors: seeds 8030-8039, so th
   setting reaches a level. No level label changes.
 - **Unpaid share of an arm:** all unpaid amounts of its runs over all amounts due, pooled (0 if nothing was due).
 
-## Part 2 (primary): does established helping last when the benefit is moved?
+## Part 2: does established helping last when the benefit is moved?
 
 - **Start:** the same 100 end states as rung 17d's Part 2 (the first 100 rung-17c T runs that held, in seed order).
 - **Arms:** **M** (moved benefit, b / c = 3) and **R** (reference: b / c = 3, not moved; rung 17d's run at 3, rerun with
@@ -122,19 +128,32 @@ runs (all discriminators: seeds 8020-8029; all defectors: seeds 8030-8039, so th
   and M differs from R only by the moved benefit. Reputations intact, mutation and immigrants as above, 200,000 states.
 - **A run lasts** as in rung 17d: it lives to state 200,000, w(s) ≥ 0.5 for every s from 1,000 to 200,000, and mean g of
   the last 100 states ≥ 0.5.
-- **Classification of M:** **lasts** (at least 80 of 100), **fails to last** (at most 20 of 100), **undecided** (otherwise).
-- **Valid** if: R lasts in at least 90 of 100 runs; at most 5 of 100 runs died out in M and in R; the unpaid share of M
+- **Registered claim C2 (paired by start):** removing the gain lowers how often established helping lasts.
+  - **Supported** if R lasts in at least 20 more runs than M, and the exact one-sided sign test on the discordant pairs
+    (starts where R lasts and M does not, against starts where M lasts and R does not) gives p below 0.01.
+  - **Contradicted** if R lasts in at most 5 more runs than M (or in fewer).
+  - **Undecided** otherwise.
+  - Ties: starts where both last or neither lasts do not enter the test. A run that died out counts as not lasting and
+    enters the test if its partner lasted. With R lasting in at least 90 and a gap of at least 20, the p-value is at
+    most about 0.001, so the gap of 20 is the binding bar; the p-value is kept as registered.
+- **Classification of M**, reported, not a criterion: **lasts** (at least 80 of 100), **fails to last** (at most 20 of
+  100), **undecided** (otherwise).
+- **Valid** if: R lasts in at least 90 of 100 runs (during a run, this rule is breached only once 90 can no longer be
+  reached); at most 5 of 100 runs died out in M and in R; the unpaid share of M
   is at most 1%. A run that died out counts as not lasting.
 - **Reported, not criteria:** the first fall below 0.5, whether w came back, the mean population, decisions to help per
-  life, the unpaid share, and M against R run by run (runs where R lasts and M does not).
+  life, the unpaid share, payments by payers with g ≥ 0.5 and g < 0.5, and M against R run by run.
 
-## Part 1 (secondary): does helping become established from none?
+## Part 1: does helping become established from none?
 
 Rung 17d's Part 1 with the moved benefit at b / c = 3: from 320 defectors, 600,000 states, arms T and X, 100 runs each,
 seeds 6000-6099 (T and X share seeds).
 - **Classification by establishment**, as in rung 17d: **arises** (at least 80 of 100 T runs established, and at least 90
   of 100 X runs never), **fails to arise** (at most 20 of 100 T runs established), **undecided** (otherwise). Holds by rung
   17c's rule are reported.
+- **Established** (rung 17d's rule): w ≥ 0.9 at some state within the 600,000 states.
+- **Registered claim C1:** under the bystander charge, helping is established from none in at most 20 of 100 T runs. **Supported** if Part 1 is
+  classified **fails to arise**; **contradicted** if it is classified **arises**; **undecided** otherwise.
 - **Valid** if at most 5 of 100 runs died out in T and in X, and the unpaid share of T and of X is at most 1%. A T run
   that died out before becoming established counts as not established; an X run "never established" is one whose w never
   reached 0.9 while alive, whether or not it died out.
@@ -144,36 +163,35 @@ seeds 6000-6099 (T and X share seeds).
 
 ## Registered outcomes and what each means
 
-**Verdict of each part, in this order of precedence:** invalid (Part B's check failed, or a breach of the part's own
+**Verdict of each claim, in this order of precedence:** invalid (Part B's check failed, or a breach of the part's own
 validity rule already present in the data at the time of a stop or at the end) → incomplete (user stop) → inconclusive
-(budget stop before the part finished) → its classification. A part stopped before its validity can be judged is
-incomplete or inconclusive, not invalid. The unpaid share counts as it stands at the end of the part, or at a stop if the
-part was stopped; a share above 1% then makes the part invalid. Part 2 is the
-primary result and stands on its own: a stop or invalid Part 1 does not change it. Each part is read separately; the
-words below are fixed beforehand.
+(budget stop before the part finished) → supported, contradicted or undecided as defined above. A part stopped before
+its validity can be judged is incomplete or inconclusive, not invalid. The unpaid share counts as it stands at the end of
+the part, or at a stop if the part was stopped; a share above 1% then makes the part invalid. C1 and C2 stand on their
+own: a stop or invalid verdict in one does not change the other, and a part that has finished keeps its verdict if the
+user later stops the other part. The words below are fixed beforehand; each is about this
+model and this way of moving the benefit only.
 
-| Part 2 (M) verdict | Reading (this model, this way of moving the benefit) |
-|---|---|
-| lasts, no gain above about 15 against X (rule above) | Established helping persisted with a ratio of 3 between helper and receiver, with no gain to the population above about 15 individuals, under this charge. A reputation test in a PPG design with a high ratio when giving is common (rescue gifts) becomes worth proposing. Part 2 has no shuffled arm, so it does not show that reputations are needed for this persistence. |
-| lasts, gain not ruled out or no comparison | Helping persisted; no reading about the gain. |
-| fails to last | Established helping did not persist under this charge, although the ratio was 3. Consistent with a gain to the population being needed in this model, but not shown: the charge also changes who can help, how often individuals meet, and the population. PPG designs that only move energy are then not proposed for a reputation test on the strength of their ratio alone. It says nothing about other ways of moving a benefit. |
-| undecided, invalid, incomplete or inconclusive | No reading. |
+| Claim | Verdict | Reading |
+|---|---|---|
+| C1 (T arm) | supported | Under the bystander charge, helping became established from none in few runs (the count is reported; at most 20 of 100), against 190 of 200 in rung 17c without the charge (an earlier batch; pilot on the same seeds: 0 of 10 against 6 of 10). The charge removes the gain to the population within Part B's bound of ±15 individuals, but also changes donors' stores and encounters. Consistent with arising needing the gain in this model; not shown. |
+| C1 (T arm) | contradicted | Helping arose from none under the charge, with a ratio of 3 between helper and receiver; the census against X is reported with it (population rule above). |
+| C2 | supported | Under the charge, established helping lasted in fewer runs than without it, paired by start (the gap is reported). Consistent with persistence depending partly on the gain in this model, with the same caution. |
+| C2 | contradicted | The gap was at most 5 runs, below the registered threshold; this does not show that the charge has no effect. |
+| either | undecided, invalid, incomplete or inconclusive | No reading. |
 
-| Part 1 (T, X) verdict | Reading |
-|---|---|
-| arises, no gain above about 15 against X | Helping arose from none with intact reputations (and in at most 10 of 100 shuffled runs) under this charge, with no gain to the population above about 15 individuals. |
-| arises, gain not ruled out or no comparison | Helping arose; no reading about the gain. |
-| fails to arise | Helping did not become established from none under this charge (rung 17c at b / c = 3 without the charge: 190 of 200, an earlier batch). |
-| undecided, invalid, incomplete or inconclusive | No reading. |
+**If C1 and C2 are both supported:** a reputation test in a PPG design that only moves energy (rescue gifts) is not
+proposed on the strength of its ratio between giver and receiver; designs whose cooperation brings in more food remain
+open. It says nothing about other ways of moving a benefit (for example, payment by neighbours).
 
-The two parts can disagree (for example, helping arises in Part 1 but established helping does not last in Part 2): they
-start from different states, and each is reported as found.
+The population rule against X (Part B section) still decides whether a "lasts" classification of M, or a contradicted C1,
+is read as "with no gain above about 15 individuals".
 
 ## Budget and order
 
-- **Expected cost** (assumptions, not results): Part 2 R about 40 CPU-hours (rung 17d's run at 3); M about 10 (lower
-  population); Part 1 about 35 (200 runs × 600,000 states at a low population); Part B under 1. About 85 in all; about
-  3-4 hours on 28-30 workers. Below 6 hours, so no first look is required; none is planned.
+- **Expected cost** (from the pilot and rung 17d): Part 2 R about 39 CPU-hours (rung 17d's run at 3); M about 6 (pilot:
+  about 110 CPU-seconds per 100,000 states); Part 1 about 31 (pilot: about 150 per 160,000); Part B under 1. About 76 in
+  all; about 3 hours on 28-30 workers. Below 6 hours, so no first look is required; none is planned.
 - **Budget check:** once Part 2 has finished and every Part 1 run has reached state 300,000 or died out (Part 1 starts while Part 2
   runs, in one queue, Part 2 first), project Part 1's remainder at each run's own rate so far, add the CPU time spent;
   if the total exceeds **200 CPU-hours**, stop: Part 1 inconclusive (Part 2 stands). Made once.
@@ -192,35 +210,54 @@ This is a test of a mechanism's requirement inside the closed ladder, not a desi
 - **4 (protection acts many times per life):** met (about 70 decisions per life in stage 29's model; reported here, may fall with
   the population).
 - **5 (strict at least as good as lenient):** partial, as in rung 17c.
-- **6 (evolving traits, mutation, half-hearted cheaters):** met; no pilot has been run (decision 3).
+- **6 (evolving traits, mutation, half-hearted cheaters):** met; the pilot below is this check.
 - **7 (recovery):** Part 2 reports falls and whether w came back.
 - **8 (control loses cooperation; tests finish):** Part 1's X arm; Part 2 has no shuffled arm (as in rung 17d).
 
-## Forecast (subjective; no pilot)
+## Pilot before registration (disclosed, 2026-12-23)
+
+`pilot_moved.py`, output `data/pilot.json`. All with the moved benefit at b / c = 3; seeds, starts and lengths those of
+rung 17d's pilots, whose runs without the charge are the reference (the model copy reproduces them with the flag off).
+Run 21:48-21:51 CET, 68 CPU-minutes.
+
+| | With the charge (this pilot) | Without it (rung 17d's pilots, same seeds) |
+|---|---|---|
+| Established helping, 100,000 states (rung 17c end states 2000-2009, seeds 9100-9109): lasted | **6 of 10** (lowest w 0.83-0.90 in those 6; the other 4 first fell below 0.5 at states 39,815-81,282, three to w 0.10-0.19 at the end) | 10 of 10 (lowest w 0.986-0.994) |
+| Mean population in those runs | 93-96 | 320 |
+| From none, 160,000 states (seeds 9000-9009): T established | **0 of 10** (highest w 0.22-0.49; no run reached 0.5) | 6 of 10 |
+| From none: X established | 0 of 10 (highest w 0.15-0.42) | - |
+| Population from none, states 100,001-160,000 | T 92-94, X 93-95 | - |
+| Part B: all discriminators against all defectors (mean population) | 95.9 against 96.8 | (rung 17d: 320 against 97) |
+| Part B: discriminators' mean share at state 200 in mixed shuffled runs | 0.30 | - |
+| Unpaid share | 0 in every run | - |
+
+**What the pilot chose:** the claims. The draft asked whether helping lasts or arises with bars at 80 and 20 of 100;
+with 6 of 10 lasting, Part 2 would most likely end "undecided" by those bars. The claims were therefore turned, as in
+rung 17d, into what the pilot points to and the registered run can decide. C1 keeps the draft's own failure bar for
+Part 1 (at most 20 of 100 established). C2 replaces the draft's question for Part 2 (does M last?) by a paired
+comparison with R; its cutoffs (a gap of at least 20, at most 5 for "contradicted", p below 0.01) were chosen after
+seeing the pilot. The classification of M is still reported. Settings, seeds, lengths, the charge and the gain checks are
+unchanged from the reviewed draft. **Overlap:** the pilot's ten starts (rung 17c runs 2000-2009) are the first ten of the
+registered Part 2 starts; the registered runs use other seeds (4000-4009) and twice the length.
+
+## Forecast (subjective; based on the pilot)
 
 | Event | Chance |
 |---|---|
-| Part B: gain removed (valid, interval within ±15) | 80% |
-| Part 2: R lasts in at least 90 of 100 (as rung 17d: 99) | 97% |
-| Part 2, M: lasts / undecided / fails to last | 40% / 25% / 35% |
-| Part 1, T: arises / undecided / fails to arise | 25% / 30% / 45% |
-| A clear answer (Part 2 valid and not undecided) | about 65% |
+| Part B valid (interval within ±15; pilot difference −0.9) | 97% |
+| Part 2 valid (R lasts in at least 90 of 100; rung 17d: 99) | 97% |
+| C1 supported (at most 20 of 100 T established; pilot 0 of 10 in 160,000 states, here 600,000) | 85% |
+| C2 supported (R − M at least 20, p below 0.01; pilot 10 against 6 over 100,000 states, here 200,000) | 92% |
+| Classification of M: lasts / undecided / fails to last | 5% / 70% / 25% |
+| **C1 and C2 both supported** | **about 80%** |
 
-Reasons, both guesses: while helpers are rare the charge is small, so the start of Part 1 resembles rung 17c; but at b / c = 1.25, with a population as low as expected here (about 95), established helping
-fell in every run within about 7,500 states (rung 17d; mean population 94), and a lower population means fewer encounters and
-observations.
+The chances of "supported" include the validity rules.
 
-## Decisions for the user before approval
+## Decisions for the user
 
-1. **Run this design** (about 3-4 hours), or **Part B and Part 2 only** (about 2 hours; answers "lasts", not "arises",
-   and has no comparator for the gain, so a "lasts" could not be read as "without a gain"), or **no run**.
-2. **Who pays:** a random bystander from the whole population (this draft), or one near the receiver (local competition,
-   closer to PPG, but it also adds a cost to the helper's neighbourhood, so a fail would be harder to read).
-3. **A disclosed pilot first** (10 runs per arm, 100,000 states, about 30 minutes), as for rung 17d, where the pilot
-   changed the design. Recommended, because the forecast above has no data behind it.
-4. **The reference R:** rerun in this batch (this draft, about 40 CPU-hours), or reuse rung 17d's run at 3 if the test
-   shows the copy reproduces it exactly (saves about 1.5 hours; the framework asks for same-batch controls, which an exact
-   reproduction arguably meets).
+**Decided by the user on 2026-12-23:** a pilot first (decision 3 of the draft: "run the pilot first, then register").
+Kept as drafted, since the user chose no alternative: bystanders from the whole population, and the reference R rerun in
+this batch. Open: **approval to run** this registered design (about 3 hours), or no run.
 
 ## Review (Codex, gpt-6.2-sol, medium, 2026-12-23, of the first draft)
 
@@ -229,7 +266,7 @@ Five material findings, all addressed in this draft:
    unable to help. The claim that the charge does not favour either type was removed; these effects are now measured and
    reported, and the readings say "under this charge".
 2. **Readings too strong:** "the ratio is enough" was replaced by readings limited to persistence or arising under this
-   charge; Part 2's lack of a shuffled arm is stated; the rotting-meat comparison (a different scale) was removed from the
+   charge (the registered readings after the pilot keep that limit); Part 2's lack of a shuffled arm is stated; the rotting-meat comparison (a different scale) was removed from the
    readings.
 3. **The gain check:** now two-sided (−15 to +15), its interval method stated, called a ceiling chosen by hand; a second
    check on the population of the evolving runs (at first: at most 112; replaced after the re-review, below) decides whether a "lasts" or "arises" is read as "without
@@ -252,3 +289,18 @@ cross-experiment comparison for Part 2), a one-sided reading rule (upper limit a
 the census of runs that die in the window, the shuffled-arm wording of Part 1, the unpaid share at a stop, and a forecast
 sentence that still leaned on type-blind charging. All fixed; no further review (the review limit in the user's
 instructions).
+
+**Review of the registration after the pilot (Codex, gpt-6.2-sol, medium, 2026-12-23):** five material points, all on
+wording or precision, fixed: C1 stated as a count (at most 20 of 100), not as "did not arise"; a contradicted C2 stated
+as a gap below the threshold, not as no effect; ties and runs that died out in the sign test, and the note that the gap of
+20 is the binding bar; when R's validity rule counts as breached during a run, and that a finished part keeps its verdict;
+the readings attributed to the bystander charge, with Part B's bound; which cutoffs the pilot chose, and the overlap of
+the pilot's starts with the registered ones. Minor: arms labelled, the forecast's inclusion of the validity rules, n in
+4n, a stale cross-reference. No further review (the review limit in the user's instructions).
+
+**Code review (Codex, gpt-6.2-sol, medium, 2026-12-23, of `model.py` and `moved_run.py` against this specification):**
+sampling, exclusions, bookkeeping and the flag-off path confirmed. Fixed: the mixed Part B runs now return their payment
+totals (needed for Part B's pooled unpaid share); `play_sp` refuses a charge without share or with a scratch array
+shorter than n; unpaid remainders are no longer rounded to 0 below 1e-15; the payment check also rejects NaN and any
+negative store. The pilot ran before these fixes; none of them changes its runs (no amount was unpaid, no direct calls,
+Part B's mixed runs were only used for the share). Tests after the fixes: 11 passed, pytest exit code 0.
