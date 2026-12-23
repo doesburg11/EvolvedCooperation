@@ -6,13 +6,13 @@ reseeding, an immigrant every 200 states), in steps of 200 states, which draws t
 registered run. Before drawing, the replayed mean g is checked against the run's saved checkpoint
 (~/simulation_results/ir_rung17c/<arm>_<seed>.npz), so the animation shows that run.
 
-Each frame (one per 200 states, drawn after that state's immigrant has arrived): the 20 x 16 grid (each square a cell;
+Each frame (one per 400 states by default, drawn after that state's immigrant has arrived): the 20 x 16 grid (each square a cell;
 empty cells light grey; an individual's colour is its help gene g, light blue g = 0 to dark blue g = 1), and below,
 mean g and population over time for both arms.
 
 From the repo root:
     ./.conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung17c_emergence.animate_emergence \
-        [--seed 2086] [--states 32000] [--fps 8] [--still 26000]
+        [--seed 2086] [--states 32000] [--every 400] [--fps 8] [--still 26000]
 Seed 2086 is one of the fastest rises among the 177 runs that held (smoothed mean g from below 0.1 to above 0.9 in
 about 24,000 states; the fastest took about 22,500), and the earliest of those.
 """
@@ -20,6 +20,7 @@ about 24,000 states; the fastest took about 22,500), and the earliest of those.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -33,7 +34,7 @@ from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung17c_emer
 
 V, L, M, R17 = E.V, E.L, E.M, E.R17
 W_, H_ = E.GRID
-STEP = E.IMM_EVERY                                  # states per frame (200)
+STEP = E.IMM_EVERY                                  # states per model call (200)
 RAW = Path.home() / "simulation_results" / "ir_rung17c"
 OUT = Path(__file__).resolve().parent
 
@@ -96,11 +97,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=2086)
     ap.add_argument("--states", type=int, default=32_000)
+    ap.add_argument("--every", type=int, default=400, help="states per frame, a multiple of 200")
     ap.add_argument("--fps", type=int, default=8)
     ap.add_argument("--name", default="emergence_animation")
     ap.add_argument("--still", type=int, default=26_000, help="state shown in the still PNG")
     a = ap.parse_args()
+    if a.every % STEP:
+        sys.exit("--every must be a multiple of 200")
     runs = {arm: replay(arm, a.seed, a.states) for arm in ("T", "X")}
+    for arm in runs:                                 # keep every a.every-th state's frame
+        fr, g, n = runs[arm]
+        runs[arm] = ([f for f in fr if f[0] % a.every == 0], g, n)
     print("replay matches the registered runs")
 
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
@@ -160,13 +167,13 @@ def main():
             c.set_xdata([t / 1000, t / 1000])
         title.set_text(f"Helping by reputation arising from none, 320-cell grid, seed {a.seed}, state {t:,}\n"
                        "Start: 320 defectors, nobody helps. Mutation on; every 200 states an immigrant arrives,\n"
-                       "alternately a defector and a half-helper. One frame per 200 states.")
+                       f"alternately a defector and a half-helper. One frame per {a.every} states.")
         return list(imgs.values()) + cursors + [title]
 
     anim = FuncAnimation(fig, draw, frames=nfr, interval=1000 / a.fps, blit=False)
     gif = OUT / f"{a.name}.gif"
     anim.save(gif, writer=PillowWriter(fps=a.fps), dpi=72)
-    draw(min(nfr - 1, a.still // STEP))
+    draw(min(nfr - 1, a.still // a.every))
     fig.savefig(OUT / f"{a.name}_still.png", dpi=110, facecolor=SURFACE)
     print("wrote", gif, f"({gif.stat().st_size / 1e6:.1f} MB, {nfr} frames)")
 

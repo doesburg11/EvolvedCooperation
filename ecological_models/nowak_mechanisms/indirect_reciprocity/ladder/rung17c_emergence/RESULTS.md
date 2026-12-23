@@ -117,7 +117,7 @@ Resistance to unconditional cooperators and other mutants is not part of the lab
 - The relaxed hold (descriptive, s_E ≤ 599,000): 188 of 200.
 
 **Figure** (drawn after the verdict, not registered): [`emergence_figure.png`](emergence_figure.png), by `plot_emergence.py`, which reads the raw checkpoints, recomputes the counts and checks them against `data/analysis.json`.
-**Animation** (not registered): [`emergence_animation.gif`](emergence_animation.gif), by `animate_emergence.py`: seed 2086, one of the fastest rises (chosen to fit a short animation), states 0-32,000, replayed with the registered procedure and checked against its checkpoint.
+**Animation** (not registered): [`emergence_animation.gif`](emergence_animation.gif), by `animate_emergence.py`: seed 2086, one of the fastest rises (chosen to fit a short animation), states 0-32,000, one frame per 400 states, replayed with the registered procedure and checked against its checkpoint.
 
 **Prediction against outcome:** registered forecast pass about 35%; first look (60,000) about 35%; after the interim
 (300,000) about 80%. Outcome: passed. A single outcome does not show whether the 35% was miscalibrated; the
