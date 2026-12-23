@@ -206,7 +206,7 @@ This is a test of a mechanism's requirement inside the closed ladder, not a desi
 | Part 1, T: arises / undecided / fails to arise | 25% / 30% / 45% |
 | A clear answer (Part 2 valid and not undecided) | about 65% |
 
-Reasons, both guesses: while helpers are rare the charge is small, so the start of Part 1 resembles rung 17c; but at b / c = 1.25, with a population as low as expected here (about 98), established helping
+Reasons, both guesses: while helpers are rare the charge is small, so the start of Part 1 resembles rung 17c; but at b / c = 1.25, with a population as low as expected here (about 95), established helping
 fell in every run within about 7,500 states (rung 17d; mean population 94), and a lower population means fewer encounters and
 observations.
 
