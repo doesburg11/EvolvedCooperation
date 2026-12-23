@@ -19,6 +19,8 @@
 > 100 runs at 3, 2.5, 2, 1.5 and 1.25. The predator-prey-grass value of about 1.2-1.33 lies below 1.5 and 2 and around 1.25
 > (consistent with, not showing, a too-small benefit as the reason reputation failed there;
 > [`rung17d_benefit_threshold/RESULTS.md`](rung17d_benefit_threshold/RESULTS.md)).
+> Rung 17e (does helping need a gain to the population?, ratio kept at 3, created energy taken from bystanders): **draft
+> pre-registration, not approved** ([`rung17e_moved_benefit/PREREGISTRATION.md`](rung17e_moved_benefit/PREREGISTRATION.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
