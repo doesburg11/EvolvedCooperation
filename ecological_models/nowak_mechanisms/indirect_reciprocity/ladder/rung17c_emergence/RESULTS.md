@@ -116,6 +116,8 @@ Resistance to unconditional cooperators and other mutants is not part of the lab
   median 0.17.
 - The relaxed hold (descriptive, s_E ≤ 599,000): 188 of 200.
 
+**Figure** (drawn after the verdict, not registered): [`emergence_figure.png`](emergence_figure.png), by `plot_emergence.py`, which reads the raw checkpoints, recomputes the counts and checks them against `data/analysis.json`.
+
 **Prediction against outcome:** registered forecast pass about 35%; first look (60,000) about 35%; after the interim
 (300,000) about 80%. Outcome: passed. A single outcome does not show whether the 35% was miscalibrated; the
 establishment rate did not slow over the run, which the registration had named as the main risk. The partial results at the first look and the interim were looked at (sections

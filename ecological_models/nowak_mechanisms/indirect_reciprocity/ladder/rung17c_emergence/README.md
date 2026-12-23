@@ -23,5 +23,6 @@ left to the user are in [`PREREGISTRATION.md`](PREREGISTRATION.md).
 **Files:**
 - `PREREGISTRATION.md`: the registration. `RESULTS.md`: results.
 - `emergence.py`, `run_emergence.py`, `run_all.sh`, `tests/`: the code.
+- `plot_emergence.py`: the figure [`emergence_figure.png`](emergence_figure.png) (reads the checkpoints only).
 - `pilot_from_level1_partC.py`: the disclosed pilot, which reads the level-1 test's Part C output and runs no
   simulation.
