@@ -1,0 +1,96 @@
+{
+ "state": 60000,
+ "part1": {
+  "2.5_T": {
+   "first_rise": 2,
+   "established": 0,
+   "above_floor_now": 1,
+   "extinct": 0
+  },
+  "2.5_X": {
+   "first_rise": 0,
+   "established": 0,
+   "above_floor_now": 0,
+   "extinct": 0
+  },
+  "2_T": {
+   "first_rise": 3,
+   "established": 0,
+   "above_floor_now": 1,
+   "extinct": 0
+  },
+  "2_X": {
+   "first_rise": 0,
+   "established": 0,
+   "above_floor_now": 0,
+   "extinct": 0
+  }
+ },
+ "partB": {
+  "3": {
+   "mean_share": 0.0,
+   "share_hi": 0.0,
+   "within_group_disadvantage": true,
+   "mean_n_all_disc": 320.0,
+   "mean_n_all_alld": 97.04099999999998,
+   "diff_lo": 222.74079,
+   "group_benefit": true,
+   "dilemma": "yes",
+   "extinct": 0
+  },
+  "2.5": {
+   "mean_share": 0.0,
+   "share_hi": 0.0,
+   "within_group_disadvantage": true,
+   "mean_n_all_disc": 320.0,
+   "mean_n_all_alld": 97.04099999999998,
+   "diff_lo": 222.74079,
+   "group_benefit": true,
+   "dilemma": "yes",
+   "extinct": 0
+  },
+  "2": {
+   "mean_share": 0.0,
+   "share_hi": 0.0,
+   "within_group_disadvantage": true,
+   "mean_n_all_disc": 229.1618,
+   "mean_n_all_alld": 97.04099999999998,
+   "diff_lo": 131.27359500000003,
+   "group_benefit": true,
+   "dilemma": "yes",
+   "extinct": 0
+  },
+  "1.5": {
+   "mean_share": 0.0,
+   "share_hi": 0.0,
+   "within_group_disadvantage": true,
+   "mean_n_all_disc": 111.9576,
+   "mean_n_all_alld": 97.04099999999998,
+   "diff_lo": 14.534575000000011,
+   "group_benefit": true,
+   "dilemma": "yes",
+   "extinct": 0
+  },
+  "1.25": {
+   "mean_share": 0.0,
+   "share_hi": 0.0,
+   "within_group_disadvantage": true,
+   "mean_n_all_disc": 98.4226,
+   "mean_n_all_alld": 97.04099999999998,
+   "diff_lo": 1.0601899999999809,
+   "group_benefit": true,
+   "dilemma": "yes",
+   "extinct": 0
+  }
+ },
+ "cpu_h_spent_part1": 7.141031007290276,
+ "total_projected_cpu_h_range": [
+  71.41031007290276,
+  399.0835772694208
+ ],
+ "part1_projected_cpu_h_current_rate": 71.41031007290276,
+ "part1_projected_cpu_h_all_T_established": 243.52802171386526,
+ "part2_cpu_h_upper": 155.55555555555554,
+ "code_sha": "699bd691a077d6f8",
+ "commit": "a6ba68a574c1f457ee3d756c545312ea0c185070"
+}
