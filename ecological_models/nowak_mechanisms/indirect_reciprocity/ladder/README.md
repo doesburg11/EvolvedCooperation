@@ -20,7 +20,7 @@
 > (consistent with, not showing, a too-small benefit as the reason reputation failed there;
 > [`rung17d_benefit_threshold/RESULTS.md`](rung17d_benefit_threshold/RESULTS.md)).
 > Rung 17e (does helping need a gain to the population?, ratio kept at 3, created energy taken from bystanders):
-> **registered 2026-12-23 after a disclosed pilot, not yet approved to run**; pilot: established helping lasted in 6 of 10
+> **registered 2026-12-23 after a disclosed pilot; approved and running**; pilot: established helping lasted in 6 of 10
 > runs with the charge (10 of 10 without), and arose from none in 0 of 10 (6 of 10 without)
 > ([`rung17e_moved_benefit/PREREGISTRATION.md`](rung17e_moved_benefit/PREREGISTRATION.md)).
 >

@@ -1,8 +1,8 @@
 # Rung 17e: does helping by reputation need a gain to the population?
 
-**Status: REGISTERED 2026-12-23 after a disclosed pilot; not yet approved to run.** See
-[`PREREGISTRATION.md`](PREREGISTRATION.md). Running it would reopen the closed indirect-reciprocity ladder for one test and
-needs the user's approval.
+**Status: APPROVED and RUNNING 2026-12-23 (registered after a disclosed pilot).** See
+[`PREREGISTRATION.md`](PREREGISTRATION.md). It reopens the closed indirect-reciprocity ladder for this one test, approved
+by the user on 2026-12-23; hard stop after it.
 
 **Pilot (disclosed, 10 runs per arm, not a result):** with the charge, established helping lasted 100,000 states in 6 of
 10 runs (10 of 10 without it, same starts and seeds), and from no helping at all it became established in 0 of 10 runs
@@ -12,7 +12,7 @@ at most 20 of 100 runs; C2, the charge lowers how often established helping last
 runs). Forecast: both supported about 80%.
 
 **Files:** `model.py` (copy of `../level2_lasts/model.py` with the flag `moved`), `moved_run.py` (run_block),
-`pilot_moved.py` and `data/pilot.json` (the pilot), `tests/` (11 tests). The registered runner is built after approval.
+`pilot_moved.py` and `data/pilot.json` (the pilot), `run_moved.py` and `run_all.sh` (the registered runner, stages partB, seg2, budget, seg3, analyse), `tests/` (28 tests).
 
 **Question.** In the grid model where helping by reputation reached level 1, help is worth 3 times its cost and creates
 energy. Rung 17d (stage 32) found that helping needs about that much, but lowering the benefit lowered both the ratio

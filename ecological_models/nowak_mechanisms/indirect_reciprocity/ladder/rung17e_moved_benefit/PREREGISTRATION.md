@@ -1,6 +1,6 @@
 # Rung 17e: does helping by reputation need a gain to the population? Pre-registration (2026-12-23)
 
-**Status: REGISTERED 2026-12-23, after a disclosed pilot; not yet approved to run.** Written at the user's request ("write
+**Status: APPROVED 2026-12-23 ("run the registered design"); registered after a disclosed pilot; runner built and reviewed before the launch.** Written at the user's request ("write
 the pre-registration for the moved benefit test", 2026-12-23), after the paper comparison
 `PredPreyGrass/research_notes/benefit_needed_vs_found/README.md`; revised after a Codex review of the draft (section
 "Review"); then, at the user's request ("run the pilot first, then register"), a pilot was run (section "Pilot") and the
@@ -304,3 +304,16 @@ totals (needed for Part B's pooled unpaid share); `play_sp` refuses a charge wit
 shorter than n; unpaid remainders are no longer rounded to 0 below 1e-15; the payment check also rejects NaN and any
 negative store. The pilot ran before these fixes; none of them changes its runs (no amount was unpaid, no direct calls,
 Part B's mixed runs were only used for the share). Tests after the fixes: 11 passed, pytest exit code 0.
+
+**Approval and runner (2026-12-23).** The user approved the run ("run the registered design"). The registered runner
+`run_moved.py` and `run_all.sh` were then built (inherited files checked byte-identical at rung 17d's verdict commit
+`0a96fda`; checkpoints also keep the payment sums). Two clarifications made before the launch, without any result of the
+registered runs: (1) a run's **census** is the mean of the saved rows (every 100th state, the population measure of rung
+17d) in the window while it is alive, not of every state; with about 1,000 rows per run the difference is small against
+the ±15 bound; (2) **decisions to help per life** (listed as reported) are not computed by this runner; the charged acts per
+arm are reported instead. **Runner review (Codex, gpt-6.2-sol, medium):** four material points, fixed: the analysis after
+a user stop no longer needs every checkpoint; an R run that finished without lasting now counts toward R's 90 rule during
+a run; census rows at or after extinction are left out; a user stop during Part B now suppresses the gate result. A fifth
+(two invocations racing on files) does not apply to one systemd unit that runs the stages in order. Targeted re-review:
+fixes confirmed; two test gaps closed (payment sums must grow across blocks; the census test has rows after extinction).
+Tests: 28 passed, pytest exit code 0.
