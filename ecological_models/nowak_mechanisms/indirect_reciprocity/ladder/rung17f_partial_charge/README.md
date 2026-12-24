@@ -10,4 +10,4 @@ established in most runs, the shuffled control stays clean and established helpi
 - Code: `model.py` (rung 17e's model with the share `cfrac`), `charge_run.py`, `run_charge.py`, `calib_gain.py`, `tests/`
 - Run: `./run_all.sh` (about 190 CPU-hours)
 
-**Status:** registered, running (2026-12-24).
+**Status:** finished 2026-12-24, **NO-GO** (registered rule): at gains up to +51% helping arose from none in at most 31 of 100 runs (51 needed) and lasted in at most 78 of 100 (80 needed); the candidate is dropped. Details: [RESULTS.md](RESULTS.md).

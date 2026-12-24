@@ -24,6 +24,11 @@
 > runs (99 of 100 without the charge, same starts) and arose from none in 12 of 100 (rung 17c: 190 of 200); consistent
 > with arising, and partly persistence, needing the gain in this model, not shown
 > ([`rung17e_moved_benefit/RESULTS.md`](rung17e_moved_benefit/RESULTS.md)).
+> Rung 17f (how large a gain does helping need?, ratio kept at 3, a share f of the created energy taken from bystanders,
+> gains +16 to +87%): **finished 2026-12-24, NO-GO** (registered rule): at gains up to +51% helping arose from none in at
+> most 31 of 100 runs (51 needed) and lasted in at most 78 of 100 (80 needed); lasting stayed at 68-78 of 100 at every
+> partial share. The candidate (aimed help that lowers upkeep) is dropped
+> ([`rung17f_partial_charge/RESULTS.md`](rung17f_partial_charge/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
