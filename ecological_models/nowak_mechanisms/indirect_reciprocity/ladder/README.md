@@ -29,6 +29,8 @@
 > most 31 of 100 runs (51 needed) and lasted in at most 78 of 100 (80 needed); lasting stayed at 68-78 of 100 at every
 > partial share. The candidate (aimed help that lowers upkeep) is dropped
 > ([`rung17f_partial_charge/RESULTS.md`](rung17f_partial_charge/RESULTS.md)).
+> Rung 17g (does strictness last because refusing saves the refuser the cost?, a charge on refusals by standing of 0, 0.5
+> or 1 times the cost of helping): **registered, running (2026-12-24)** ([`rung17g_refusal_cost/PREREGISTRATION.md`](rung17g_refusal_cost/PREREGISTRATION.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
