@@ -1,6 +1,6 @@
 # Camp fire gate: pre-registration of the short evolving trial
 
-**Status: REGISTERED 2026-12-24, before the trial ran.** Approved by the user on 2026-12-24 ("run the camp fire gate trial").
+**Status: run the same day: STOP ([RESULTS.md](RESULTS.md)). The text below is as registered, before the run.** Registered 2026-12-24. Approved by the user on 2026-12-24 ("run the camp fire gate trial").
 One trial, hard stop after it: if the go rule is not met, the line ends; if it is met, a registered screen is only
 *proposed*, for the user to decide.
 
@@ -63,7 +63,7 @@ size of the fire a predator sits at, refusal and expulsion rates, and the camp f
 together with camp size and outcasts, so that emptier camps are not mistaken for helping.
 
 **What a GO would and would not mean.** It would mean the gate adds to this crowding variant in a few runs, consistent with
-standing doing work there; not a level, and not shown with three seeds. A STOP closes the idea.
+standing doing work there; not a level, and not established by a trial of three seeds and two starts. A STOP closes the idea.
 
 ## Seen before registering (disclosed)
 

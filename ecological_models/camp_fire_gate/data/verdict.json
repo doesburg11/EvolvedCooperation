@@ -1,0 +1,289 @@
+{
+ "GO": false,
+ "checks": {
+  "2.9": {
+   "i gate kept": false,
+   "ii no gate lost": true,
+   "iii shuffled lost": true,
+   "iii random refusal lost": true,
+   "valid": true
+  },
+  "3.5": {
+   "i gate kept": false,
+   "ii no gate lost": true,
+   "iii shuffled lost": true,
+   "iii random refusal lost": true,
+   "valid": true
+  }
+ },
+ "table": {
+  "1.7": {
+   "gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.853371842566177,
+    "strict": 0.6913053041113435,
+    "move": 0.5123357839471643,
+    "never": 0.0028710534427778523,
+    "predators": 1319.325,
+    "outcasts": 0.040965166011244815,
+    "at_fire_size": 10.990865563312083,
+    "join_refusal_rate": 0.34980885125289735,
+    "expel_rate": 0.06175772248452004
+   },
+   "shuffled gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.12169701020550212,
+    "strict": 0.5221286119533053,
+    "move": 0.6518131201819172,
+    "never": 0.5599055694871324,
+    "predators": 1182.3916666666667,
+    "outcasts": 0.04059620784043577,
+    "at_fire_size": 10.44616890965069,
+    "join_refusal_rate": 0.7246611117959517,
+    "expel_rate": 0.6929931872337143
+   },
+   "random refusal": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.12729323848485244,
+    "strict": 0.44685593428224385,
+    "move": 0.6611764242714039,
+    "never": 0.4888467498996247,
+    "predators": 1193.6499999999999,
+    "outcasts": 0.007504884308432706,
+    "at_fire_size": 10.75099373844134,
+    "join_refusal_rate": 0.3442292237400757,
+    "expel_rate": 0.06151419118336918
+   },
+   "no gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.13787437264087685,
+    "strict": 0.5,
+    "move": 0.665609853891366,
+    "never": 0.424358989505574,
+    "predators": 1191.9166666666665,
+    "outcasts": 0.0,
+    "at_fire_size": 10.856961803799017,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   },
+   "camp fire": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.49367062876654094,
+    "strict": 0.5,
+    "move": 0.8214857675893595,
+    "never": 0.006743356623535489,
+    "predators": 1466.575,
+    "outcasts": 0.0,
+    "at_fire_size": 11.961476099581722,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   }
+  },
+  "2.3": {
+   "gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.4098705329454044,
+    "strict": 0.45793562561203194,
+    "move": 0.653086706660189,
+    "never": 0.07613131859944254,
+    "predators": 1262.7,
+    "outcasts": 0.02674065616259927,
+    "at_fire_size": 11.020530248092486,
+    "join_refusal_rate": 0.22429403062417416,
+    "expel_rate": 0.07364152420222629
+   },
+   "shuffled gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.04522245463717243,
+    "strict": 0.5028758922786102,
+    "move": 0.5584843495105285,
+    "never": 0.7968565842680099,
+    "predators": 1160.55,
+    "outcasts": 0.01898087205375762,
+    "at_fire_size": 10.36989874283851,
+    "join_refusal_rate": 0.7240924178973659,
+    "expel_rate": 0.5787345893060107
+   },
+   "random refusal": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.04533015639625131,
+    "strict": 0.5095529285853071,
+    "move": 0.6156085421350584,
+    "never": 0.7864393792121658,
+    "predators": 1161.2749999999999,
+    "outcasts": 0.0029176219365420943,
+    "at_fire_size": 10.486619834970723,
+    "join_refusal_rate": 0.22138955033807806,
+    "expel_rate": 0.07183988782157817
+   },
+   "no gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.03425585586906962,
+    "strict": 0.5,
+    "move": 0.6074446637211787,
+    "never": 0.8398690676701572,
+    "predators": 1158.7916666666667,
+    "outcasts": 0.0,
+    "at_fire_size": 10.421307328362452,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   },
+   "camp fire": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.3842191400376891,
+    "strict": 0.5,
+    "move": 0.8284272599271806,
+    "never": 0.029858909084920084,
+    "predators": 1385.625,
+    "outcasts": 0.0,
+    "at_fire_size": 11.707703096668036,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   }
+  },
+  "2.9": {
+   "gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.22727109398922704,
+    "strict": 0.43894429751225733,
+    "move": 0.6595481767631486,
+    "never": 0.3121415465369731,
+    "predators": 1205.4666666666665,
+    "outcasts": 0.03436019240245174,
+    "at_fire_size": 10.659817064428996,
+    "join_refusal_rate": 0.4036197172133775,
+    "expel_rate": 0.1370123776847574
+   },
+   "shuffled gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.026842923761978155,
+    "strict": 0.4993334235166233,
+    "move": 0.5943307928289309,
+    "never": 0.8812130227443236,
+    "predators": 1157.3583333333333,
+    "outcasts": 0.014021149859529963,
+    "at_fire_size": 10.306996160844898,
+    "join_refusal_rate": 0.7839205073008589,
+    "expel_rate": 0.6358809777745125
+   },
+   "random refusal": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.024378735258689038,
+    "strict": 0.49753685548119925,
+    "move": 0.5853039660478284,
+    "never": 0.8824731761785148,
+    "predators": 1160.6583333333333,
+    "outcasts": 0.0023464558764330107,
+    "at_fire_size": 10.391610172945002,
+    "join_refusal_rate": 0.36838065619051763,
+    "expel_rate": 0.11953862519058595
+   },
+   "no gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.02519728793607701,
+    "strict": 0.5,
+    "move": 0.5399701093645449,
+    "never": 0.8815360909958111,
+    "predators": 1157.425,
+    "outcasts": 0.0,
+    "at_fire_size": 10.35477563689465,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   },
+   "camp fire": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.09239813146167757,
+    "strict": 0.5,
+    "move": 0.7533054139430809,
+    "never": 0.6054207519415419,
+    "predators": 1192.15,
+    "outcasts": 0.0,
+    "at_fire_size": 10.779717630397277,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   }
+  },
+  "3.5": {
+   "gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.031091441525357092,
+    "strict": 0.43769270562330376,
+    "move": 0.633699302719228,
+    "never": 0.8661142263222227,
+    "predators": 1157.0833333333333,
+    "outcasts": 0.017252286277521043,
+    "at_fire_size": 10.284598919892817,
+    "join_refusal_rate": 0.7918145094505752,
+    "expel_rate": 0.38337225835512173
+   },
+   "shuffled gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.021322634556241376,
+    "strict": 0.5273556876602571,
+    "move": 0.5387239967259777,
+    "never": 0.8969387272766639,
+    "predators": 1156.125,
+    "outcasts": 0.010213377457428688,
+    "at_fire_size": 10.292383830679931,
+    "join_refusal_rate": 0.7663319813911915,
+    "expel_rate": 0.5671651813480342
+   },
+   "random refusal": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.02043054725472664,
+    "strict": 0.5059115899562099,
+    "move": 0.48864836815280116,
+    "never": 0.8966074882993507,
+    "predators": 1153.0583333333334,
+    "outcasts": 0.009378799368221702,
+    "at_fire_size": 10.258927810024831,
+    "join_refusal_rate": 0.7646169033512816,
+    "expel_rate": 0.31769870586139076
+   },
+   "no gate": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.019690634510389955,
+    "strict": 0.5,
+    "move": 0.5308052700486526,
+    "never": 0.9126339010581989,
+    "predators": 1162.3166666666666,
+    "outcasts": 0.0,
+    "at_fire_size": 10.3834897046667,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   },
+   "camp fire": {
+    "runs": 6,
+    "died out": 0,
+    "fuel": 0.03176728462959536,
+    "strict": 0.5,
+    "move": 0.6632877003576559,
+    "never": 0.8542791688454637,
+    "predators": 1172.75,
+    "outcasts": 0.0,
+    "at_fire_size": 10.543991525931299,
+    "join_refusal_rate": 0.0,
+    "expel_rate": 0.0
+   }
+  }
+ }
+}
