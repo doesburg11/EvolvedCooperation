@@ -34,6 +34,8 @@
 > because more than 1% of the charges went unpaid (1.8%, 2.2%). Descriptive only: by then helping had fallen below the floor in
 > 54 of 100 runs with the full charge, 5 with half, 1 without; help to those in bad standing rose from 0.06 to 0.24
 > ([`rung17g_refusal_cost/RESULTS.md`](rung17g_refusal_cost/RESULTS.md)).
+> Rung 17h (rung 17g repeated with unpaid charges carried as a debt, new seeds): **registered, running (2026-12-25)**
+> ([`rung17h_refusal_debt/PREREGISTRATION.md`](rung17h_refusal_debt/PREREGISTRATION.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
