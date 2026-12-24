@@ -20,9 +20,10 @@
 > (consistent with, not showing, a too-small benefit as the reason reputation failed there;
 > [`rung17d_benefit_threshold/RESULTS.md`](rung17d_benefit_threshold/RESULTS.md)).
 > Rung 17e (does helping need a gain to the population?, ratio kept at 3, created energy taken from bystanders):
-> **registered 2026-12-23 after a disclosed pilot; approved and running**; pilot: established helping lasted in 6 of 10
-> runs with the charge (10 of 10 without), and arose from none in 0 of 10 (6 of 10 without)
-> ([`rung17e_moved_benefit/PREREGISTRATION.md`](rung17e_moved_benefit/PREREGISTRATION.md)).
+> **finished 2026-12-24, C1 and C2 supported**: with no gain to the population, established helping lasted in 56 of 100
+> runs (99 of 100 without the charge, same starts) and arose from none in 12 of 100 (rung 17c: 190 of 200); consistent
+> with arising, and partly persistence, needing the gain in this model, not shown
+> ([`rung17e_moved_benefit/RESULTS.md`](rung17e_moved_benefit/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

@@ -1,7 +1,12 @@
 # Rung 17e: does helping by reputation need a gain to the population?
 
-**Status: APPROVED and RUNNING 2026-12-23 (registered after a disclosed pilot).** See
-[`PREREGISTRATION.md`](PREREGISTRATION.md). It reopens the closed indirect-reciprocity ladder for this one test, approved
+**Status: FINISHED 2026-12-24. C1 supported, C2 supported** ([`RESULTS.md`](RESULTS.md); registration:
+[`PREREGISTRATION.md`](PREREGISTRATION.md)). Help kept its ratio of 3 between receiver and helper, but the energy it created
+was taken back from bystanders, so a world of helpers was no larger than a world of defectors (95 against 97). Established
+helping then lasted 200,000 states in 56 of 100 runs, against 99 of 100 without the charge (same starts, gap 43, sign
+test p = 1.3 × 10⁻¹²); from no helping it became established in 12 of 100 runs (rung 17c without the charge: 190 of 200).
+Consistent with arising, and partly persistence, needing the gain to the population in this model; not shown, since the
+charge also changes stores and encounters. No dilemma shown in this setting; no level label changes. It reopens the closed indirect-reciprocity ladder for this one test, approved
 by the user on 2026-12-23; hard stop after it.
 
 **Pilot (disclosed, 10 runs per arm, not a result):** with the charge, established helping lasted 100,000 states in 6 of
