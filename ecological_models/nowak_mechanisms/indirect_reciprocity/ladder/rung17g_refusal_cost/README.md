@@ -12,4 +12,6 @@ from the same starts and seeds. The question comes from PredPreyGrass `research_
 - Code: `model.py` (rung 17f's model with the parameter `rcost`), `refuse_run.py`, `run_refusal.py`, `tests/`
 - Run: `./run_all.sh` (about 60 to 120 CPU-hours)
 
-**Status:** registered, running (2026-12-24).
+**Status:** invalid, stopped by the registered interim check (2026-12-24): more than 1% of the charges went unpaid
+(1.8% and 2.2%). Descriptive only: by state 100,000 helping fell below the floor in 54 of 100 runs with the full charge,
+against 1 without. Details in [RESULTS.md](RESULTS.md).
