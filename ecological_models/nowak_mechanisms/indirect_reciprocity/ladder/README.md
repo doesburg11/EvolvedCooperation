@@ -44,8 +44,9 @@
 > ([`rung17i_refusal_matched_drain/RESULTS.md`](rung17i_refusal_matched_drain/RESULTS.md)).
 > Rung 19a (help with a neighbour's chase of passing prey instead of a fixed b; design from PredPreyGrass
 > `research_notes/design_with_paying_refusal`): **stopped before registration (2026-12-25)**: in the evolving pilot helping
-> became established in 0 of 27 runs over 150,000 states (same harness with the chase rule off: 6 of 12); cause not known, no fault found
-> ([`rung19a_chase_help/RESULTS.md`](rung19a_chase_help/RESULTS.md)).
+> became established in 0 of 27 runs over 150,000 states (same harness with the chase rule off: 6 of 12); no fault found.
+> Diagnostic: rung 17c's own fixed help in the chase world's food economy also stayed low (0 of 12), so the suppression went
+> with that economy; changing the way of helping did not rescue it ([`rung19a_chase_help/RESULTS.md`](rung19a_chase_help/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

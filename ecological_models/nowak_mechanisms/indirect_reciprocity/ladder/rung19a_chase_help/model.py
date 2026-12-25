@@ -1872,7 +1872,7 @@ def pick_chaser(i, pos, grid, W, H, nb, pc, hcnt):
 def play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, reset, pos, grid, W, H, sp_row,
             ro, ob_row, share, store, un_row, genes=False, G=np.zeros(1), Bg=np.zeros(1),
             gh_row=np.zeros(NGH, np.int64), moved=False, mv_row=np.zeros(NMV), drawn=np.zeros(1, np.int64), cfrac=1.0,
-            rcost=0.0, debt=np.zeros(1), rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0):
+            rcost=0.0, debt=np.zeros(1), rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0, cvar=0):
     """rung 9's play with encounters by proximity (see the module docstring). sp_row[0..2] count skipped turns by
     ALLC, DISC, ALLD donors."""
     n = is_disc.shape[0]
@@ -1925,7 +1925,14 @@ def play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, res
                 hcnt[w] = 0
                 pc[w] = 0
             for _u in range(prey):
-                pc[np.random.randint(0, n)] += 1                        # each met by a random living individual
+                if cvar >= 3:                                           # diagnostic: each prey passes a random cell
+                    w_ = grid[np.random.randint(0, W * H)]
+                    if w_ >= 0:
+                        pc[w_] += 1
+                    else:
+                        mv_row[8] += 1                                  # passed an empty cell: lost
+                else:
+                    pc[np.random.randint(0, n)] += 1                    # each met by a random living individual
         for x in range(n - 1, 0, -1):
             y = np.random.randint(0, x + 1)
             tmp = order[x]
@@ -1933,7 +1940,7 @@ def play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, res
             order[y] = tmp
         for idx in range(n):
             i = order[idx]
-            if chase:
+            if chase and cvar != 1 and cvar != 3:
                 j, d_i = pick_chaser(i, pos, grid, W, H, nb, pc, hcnt)
                 if j < 0 and d_i > 0:                                   # neighbours, but none with a chase to join
                     skip_cand += d_i - 1
@@ -2000,11 +2007,11 @@ def play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, res
             else:
                 helped, dg = encounter(VT, i, j, is_disc, is_allc, consult_u, fail_u, z, observed, flip, q, e, arm,
                                        stats, don_before, rec_before, emp)
-            bj = 0.0 if chase else b                                    # rung 19a: help raises j's chase instead
+            bj = 0.0 if (chase and cvar != 1 and cvar != 3) else b                                    # rung 19a: help raises j's chase instead
             if helped:
                 net[i] -= c
                 net[j] += bj
-                if chase:
+                if chase and cvar != 1 and cvar != 3:
                     hcnt[j] += 1
                     mv_row[6] += 1
             if share:
@@ -2067,10 +2074,16 @@ def play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, res
                     raise ValueError("chase check failed: more helps than chases")
                 for x in range(pc[w]):
                     hw = x < hcnt[w]                                    # one help joins one chase
-                    cu = np.random.random()
                     mv_row[0] += 1
                     if hw:
                         mv_row[2] += 1
+                    if cvar == 2:                                       # diagnostic: the expected value, no draw
+                        ev = (p2 if hw else p1) * pv
+                        store[w] += ev
+                        net[w] += k * ev
+                        mv_row[5] += ev
+                        continue
+                    cu = np.random.random()
                     if cu < (p2 if hw else p1):
                         store[w] += pv
                         net[w] += k * pv
@@ -2386,7 +2399,7 @@ def generation_sp(n_alld, n_allc, cap, k, b, c, q, o, e, a, s, mu, arm, stats, a
                   lam, Ecar, Erep, esum, births, bh_row, kappa, cost, pos, grid, W, H, sp_row, ro, ob_row,
                   fcap, stock, fo_row, share, un_row, pdeath=-1.0, catch=0, genes=False, G=np.zeros(1),
                   Bg=np.zeros(1), gh_row=np.zeros(NGH, np.int64), moved=False, mv_row=np.zeros(NMV), cfrac=1.0,
-                  rcost=0.0, debt=np.zeros(1), rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0):
+                  rcost=0.0, debt=np.zeros(1), rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0, cvar=0):
     """rung 9's generation_fs with play_sp in place of play; everything after play is rung 9's code (copied)."""
     Epost, budget, funded, fh_row, food, F, fd_row, starved, theta, sv_row, fs_row = cost
     n = VT.shape[0]
@@ -2453,7 +2466,7 @@ def generation_sp(n_alld, n_allc, cap, k, b, c, q, o, e, a, s, mu, arm, stats, a
             Erep[i] = food[i] + lam * Ecar[i]                                  # the store before play
         net = play_sp(is_disc, is_allc, k, b, c, q, o, e, a, arm, stats, VT, gen1, pe, reset, pos, grid, W, H,
                       sp_row, ro, ob_row, True, Erep, un_row, genes, G, Bg, gh_row, moved, mv_row,
-                      np.zeros(n, np.int64), cfrac, rcost, debt, rmode, chase, p1, p2, pv, prey)
+                      np.zeros(n, np.int64), cfrac, rcost, debt, rmode, chase, p1, p2, pv, prey, cvar)
         audit_row[9] = stats[2] - enc0
         for i in range(n):
             ti = 1 if is_disc[i] else (0 if is_allc[i] else 2)
@@ -2993,7 +3006,7 @@ def check_imitation(G0, B0, G, Bg, src, pos, W, H, row):
 
 
 def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, c=C, s=S, heartbeat=None, every=100,
-           pe=1.0, r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False, ro=0, fcap=0, share=False, forage=False, pdeath=-1.0, catch=0, genes=False, sigma=0.05, rand_place=False, imit_p=0.0, markers=False, disc_defect=False, init=None, reseed=True, moved=False, cfrac=1.0, rcost=0.0, rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0):
+           pe=1.0, r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False, ro=0, fcap=0, share=False, forage=False, pdeath=-1.0, catch=0, genes=False, sigma=0.05, rand_place=False, imit_p=0.0, markers=False, disc_defect=False, init=None, reseed=True, moved=False, cfrac=1.0, rcost=0.0, rmode=0, chase=False, p1=0.0, p2=0.0, pv=0.0, prey=0, cvar=0):
     """Spatial free-space run (module docstring). grid_wh = (W, H) with W * H = n (capacity). markers = True
     (level-3 test, ../../../../level3_arises/README.md Part B): the ALLC label block starts with genes (0, 0), a
     neutral marker lineage of defectors; needs genes. disc_defect = True (calibration only, with markers): the DISC
@@ -3048,6 +3061,8 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
         if not (np.isfinite(p1) and np.isfinite(p2) and np.isfinite(pv) and 0.0 <= p1 <= p2 <= 1.0 and pv > 0.0
                 and int(prey) == prey and prey > 0):
             raise ValueError("chase needs 0 <= p1 <= p2 <= 1, a positive prey value pv and a positive number of prey")
+    if cvar not in (0, 1, 2, 3, 4) or (cvar != 0 and not chase):
+        raise ValueError("cvar (diagnostic) must be 0, or 1-4 with chase on")
     if rmode not in (0, 1):
         raise ValueError("rmode must be 0 (refusals by standing) or 1 (every meeting with a receiver seen in bad standing)")
     imhist = np.zeros((gens, 2), np.int64)
@@ -3126,7 +3141,7 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
                                                   bool(share), unhist[g], float(pdeath), int(catch), bool(genes),
                                                   G, Bg, ghist[g], bool(moved), mvhist[g],
                                                   float(cfrac), float(rcost), debt, int(rmode), bool(chase),
-                                                  float(p1), float(p2), float(pv), int(prey))
+                                                  float(p1), float(p2), float(pv), int(prey), int(cvar))
             g_last = g
             if genes and (audit[g, 3:9] != 0).any():
                 raise ValueError("label mutation check failed (labels are founder lineages)")

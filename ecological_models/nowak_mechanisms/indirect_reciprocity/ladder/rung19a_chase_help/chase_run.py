@@ -24,12 +24,12 @@ FOOD_REMNANT = 8                    # rung 19a: base food per state when chasing
 
 
 def kw(gens, ch=None):
-    """Model keywords: rung 17c's (b = 3), or with ch = (p1, p2, pv[, m]) the chase rule (m x N prey per round) and the remnant base food."""
+    """Model keywords: rung 17c's (b = 3), or with ch = (p1, p2, pv[, m[, cvar]]) the chase rule (cvar: diagnostic variant, 0 = the rule) (m x N prey per round) and the remnant base food."""
     k = L._kw(gens, b=B3)
     k["moved"] = False
     if ch is not None:
         k.update(chase=True, p1=float(ch[0]), p2=float(ch[1]), pv=float(ch[2]), prey=int(ch[3]) * PREY if len(ch) > 3 else PREY,
-                 food=FOOD_REMNANT)
+                 food=FOOD_REMNANT, cvar=int(ch[4]) if len(ch) > 4 else 0)
     return k
 
 

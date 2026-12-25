@@ -106,3 +106,31 @@ def test_from_none_block_runs_and_is_reproducible():
     b = CR.run_block("T", 9999, CR.new_run(2000), CH, block=1000, states=2000)
     _same(a, b)
     assert a["mv"][0] > 0
+
+
+def test_diag_v1_fixed_help_in_chase_economy():
+    """cvar 1: no chase is joined (all caught at p1), helpers still help (net energy b per act shows in a larger world)."""
+    mv = np.asarray(_pure("C", CH + (1, 1), states=200)[-1]).sum(axis=0)
+    assert mv[2] == 0 and mv[6] == 0 and mv[7] == 0
+    assert abs(mv[1] / mv[0] - CH[0]) < 0.01
+    n_c = np.asarray(_pure("C", CH + (1, 1), states=200)[0])[100:, 2].mean()
+    n_d = np.asarray(_pure("D", CH + (1, 1), states=200)[0])[100:, 2].mean()
+    assert n_c > 1.5 * n_d
+
+
+def test_diag_v2_sure_catches_pay_the_expected_value():
+    """cvar 2: no catch draw; the energy caught is exactly the sum of p x pv over chases."""
+    mv = np.asarray(_pure("C", CH + (1, 2), states=200)[-1]).sum(axis=0)
+    assert mv[1] == 0 and mv[2] > 0
+    assert mv[5] == pytest.approx((mv[2] * CH[1] + (mv[0] - mv[2]) * CH[0]) * CH[2])
+
+
+def test_diag_variant_needs_chase():
+    with pytest.raises(ValueError):
+        M.run_sp(CR.R17.Q, CR.R17.O, CR.R17.E, CR.R17.A, 0.0, (0.0, 1.0, 0.0), 1, 1, CR.GRID, **dict(CR.kw(10), cvar=1))
+
+
+def test_diag_cell_prey_lost_on_empty_cells():
+    """cvar 3: each prey passes a random cell; prey on empty cells are lost (mv[8]), the rest are chased."""
+    mv = np.asarray(_pure("D", CH + (1, 3), states=50)[-1]).sum(axis=0)
+    assert mv[8] > 0 and mv[0] > 0 and (mv[0] + mv[8]) % (K * CR.PREY) == 0   # whole states while alive

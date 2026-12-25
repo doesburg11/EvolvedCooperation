@@ -71,11 +71,68 @@ establish. One possible reading, a hypothesis not tested here, is that helping i
 
 ## 4. Open puzzle
 
+(Written before the diagnostic in section 5, which points to the food economy instead of these two.)
+
 Why helping stays so low under the chase rule is not known. Untested possibilities:
 - the benefit arrives as a rare, all-or-nothing catch (0.5 with chance 0.7) instead of a sure 0.3, which may weaken the
   lineage advantage of a rare helper cluster;
 - the equilibrium income per head is about 1.8 per state in the chase world against about 3.3 in rung 17c's, so a full
   helper's cost of 1.0 per state is a larger share of its income;
 
-A diagnostic would compare, rule on against rule off, the growth of a seeded rare helper cluster with fixed types. It was
-not run, because the rung's hard stop applies and further steps need the user's approval.
+The diagnostic the user then asked for is in section 5.
+
+## 5. Diagnostic: why helping stays low (2026-12-25, asked for by the user)
+
+The pilot's setting A (p1 0.1, p2 0.8, β 0.5), changing one thing at a time (`diag_variants.py`, model switch `cvar`; output
+`data/diag_variants.json`). Each variant got a pure-world gain (3 seeds each, 1,000 states) and 12 evolving runs from no
+helping, with standing intact, as in the pilot (150,000 states, seeds 9600-9631). Run command:
+`PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung19a_chase_help.diag_variants`
+(2.5 minutes, 0.8 CPU-h).
+
+Predictions written before the run:
+- V1 established in at least 3 of 12 runs: ~50%. Outcome: 0 of 12.
+- V2 established in at least 3 of 12 runs: ~25%. Outcome: 0 of 11.
+
+| variant | what changes from the pilot's rule | helpers | defectors | gain | established | mean G, last 5,000 states |
+|---|---|---|---|---|---|---|
+| pilot (section 2) | none | 320 | 95 | +235% | 0/6 | 0.0000-0.0013 |
+| V1 | help is rung 17c's: b = 3 given directly to a random neighbour, no chase joined | 320 | 95 | +235% | **0/12** | 0.0000-0.0012 |
+| V2 | each chase pays its expected value, no draw | 320 | 85 | +275% | **0/11** (1 run extinct at state 1) | 0.0001-0.0151 |
+| control (section 2) | the chase economy replaced by rung 17c's located food (rung 17c itself) | 320 | 97 | +231% | 6/12 | |
+
+**Reading.** V1 uses rung 17c's help step and differs from rung 17c only in the food economy. That claim was confirmed by
+the Codex check below. With that economy, helping did not become established in any run, as under the chase rule. With
+rung 17c's economy it became established in 6 of 12. Removing the chance in each catch (V2) did not help either. So in these
+small comparisons (11-12 runs each), the suppression went with the food economy of the chase world as a package. Giving help
+rung 17c's way, or removing the all-or-nothing catch, did not rescue it; that does not rule out a smaller role for either.
+
+The two economies differ in more than one thing:
+- **Rung 17c:** food falls as catches of 8 on random cells, and each individual eats only what lands on its own cell. Food
+  builds up as stock (up to 8) on empty cells, and a newborn placed there takes it over; this stock is also what limits the
+  population.
+- **Chase world:** almost all food comes as prey met by random living individuals anywhere on the grid. Intake per head
+  falls as the population grows, and empty cells hold almost nothing (one catch of 8 per state).
+
+This diagnostic does not separate these parts.
+
+**A cut that failed** (`diag_cell_prey.py`, `data/diag_cell_prey.txt`): each prey was made to pass a random cell (lost if
+empty), with help as V1 (cvar 3) or as the chase rule (cvar 4). Income per head then no longer depends on population size,
+so nothing limits the population. Defectors died out at 1 or 2 prey per cell per round and filled the grid at 4. No
+evolving runs were made.
+
+**V2's void run.** Seed 9630 died out at state 1. One plausible reason: with sure catches every individual of the all-
+defector start has nearly the same income, so they starve together. The run is left out of the count.
+
+**Codex check** (gpt-reserve, medium; `data/codex_review_diag.txt`) of the switch:
+- It confirmed that V1's help step is rung 17c's (random neighbour, cost c/k, b/k to the receiver, the same store check)
+  and that the chase counts do not constrain V1's donors.
+- It confirmed that V2 pays the expected value, and that cvar 3 and 4 lose prey on empty cells.
+- Minor: under V2 the catch counters are not incremented, and cvar is not type-strict. Neither affects the results.
+
+**Tests:** 29 pass (exit 0), with 4 added for the variants.
+
+**What this means for the design.** The chase rule's way of helping was not shown to be at fault. In the
+economy it came with, even rung 17c's fixed help did not become established from no helping, which points to the economy (one
+plausible reading, not a demonstrated cause). A chase design worth testing would keep rung 17c's located
+food. For example, a catch that lands on an occupied cell would be taken with p1 alone and with p2 when a neighbour helps,
+and otherwise lost. That is a new step and needs the user's approval.
