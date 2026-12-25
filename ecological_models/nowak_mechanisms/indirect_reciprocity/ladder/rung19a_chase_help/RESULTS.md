@@ -1,5 +1,11 @@
 # Rung 19a: results
 
+## Closing decision (2026-12-25)
+
+The user closed the chase design after both grid steps (rungs 19a and 19b) stopped at their pilots. No further rung of this
+design is planned, and reopening needs the user's approval. The reasons are in PredPreyGrass
+`research_notes/design_with_paying_refusal/README.md`.
+
 ## Verdict (2026-12-25)
 
 **Stopped before registration: helping did not become established in the pilot.** Entry check 6 asks to let the traits evolve in a few
