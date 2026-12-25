@@ -37,6 +37,9 @@
 > Rung 17h (rung 17g repeated with unpaid charges carried as a debt, new seeds): **invalid (2026-12-25)**: with the full charge 1.025% of the charges went
 > unpaid (bar 1%), mostly debt lost at death in runs whose helping had fallen. Descriptive only: established helping lasted
 > in 100, 71 and 3 of 100 runs at charges 0, 0.5 and 1 ([`rung17h_refusal_debt/RESULTS.md`](rung17h_refusal_debt/RESULTS.md)).
+> Rung 17i (rung 17h repeated with a matched-drain control arm, which takes about the same energy without removing the
+> saving, and with unpaid charges counted only up to each run's first fall, new seeds): **registered 2026-12-25, running**
+> ([`rung17i_refusal_matched_drain/PREREGISTRATION.md`](rung17i_refusal_matched_drain/PREREGISTRATION.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
