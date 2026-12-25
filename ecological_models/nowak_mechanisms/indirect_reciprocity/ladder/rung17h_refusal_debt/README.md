@@ -11,4 +11,6 @@ here the unpaid part becomes a debt, paid from the refuser's store as soon as it
 - Code: `model.py` (rung 17g's model with the debt), `refuse_run.py`, `run_refusal.py`, `tests/`
 - Run: `./run_all.sh` (about 75 CPU-hours)
 
-**Status:** registered, running (2026-12-25).
+**Status:** invalid (2026-12-25): with the full charge 1.025% of the charges went unpaid (bar 1%), almost all of it
+debt lost at death in runs whose helping had fallen. Descriptive only: established helping lasted in 100, 71 and 3 of 100
+runs at charges 0, 0.5 and 1. Details in [RESULTS.md](RESULTS.md).
