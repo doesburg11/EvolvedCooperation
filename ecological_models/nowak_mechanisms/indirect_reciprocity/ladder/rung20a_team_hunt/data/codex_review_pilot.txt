@@ -1,0 +1,33 @@
+Material issue:
+
+- `team_run.py:92-93` and `pilot_evolve.py:43-44`: the kin-regression columns are misindexed. The row layout is:
+
+  `0 state; 1–7 gene stats; 8–10 lineage/population; 11–14 hunt rates; 15 candidate slope; 16 accepted-team slope; 17 energy created.`
+
+  Therefore `r[:,14]` is the turned-away rate, not the candidate slope, and `r[:,15]` is the candidate slope, not the accepted-team slope. The pilot’s `r_cand_lowG` is mislabeled data, and `r_team_lowG` is also mislabeled. This undermines any summary claim based on those exported fields.
+
+- `r20a_summary.txt:2,7`: “kin rather than standing did most of it” is too causal. The pilot shows that the rise occurred at high within-state relatedness and also in controls, which is consistent with kin structure being important, but it does not identify the causal contribution of kin versus standing. “The pattern is more consistent with kin structure than with the standing-choice mechanism” would be appropriately hedged. Also, “work rose in all arms” should mean all arms showed at least some rising runs; it must not be read as all runs, since only 3/6 rose in each arm at `pdisp=0`.
+
+`play_team`:
+
+- Team formation is internally consistent: the leader is included, candidates are occupied neighboring cells, candidates are shuffled, and selection stops at `tn`. There is no apparent duplicate-member issue because the grid supplies at most one occupant per cell.
+- The standing lookup is correct under the stated convention. Own-view uses `VT[w, i]`; shuffled-view uses `VT[z, i]`.
+- Effort payment, execution error, success probability, equal division, and `net` scaling are correct: each round changes storage by the paid cost and per-member reward, while `net` records `k` times that change.
+- Observation is consistent with the description: every team member is observed by occupants of the leader’s 3×3 block except themself, with error applied to the observed work result.
+
+Generation side effects:
+
+- The team branch deliberately does not update the dyadic `stats`, `sp_row`, `ob_row`, or `un_row`. From the shown call-site change, there is no evidence that these are needed for the state transition; `net` is the returned quantity used for energy accounting, and `play_team` supplies its own `t_row`.
+- The explicit `VT` reset when `reset` is true appears to cover the relevant side effect. The main consequence is that dyadic output arrays may remain zero or lack comparable semantics; that is an output/reporting issue rather than an apparent evolutionary bias in the pilot.
+
+Dispersal:
+
+- `r20a.diff:2719-2720` uses short-circuit evaluation, so `pdisp == 0` does not call `np.random.random()`.
+- The shown change appears to select the random-placement path before the existing tier-3 fallback. I find no demonstrable placement bug in the diff alone, assuming the unchanged tier-3 code performs the uniform empty-cell draw after this break.
+
+Slope:
+
+- `team_run.py:36-44` correctly computes a pooled within-state OLS slope using centered sums, separately for candidate and accepted-team observations.
+- The slope is over leader-level pairs `(leader G, mean neighbor/team G)`, not over individual member dyads. That matches the documented statistic, but should remain explicit in the write-up.
+
+The summary’s stopping recommendation is fair as an exploratory decision. Its numerical observations are reasonably cautious, but the kin-versus-standing interpretation needs the wording change above, and the regression-column bug must be fixed before relying on the reported regression values.

@@ -51,6 +51,10 @@
 > runs died out, and in the 5 survivors helping rose with standing shuffled too, to values not far from those with it intact
 > (no evidence of a dilemma; few runs) ([`rung19b_chase_located_food/RESULTS.md`](rung19b_chase_located_food/RESULTS.md)).
 > **The chase design was closed by the user on 2026-12-25**; reopening needs approval.
+> Rung 20a (team hunting with choice by standing, newborn dispersal tuned to relatedness 0.1-0.2 at the hunt; from the
+> Allee check in PredPreyGrass `research_notes/large_gain_aimed_help`): **stopped before registration (2026-12-26)**: in the
+> predicted band no run rose (54 pilot runs, any arm); at relatedness about 0.25 work rose in 3 of 6 runs in every arm,
+> controls included ([`rung20a_team_hunt/RESULTS.md`](rung20a_team_hunt/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
