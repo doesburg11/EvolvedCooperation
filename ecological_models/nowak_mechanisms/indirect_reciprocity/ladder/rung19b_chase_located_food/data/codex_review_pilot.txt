@@ -1,0 +1,13 @@
+Review of `lchase.diff` only:
+
+- I do not see a wrong-index bug. The end-of-play loop consistently uses `food[i]`, `lh[i]`, and `Erep[i]` for the same catcher (lines 61–89). `lh[i]` is also the correct recipient-side help count.
+- I do not see a catch being double-counted. `Erep[i]` already includes the held catch at line 2480. A failed keep subtracts it once at line 81; a successful keep leaves it in the store. `caught_` at line 73 is reporting only, not adding energy.
+- The loss/clipping logic is internally consistent: line 81 removes the catch, lines 82–84 clip negative energy, and line 87 clears the held catch. The deficit recorded at line 83 is only the overspend below zero.
+- The probability formula at line 65 is correct for `0 ≤ lh[i] ≤ hreq`: zero help gives `p1`, full help gives `p2`. The bounds check at lines 63–64 protects this.
+- The skip rule at lines 27–30 checks `store[i] < c/k` before the located-chase turn and does not itself make helping free. The `j >= 0` guard only avoids applying the rule when no candidate exists.
+- The diff does not show a missing donor charge. Located chase is routed through the existing chase action branches by lines 25, 34, and 38. Whether those unchanged branches deduct `c/k` cannot be verified from this diff alone; nothing added here bypasses them.
+- `lpc` and `lh` are allocated together at lines 45–46 and passed by reference at line 57, then consumed once in lines 59–90. I see no reset bug within the shown code. A cross-round persistence bug would depend on where the enclosing state loop is, which is outside the diff.
+
+One minor concern is line 88: a catcher with `food[i] == 0` and nonzero `lh[i]` raises, so any earlier code path that clears `food[i]` before the post-play phase would fail loudly rather than silently mis-account. That is not an extinction/free-helping mechanism.
+
+Conclusion: based on `lchase.diff` alone, I find no clear accounting or indexing defect that would make helping free or explain the extinctions. The most important unresolved point is the unchanged chase branch that should charge donors; it requires inspecting the surrounding source, which the review scope excludes.

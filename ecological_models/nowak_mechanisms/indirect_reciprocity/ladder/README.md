@@ -47,6 +47,9 @@
 > became established in 0 of 27 runs over 150,000 states (same harness with the chase rule off: 6 of 12); no fault found.
 > Diagnostic: rung 17c's own fixed help in the chase world's food economy also stayed low (0 of 12), so the suppression went
 > with that economy; changing the way of helping did not rescue it ([`rung19a_chase_help/RESULTS.md`](rung19a_chase_help/RESULTS.md)).
+> Rung 19b (the chase applied to rung 17c's located food): **stopped before registration (2026-12-25)**: in the pilot 13 of 18
+> runs died out, and in the 5 survivors helping rose with standing shuffled too, to values not far from those with it intact
+> (no evidence of a dilemma; few runs) ([`rung19b_chase_located_food/RESULTS.md`](rung19b_chase_located_food/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
