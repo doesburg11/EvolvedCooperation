@@ -12,4 +12,8 @@ chosen after seeing rung 17h's numbers, disclosed). New seeds.
 - Code: `model.py` (rung 17h's model with the charge mode rmode), `refuse_run.py`, `run_refusal.py`, `tests/`
 - Run: `./run_all.sh` (about 130-140 CPU-hours)
 
-**Status:** registered 2026-12-25, running.
+**Status:** C1, C2 and C3 supported (2026-12-25), valid by the unpaid measure up to each first fall (chosen after seeing rung 17h, disclosed). Established helping lasted in 99, 78 and 4 of 100 runs with
+refusals charged 0, 0.5 and 1 times the cost of helping, and in 100 with the matched drain (which took about 30% more energy
+than the full charge on refusals, but kept the saving). Consistent with helping lasting here because refusing saves the
+refuser the cost; Am also differs in who pays, so the saving is not shown to be the only cause. Details in
+[RESULTS.md](RESULTS.md).
