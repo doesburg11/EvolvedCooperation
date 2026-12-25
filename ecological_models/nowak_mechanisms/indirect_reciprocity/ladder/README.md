@@ -42,6 +42,10 @@
 > established helping lasted in 99, 78 and 4 of 100 runs at charges 0, 0.5 and 1 on refusals, and in 100 with the matched drain
 > (about 30% more energy taken, saving kept); consistent with helping lasting because refusing saves the refuser the cost
 > ([`rung17i_refusal_matched_drain/RESULTS.md`](rung17i_refusal_matched_drain/RESULTS.md)).
+> Rung 19a (help with a neighbour's chase of passing prey instead of a fixed b; design from PredPreyGrass
+> `research_notes/design_with_paying_refusal`): **stopped before registration (2026-12-25)**: in the evolving pilot helping
+> became established in 0 of 27 runs over 150,000 states (same harness with the chase rule off: 6 of 12); cause not known, no fault found
+> ([`rung19a_chase_help/RESULTS.md`](rung19a_chase_help/RESULTS.md)).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

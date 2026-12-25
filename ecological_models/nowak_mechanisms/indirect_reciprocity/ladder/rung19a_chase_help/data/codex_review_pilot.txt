@@ -1,0 +1,47 @@
+Review of `chase.diff`:
+
+1. **Concrete bug: isolated donors fall through with `j == -1`.**
+
+   In the added block around new lines 1936–1943:
+
+   ```python
+   j, d_i = pick_chaser(...)
+   if j < 0 and d_i > 0:
+       ...
+       continue
+   else:
+       j = pick_recipient(...)
+   ```
+
+   If `d_i == 0`, `pick_chaser` returns `(-1, 0)`, but the code does not skip the donor. It then executes the common help code with `j == -1`. NumPy will interpret that as the last individual, so the donor can accidentally:
+
+   - charge itself the helping cost,
+   - increment `hcnt[-1]`,
+   - and potentially apply accounting to the last individual’s `store`/`net`.
+
+   If `hcnt[-1]` then exceeds `pc[-1]`, the later check at new lines 2064–2065 raises an error. This should test `if j < 0:` regardless of `d_i`, with candidate accounting handled separately.
+
+2. **The main evolutionary result is a design consequence, not an indexing error.**
+
+   `pick_chaser` at new lines 1847–1871 selects any occupied neighbour with an unhelped chase. It does not test gene identity, prior help, or kinship. The helper is `i`, but the catch reward is credited to `w`:
+
+   ```python
+   store[w] += pv
+   net[w] += k * pv
+   ```
+
+   Thus a rare G individual pays `c/k` while commonly raising the catch payoff of a B/Bg neighbour. The helper receives no direct benefit because `bj = 0.0` at new line 2003. A pure-helper population can gain in aggregate, while a rare helper is individually selected against. This is exactly consistent with “pure helper worlds work, but evolution from no helping fails.”
+
+3. **There is no reciprocal or helper-targeting mechanism in the chase rule.**
+
+   Donors choose an unhelped chase, not an individual that previously helped them. The rule therefore supplies no immediate reciprocity signal that would preferentially return benefits to helpers. Even if the recipient is genetically compatible elsewhere in the model, this diff itself does not impose that condition in `pick_chaser`.
+
+4. **The catch index and timing look internally correct.**
+
+   The prey count is stored as `pc[w]`, help count as `hcnt[w]`, and catches are credited to the prey owner `w` at new lines 2064–2081. Help counts are reset at the beginning of each round and catches occur after all donor actions, so the diff does not show a reset-before-catch or helper/recipient index swap.
+
+5. **Movement is explicitly disabled, but death is not validated here.**
+
+   The validation around new lines 3045–3050 rejects `moved` and positive `rcost`, which prevents the obvious “helped someone who moved” case. It does not reject `pdeath` or otherwise prove that no individual can die during the `k` rounds. If deaths can occur inside `play`, `pc`, `hcnt`, and `grid` may become stale while the catch loop still credits `store[w]`. If death/reproduction occurs only after `play` returns, this is harmless.
+
+Overall: fix the `d_i == 0` fall-through first. Apart from that, the strong suppression of helping is primarily predicted by the rule’s payoff assignment: helpers pay, while the randomly selected neighbour owns the enhanced catch, often a non-kin defector.
