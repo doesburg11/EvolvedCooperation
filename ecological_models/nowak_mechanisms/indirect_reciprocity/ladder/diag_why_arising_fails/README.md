@@ -4,6 +4,10 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
+**Closed 2026-12-26** at the user's request (conclusion in the note): in rung 17c's world helping arose from none only
+where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
+0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
+
 **Method.**
 - A world of defectors (1,000 states, mutation off) gets help genes drawn from 0 to 0.2, all strict.
 - Then 400 states with mutation off and no immigrants.

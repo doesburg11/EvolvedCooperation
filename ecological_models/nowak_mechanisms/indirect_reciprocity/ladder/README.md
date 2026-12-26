@@ -55,7 +55,7 @@
 > Allee check in PredPreyGrass `research_notes/large_gain_aimed_help`): **stopped before registration (2026-12-26)**: in the
 > predicted band no run rose (54 pilot runs, any arm); at relatedness about 0.25 work rose in 3 of 6 runs in every arm,
 > controls included ([`rung20a_team_hunt/RESULTS.md`](rung20a_team_hunt/RESULTS.md)).
-> Later diagnostic, not a rung (2026-12-26, [`diag_why_arising_fails/`](diag_why_arising_fails/README.md)): with weak
+> Later diagnostic, not a rung (2026-12-26, closed the same day, [`diag_why_arising_fails/`](diag_why_arising_fails/README.md)): with weak
 > help (gene at most 0.2) given to everyone in a world of defectors, weak help was neutral or favoured only where
 > neighbours were relatives (about 0.45, newborns beside the parent) and selected against elsewhere, in rungs 17c, 19a,
 > 19b and 20a; standing intact or shuffled changed this less, in both directions; in rung 17c's world, moving newborns
@@ -68,7 +68,8 @@
 > became established in 0 of 200 runs by state 160,000, against 75 of 200 without the mixing; with only a quarter of
 > newborns mixed (neighbour relatedness 0.14 instead of 0.46), in 1 of 200; with 5% and 10% mixed (0.35 and 0.27), in 43
 > and 16 of 200. With every newborn moved about as far but only into the cell of the individual most like it (strategies
-> and genes kept on the map), in 80 of 200, as without any mixing.
+> and genes kept on the map), in 80 of 200, as without any mixing. Conclusion: in that world helping arose from none only with like next to like
+> (relatedness about 0.3 or more) and standing intact.
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
