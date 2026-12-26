@@ -66,7 +66,8 @@
 > turned the same signs, with only small changes in those means (the swap also moves individuals relative to food and
 > changes whom they meet). Followed from no helping (rung 17c's own runs, standing intact) with neighbourhoods mixed, helping
 > became established in 0 of 200 runs by state 160,000, against 75 of 200 without the mixing; with only a quarter of
-> newborns mixed (neighbour relatedness 0.14 instead of 0.46), in 1 of 200.
+> newborns mixed (neighbour relatedness 0.14 instead of 0.46), in 1 of 200; with 5% and 10% mixed (0.35 and 0.27), in 43
+> and 16 of 200.
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

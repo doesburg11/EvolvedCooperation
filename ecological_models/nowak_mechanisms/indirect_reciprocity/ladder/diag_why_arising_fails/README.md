@@ -68,17 +68,27 @@ standing intact, a quarter of newborns mixed was associated with helping almost 
 the swap's other changes (position relative to food, whom one meets) are not separated. 28.8 CPU-hours; systemd unit
 `ir_emerge_swap_dose`; analysis `analyse_dose.py` (validity, McNemar, prediction verdicts).
 
+**From none with 5% and 10% of newborns mixed (`emerge_swap.py` set `fine`, asked for by the user 2026-12-26).** The same
+runs at shares 0.05 and 0.1 (200 each); neighbour relatedness there (probe set `swapfine`): 0.35 and 0.27. Established by
+160,000: 43 and 16 of 200 (first rises 61, 29), against 75 unmixed (paired McNemar p ≈ 0.0007 and 6e-12); no run died
+out. All five predictions written before (commit 7d9b5b5) were met, including that the count first falls below half of
+rung 17c's between shares whose relatedness both lie in 0.2-0.4 (it did, between 0.35 and 0.27). The full curve
+(established against relatedness): 75 at 0.46, 43 at 0.35, 16 at 0.27, 1 at 0.14, 0 below. The probe still favoured weak
+help at 0.05 and 0.1, so a positive gradient among weak helpers did not by itself predict establishment. The swap's other
+changes are not separated. 26.8 CPU-hours; systemd unit `ir_emerge_swap_fine`; analysis `analyse_fine.py`.
+
 **Files.**
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
-  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`.
+  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`.
 - `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
 - `emerge_swap.py` (rung 17c's run_block copied, with `model_swap.py`): output `data/emerge_swap.jsonl`,
   `data/emerge_swap.json`; `analyse_emerge.py`: validity and paired test, output `data/emerge_swap_analysis.json`; set `dose`: output `data/emerge_swap_dose.jsonl`, `data/emerge_swap_dose.json`;
-  `analyse_dose.py`, output `data/emerge_swap_dose_analysis.json`.
+  `analyse_dose.py`, output `data/emerge_swap_dose_analysis.json`; set `fine`: output `data/emerge_swap_fine.jsonl`,
+  `data/emerge_swap_fine.json`; `analyse_fine.py`, output `data/emerge_swap_fine_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
 (then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`, `... 28 swapdose`); `... diag_why_arising_fails.emerge_swap 28` (about 25 minutes) then `... analyse_emerge`;
-`... emerge_swap 28 dose` (about 65 minutes) then `... analyse_dose`; about 2 minutes each on 28 cores.
+`... emerge_swap 28 dose` (about 65 minutes) then `... analyse_dose`; `... probe 28 swapfine`, `... emerge_swap 28 fine` (about 60 minutes) then `... analyse_fine`; about 2 minutes each on 28 cores.

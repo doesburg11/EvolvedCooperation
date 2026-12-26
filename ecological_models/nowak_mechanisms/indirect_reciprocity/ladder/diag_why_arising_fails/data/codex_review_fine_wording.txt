@@ -1,0 +1,17 @@
+Review findings:
+
+- Lines 24–25 overstate causality: “helping raises numbers” is not established by the reported association. Replace with wording such as “runs in which helping became established had higher mean populations.” Also avoid saying the population difference “reflects” establishment unless that relationship was directly tested.
+
+- Lines 44–46 appropriately acknowledge confounding, but “those other changes are small” is unsupported by the supplied results. The swap changes position relative to food and whom an individual meets; without measuring those changes, say they “may still contribute,” rather than making them less likely explanations.
+
+- Line 42 introduces an unverified mechanism: “immigrant defectors.” The results show mixed newborns and establishment counts, but do not by themselves establish that immigrant defectors caused lineage loss. Use “continued mixing” or “the survival of rare helper lineages under these conditions.”
+
+- Line 39’s “responded more strongly” is potentially too strong: establishment counts and probe gradients are different measures. Say “showed a larger change across shares” or explicitly call this a comparison of outcomes, not effect sizes.
+
+- Line 23 should use the verified McNemar values: `p = 0.00073` and `p = 5.5e-12`, rather than approximately `0.0007` and `6e-12`. The rounded table values otherwise agree with the verified results.
+
+- Lines 16–20 correctly report the verified established counts, first-rise counts, relatedness values, and rounded probe gradients. The exact gradients could be retained for precision: `+4.43 (1.24)`, `+1.91 (1.29)`, `+3.77 (1.27)`, `−3.33 (1.24)`, `−7.92 (1.20)`.
+
+- Lines 19–20 report mean populations of 97 and 96, and line 23 states that no run died out. Those figures are not among the verified results supplied for this review, so they should either be checked against the source output or removed/qualified.
+
+- Line 51 is an incomplete sentence: “With only 5% or 10% mixed (relatedness 0.35 and 0.” It needs completion or removal.

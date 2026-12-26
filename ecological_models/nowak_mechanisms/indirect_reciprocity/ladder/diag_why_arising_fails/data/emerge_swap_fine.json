@@ -1,0 +1,22 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "S0.05": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 61,
+   "established": 43,
+   "high_at_end": 56,
+   "n_mean": 122.17015625
+  },
+  "S0.1": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 29,
+   "established": 16,
+   "high_at_end": 24,
+   "n_mean": 107.10808125
+  },
+  "cpu_hours": 26.842412657507484
+ }
+}
