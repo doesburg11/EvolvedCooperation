@@ -1,0 +1,130 @@
+## Review
+
+### 1. Probe correctness
+
+The core indexing is correct.
+
+- `L.state_of(out)` is treated as `(na, nc, VT, Ecar, pos, grid, stock, G, Bg)`, so `st[7]` is `G`, `st[8]` is `Bg` (lines 124–129).
+- `nb_stats()` rebuilds occupancy from `pos` and indexes `G` through the resulting individual indices (lines 87–101). This preserves `pos[i] ↔ G[i]` alignment for living individuals.
+- Moore-neighbour wrapping is implemented correctly with modulo arithmetic (line 96). The accompanying tests cover ordinary adjacency and torus wrapping (tests lines 6–24).
+- The pooled within-state regression is mathematically correct: it sums each state's centered cross-product and variance rather than allowing between-state mean drift to contribute (lines 106–113; tests lines 26–36).
+- `dG` uses the final 10 recorded probe states minus the initial mean (lines 136–147), and `grad` is per-run `dG / var_start` (line 150).
+
+The seed construction is distinct across worlds, arms, and runs. The test verifies this (tests lines 38–41), and the chunk seeds are also distinct because each uses `seed * 1000 + ch + 1` (line 132).
+
+Important issues and limitations:
+
+1. **`reseed=True` is not established as safe for continuation.**  
+   The probe passes the previous state through `init=tuple(st)` but uses `reseed=True` (line 133). The only supplied continuation example in `level1.py` uses `init=state, reseed=False` (lines 69–70). If `reseed` does more than initialize the RNG—for example, reinitializing spatial state—then the chunks are not a pure continuation. This needs confirmation from `run_sp` or an integration test. The current tests do not test chunk equivalence or state preservation.
+
+2. **The same seed initializes both the burn-in and the gene draw.**  
+   The burn uses `seed` (line 121), and the gene assignment uses `np.random.default_rng(seed)` (line 125). With independent RNG implementations this is usually harmless, but it is unnecessarily coupled. If the model uses the same NumPy generator/stream convention internally, the assigned genes are not strictly independent of the burn-in random sequence. A separate deterministic gene seed would be safer.
+
+3. **Zero-variance starts are not handled.**  
+   `grad=dg / var_start` has no guard (line 150). A one-individual population or an exactly constant initial draw would produce `NaN` or infinity. This is unlikely for normal populations, but it is an unhandled edge case.
+
+4. **NaN relatedness is only partially handled.**  
+   `slope()` correctly returns `NaN` when no within-state variation remains (line 113), and fixed chunks are excluded from `kin` (lines 142–145). However, `summarise()` uses `np.nanmean()` without filtering or reporting how many runs had undefined `r` (lines 170–171). If all usable chunks are fixed, the summary becomes `NaN` with only a warning, and the number of informative relatedness observations is not reported.
+
+5. **The relatedness sample is sparse and endpoint-based.**  
+   `nb_stats()` is called only once per chunk, after each 10-state call (lines 131–145). Thus `r` is based on at most 40 snapshots per run, not all probe states. This is consistent with the docstring’s “at every chunk boundary,” but it should not be described as a time-averaged relatedness over the whole run.
+
+6. **Tests are insufficient for the integration behavior.**  
+   The tests cover neighbour indexing, pooling, seed uniqueness, and set membership, but not:
+
+   - `pos/G` permutation alignment;
+   - `init` state round-tripping;
+   - the semantics of `reseed=True`;
+   - correct exclusion of the initial `o[22]` row;
+   - last-chunk selection;
+   - extinction during a chunk;
+   - zero initial variance;
+   - all-`NaN` relatedness;
+   - equality of one 400-state call versus forty 10-state calls under a controlled seed/state setup.
+
+Overall: the local calculations are correct conditional on `run_sp` honoring `init` with `reseed=True`. That API assumption is the main unresolved correctness risk.
+
+### 2. Is `grad` comparable across worlds?
+
+Only with substantial qualification.
+
+The neutral expectation of `dG` and `grad` is indeed approximately zero: if births and deaths do not depend on `G`, the expected allele-frequency change is zero, including after fixation, assuming extinction is independent of `G`.
+
+But `grad` is not a clean, cross-world selection coefficient here. It is an endpoint change over 400 states:
+
+- fixed runs contribute the winning gene value at fixation;
+- unfixed runs contribute the current population mean at state 400;
+- runs that go extinct are dropped entirely.
+
+Therefore, worlds with different fixation rates mix different estimands. A world that fixes rapidly measures an approximate fixation outcome; a chase world with only 15–24% fixed mostly measures transient change.
+
+The direction of the distortion depends on selection:
+
+- under selection against helping, more rapid fixation generally makes `grad` more negative because the endpoint is closer to the low-`G` winner;
+- under positive selection, more rapid fixation generally makes it more positive;
+- with drift and extinction, the exact difference need not be monotonic.
+
+Thus the chase-world values around `-20` to `-25` should not be compared directly with the more rapidly fixing worlds as if they were comparable selection gradients. They are comparable as “mean normalized change by state 400,” but not as a pure measure of selection strength.
+
+### 3. Interpretation of the readings
+
+#### (a) “Standing intact versus shuffled made no difference in any world”
+
+Not justified by the supplied numbers.
+
+Several T/X differences are much larger than their approximate uncertainty:
+
+- `19a chase_A`: `-0.0670` versus `-0.0812`, with combined SE roughly `0.0022`;
+- `19b located chase_A`: `+0.0117` versus `+0.0327`, with combined SE roughly `0.0060`;
+- `17c_located_food`: the difference is smaller, roughly one combined SE.
+
+The defensible wording is that standing intact versus shuffled did not change the qualitative sign in most comparisons, or that effects were inconsistent across worlds—not that there was no difference.
+
+#### (b) “Weak help was favoured only where neighbours were related at about r = 0.45”
+
+Partly supported, but not as a causal or sufficient-condition claim.
+
+The positive cases do cluster around `r ≈ 0.43–0.46`:
+
+- 17c;
+- 19b;
+- 17c through the team model with `pdisp=0`.
+
+However, `20a_team_pdisp0` also has `r ≈ 0.46` while its gradients are negative. The neutral 17c world has `r ≈ 0.48` but a negative gradient as well.
+
+A justified version is:
+
+> In these runs, positive weak-help gradients occurred only in worlds with relatedness around 0.45, but relatedness at that level was not sufficient by itself; the neutral and team-world controls show that the economic context also matters.
+
+#### (c) “Changing only newborn placement isolated pdisp as sufficient to make weak help selected against”
+
+This is the strongest of the readings, with scope limits.
+
+Within the 17c-through-team comparison, `pdisp` is the stated manipulated parameter, and the pattern is consistent:
+
+- `pdisp=0`: positive gradient, `r≈0.45`;
+- `pdisp=0.5`: negative gradient, `r≈0.12`;
+- `pdisp=1.0`: more negative gradient, `r≈0`.
+
+That supports:
+
+> In the rung-17c economy as implemented through the team model, increasing newborn dispersal was sufficient to turn the weak-help gradient negative.
+
+It does not establish that pdisp is sufficient in the chase models generally, nor that it is the only mechanism changing the effective selection process: changing placement necessarily changes local neighbourhoods, interactions, and subsequent demography. The causal claim is valid only as an intervention within this matched model family.
+
+#### (d) “Reproductive skew did not change with pdisp, so skew alone does not explain it”
+
+Too strong from the reported evidence.
+
+The reported lineages after 10 states are nearly equal for `pdisp=0.5` and `1.0` (`9.3` versus `9.4`), but the corresponding `pdisp=0` value is not included in the supplied results. More importantly, lineages remaining after 10 states are only a coarse early proxy for reproductive skew. They do not measure:
+
+- the full offspring distribution;
+- lineage contributions through state 400;
+- variance in reproductive success;
+- skew conditional on survival;
+- whether skew interacts with spatial placement.
+
+A defensible statement is:
+
+> The reported early lineage-count proxy shows no obvious large change between the tested dispersal levels, so a large change in early skew is not required by these results. It does not rule out reproductive skew, or skew at later times, as part of the explanation.
+

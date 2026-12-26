@@ -1,0 +1,30 @@
+# Diagnostic: why arising fails (2026-12-26)
+
+Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each called through its own rung's settings, with
+no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
+in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
+
+**Method.**
+- A world of defectors (1,000 states, mutation off) gets help genes drawn from 0 to 0.2, all strict.
+- Then 400 states with mutation off and no immigrants.
+- The change of the mean help gene, divided by its starting variance (grad, 0 with no selection), measures selection on
+  weak help. It is recorded with the relatedness of neighbours on the help gene and the founder lineages left.
+- 200 runs per world and arm.
+
+**Result.**
+- Weak help was neutral or favoured only where neighbours were related at about 0.45: rung 17c +2.5 / +5.1 (T / X), rung
+  19b +3.7 / +10.3, rung 20a at pdisp 0 about neutral.
+- It was selected against where they were not: rung 19a's chase economy −22 / −24 at r 0.12, also with rung 17c's help
+  step; rung 20a at pdisp 0.25 −6 to −8.
+- In rung 17c's world, changing only newborn placement (pdisp 0.5 and 1.0) lowered r to 0.12 and about 0. grad went to
+  about −5 and −9 in both arms, as predicted before the run.
+- Keeping or shuffling standing changed grad less than relatedness did, in both directions (gaps up to 4.7 SE).
+- Not a rare-invader test: every individual gets a weak gene, and helping is not followed from none.
+
+**Files.**
+- `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`.
+- `tests/test_probe.py`: 5 tests.
+- `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
+
+Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
+(then `... 28 dispersal`); about 2 minutes each on 28 cores.
