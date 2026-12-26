@@ -40,3 +40,7 @@ def test_summarise_g():
     s = ES.summarise_g(g, -1)
     assert s["first_rise"] == 2500 and s["established"] == 2900 and s["high_at_end"]
     assert ES.summarise_g(g, 10)["first_rise"] is None
+
+
+def test_arms():
+    assert ES.PSWAP == {"S0": 0.0, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0}

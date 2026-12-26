@@ -22,6 +22,18 @@ established ~60%; fewer established than rung 17c's T (75 of 200) by Fisher's ex
 A fourth check, not a prediction: S0 identical to rung 17c on all 20 seeds (if not, the run is invalid).
 
 Output: data/emerge_swap.jsonl (one line per run), summary printed and written to data/emerge_swap.json.
+
+Set "dose" (asked for by the user 2026-12-26, after the S0/S1 results; predictions written before running it): the
+same runs with the swap applied to a share of newborns, arms S0.25, S0.5 and S0.75 (pswap 0.25, 0.5, 0.75), seeds
+2000-2199 each, same horizon. Together with rung 17c's runs (pswap 0) and S1 (pswap 1) they give the count of runs
+established by state 160,000 against pswap; the relatedness of neighbours at each pswap comes from probe.py set
+"swapdose" (weak help, mutation off). Predictions (2026-12-26, before running):
+  - established runs do not increase with pswap across 0, 0.25, 0.5, 0.75, 1 (75, S0.25, S0.5, S0.75, 0) ~75%;
+  - S0.25 at least 20 established ~55%;
+  - S0.5 at most 10 established ~60%;
+  - the share of established runs falls below half of rung 17c's (below 38) at a relatedness (probe set "swapdose",
+    arm T) between 0.2 and 0.4 ~50%.
+Output: data/emerge_swap_dose.jsonl and data/emerge_swap_dose.json. Run: `emerge_swap 28 dose`.
 """
 
 from __future__ import annotations
@@ -44,6 +56,7 @@ SEEDS = tuple(range(2000, 2200))
 S0_SEEDS = SEEDS[:20]
 RAW17C = Path.home() / "simulation_results" / "ir_rung17c"
 DATA = Path(__file__).resolve().parent / "data"
+PSWAP = {"S0": 0.0, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0}
 REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
 
 
@@ -114,7 +127,7 @@ def summarise_g(mean_g, extinct_at):
 
 def job(a):
     arm_name, seed = a
-    pswap = 0.0 if arm_name == "S0" else 1.0
+    pswap = PSWAP[arm_name]
     t0 = time.process_time()
     run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(HORIZON, np.nan, np.float32), n=[])
     while run["next_block"] * E.BLOCK < HORIZON and run["extinct_at"] < 0:
@@ -125,6 +138,30 @@ def job(a):
         ref = np.load(RAW17C / f"T_{seed}.npz")["mean_g"][:HORIZON]
         res["identical_to_17c"] = bool(np.array_equal(ref, run["mean_g"], equal_nan=True))
     return res
+
+
+def main_dose(workers=28):
+    DATA.mkdir(exist_ok=True)
+    arms = ("S0.25", "S0.5", "S0.75")
+    jobs = [(a, s) for a in arms for s in SEEDS]
+    out = DATA / "emerge_swap_dose.jsonl"
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        for r in ex.map(job, jobs):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    summ = {}
+    for a in arms:
+        rr = [r for r in res if r["arm"] == a]
+        summ[a] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+                       first_rise=sum(r["first_rise"] is not None for r in rr),
+                       established=sum(r["established"] is not None for r in rr),
+                       high_at_end=sum(r["high_at_end"] for r in rr),
+                       n_mean=float(np.mean([r["n_mean"] for r in rr])))
+    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
+    (DATA / "emerge_swap_dose.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
 
 
 def main(workers=28):
@@ -157,4 +194,8 @@ def main(workers=28):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 28)
+    w = int(sys.argv[1]) if len(sys.argv) > 1 else 28
+    if len(sys.argv) > 2 and sys.argv[2] == "dose":
+        main_dose(w)
+    else:
+        main(w)

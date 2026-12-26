@@ -1,0 +1,30 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "S0.25": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 7,
+   "established": 1,
+   "high_at_end": 2,
+   "n_mean": 97.2636625
+  },
+  "S0.5": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 2,
+   "established": 0,
+   "high_at_end": 0,
+   "n_mean": 96.10466249999999
+  },
+  "S0.75": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 1,
+   "established": 0,
+   "high_at_end": 0,
+   "n_mean": 96.1256625
+  },
+  "cpu_hours": 28.80916456245557
+ }
+}

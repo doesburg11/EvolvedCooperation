@@ -49,6 +49,11 @@ who sits next to whom is mixed. Rung 17c's world (pdisp 0), gene bands 0-0.2 and
 reference) and 1.0, arms T and X. Predictions (2026-12-26, before running): r below 0.1 at pswap 1.0 in both bands and
 arms ~80%; in the 0.4-0.6 band, T grad below 0 at pswap 1.0 ~55%; in the 0-0.2 band, grad below 0 in both arms at
 pswap 1.0 ~60%; mean n at pswap 1.0 within 15% of pswap 0 in every cell ~60%. Output: data/probe_swap.json.
+
+Set "swapdose" (asked for by the user 2026-12-26, with emerge_swap.py set "dose"; prediction written before running
+it): band 0-0.2, pswap 0.25, 0.5 and 0.75, arm T only (relatedness for the dose series). Prediction: r falls with pswap
+(0.46 at 0 and about 0 at 1 from set "swap") and grad turns negative at a pswap of 0.5 or below ~70%.
+Output: data/probe_swapdose.json.
 """
 
 from __future__ import annotations
@@ -122,6 +127,10 @@ WORLDS = {
     "17c_swap1.0_band0-0.2": (MS, lambda g: kw_17c_swap(g, 1.0), ("T", "X")),
     "17c_swap0_band0.4-0.6": (MS, lambda g: kw_17c_swap(g, 0.0), ("T", "X")),
     "17c_swap1.0_band0.4-0.6": (MS, lambda g: kw_17c_swap(g, 1.0), ("T", "X")),
+    # set "swapdose" (appended)
+    "17c_swapdose0.25_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.25), ("T",)),
+    "17c_swapdose0.5_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.5), ("T",)),
+    "17c_swapdose0.75_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.75), ("T",)),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
        "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
@@ -130,7 +139,8 @@ SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band",
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
         "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
         "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w],
-        "swap": [w for w in WORLDS if w.startswith("17c_swap")]}
+        "swap": [w for w in WORLDS if w.startswith("17c_swap") and not w.startswith("17c_swapdose")],
+        "swapdose": [w for w in WORLDS if w.startswith("17c_swapdose")]}
 
 
 def nb_stats(pos, G):
