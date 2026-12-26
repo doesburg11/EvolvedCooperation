@@ -33,6 +33,13 @@ shuffled (X) once help is stronger? The hypothesis from the base results is that
 standing matters as helping grows (rung 17c's shuffled control never got past about 0.5). Predictions (2026-12-26,
 before running): T grad above X grad by more than 3 SE (SE of the difference) in at least one band ~60%; in the
 0.4-0.6 band X grad below 0 ~55%; T grad above 0 in every band ~50%. Output: data/probe_bands.json.
+
+Set "nokin" (asked for by the user 2026-12-26, after the bands results; prediction written before running it): the
+0.4-0.6 band in rung 17c's world through rung 20a's model (as set "dispersal"), with every newborn on a random empty cell
+(pdisp 1.0, relatedness of neighbours about 0), and with pdisp 0 as a same-batch reference (should match
+"17c_band0.4-0.6" within error). Question: can standing carry strong help without relatives as neighbours? Predictions
+(2026-12-26, before running): at pdisp 1.0, T grad above 0 ~55%; X grad below 0 ~85%; T grad above X grad by more
+than 3 SE of the gap ~75%. Output: data/probe_nokin.json.
 """
 
 from __future__ import annotations
@@ -91,11 +98,16 @@ WORLDS = {
     "17c_band0.2-0.4": (C19A.M, kw_17c, ("T", "X")),
     "17c_band0.4-0.6": (C19A.M, kw_17c, ("T", "X")),
     "17c_band0.6-0.8": (C19A.M, kw_17c, ("T", "X")),
+    # set "nokin" (appended)
+    "17c_band0.4-0.6_pdisp0": (T20.M, lambda g: kw_17c_pdisp(g, 0.0), ("T", "X")),
+    "17c_band0.4-0.6_pdisp1.0": (T20.M, lambda g: kw_17c_pdisp(g, 1.0), ("T", "X")),
 }
-GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6}   # lower end of the gene band
+GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
+       "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4}
 SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band"))],
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
-        "bands": [w for w in WORLDS if w.startswith("17c_band")]}
+        "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
+        "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w]}
 
 
 def nb_stats(pos, G):

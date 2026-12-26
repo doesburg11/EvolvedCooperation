@@ -42,7 +42,7 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"]) == sorted(P.WORLDS)
 
 
 def test_bands_same_world_as_17c():
@@ -67,3 +67,12 @@ def test_job_draws_genes_through_draw_genes():
     import inspect
     src = inspect.getsource(P.job)
     assert "st[7] = draw_genes(world, rng, n0)" in src and "uniform" not in src
+
+
+def test_nokin_set():
+    assert P.SETS["nokin"] == ["17c_band0.4-0.6_pdisp0", "17c_band0.4-0.6_pdisp1.0"]
+    for w, pd in zip(P.SETS["nokin"], (0.0, 1.0)):
+        M, kwf, arms = P.WORLDS[w]
+        assert M is P.T20.M and arms == ("T", "X") and P.GLO[w] == 0.4
+        k, k0 = kwf(10), P.kw_17c_pdisp(10, pd)
+        assert k == k0 and k["pdisp"] == pd

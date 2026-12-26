@@ -28,11 +28,18 @@ shuffled; in the two lowest bands the gap was within 3 SE. All three predictions
 Everyone starts with a gene in the band, and help level, population size and relatedness change together across the
 bands, so this shows in which bands standing mattered, not why, nor how helping gets there from rare.
 
+**Strong help with newborns placed at random (set `nokin`, asked for by the user 2026-12-26).** The 0.4-0.6 band in rung 17c's world
+with every newborn on a random empty cell (pdisp 1.0, relatedness about 0), against pdisp 0 in the same batch. grad T / X:
+pdisp 0 +10.8 / −19.9 (matches set `bands`); pdisp 1.0 −7.0 / −24.1 (gap 14 SE). With newborns placed at random,
+more help was selected against with standing intact too, though much less than with it shuffled. Placement also changes
+neighbour counts and population size, so this is not a clean test of whether relatives are needed. Predictions written before: T above
+0 at pdisp 1.0 ~55%, not met; X below 0 ~85%, met; T above X by 3 SE ~75%, met.
+
 **Files.**
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
-  set `bands`, output `data/probe_bands.json`.
-- `tests/test_probe.py`: 8 tests.
+  set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`.
+- `tests/test_probe.py`: 9 tests.
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
-(then `... 28 dispersal`, `... 28 bands`); about 2 minutes each on 28 cores.
+(then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`); about 2 minutes each on 28 cores.
