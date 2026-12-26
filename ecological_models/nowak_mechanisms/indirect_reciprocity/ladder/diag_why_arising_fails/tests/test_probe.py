@@ -42,4 +42,28 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"]) == sorted(P.WORLDS)
+
+
+def test_bands_same_world_as_17c():
+    # the band worlds differ from "17c_located_food" only in the gene draw
+    for w in P.SETS["bands"]:
+        M, kwf, arms = P.WORLDS[w]
+        M0, kw0, _ = P.WORLDS["17c_located_food"]
+        assert M is M0 and kwf is kw0 and arms == ("T", "X")
+        assert P.GLO[w] == float(w.split("band")[1].split("-")[0])
+        assert np.isclose(P.GLO[w] + P.GMAX, float(w.split("-")[1]))
+
+
+def test_draw_genes_uses_band():
+    rng = np.random.default_rng(1)
+    for w, lo in [("17c_located_food", 0.0), ("17c_band0.2-0.4", 0.2), ("17c_band0.4-0.6", 0.4), ("17c_band0.6-0.8", 0.6)]:
+        g = P.draw_genes(w, rng, 5000)
+        assert g.min() >= lo and g.max() <= lo + P.GMAX
+        assert abs(g.mean() - (lo + P.GMAX / 2)) < 0.005
+
+
+def test_job_draws_genes_through_draw_genes():
+    import inspect
+    src = inspect.getsource(P.job)
+    assert "st[7] = draw_genes(world, rng, n0)" in src and "uniform" not in src

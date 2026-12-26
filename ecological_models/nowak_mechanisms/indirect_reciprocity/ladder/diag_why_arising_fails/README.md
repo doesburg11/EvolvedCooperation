@@ -21,10 +21,18 @@ in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.c
 - Keeping or shuffling standing changed grad less than relatedness did, in both directions (gaps up to 4.7 SE).
 - Not a rare-invader test: every individual gets a weak gene, and helping is not followed from none.
 
+**Stronger help (set `bands`, asked for by the user 2026-12-26).** Rung 17c's world, gene drawn in 0.2-0.4, 0.4-0.6
+or 0.6-0.8 (same width). grad T / X: +5.3 / +1.5, +12.2 / −20.3, +15.6 / −23.6 (gaps 2.3, 28 and 48 SE), at relatedness
+0.43-0.10. In the two bands from 0.4, more help was favoured with standing intact and strongly selected against with it
+shuffled; in the two lowest bands the gap was within 3 SE. All three predictions written before the run were met.
+Everyone starts with a gene in the band, and help level, population size and relatedness change together across the
+bands, so this shows in which bands standing mattered, not why, nor how helping gets there from rare.
+
 **Files.**
-- `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`.
-- `tests/test_probe.py`: 5 tests.
+- `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
+  set `bands`, output `data/probe_bands.json`.
+- `tests/test_probe.py`: 8 tests.
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
-(then `... 28 dispersal`); about 2 minutes each on 28 cores.
+(then `... 28 dispersal`, `... 28 bands`); about 2 minutes each on 28 cores.

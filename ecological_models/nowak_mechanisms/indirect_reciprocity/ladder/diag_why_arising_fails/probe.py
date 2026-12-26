@@ -25,6 +25,14 @@ random empty cell with that probability). pdisp 0 checks the identity with "17c_
 relatedness of neighbours. Prediction (2026-12-26, before running): at pdisp 1.0, grad below -5 in both arms ~70%; at
 pdisp 0.5 grad below that of pdisp 0 in both arms ~75%; standing intact and shuffled within 3 SE of each other at every
 pdisp ~80%. Output: data/probe_dispersal.json.
+
+Set "bands" (asked for by the user 2026-12-26, after the dispersal results; prediction written before running it): rung
+17c's own world (as "17c_located_food"), with the gene drawn uniform in a band of width GMAX starting at 0.2, 0.4 or
+0.6 instead of 0, so grad stays comparable (same starting variance). Question: does standing intact (T) beat standing
+shuffled (X) once help is stronger? The hypothesis from the base results is that relatives carry the first steps and
+standing matters as helping grows (rung 17c's shuffled control never got past about 0.5). Predictions (2026-12-26,
+before running): T grad above X grad by more than 3 SE (SE of the difference) in at least one band ~60%; in the
+0.4-0.6 band X grad below 0 ~55%; T grad above 0 in every band ~50%. Output: data/probe_bands.json.
 """
 
 from __future__ import annotations
@@ -79,9 +87,15 @@ WORLDS = {
     "17c_pdisp0": (T20.M, lambda g: kw_17c_pdisp(g, 0.0), ("T", "X")),
     "17c_pdisp0.5": (T20.M, lambda g: kw_17c_pdisp(g, 0.5), ("T", "X")),
     "17c_pdisp1.0": (T20.M, lambda g: kw_17c_pdisp(g, 1.0), ("T", "X")),
+    # set "bands" (appended)
+    "17c_band0.2-0.4": (C19A.M, kw_17c, ("T", "X")),
+    "17c_band0.4-0.6": (C19A.M, kw_17c, ("T", "X")),
+    "17c_band0.6-0.8": (C19A.M, kw_17c, ("T", "X")),
 }
-SETS = {"base": [w for w in WORLDS if not w.startswith("17c_pdisp")],
-        "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")]}
+GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6}   # lower end of the gene band
+SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band"))],
+        "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
+        "bands": [w for w in WORLDS if w.startswith("17c_band")]}
 
 
 def nb_stats(pos, G):
@@ -117,6 +131,12 @@ def slope(rows):
     return num / den if den > 1e-12 else float("nan")
 
 
+def draw_genes(world, rng, n):
+    """Help genes at the probe start: uniform in [lo, lo + GMAX], lo from GLO (0 outside the band set)."""
+    lo = GLO.get(world, 0.0)
+    return rng.uniform(lo, lo + GMAX, n)
+
+
 def job(a):
     world, arm, i = a
     M, kwf, _ = WORLDS[world]
@@ -128,7 +148,7 @@ def job(a):
     st = list(L.state_of(out))
     rng = np.random.default_rng((seed, 7))           # own stream for the gene draw (not the burn-in's seed)
     n0 = len(st[7])
-    st[7] = rng.uniform(0.0, GMAX, n0)
+    st[7] = draw_genes(world, rng, n0)
     st[8] = np.zeros(n0)
     g_start, var_start = float(st[7].mean()), float(st[7].var())
     if n0 < 2 or var_start <= 0.0:
@@ -197,7 +217,8 @@ def main(workers=14, which="base"):
     out = OUT if which == "base" else OUT.with_name(f"probe_{which}.json")
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(dict(settings=dict(burn=BURN, probe=PROBE, chunk=CHUNK, gmax=GMAX, seeds=SEEDS,
-                                                 seed0=SEED0), summary=summ, runs=res), indent=1))
+                                                 seed0=SEED0, set=which,
+                                                 gene_low={w: GLO.get(w, 0.0) for w in worlds}), summary=summ, runs=res), indent=1))
     for k, v in summ.items():
         print(f"{k:42s} ext {v['extinct']:2d}/{v['runs']}  dG {v['dG_mean']:+.4f} ± {v['dG_se']:.4f}  "
               f"grad {v['grad_mean']:+.2f} ± {v['grad_se']:.2f}  n0 {v['n0_mean']:.0f}  n {v['n_mean']:.0f}  nb {v['nb_mean']:.2f}  r {v['r']:.2f} (first 50: "

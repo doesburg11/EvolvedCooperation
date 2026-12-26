@@ -59,7 +59,8 @@
 > help (gene at most 0.2) given to everyone in a world of defectors, weak help was neutral or favoured only where
 > neighbours were relatives (about 0.45, newborns beside the parent) and selected against elsewhere, in rungs 17c, 19a,
 > 19b and 20a; standing intact or shuffled changed this less, in both directions; in rung 17c's world, moving newborns
-> away alone turned it negative.
+> away alone turned it negative. With stronger help (gene bands from 0.4 to 0.8) in rung 17c's world, more help was
+> favoured with standing intact and strongly selected against with it shuffled.
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 
