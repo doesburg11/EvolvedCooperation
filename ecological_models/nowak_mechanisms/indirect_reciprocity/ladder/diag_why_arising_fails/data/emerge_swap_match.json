@@ -1,0 +1,14 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "M1": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 109,
+   "established": 80,
+   "high_at_end": 95,
+   "n_mean": 147.91801875000002
+  },
+  "cpu_hours": 22.147597625479445
+ }
+}

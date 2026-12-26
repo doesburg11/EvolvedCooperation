@@ -1,0 +1,71 @@
+{
+ "valid": true,
+ "runs": {
+  "M1": 200,
+  "S1c": 20
+ },
+ "M1": {
+  "established": 80,
+  "first_rise": 109,
+  "extinct": 0,
+  "n_mean": 147.91801875000002
+ },
+ "S1_established": 0,
+ "ref_17c_established": 75,
+ "counters": {
+  "M1_on_S1c_seeds": {
+   "newborns": 190871960.0,
+   "moved_per_newborn": 1.39106834235893,
+   "mean_move": 5.938452821557708,
+   "block_change_per_cell": 0.0,
+   "g_change_per_cell": 7.248967471448927e-07,
+   "b_change_per_cell": 6.119383717294746e-07
+  },
+  "S1c": {
+   "newborns": 205939034.0,
+   "moved_per_newborn": 1.2389240982843495,
+   "mean_move": 5.980715382198157,
+   "block_change_per_cell": 0.0025601342570480464,
+   "g_change_per_cell": 0.001050728335791402,
+   "b_change_per_cell": 0.0011649253008434025
+  },
+  "M1_all": {
+   "newborns": 1924354903.0,
+   "moved_per_newborn": 1.383221260719806,
+   "mean_move": 5.934629575161999,
+   "block_change_per_cell": 0.0,
+   "g_change_per_cell": 7.541455113194648e-07,
+   "b_change_per_cell": 6.350444921160827e-07
+  }
+ },
+ "gate": "True",
+ "mcnemar_M1_vs_S1": {
+  "discordant": [
+   80,
+   0
+  ],
+  "p": 1.6543612251060553e-24
+ },
+ "mcnemar_17c_vs_M1": {
+  "discordant": [
+   44,
+   49
+  ],
+  "p": 0.6785320136533252
+ },
+ "probe": {
+  "r": 0.4648649423269717,
+  "grad": 2.5930396761937207,
+  "grad_se": 1.240738946430825
+ },
+ "predictions": {
+  "m1_at_least_38": true,
+  "m1_more_than_s1_p001": true,
+  "m1_fewer_than_17c_p05": false,
+  "g_change_below_fifth": "True",
+  "probe_r_at_least_040": true,
+  "probe_grad_above_0": true
+ },
+ "reading": "arising largely kept under M1",
+ "cpu_hours": 22.147597625479445
+}

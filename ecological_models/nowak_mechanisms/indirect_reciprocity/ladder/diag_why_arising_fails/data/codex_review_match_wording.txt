@@ -1,0 +1,23 @@
+Review of `/tmp/claude-1000/s/529056340112/scratchpad/sec3h.md`:
+
+- Lines 17–20: Numbers are correct, subject to rounding. The verified means are 5.94 vs 5.98, so “5.9” and “6.0” are acceptable. The G changes should preferably be reported as `7.2 × 10⁻⁷` and `0.00105`; `0.0000007` is numerically correct.
+
+- Lines 26–28: Correct: 107/75/0, 1/0/0, and 109/80/0, with mean population 96 and 148.
+
+- Line 30: Correct. The exact McNemar result is `p = 1.65 × 10⁻²⁴`; `≈2e-24` is fine.
+
+- Lines 31–33: Correct, but write the probe estimates as `+2.59 SE 1.24` and `+4.43 SE 1.24`, rather than `±`, which could be misread as a confidence interval or standard deviation. The random-swap relatedness of `−0.01` is also correct.
+
+- Lines 37–41: The registered predictions and outcomes are numerically consistent. “About 1/1,400” is a reasonable rounding of the observed ratio, approximately `1/1,458`.
+
+- Lines 44–48: “left arising from none as common as without any swap” is defensible under the preregistered 38-run band, but “as common” should make the comparison explicit: `80/200 versus 75/200`, with the paired comparison non-significant (`p = 0.679`). The phrase “being the main factor” overstates the evidence. This experiment supports the interpretation that trait mixing is an important explanation, but it does not isolate it as the main factor: the matched and random swaps still differ in which individuals move, their partners, and the resulting trajectories of energy, age, views, and position relative to food.
+
+- Lines 49–53: The caveat is good, but “the loss under the random swap went with the mixing of the traits ... not with moving individuals as such” remains too causal. Replace with wording such as: “the loss under the random swap was associated with mixing the traits over cells, whereas moving individuals while largely preserving that map was not sufficient to produce the loss.” This accurately preserves the comparison without claiming that movement was ruled out as a cause.
+
+- Line 55: Correct and important: the relatedness measure is trait-based, not descent-based.
+
+- Line 59, site sentence: “the map of strategies and genes stayed as it was” overstates the result. Strategy changes were zero per cell, but gene change was small, not zero (`7.2 × 10⁻⁷` versus `0.00105`). Use “was largely preserved” or “changed very little.” Also, “only into the cell of the individual most like it” is slightly imprecise: the newborn traded cells with the most similar existing individual; it was not simply placed into that cell independently.
+
+Suggested site wording:
+
+> When every newborn was moved about as far as in the random-swap condition, but traded cells with the most similar individual of the same strategy, the strategy map stayed unchanged and the gene map changed very little. Helping became established in 80 of 200 runs, statistically indistinguishable from 75 of 200 without a swap, while the random swap produced 0 of 200. This is consistent with the loss being associated with mixing unlike strategies and genes across cells, rather than with movement alone; the matched swap did not reproduce every other change caused by the random swap.

@@ -77,18 +77,33 @@ rung 17c's between shares whose relatedness both lie in 0.2-0.4 (it did, between
 help at 0.05 and 0.1, so a positive gradient among weak helpers did not by itself predict establishment. The swap's other
 changes are not separated. 26.8 CPU-hours; systemd unit `ir_emerge_swap_fine`; analysis `analyse_fine.py`.
 
+**Matched swap (`emerge_swap.py` set `match`, `model_swap.py` `swapmatch`, asked for by the user 2026-12-26).** To
+separate relatedness from the swap's other changes, every newborn trades cells with the individual most like it (same
+strategy, nearest genes; a newborn whose strategy no one else holds does not trade). Swap counters (no random draws):
+individuals moved about as far as with the random swap (mean 5.9 against 6.0 cells, 1.39 against 1.24 moved per
+newborn), no cell's strategy changed (random swap 0.26%), and the gene map changed about 1,400 times less. Established
+by 160,000: 80 of 200, against 75 without a swap (paired McNemar p ≈ 0.68) and 0 with the random swap (p ≈ 2e-24);
+first rises 109; no run died out. Valid: the random swap rerun with counters (S1c, seeds 2000-2019) reproduced the
+stored runs exactly. Probe set `swapmatch`: relatedness 0.46, weak help favoured (+2.6 ± 1.2). Registered (commit
+4f2e3c6, after a Codex review of the design): three of four predictions met ("fewer than rung 17c" not met), reading
+band "38 or more": arising largely kept. In this world the loss under the random swap was associated with mixing
+strategies and genes over the cells, and moving individuals while largely keeping that map did not produce it; the matched swap does not reproduce every other
+change (who moves with whom). 22.1 CPU-hours; systemd unit `ir_emerge_swap_match`; analysis `analyse_match.py`.
+
 **Files.**
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
-  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`.
+  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`.
 - `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
 - `emerge_swap.py` (rung 17c's run_block copied, with `model_swap.py`): output `data/emerge_swap.jsonl`,
   `data/emerge_swap.json`; `analyse_emerge.py`: validity and paired test, output `data/emerge_swap_analysis.json`; set `dose`: output `data/emerge_swap_dose.jsonl`, `data/emerge_swap_dose.json`;
   `analyse_dose.py`, output `data/emerge_swap_dose_analysis.json`; set `fine`: output `data/emerge_swap_fine.jsonl`,
-  `data/emerge_swap_fine.json`; `analyse_fine.py`, output `data/emerge_swap_fine_analysis.json`.
+  `data/emerge_swap_fine.json`; `analyse_fine.py`, output `data/emerge_swap_fine_analysis.json`; set `match`: output
+  `data/emerge_swap_match.jsonl`, `data/emerge_swap_match.json`; `analyse_match.py`, output
+  `data/emerge_swap_match_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
 (then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`, `... 28 swapdose`); `... diag_why_arising_fails.emerge_swap 28` (about 25 minutes) then `... analyse_emerge`;
-`... emerge_swap 28 dose` (about 65 minutes) then `... analyse_dose`; `... probe 28 swapfine`, `... emerge_swap 28 fine` (about 60 minutes) then `... analyse_fine`; about 2 minutes each on 28 cores.
+`... emerge_swap 28 dose` (about 65 minutes) then `... analyse_dose`; `... probe 28 swapfine`, `... emerge_swap 28 fine` (about 60 minutes) then `... analyse_fine`; `... probe 28 swapmatch`, `... emerge_swap 28 match` (about 55 minutes) then `... analyse_match`; about 2 minutes each on 28 cores.
