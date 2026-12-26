@@ -42,7 +42,7 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"] + P.SETS["swapfine"]) == sorted(P.WORLDS)
 
 
 def test_bands_same_world_as_17c():
@@ -91,5 +91,12 @@ def test_swap_set():
 def test_swapdose_set():
     assert len(P.SETS["swapdose"]) == 3
     for w, ps in zip(P.SETS["swapdose"], (0.25, 0.5, 0.75)):
+        M, kwf, arms = P.WORLDS[w]
+        assert M is P.MS and arms == ("T",) and kwf(10)["pswap"] == ps and P.GLO.get(w, 0.0) == 0.0
+
+
+def test_swapfine_set():
+    assert len(P.SETS["swapfine"]) == 2
+    for w, ps in zip(P.SETS["swapfine"], (0.05, 0.1)):
         M, kwf, arms = P.WORLDS[w]
         assert M is P.MS and arms == ("T",) and kwf(10)["pswap"] == ps and P.GLO.get(w, 0.0) == 0.0
