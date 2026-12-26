@@ -1,0 +1,60 @@
+{
+ "valid": true,
+ "s0_identical": 20,
+ "s0_runs": 20,
+ "s0_n_mean_not_established": [
+  100.3,
+  98.1,
+  101.0,
+  97.8,
+  100.4,
+  98.6,
+  99.7,
+  97.2,
+  95.2,
+  102.6
+ ],
+ "ref_17c": {
+  "first_rise": 107,
+  "established": 75,
+  "high_at_end": 96,
+  "extinct": 0
+ },
+ "ref_17c_X": {
+  "first_rise": 0,
+  "established": 0,
+  "high_at_end": 0,
+  "extinct": 0
+ },
+ "s1_rises": [
+  [
+   2128,
+   140690,
+   0.513
+  ]
+ ],
+ "s1": {
+  "first_rise": 1,
+  "established": 0,
+  "high_at_end": 0,
+  "extinct": 0,
+  "w_max_quartiles": [
+   0.10345085832476617,
+   0.13954913437366484,
+   0.1895971935428679
+  ],
+  "n_mean": 96.17566875
+ },
+ "s0_n_mean": 147.4805625,
+ "fisher_unpaired_p": 9.733236407130748e-27,
+ "mcnemar_exact_p": 5.293955920339377e-23,
+ "discordant": [
+  75,
+  0
+ ],
+ "predictions": {
+  "first_rise_at_most_20": true,
+  "established_at_most_5": true,
+  "fisher_p_below_0_001": true
+ }
+}

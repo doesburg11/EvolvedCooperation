@@ -1,0 +1,1 @@
+- The note still treats failure to arise as evidence that the shuffled control lost cooperation. The 200 runs started from no helping and had zero first rises, so they cannot show that cooperation declined after it was present or establish that rung 17c meets entry check 8 as described. [diff_note8.txt, lines 95–97](/tmp/claude-1000/s/529056340112/scratchpad/diff_note8.txt:95)

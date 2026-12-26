@@ -1,0 +1,22 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "s0_identical": "20 of 20",
+  "s1_runs": 200,
+  "s1_extinct": 0,
+  "s1_first_rise": 1,
+  "s1_established": 0,
+  "s1_high_at_end": 0,
+  "s1_w_max_median": 0.13954913437366484,
+  "s1_n_mean": 96.17566875,
+  "s0_n_mean": 147.4805625,
+  "reference_17c_T": {
+   "first_rise": 107,
+   "established": 75,
+   "high_at_end": 96,
+   "runs": 200
+  },
+  "fisher_established_p": 9.733236407130748e-27,
+  "cpu_hours": 11.519921363638337
+ }
+}

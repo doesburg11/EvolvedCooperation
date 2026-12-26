@@ -46,13 +46,26 @@ mean neighbour counts and population (up to 6% lower in the strong band), so a l
 is not excluded; the swap also moves individuals relative to food and changes whom they meet, so it is not a pure change
 of relatedness.
 
+**From none with neighbourhoods mixed (`emerge_swap.py`, asked for by the user 2026-12-26).** Rung 17c's own
+runs (all defectors at the start, mutation on, immigrant defectors, standing intact, seeds 2000-2199) with every
+newborn's cell swapped, to state 160,000. Reference: rung 17c's stored T runs, truncated there; 20 of them rerun without
+the swap matched bit for bit. Established: 0 of 200 with the swap against 75 of 200 (first rises 1 against 107; Fisher
+p ≈ 1e-26; paired McNemar p ≈ 5e-23). Population about 96, as in the 10 rerun reference seeds in which helping was not
+established (95-103). All three predictions written before the run were met. In this world, with standing intact,
+helping did not become established from none by state 160,000 once neighbourhoods were mixed (one run had a first rise
+and fell back); the swap also moves individuals relative to food and changes whom they meet, so relatedness is not
+separated from those changes. 11.5 CPU-hours;
+run as systemd unit `ir_emerge_swap`; analysis `analyse_emerge.py`.
+
 **Files.**
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
   set `swap`, output `data/probe_swap.json`.
 - `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
-- `tests/test_probe.py` (10 tests) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
+- `emerge_swap.py` (rung 17c's run_block copied, with `model_swap.py`): output `data/emerge_swap.jsonl`,
+  `data/emerge_swap.json`; `analyse_emerge.py`: validity and paired test, output `data/emerge_swap_analysis.json`.
+- `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
-(then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`); about 2 minutes each on 28 cores.
+(then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`); `... diag_why_arising_fails.emerge_swap 28` (about 25 minutes) then `... analyse_emerge`; about 2 minutes each on 28 cores.
