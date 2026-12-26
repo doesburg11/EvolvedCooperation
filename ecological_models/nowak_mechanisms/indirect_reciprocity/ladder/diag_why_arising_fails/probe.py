@@ -59,6 +59,12 @@ Set "swapfine" (asked for by the user 2026-12-26, with emerge_swap.py set "fine"
 written before running it): band 0-0.2, pswap 0.05 and 0.1, arm T only. Prediction: r between 0.30 and 0.42 at 0.05
 and between 0.22 and 0.36 at 0.1 ~60% (an exponential fall through 0.46 at 0 and 0.14 at 0.25 gives about 0.36 and 0.29).
 Output: data/probe_swapfine.json.
+
+Set "swapmatch" (asked for by the user 2026-12-26, with emerge_swap.py set "match"; prediction written before running
+it): band 0-0.2, pswap 1.0 with swapmatch (partner of the same strategy and nearest genes), arm T only. In this probe
+clones share their genes exactly, so the partner is in practice a member of the same founder lineage. Prediction: r at
+least 0.40 (summary r of the world, arm T; 0.46 unswapped, -0.01 with the random swap) ~70%; grad_mean above 0 ~60%.
+Output: data/probe_swapmatch.json.
 """
 
 from __future__ import annotations
@@ -107,6 +113,12 @@ def kw_17c_swap(g, pswap):
     return k
 
 
+def kw_17c_swapmatch(g, pswap):
+    k = kw_17c_swap(g, pswap)
+    k["swapmatch"] = True
+    return k
+
+
 WORLDS = {
     # name: (model module, keyword function, arms)
     "17c_located_food": (C19A.M, kw_17c, ("T", "X")),
@@ -139,6 +151,8 @@ WORLDS = {
     # set "swapfine" (appended)
     "17c_swapfine0.05_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.05), ("T",)),
     "17c_swapfine0.1_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.1), ("T",)),
+    # set "swapmatch" (appended)
+    "17c_swapmatch1.0_band0-0.2": (MS, lambda g: kw_17c_swapmatch(g, 1.0), ("T",)),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
        "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
@@ -147,9 +161,10 @@ SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band",
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
         "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
         "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w],
-        "swap": [w for w in WORLDS if w.startswith("17c_swap") and not w.startswith(("17c_swapdose", "17c_swapfine"))],
+        "swap": [w for w in WORLDS if w.startswith("17c_swap") and not w.startswith(("17c_swapdose", "17c_swapfine", "17c_swapmatch"))],
         "swapdose": [w for w in WORLDS if w.startswith("17c_swapdose")],
-        "swapfine": [w for w in WORLDS if w.startswith("17c_swapfine")]}
+        "swapfine": [w for w in WORLDS if w.startswith("17c_swapfine")],
+        "swapmatch": [w for w in WORLDS if w.startswith("17c_swapmatch")]}
 
 
 def nb_stats(pos, G):

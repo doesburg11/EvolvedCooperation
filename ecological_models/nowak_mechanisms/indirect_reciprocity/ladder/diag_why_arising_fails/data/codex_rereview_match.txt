@@ -1,0 +1,11 @@
+1. **The causal reading still overclaims.** `emerge_swap.py:55–61`, `model_swap.py:12–14`  
+   M1 changes who can swap and who actually moves. The reported mean distances are close, but they describe only individuals whose final cell changed. They do not establish that M1 reproduced S1’s movement effects. If at least 38 runs establish, that supports recovery under M1’s combination of trait matching and movement. It does not rule out S1’s other changes as an explanation. The 11–37 band is now defined, but the count alone cannot distinguish a joint contribution from a single cause.
+
+2. **The counters measure immediate trait-map disruption in evolving runs, but the validity gate is underspecified.** `model_swap.py:2999–3035`, `emerge_swap.py:51–65`  
+   The counters correctly compare occupants immediately before and after the swap using pre-mutation gene keys. That resolves the missing measurement of immediate disruption. It does not establish that realized neighbour relatedness stays high throughout the evolving runs. The gate also leaves open whether to pool occupied cells or average per-run rates, whether to compare M1 on the same 20 seeds as S1c, and what to do if the S1c reference rate is zero.
+
+3. **Pairing and sidedness are fixed in the specification. The S1c validity check is still missing from the runner.** `emerge_swap.py:51–52, 63–64, 204–223`  
+   Both tests now specify exact two-sided McNemar tests paired by seed. The match runner writes S1c rows but never compares their deterministic outcome fields with the stored S1 rows. It can therefore emit an M1 summary even if S1c fails the stated validity condition.
+
+4. **The test covers model-level routing. Job-level routing remains untested.** `tests/test_model_swap.py:157–169`, `emerge_swap.py:168–174`  
+   The new test checks that enabling counters preserves the seeded trajectory and that matched swaps produce less trait disruption. Its gene assertions compare raw sums, so they do not verify the registered per-occupied-cell measure when exposure differs. It also never exercises `job`, where arm selection, counter accumulation across blocks, and serialization happen.

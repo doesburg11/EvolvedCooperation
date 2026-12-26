@@ -44,6 +44,30 @@ same horizon; relatedness from probe.py set "swapfine". Predictions (2026-12-26,
   - the count first falls below half of rung 17c's between two shares whose relatedness both lie in 0.2-0.4 (the
     dose set's fourth prediction, same rule in analyse_dose.py) ~35%.
 Output: data/emerge_swap_fine.jsonl and data/emerge_swap_fine.json. Run: `emerge_swap 28 fine`.
+
+Set "match" (asked for by the user 2026-12-26: separate relatedness from the swap's other changes): arm M1, pswap 1.0
+with model_swap's swapmatch: every newborn swaps cells with the individual most like it (same strategy block, nearest
+genes), so individuals move as in S1 while the map of strategies and genes stays nearly as it was. Seeds 2000-2199,
+same horizon; relatedness of neighbours from probe.py set "swapmatch". Also S1c: S1 rerun on seeds 2000-2019 with the
+swap counters, which must reproduce the stored S1 rows (validity) and give S1's counters for comparison. Counters per
+run (model_swap swstat): individuals moved and their mean move, and per occupied cell the change in strategy block and
+the mean |change| of the gene keys G and Bg; they show how far M1 kept the trait map and how much it moved
+individuals, compared with S1. Reading fixed before the run (after the Codex review of the design): M1 differs from S1
+in more than relatedness (shorter moves among clustered clones, newborns alone in their strategy block do not swap),
+so the reading is hedged: with 38 or more established, arising was largely kept under M1's combination of a kept
+trait map and moved individuals; this weighs against the swap's other changes being enough on their own, without
+excluding them (M1 does not reproduce all of S1's moves: who moves and with whom differ); with at most 10, arising
+stayed uncommon even with the trait map nearly kept, and relatedness is not shown to be the main reason; 11-37: not
+decided by the count. The counters are judged in analyse_match.py, pooled over runs (sums over runs, then ratios), M1
+on S1C_SEEDS against S1c on the same seeds: no reading is drawn if S1c's rows differ from the stored S1 rows in any
+outcome field, if S1c's pooled |G key change| per occupied cell is 0, or if M1's is at least half of S1c's. The
+counters measure the trait map just before and after each swap (pre-mutation keys), not the relatedness of
+neighbours over the whole run. Predictions (2026-12-26, before running):
+  - M1 at least 38 established ~45%;
+  - M1 more established than S1 (exact McNemar paired by seed, two-sided, p < 0.001) ~65%;
+  - M1 fewer established than rung 17c's 75 (exact McNemar paired by seed, two-sided, p < 0.05) ~50%;
+  - M1's mean |G key change| per cell below a fifth of S1c's ~70%.
+Output: data/emerge_swap_match.jsonl and data/emerge_swap_match.json. Run: `emerge_swap 28 match`.
 """
 
 from __future__ import annotations
@@ -66,17 +90,22 @@ SEEDS = tuple(range(2000, 2200))
 S0_SEEDS = SEEDS[:20]
 RAW17C = Path.home() / "simulation_results" / "ir_rung17c"
 DATA = Path(__file__).resolve().parent / "data"
-PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0}
+PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0}
+MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
+COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
+S1C_SEEDS = SEEDS[:20]
 REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
 
 
-def kw(gens, pswap):
+def kw(gens, pswap, swapmatch=False):
     k = L._kw(gens)
     k.update(pdisp=0.0, pswap=float(pswap))
+    if swapmatch:
+        k["swapmatch"] = True
     return k
 
 
-def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES):
+def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=False, swstat=None):
     """rung17c_emergence/emergence.py run_block, copied; only the model (MS) and its keywords (pswap) differ."""
     if run["extinct_at"] >= 0 or run["next_block"] * block >= states:
         return run
@@ -92,13 +121,13 @@ def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES):
             if t != 0:
                 raise RuntimeError("missing state")
             out = MS.run_sp(R17.Q, R17.O, R17.E, R17.A, E.MU, E.START, V._arm(arm), E.block_seed(seed, j), E.GRID,
-                            return_state=True, **kw(gens, pswap))
+                            return_state=True, **kw(gens, pswap, swapmatch), swstat=swstat)
             c0 = np.asarray(out[0])[0]
             if not (c0[0] == E.N and c0[1] == 0 and c0[2] == E.N):
                 raise RuntimeError("start does not match rung 17c")
         else:
             out = MS.run_sp(R17.Q, R17.O, R17.E, R17.A, E.MU, None, V._arm(arm), E.block_seed(seed, j), E.GRID,
-                            return_state=True, init=state, reseed=first, **kw(gens, pswap))
+                            return_state=True, init=state, reseed=first, **kw(gens, pswap, swapmatch), swstat=swstat)
         first = False
         gs = np.asarray(out[22])
         run["mean_g"][t:t + gens] = gs[1:, 0]
@@ -140,10 +169,13 @@ def job(a):
     pswap = PSWAP[arm_name]
     t0 = time.process_time()
     run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(HORIZON, np.nan, np.float32), n=[])
+    swst = np.zeros(7) if arm_name in COUNTED else None
     while run["next_block"] * E.BLOCK < HORIZON and run["extinct_at"] < 0:
-        run_block("T", seed, run, pswap, states=HORIZON)
+        run_block("T", seed, run, pswap, states=HORIZON, swapmatch=arm_name in MATCHED, swstat=swst)
     res = dict(arm=arm_name, seed=seed, pswap=pswap, cpu_s=time.process_time() - t0,
                n_mean=float(np.mean(run["n"])), **summarise_g(run["mean_g"], run["extinct_at"]))
+    if swst is not None:
+        res["swstat"] = swst.tolist()
     if arm_name == "S0":
         ref = np.load(RAW17C / f"T_{seed}.npz")["mean_g"][:HORIZON]
         res["identical_to_17c"] = bool(np.array_equal(ref, run["mean_g"], equal_nan=True))
@@ -170,6 +202,29 @@ def main_dose(workers=28, arms=("S0.25", "S0.5", "S0.75"), name="dose"):
                        n_mean=float(np.mean([r["n_mean"] for r in rr])))
     summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
     (DATA / f"emerge_swap_{name}.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
+
+
+def main_match(workers=28):
+    """Set "match": M1 on all seeds, plus S1c (S1 rerun with counters) on S1C_SEEDS, which must match the stored S1
+    rows (the counters draw no random numbers)."""
+    DATA.mkdir(exist_ok=True)
+    jobs = [("S1c", s) for s in S1C_SEEDS] + [("M1", s) for s in SEEDS]
+    out = DATA / "emerge_swap_match.jsonl"
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        for r in ex.map(job, jobs):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    m1 = [r for r in res if r["arm"] == "M1"]
+    summ = dict(M1=dict(runs=len(m1), extinct=sum(r["extinct_at"] >= 0 for r in m1),
+                        first_rise=sum(r["first_rise"] is not None for r in m1),
+                        established=sum(r["established"] is not None for r in m1),
+                        high_at_end=sum(r["high_at_end"] for r in m1),
+                        n_mean=float(np.mean([r["n_mean"] for r in m1]))),
+                cpu_hours=sum(r["cpu_s"] for r in res) / 3600)
+    (DATA / "emerge_swap_match.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
     print(json.dumps(summ, indent=1))
 
 
@@ -208,5 +263,7 @@ if __name__ == "__main__":
         main_dose(w)
     elif len(sys.argv) > 2 and sys.argv[2] == "fine":
         main_dose(w, arms=("S0.05", "S0.1"), name="fine")
+    elif len(sys.argv) > 2 and sys.argv[2] == "match":
+        main_match(w)
     else:
         main(w)

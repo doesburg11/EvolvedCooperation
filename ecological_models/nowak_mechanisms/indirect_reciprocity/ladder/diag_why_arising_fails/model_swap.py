@@ -5,6 +5,14 @@ probability pswap, exchanges cells with an individual drawn uniformly from all o
 or newborn). The set of occupied cells is unchanged (so are neighbour counts and the food stock on cells); who sits
 next to whom is mixed, lowering the relatedness of neighbours without moving any cell's occupancy.
 
+Second parameter, swapmatch (default False; set "match", added 2026-12-26): with swapmatch and pswap > 0 (genes on), the
+partner of each swapping newborn is not drawn from all others but from those most like it: same strategy block (ALLC,
+DISC, ALLD) and, among them, the smallest squared distance in the two genes (G, Bg), ties drawn uniformly; the newborn's
+genes are its parent's before mutation. If no other individual shares its block the newborn does not swap. So the
+individuals (energy, standing, the views others hold of them, their own views, age) move as with the random swap, while
+the map of strategies and genes over the cells stays nearly as it was: the relatedness of neighbours on the traits is
+kept, the other changes of the swap are not.
+
 Rung 20a's docstring follows.
 
 Rung 20a (PREREGISTRATION.md in ../rung20a_team_hunt): rung 17i's model (copied) with team hunting in place of dyadic help
@@ -2793,10 +2801,51 @@ def swap_cells(pos, grid, porder, m_off, n_new, pswap):
 
 
 @njit(cache=True)
+def swap_cells_matched(pos, grid, porder, m_off, n_new, pswap, KG, KB, lo1, lo2):
+    """Diagnostic (set "match"): as swap_cells, but each swapping newborn's partner is drawn uniformly among the others
+    in its strategy block (index < lo1, < lo2, else) with the smallest (KG - KG_t)^2 + (KB - KB_t)^2; no swap if the
+    block has no other member. KG, KB are indexed like pos (they move with the individual). Returns (swaps, skipped)."""
+    ns = 0
+    nskip = 0
+    cand = np.empty(n_new, np.int64)
+    for pi in range(m_off):
+        t = porder[pi]
+        if np.random.random() < pswap:
+            bt = 0 if t < lo1 else (1 if t < lo2 else 2)
+            a0 = 0 if bt == 0 else (lo1 if bt == 1 else lo2)
+            a1 = lo1 if bt == 0 else (lo2 if bt == 1 else n_new)
+            best = np.inf
+            m = 0
+            for j in range(a0, a1):
+                if j == t:
+                    continue
+                d = (KG[j] - KG[t]) ** 2 + (KB[j] - KB[t]) ** 2
+                if d < best:
+                    best = d
+                    m = 0
+                if d == best:
+                    cand[m] = j
+                    m += 1
+            if m == 0:
+                nskip += 1
+                continue
+            j = cand[np.random.randint(0, m)]
+            ca = pos[t]
+            cb = pos[j]
+            pos[t] = cb
+            pos[j] = ca
+            grid[ca] = j
+            grid[cb] = t
+            ns += 1
+    return ns, nskip
+
+
+@njit(cache=True)
 def spatial_step(pos_old, old_na, old_nc, births, mut_row, new_na, new_nc, s_old, s_new, W, H, sp_row,
                  forage=False, stock=np.zeros(1, np.int64), fg_row=np.zeros(1, np.int64), genes=False,
                  Gold=np.zeros(1), Bold=np.zeros(1), Gnew=np.zeros(1), Bnew=np.zeros(1), mu_g=0.0, sigma=0.0,
-                 gh_row=np.zeros(NGH, np.int64), rand_place=False, pdisp=0.0, pswap=0.0):
+                 gh_row=np.zeros(NGH, np.int64), rand_place=False, pdisp=0.0, pswap=0.0,
+                 swapmatch=False, swstat=np.zeros(1)):
     """Mutant choice, layout of offspring, placement and movement (PREREGISTRATION.md, steps 4-6 and draws e-g).
     pos_old: cells in state g (length n_old); births: offspring per old index; mut_row: rung 9's audit columns 3..8
     (m_c, m_d, m_a, c_to_d, d_to_c, a_to_c); s_old / s_new: survivor mapping. Returns (pos_new, grid, parent, tier)
@@ -2947,10 +2996,42 @@ def spatial_step(pos_old, old_na, old_nc, births, mut_row, new_na, new_nc, s_old
         sp_row[2 + tier[t]] += 1
     if check_grid(pos, grid) > 0 or check_survivor_cells(pos, pos_old, s_old, s_new) > 0:
         raise ValueError("grid check failed")
-    if pswap > 0.0 and n_new > 1:                                   # diagnostic: cell exchange after placement
+    KG = np.zeros(n_new)
+    KB = np.zeros(n_new)
+    pos_pre = pos.copy()
+    if pswap > 0.0 and n_new > 1 and genes:                         # keys: genes before mutation (no draws)
+        for u in range(s_old.shape[0]):
+            KG[s_new[u]] = Gold[s_old[u]]
+            KB[s_new[u]] = Bold[s_old[u]]
+        for t in range(n_new):
+            if parent[t] >= 0:
+                KG[t] = Gold[parent[t]]
+                KB[t] = Bold[parent[t]]
+    if pswap > 0.0 and n_new > 1 and swapmatch:                     # diagnostic: matched exchange (set "match")
+        swap_cells_matched(pos, grid, porder, m_off, n_new, pswap, KG, KB, new_lo[1], new_lo[2])
+        if check_grid(pos, grid) > 0:
+            raise ValueError("grid check failed (swap)")
+    elif pswap > 0.0 and n_new > 1:                                 # diagnostic: cell exchange after placement
         swap_cells(pos, grid, porder, m_off, n_new, pswap)
         if check_grid(pos, grid) > 0:
             raise ValueError("grid check failed (swap)")
+    if pswap > 0.0 and n_new > 1 and swstat.shape[0] >= 7:          # diagnostic counters (no draws)
+        # 0 newborns, 1 individuals moved, 2 sum of their moves (Chebyshev), 3 occupied cells, 4 cells whose
+        # occupant's strategy block changed, 5 sum over cells of |G key before - after|, 6 same for Bg
+        swstat[0] += m_off
+        swstat[3] += n_new
+        for i in range(n_new):
+            if pos[i] != pos_pre[i]:
+                swstat[1] += 1
+                swstat[2] += tdist(pos_pre[i], pos[i], W, H)
+        for i in range(n_new):                                      # individual j now holds pos_pre[i]
+            j = grid[pos_pre[i]]
+            bi = 0 if i < new_lo[1] else (1 if i < new_lo[2] else 2)
+            bj = 0 if j < new_lo[1] else (1 if j < new_lo[2] else 2)
+            if bi != bj:
+                swstat[4] += 1
+            swstat[5] += abs(KG[j] - KG[i])
+            swstat[6] += abs(KB[j] - KB[i])
     if genes:                                                       # rung 17a: inheritance and gene mutation
         for u in range(s_old.shape[0]):
             Gnew[s_new[u]] = Gold[s_old[u]]
@@ -3122,7 +3203,7 @@ def check_imitation(G0, B0, G, Bg, src, pos, W, H, row):
 
 
 def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, c=C, s=S, heartbeat=None, every=100,
-           pe=1.0, r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False, ro=0, fcap=0, share=False, forage=False, pdeath=-1.0, catch=0, genes=False, sigma=0.05, rand_place=False, imit_p=0.0, markers=False, disc_defect=False, init=None, reseed=True, moved=False, cfrac=1.0, rcost=0.0, rmode=0, team=None, pdisp=0.0, pswap=0.0):
+           pe=1.0, r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False, ro=0, fcap=0, share=False, forage=False, pdeath=-1.0, catch=0, genes=False, sigma=0.05, rand_place=False, imit_p=0.0, markers=False, disc_defect=False, init=None, reseed=True, moved=False, cfrac=1.0, rcost=0.0, rmode=0, team=None, pdisp=0.0, pswap=0.0, swapmatch=False, swstat=None):
     """Spatial free-space run (module docstring). grid_wh = (W, H) with W * H = n (capacity). markers = True
     (level-3 test, ../../../../level3_arises/README.md Part B): the ALLC label block starts with genes (0, 0), a
     neutral marker lineage of defectors; needs genes. disc_defect = True (calibration only, with markers): the DISC
@@ -3186,6 +3267,12 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
         raise ValueError("pdisp must lie in [0, 1]")
     if not (np.isfinite(pswap) and 0.0 <= pswap <= 1.0):
         raise ValueError("pswap must lie in [0, 1]")
+    if swapmatch and not genes:
+        raise ValueError("swapmatch needs genes")
+    swst = np.zeros(1) if swstat is None else swstat                # diagnostic counters, filled in place (len 7)
+    if swstat is not None and not (isinstance(swstat, np.ndarray) and swstat.dtype == np.float64
+                                   and swstat.shape == (7,)):
+        raise ValueError("swstat must be a float64 array of length 7")
     tpar = np.array(team, np.float64) if team is not None else np.zeros(6)
     thist = np.zeros((gens, NTM))
     imhist = np.zeros((gens, 2), np.int64)
@@ -3304,7 +3391,7 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
                                                s_new, W, H, sphist[g],
                                                bool(forage), stock, fghist[g], bool(genes), G, Bg, Gn, Bn,
                                                float(mu), float(sigma), ghist[g], bool(rand_place),
-                                               float(pdisp), float(pswap))
+                                               float(pdisp), float(pswap), bool(swapmatch), swst)
                 if genes:
                     G, Bg = Gn, Bn
                     if imit_p > 0.0 and imitate(G, Bg, Ecar_new, pos, grid, W, H, float(imit_p), float(kappa),

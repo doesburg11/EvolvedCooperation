@@ -111,3 +111,59 @@ def test_swap_partner_can_be_another_newborn():
         MS.swap_cells(pos, grid, np.array([0, 1], np.int64), 1, 3, 1.0)
         hits += int(pos[1] == 0)
     assert abs(hits / 2000 - 0.5) < 0.05
+
+
+def test_swapmatch_default_identity_and_validation():
+    assert same(run(MS, pswap=1.0, swapmatch=False), run(MS, pswap=1.0))     # default path unchanged
+    a, b = run(MS, pswap=1.0, swapmatch=True, genes=True), run(MS, pswap=1.0, swapmatch=True, genes=True)
+    assert same(a, b)
+    assert not same(a, run(MS, pswap=1.0, genes=True))
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, swapmatch=True, genes=False, gens=5)
+
+
+def test_swap_cells_matched_partner():
+    # blocks: indices 0-3 (block 0), 4-6 (block 1), 7-9 (block 2); lo1 = 4, lo2 = 7
+    KG = np.array([0.1, 0.5, 0.11, 0.11, 0.3, 0.9, 0.3, 0.2, 0.2, 0.2])
+    KB = np.zeros(10)
+    hits = {}
+    for k in range(2000):
+        pos = np.arange(10, dtype=np.int64)
+        grid = np.arange(10, dtype=np.int64)
+        MS._seed(k)
+        ns, sk = MS.swap_cells_matched(pos, grid, np.array([0], np.int64), 1, 10, 1.0, KG, KB, 4, 7)
+        assert ns == 1 and sk == 0
+        p = int(np.flatnonzero(pos == 0)[0])
+        hits[p] = hits.get(p, 0) + 1
+    assert set(hits) == {2, 3} and abs(hits[2] / 2000 - 0.5) < 0.05          # nearest genes, same block, ties uniform
+    pos = np.arange(10, dtype=np.int64)
+    grid = np.arange(10, dtype=np.int64)
+    MS._seed(0)
+    ns, sk = MS.swap_cells_matched(pos, grid, np.array([4], np.int64), 1, 10, 1.0, KG, KB, 4, 7)
+    assert ns == 1 and int(np.flatnonzero(pos == 4)[0]) == 6                 # block 1: exact match 6, not 5
+    # a block with one member: no swap
+    pos = np.arange(5, dtype=np.int64)
+    grid = np.arange(5, dtype=np.int64)
+    ns, sk = MS.swap_cells_matched(pos, grid, np.array([4], np.int64), 1, 5, 1.0, np.zeros(5), np.zeros(5), 2, 4)
+    assert ns == 0 and sk == 1 and np.array_equal(pos, np.arange(5))
+
+
+def test_swapmatch_keeps_population_valid():
+    out = run(MS, pswap=1.0, swapmatch=True, genes=True, gens=600)
+    pos = np.asarray(L.state_of(out)[4])
+    assert len(np.unique(pos)) == len(pos)
+
+
+def test_swstat_counters_wiring():
+    # counters draw nothing (same run with and without them); the matched swap keeps every cell's strategy block and
+    # nearly every gene key while moving individuals about as far as the random swap (checks the key routing too)
+    st = {}
+    for m in (False, True):
+        st[m] = np.zeros(7)
+        assert same(run(MS, pswap=1.0, swapmatch=m, gens=600, swstat=st[m]), run(MS, pswap=1.0, swapmatch=m, gens=600))
+    r, mt = st[False], st[True]
+    assert r[4] > 0 and mt[4] == 0                                     # strategy map: mixed by S1, kept by M1
+    assert mt[5] < r[5] / 20 and mt[6] < r[6] / 20                     # gene keys nearly kept by M1
+    assert abs(mt[2] / mt[1] - r[2] / r[1]) < 1.0                      # mean move about the same
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, gens=5, swstat=np.zeros(3))
