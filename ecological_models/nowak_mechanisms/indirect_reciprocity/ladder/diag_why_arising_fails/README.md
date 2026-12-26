@@ -32,14 +32,27 @@ bands, so this shows in which bands standing mattered, not why, nor how helping 
 with every newborn on a random empty cell (pdisp 1.0, relatedness about 0), against pdisp 0 in the same batch. grad T / X:
 pdisp 0 +10.8 / −19.9 (matches set `bands`); pdisp 1.0 −7.0 / −24.1 (gap 14 SE). With newborns placed at random,
 more help was selected against with standing intact too, though much less than with it shuffled. Placement also changes
-neighbour counts and population size, so this is not a clean test of whether relatives are needed. Predictions written before: T above
-0 at pdisp 1.0 ~55%, not met; X below 0 ~85%, met; T above X by 3 SE ~75%, met.
+neighbour counts and population size, so this is not a clean test of whether relatives are needed. Predictions written
+before: T above 0 at pdisp 1.0 ~55%, not met; X below 0 ~85%, met; T above X by 3 SE ~75%, met.
+
+**Relatedness with neighbour counts nearly held (set `swap`, asked for by the user 2026-12-26).** `model_swap.py` is rung 20a's
+model with one parameter, pswap (0: identical to rung 20a's, tested): after newborns are placed beside the parent, each
+exchanges cells, with probability pswap, with a random other individual, so the occupied cells stay the same and only
+who sits next to whom is mixed. Rung 17c's world, bands 0-0.2 and 0.4-0.6, pswap 0 and 1.0. With the swap, relatedness
+fell from 0.46 / 0.34 to about 0 while mean neighbour counts and population stayed within 6%; grad T / X went from
++4.4 / +4.1 to −7.9 / −8.9 (weak band) and from +9.8 / −20.4 to −5.2 / −24.3 (strong band), the same signs as with
+random placement. All four predictions written before the run were met. The reversal came with only small changes in
+mean neighbour counts and population (up to 6% lower in the strong band), so a large part for them seems unlikely, but it
+is not excluded; the swap also moves individuals relative to food and changes whom they meet, so it is not a pure change
+of relatedness.
 
 **Files.**
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
-  set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`.
-- `tests/test_probe.py`: 9 tests.
+  set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
+  set `swap`, output `data/probe_swap.json`.
+- `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
+- `tests/test_probe.py` (10 tests) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
-(then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`); about 2 minutes each on 28 cores.
+(then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`); about 2 minutes each on 28 cores.

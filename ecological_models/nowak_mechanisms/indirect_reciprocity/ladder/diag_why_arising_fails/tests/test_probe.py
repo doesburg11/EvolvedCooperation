@@ -42,7 +42,7 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"]) == sorted(P.WORLDS)
 
 
 def test_bands_same_world_as_17c():
@@ -76,3 +76,13 @@ def test_nokin_set():
         assert M is P.T20.M and arms == ("T", "X") and P.GLO[w] == 0.4
         k, k0 = kwf(10), P.kw_17c_pdisp(10, pd)
         assert k == k0 and k["pdisp"] == pd
+
+
+def test_swap_set():
+    assert len(P.SETS["swap"]) == 4
+    for w in P.SETS["swap"]:
+        M, kwf, arms = P.WORLDS[w]
+        ps = 1.0 if "swap1.0" in w else 0.0
+        k = kwf(10)
+        assert M is P.MS and arms == ("T", "X") and k["pswap"] == ps and k["pdisp"] == 0.0
+        assert P.GLO.get(w, 0.0) == (0.4 if "band0.4" in w else 0.0)

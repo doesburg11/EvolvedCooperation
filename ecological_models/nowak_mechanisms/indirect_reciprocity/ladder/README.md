@@ -62,7 +62,9 @@
 > away alone turned it negative. With stronger help (gene bands from 0.4 to 0.8) in rung 17c's world, more help was
 > favoured with standing intact and strongly selected against with it shuffled; in the 0.4-0.6 band with newborns
 > placed at random (relatedness on the gene about 0), more help was selected against with standing intact too, less than
-> shuffled.
+> shuffled. Mixing who sits next to whom while keeping the occupied cells (mean neighbour counts and population within 6%)
+> turned the same signs, with only small changes in those means (the swap also moves individuals relative to food and
+> changes whom they meet).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

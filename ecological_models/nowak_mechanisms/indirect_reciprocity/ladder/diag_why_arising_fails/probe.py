@@ -40,6 +40,15 @@ Set "nokin" (asked for by the user 2026-12-26, after the bands results; predicti
 "17c_band0.4-0.6" within error). Question: can standing carry strong help without relatives as neighbours? Predictions
 (2026-12-26, before running): at pdisp 1.0, T grad above 0 ~55%; X grad below 0 ~85%; T grad above X grad by more
 than 3 SE of the gap ~75%. Output: data/probe_nokin.json.
+
+Set "swap" (asked for by the user 2026-12-26, after the nokin results; prediction written before running it): newborn
+placement changed relatedness, neighbour counts and population size together. Here rung 20a's model is replaced by its
+copy model_swap.py (pswap 0: identical, tested), and with pswap 1.0 every newborn, after placement beside the parent,
+exchanges cells with a random other individual: the occupied cells stay those of placement beside the parent, while
+who sits next to whom is mixed. Rung 17c's world (pdisp 0), gene bands 0-0.2 and 0.4-0.6, pswap 0 (same-batch
+reference) and 1.0, arms T and X. Predictions (2026-12-26, before running): r below 0.1 at pswap 1.0 in both bands and
+arms ~80%; in the 0.4-0.6 band, T grad below 0 at pswap 1.0 ~55%; in the 0-0.2 band, grad below 0 in both arms at
+pswap 1.0 ~60%; mean n at pswap 1.0 within 15% of pswap 0 in every cell ~60%. Output: data/probe_swap.json.
 """
 
 from __future__ import annotations
@@ -55,6 +64,7 @@ from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung17c_emer
 from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung19a_chase_help import chase_run as C19A
 from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung19b_chase_located_food import chase_run as C19B
 from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.rung20a_team_hunt import team_run as T20
+from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import model_swap as MS
 
 L, R17 = E.L, E.R17
 W, H = E.GRID
@@ -81,6 +91,12 @@ def kw_17c_pdisp(g, pdisp):
     return k
 
 
+def kw_17c_swap(g, pswap):
+    k = kw_17c_pdisp(g, 0.0)
+    k["pswap"] = float(pswap)
+    return k
+
+
 WORLDS = {
     # name: (model module, keyword function, arms)
     "17c_located_food": (C19A.M, kw_17c, ("T", "X")),
@@ -101,13 +117,20 @@ WORLDS = {
     # set "nokin" (appended)
     "17c_band0.4-0.6_pdisp0": (T20.M, lambda g: kw_17c_pdisp(g, 0.0), ("T", "X")),
     "17c_band0.4-0.6_pdisp1.0": (T20.M, lambda g: kw_17c_pdisp(g, 1.0), ("T", "X")),
+    # set "swap" (appended)
+    "17c_swap0_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.0), ("T", "X")),
+    "17c_swap1.0_band0-0.2": (MS, lambda g: kw_17c_swap(g, 1.0), ("T", "X")),
+    "17c_swap0_band0.4-0.6": (MS, lambda g: kw_17c_swap(g, 0.0), ("T", "X")),
+    "17c_swap1.0_band0.4-0.6": (MS, lambda g: kw_17c_swap(g, 1.0), ("T", "X")),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
-       "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4}
-SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band"))],
+       "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
+       "17c_swap0_band0.4-0.6": 0.4, "17c_swap1.0_band0.4-0.6": 0.4}
+SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band", "17c_swap"))],
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
         "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
-        "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w]}
+        "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w],
+        "swap": [w for w in WORLDS if w.startswith("17c_swap")]}
 
 
 def nb_stats(pos, G):
