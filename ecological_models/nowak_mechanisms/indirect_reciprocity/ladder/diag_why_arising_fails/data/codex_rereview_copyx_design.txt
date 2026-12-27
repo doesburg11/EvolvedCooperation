@@ -1,0 +1,20 @@
+   193	if __name__ == "__main__":
+   194	    main()
+
+codex
+Three residual issues in `copyx_fix.txt`:
+
+- **Lines 47–60, 115–117:** The launch gate still collapses duplicate stored E1 seeds and skips the 35-established check. Analysis catches these later, after potentially running all E1X seeds.
+- **Lines 118–129, 139:** Incomplete reruns are scored as prediction 1 false, even when interrupted before any mismatch was observed. Missing evidence should be unevaluable.
+- **Lines 34, 182–183:** If only S0r’s rare estimate is undefined, the registration says both predictions are unevaluable, but code still scores prediction 4. The code’s interpretation is sensible. Clarify the registration.
+
+The revised causal reading, relatedness estimand and predictions 2/3 ordering are resolved.
+tokens used
+23,080
+Three residual issues in `copyx_fix.txt`:
+
+- **Lines 47–60, 115–117:** The launch gate still collapses duplicate stored E1 seeds and skips the 35-established check. Analysis catches these later, after potentially running all E1X seeds.
+- **Lines 118–129, 139:** Incomplete reruns are scored as prediction 1 false, even when interrupted before any mismatch was observed. Missing evidence should be unevaluable.
+- **Lines 34, 182–183:** If only S0r’s rare estimate is undefined, the registration says both predictions are unevaluable, but code still scores prediction 4. The code’s interpretation is sensible. Clarify the registration.
+
+The revised causal reading, relatedness estimand and predictions 2/3 ordering are resolved.

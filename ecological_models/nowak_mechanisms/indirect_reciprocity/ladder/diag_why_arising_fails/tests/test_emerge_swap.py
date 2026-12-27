@@ -44,7 +44,8 @@ def test_summarise_g():
 
 def test_arms():
     assert ES.PSWAP == {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
-                        "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0}
+                        "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0,
+                        "E1X": 1.0, "E1v": 1.0, "S0r": 0.0}
     assert ES.MATCHED == {"M1"} and ES.kw(5, 1.0, True)["swapmatch"] is True and "swapmatch" not in ES.kw(5, 1.0)
 
 
@@ -55,3 +56,53 @@ def test_copy_arms_defined():
     k = ES.kw(10, 1.0, imit=(0.5, True))
     assert k["imit_p"] == 0.5 and k["imit_neutral"] is True and k["pswap"] == 1.0
     assert ES.kw(10, 1.0).get("imit_p", 0.0) == 0.0 and "imit_neutral" not in ES.kw(10, 1.0)
+
+
+def test_copyx_arms_defined():
+    assert ES.IMIT["E1X"] == ES.IMIT["E1v"] == ES.IMIT["E1"] and ES.STAND["E1X"] == "X" and "E1v" not in ES.STAND
+    assert ES.RELATED == {"E1X", "E1v", "S0r"} and "S0r" not in ES.IMIT
+
+
+def test_relatedness_is_read_only_and_runs_match():
+    """Recording relatedness changes no outcome: the same short run with and without it is identical."""
+    def go(rel):
+        run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(H, np.nan, np.float32), n=[],
+                   attempts=0, copies=0, ind_states=0)
+        if rel:
+            run["rel"] = {name: [0.0, 0.0, 0] for _, _, name in ES.PHASES}
+        ES.run_block("T", 2001, run, 1.0, states=H, imit=(1.0, False))
+        return run
+    a, b = go(False), go(True)
+    assert np.array_equal(a["mean_g"], b["mean_g"], equal_nan=True) and a["copies"] == b["copies"]
+    assert sum(v[2] for v in b["rel"].values()) > 0
+
+
+def test_record_rel_phases():
+    W, H2 = ES.E.GRID
+    G = np.array([0.0, 0.0, 1.0, 1.0])
+    pos = np.array([0, 1, 5 * W, 5 * W + 1])
+    rel = {name: [0.0, 0.0, 0] for _, _, name in ES.PHASES}
+    ES.record_rel(rel, (0, 0, None, None, pos, None, None, G, None))
+    assert rel["rising"][2] == 1 and rel["rising"][0] / rel["rising"][1] == 1.0
+
+
+def test_copyx_reading_and_pooling():
+    from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import analyse_copyx as AX
+    assert AX.reading(5, 35).startswith("establishment was strongly reduced")
+    assert AX.reading(6, 35).startswith("establishment persisted") and AX.reading(17, 35).startswith("establishment persisted")
+    assert "E1X above E1" in AX.reading(40, 35) and "E1X below E1" in AX.reading(18, 35)
+    rows = [dict(rel={"rare": [1.0, 2.0, 1]}), dict(rel={"rare": [1.0, 2.0, 1]})]
+    assert AX.pooled(rows, "rare") == (0.5, 2) and AX.pooled([dict(rel={"rare": [0.0, 0.0, 0]})], "rare")[0] is None
+
+
+def test_record_rel_centres_within_state():
+    """Two states with different means: the pooled slope is within-state (1.0), not inflated by the mean shift."""
+    W, _ = ES.E.GRID
+    rel = {name: [0.0, 0.0, 0] for _, _, name in ES.PHASES}
+    pos = np.array([0, 1, 5 * W, 5 * W + 1])
+    ES.record_rel(rel, (0, 0, None, None, pos, None, None, np.array([0.0, 0.0, 0.2, 0.2]), None))
+    ES.record_rel(rel, (0, 0, None, None, pos, None, None, np.array([0.2, 0.2, 0.4, 0.4]), None))
+    assert rel["rare"][2] == 1 and rel["rising"][2] == 1          # means 0.1 and 0.3
+    assert abs((rel["rare"][0] + rel["rising"][0]) / (rel["rare"][1] + rel["rising"][1]) - 1.0) < 1e-12
+    ES.record_rel(rel, (0, 0, None, None, pos, None, None, np.full(4, 0.5), None))   # all equal: adds nothing
+    assert rel["rising"][2] == 1

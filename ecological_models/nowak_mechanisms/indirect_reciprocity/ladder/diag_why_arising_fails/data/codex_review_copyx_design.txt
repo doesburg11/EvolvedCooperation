@@ -1,0 +1,50 @@
+
+2. **High — Undefined rare-phase relatedness can silently become a failed prediction** (lines 301–311, 331–332, 357–363). The validity gate requires at least one recorded state across *any* phase per arm. It does not require an estimable rare-phase slope for E1v and S0r. A zero denominator produces `NaN`, both comparisons return `False`, and the analysis can print that relatedness did not reach 0.30 despite having no estimate.
+
+   Require finite rare-phase estimates for E1v and S0r before scoring predictions 4 and 5, or explicitly mark them unevaluable. Undefined optional estimates, particularly established-only E1X if nobody establishes, should serialize as JSON `null` rather than `NaN`.
+
+3. **Medium — The relatedness measurement cannot establish when assortment arose or whether it enabled establishment** (lines 18–22, 61–67, 343–345, 362–363). Sampling immediately before immigration systematically excludes the immediate response to immigration and can miss transient assortment between boundaries. The pooled rare phase also includes later returns to rarity, and the established-only subset conditions on a future outcome.
+
+   The estimand is still useful. Describe it as **pooled pre-immigration neighbour assortment while population mean G was below 0.2**. A value below 0.30 does not rule out consequential transient assortment. A value above 0.30 does not demonstrate that assortment caused establishment. Also, the recording call precedes the horizon check, so the final state is included even when no further immigration occurs. Clarify that convention.
+
+4. **Medium — The stored E1 reference is insufficiently validated** (lines 122–125, 132–135, 317–322). Both readers construct dictionaries before checking uniqueness, silently discarding duplicate stored seeds. The analysis checks dictionary length but not exact stored seed membership before indexing. A missing expected seed accompanied by an unexpected one can raise `KeyError` instead of producing an invalid verdict. Neither gate verifies the registered reference count of 35.
+
+   Validate the original stored E1 row list against the exact seed multiset and the registered 35 establishments before constructing the dictionary. This matters because the interpretation bands are anchored to that specific result.
+
+5. **Medium — Prediction 1 cannot be recorded as false by the analysis** (lines 132–135, 319, 333–337, 354). A failed rerun gate stops E1X correctly, but the analysis either requires other outputs that might not exist or returns without scoring prediction 1. Its only emitted value is `True`. Preserve a separate gate verdict, including mismatch arm, seed and field, so a failed reproducibility prediction is recorded independently of downstream inference.
+
+## Implementation checks
+
+- **`record_rel`** (lines 72–87) — The visible code performs no writes to the state and draws no random numbers. `np.asarray` can alias the original arrays, so the read-only guarantee also depends on `P.nb_stats`, whose body is outside the supplied diff. The same limitation applies to independently verifying the state tuple indices.
+- **Phase assignment** (lines 55, 76–83) — Correct for finite genes in `[0,1]`. Exactly 0.2 belongs to rising and exactly 0.9 to common. Using the full population mean for phase assignment and eligible occupied-neighbour observations for regression is consistent with the registration.
+- **Centring and pooling** (lines 79–87, 301–311) — Correct given the stated `nb_stats` contract. The `nu < 2` exclusion is present. Summing within-state centred cross-products and squares before dividing gives the intended pooled slope. States and runs with more eligible gene variation receive greater weight. This is not an equal-run average.
+- **Validity fields** (lines 124–125, 286–287) — The two lists agree exactly. Excluding CPU time, arm labels and the new relatedness accumulator is appropriate. The unchanged result constructor is omitted, so completeness against every existing outcome field cannot be independently confirmed. S0r verifies the full `mean_g` trajectory, not every internal state variable (lines 109–111).
+- **McNemar** (lines 338, 349–356) — Correct under the supplied API. Both arguments are Boolean dictionaries keyed by seed, in E1 then E1X order. The direction check and strict `p < 0.01` implement prediction 3 correctly.
+- **Probe selection** (lines 180–192) — The new world is correctly excluded from the old `copy` set. The shown configuration uses the energy rule and both standing arms.
+
+## Six predictions
+
+| Prediction | Assessment |
+|---|---|
+| 1. Both reruns reproduce | Well-defined, subject to the gate-reporting issue above. |
+| 2. E1X ≤5 | Clear and falsifiable. |
+| 3. E1 significantly above E1X | Correctly implemented. The probability estimate deserves reconsideration. |
+| 4. E1 rare slope ≥0.30 | Well-defined conditional on an estimable slope. |
+| 5. E1 rare slope below S0r | Specify explicitly that both estimates pool all runs. S0r is a descriptive benchmark because copying and swapping both differ. |
+| 6. X probe gradient <0 | Clear as a prediction of the estimated gradient’s sign. It does not demonstrate negative selection throughout the emergence runs. |
+
+**Predictions 2 and 3 are logically dependent.** Given 35 E1 establishments, any E1X count ≤5 guarantees prediction 3 under the specified exact McNemar test, even with zero overlap between established seeds. The least favourable discordance is `[35,5]`, giving approximately `p = 1.38 × 10⁻⁶`. Conditional on validity, the probability assigned to prediction 3 should therefore be at least that assigned to prediction 2. The current 70% versus 75% reverses that ordering.
+
+## Test coverage
+
+Lines 221–241 cover a useful short-run equivalence check and a perfectly assorted example. They do not exercise:
+
+- Multiple states with different means, where incorrect global centring would change the slope.
+- Isolated individuals, `nu < 2`, constant eligible genes, or zero pooled denominator.
+- Phase boundaries at 0.2 and 0.9.
+- Duplicate or missing stored seeds, failed reference reproduction, and undefined predictions.
+- Reading boundaries at 5/6 and 17/18.
+
+**Verdict:** The proposed run is informative for sensitivity to standing shuffling and for descriptive spatial assortment. I would amend the causal readings and the undefined-estimate handling before running. I found no visible error in the central regression arithmetic or McNemar construction.
+
+Review limited to the supplied diff. No repository exploration or execution performed.

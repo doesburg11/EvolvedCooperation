@@ -68,6 +68,8 @@ Output: data/probe_swapmatch.json.
 Set "copy" (asked for by the user 2026-12-27, with emerge_swap.py set "copy"; predictions there, written before
 running): band 0-0.2, pswap 1.0 plus lifetime copying of a random neighbour's genes, neutral at p 0.25, 0.5 and 1.0
 (arm T; at 1.0 also X) and rung 17b's energy rule at p 1.0 (arm T). Output: data/probe_copy.json.
+Set "copyx" (2026-12-27, with emerge_swap.py set "copyx"; predictions there): rung 17b's energy rule at p 1.0 with
+newborns swapped, arms T (same-batch reference for set "copy") and X. Output: data/probe_copyx.json.
 """
 
 from __future__ import annotations
@@ -168,6 +170,8 @@ WORLDS = {
     "17c_copy0.5_band0-0.2": (MS, lambda g: kw_17c_copy(g, 0.5, True), ("T",)),
     "17c_copy1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, True), ("T", "X")),
     "17c_copyE1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False), ("T",)),
+    # set "copyx" (appended): E1 with standing shuffled, and T again as a same-batch reference
+    "17c_copyxE1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False), ("T", "X")),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
        "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
@@ -180,7 +184,8 @@ SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band",
         "swapdose": [w for w in WORLDS if w.startswith("17c_swapdose")],
         "swapfine": [w for w in WORLDS if w.startswith("17c_swapfine")],
         "swapmatch": [w for w in WORLDS if w.startswith("17c_swapmatch")],
-        "copy": [w for w in WORLDS if w.startswith("17c_copy")]}
+        "copy": [w for w in WORLDS if w.startswith("17c_copy") and not w.startswith("17c_copyx")],
+        "copyx": [w for w in WORLDS if w.startswith("17c_copyx")]}
 
 
 def nb_stats(pos, G):

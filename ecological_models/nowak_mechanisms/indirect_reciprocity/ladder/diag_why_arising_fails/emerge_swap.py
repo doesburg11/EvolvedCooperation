@@ -100,6 +100,43 @@ Predictions (2026-12-27, before running):
   5. C1X at most 2 established ~85%;
   6. E1 at most 5 established ~85% (its copy rate is about half the birth rate).
 Output: data/emerge_swap_copy.jsonl and data/emerge_swap_copy.json. Run: `emerge_swap 28 copy`.
+
+Set "copyx" (asked for by the user 2026-12-27, after set "copy": E1 gave 35 of 200 established against 0 without
+copying, 0 to 1 predicted). Question: does copying a richer neighbour bring arising back without a working protection, and
+did like come to sit next to like during the runs? Arms (pswap 1.0 and rung 17b's rule at p 1.0 as in E1):
+  E1X   as E1 with standing shuffled (rung 17c's X arm), seeds 2000-2199;
+  E1v   E1 rerun on seeds 2000-2199 with relatedness recorded: must equal the stored E1 rows in every outcome field
+        (validity; the measurement reads the state and draws no random numbers);
+  S0r   rung 17c's own runs (no swap, no copying) on seeds 2000-2019 with relatedness recorded: must equal rung 17c's
+        stored T runs (identical_to_17c), as the reference for relatedness during runs with like next to like.
+Relatedness during runs (all three arms): at every immigration boundary (every 200 states, just before
+immigrants enter, and at the final state), the within-state regression of the mean help gene G of occupied Moore neighbours on own G
+(probe.nb_stats, the probe's measure), pooled within states as in probe.slope, by phase of the population mean G at that
+moment: rare (below 0.2), rising (0.2 to 0.9), common (0.9 or more); pooled over all runs of an arm, and for the rare
+phase also over established runs only. States in which all genes are equal add nothing. The estimand is pooled
+pre-immigration neighbour assortment while the population mean G was below 0.2 (states weighted by their gene
+variation, not an equal-run average); a value below 0.30 does not rule out short-lived assortment between samples, a
+value above it does not show that assortment caused establishment, and the established-only subset conditions on the
+outcome. S0r is a descriptive benchmark (it differs from E1 in both swap and copying).
+Registered reading of E1X (analyse_copyx.py, fixed before the run; revised after the Codex design review, before the
+run), only if E1v reproduces E1: 0-5 established: "establishment was strongly reduced when standing was shuffled";
+6-17: "establishment persisted at a reduced frequency under shuffled standing"; 18 or more: "at least half of E1's
+count persisted under shuffled standing" (with the direction against E1 stated). E1 against E1X tests shuffling standing
+given richer-neighbour copying; without a no-copy shuffled arm with the swap it does not show what copying does under
+shuffled standing, and shuffling removes standing's information but need not remove every effect of the mechanism.
+Stated with it: the paired McNemar test E1 against E1X, and whether E1's rare-phase relatedness reached 0.30.
+Predictions (2026-12-27, before running):
+  1. E1v equals the stored E1 rows on all 200 seeds and S0r equals rung 17c's stored runs on all 20 ~95%;
+  2. E1X at most 5 established ~75%;
+  3. E1 more established than E1X (exact two-sided McNemar paired by seed, p < 0.01) ~80% (implied by 2: with 35
+     established in E1 and at most 5 in E1X, p < 0.01 whatever the overlap);
+  4. E1's rare-phase relatedness during runs (all runs pooled) at least 0.30 ~30%;
+  5. E1's rare-phase relatedness below S0r's (both pooled over all runs) ~75%;
+  6. probe set "copyx" (weak band, everyone with a gene): E1 with standing shuffled has grad below 0 ~70% (the sign of
+     the probe's estimate, not selection throughout the emergence runs).
+Prediction 4 is unevaluable if E1's rare-phase estimate is undefined, prediction 5 if E1's or S0r's is; prediction 1
+is unevaluable if a rerun arm is incomplete without a mismatch.
+Output: data/emerge_swap_copyx.jsonl and data/emerge_swap_copyx.json. Run: `emerge_swap 28 copyx`.
 """
 
 from __future__ import annotations
@@ -123,13 +160,17 @@ S0_SEEDS = SEEDS[:20]
 RAW17C = Path.home() / "simulation_results" / "ir_rung17c"
 DATA = Path(__file__).resolve().parent / "data"
 PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
-         "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0}
-IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1.0, True), "E1": (1.0, False)}
-STAND = {"C1X": "X"}                              # standing arm of rung 17c (default "T")
+         "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0,
+         "E1X": 1.0, "E1v": 1.0, "S0r": 0.0}
+IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1.0, True), "E1": (1.0, False), "E1X": (1.0, False),
+        "E1v": (1.0, False)}
+STAND = {"C1X": "X", "E1X": "X"}                             # standing arm of rung 17c (default "T")
 S1V_SEEDS = SEEDS[:20]                            # set "copy": S1 rerun (no copying) must equal the stored S1 rows
 MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
 COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
 S1C_SEEDS = SEEDS[:20]
+RELATED = {"E1X", "E1v", "S0r"}                   # set "copyx": arms recording relatedness during the run
+PHASES = ((0.0, 0.2, "rare"), (0.2, 0.9, "rising"), (0.9, 1.01, "common"))
 REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
 
 
@@ -182,6 +223,8 @@ def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=F
             break
         t += gens
         st = L.state_of(out)
+        if "rel" in run:                          # set "copyx": relatedness of neighbours, read only
+            record_rel(run["rel"], st)
         if t >= states:
             state = st
             break
@@ -194,6 +237,24 @@ def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=F
     run["state"] = state
     run["next_block"] = j + 1 if run["extinct_at"] < 0 else states // block
     return run
+
+
+def record_rel(rel, st):
+    """Add one state's neighbour-relatedness sums (probe.nb_stats, centred as in probe.slope) to its phase by mean G.
+    Reads the state only."""
+    from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import probe as P
+    G, pos = np.asarray(st[7]), np.asarray(st[4])
+    if len(G) < 2 or len(np.unique(G)) < 2:
+        return
+    _, nu, sx, sy, sxy, sxx = P.nb_stats(pos, G)
+    if nu < 2:
+        return
+    mg = float(G.mean())
+    ph = next(name for lo, hi, name in PHASES if lo <= mg < hi)
+    r = rel[ph]
+    r[0] += sxy - sx * sy / nu
+    r[1] += sxx - sx * sx / nu
+    r[2] += 1
 
 
 def summarise_g(mean_g, extinct_at):
@@ -217,6 +278,8 @@ def job(a):
     imit = IMIT.get(arm_name)
     if imit is not None:
         run.update(attempts=0, copies=0, ind_states=0)
+    if arm_name in RELATED:
+        run["rel"] = {name: [0.0, 0.0, 0] for _, _, name in PHASES}
     while run["next_block"] * E.BLOCK < HORIZON and run["extinct_at"] < 0:
         run_block(STAND.get(arm_name, "T"), seed, run, pswap, states=HORIZON, swapmatch=arm_name in MATCHED,
                   swstat=swst, imit=imit)
@@ -227,7 +290,9 @@ def job(a):
                    attempts=run["attempts"], copies=run["copies"], ind_states=run["ind_states"])
     if swst is not None:
         res["swstat"] = swst.tolist()
-    if arm_name == "S0":
+    if "rel" in run:
+        res["rel"] = run["rel"]                   # per phase: [sum of centred xy, sum of centred xx, states used]
+    if arm_name in ("S0", "S0r"):
         ref = np.load(RAW17C / f"T_{seed}.npz")["mean_g"][:HORIZON]
         res["identical_to_17c"] = bool(np.array_equal(ref, run["mean_g"], equal_nan=True))
     return res
@@ -314,6 +379,45 @@ def main_copy(workers=28):
     print(json.dumps(summ, indent=1))
 
 
+def main_copyx(workers=28):
+    """Set "copyx": E1v (gate: must equal the stored E1 rows) and S0r (must equal rung 17c's stored runs) first, then
+    E1X on all seeds."""
+    DATA.mkdir(exist_ok=True)
+    out = DATA / "emerge_swap_copyx.jsonl"
+    e1_rows = [r for r in (json.loads(x) for x in (DATA / "emerge_swap_copy.jsonl").read_text().splitlines())
+               if r["arm"] == "E1"]
+    if sorted(r["seed"] for r in e1_rows) != list(SEEDS) or sum(r["established"] is not None for r in e1_rows) != 35:
+        raise RuntimeError("stored E1 rows are not seeds 2000-2199 once with 35 established: not started")
+    stored = {r["seed"]: r for r in e1_rows}
+    fields = ("extinct_at", "first_rise", "established", "high_at_end", "w_max", "w_end", "n_mean", "copies",
+              "attempts", "ind_states")
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        for r in ex.map(job, [("S0r", s) for s in S0_SEEDS] + [("E1v", s) for s in SEEDS]):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+        bad = [r["seed"] for r in res if (r["arm"] == "E1v" and any(r[k] != stored[r["seed"]][k] for k in fields))
+               or (r["arm"] == "S0r" and not r["identical_to_17c"])]
+        if bad:
+            raise RuntimeError(f"E1v or S0r differ from the stored runs (seeds {bad[:5]}): run invalid, E1X not started")
+        for r in ex.map(job, [("E1X", s) for s in SEEDS]):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    summ = {}
+    for a in ("S0r", "E1v", "E1X"):
+        rr = [r for r in res if r["arm"] == a]
+        summ[a] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+                       first_rise=sum(r["first_rise"] is not None for r in rr),
+                       established=sum(r["established"] is not None for r in rr),
+                       high_at_end=sum(r["high_at_end"] for r in rr),
+                       n_mean=float(np.mean([r["n_mean"] for r in rr])))
+    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
+    (DATA / "emerge_swap_copyx.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
+
+
 def main(workers=28):
     DATA.mkdir(exist_ok=True)
     jobs = [("S0", s) for s in S0_SEEDS] + [("S1", s) for s in SEEDS]
@@ -353,5 +457,7 @@ if __name__ == "__main__":
         main_match(w)
     elif len(sys.argv) > 2 and sys.argv[2] == "copy":
         main_copy(w)
+    elif len(sys.argv) > 2 and sys.argv[2] == "copyx":
+        main_copyx(w)
     else:
         main(w)
