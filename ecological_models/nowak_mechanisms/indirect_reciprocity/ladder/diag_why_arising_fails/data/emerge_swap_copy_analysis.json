@@ -1,0 +1,97 @@
+{
+ "valid": true,
+ "runs": {
+  "C0.25": 200,
+  "C0.5": 200,
+  "C1": 200,
+  "C1X": 200,
+  "E1": 200,
+  "S1v": 20
+ },
+ "arms": {
+  "C0.25": {
+   "established": 0,
+   "first_rise": 1,
+   "extinct": 0,
+   "n_mean": 96.26740625000001,
+   "copies_per_ind_state": 0.23638247806486073,
+   "probe_r": 0.1520469731474383,
+   "probe_grad": -5.91760710950888,
+   "probe_grad_se": 1.3119647577518874
+  },
+  "C0.5": {
+   "established": 0,
+   "first_rise": 2,
+   "extinct": 0,
+   "n_mean": 96.36828750000001,
+   "copies_per_ind_state": 0.4729365878688647,
+   "probe_r": 0.2214887696518925,
+   "probe_grad": -12.805689003539497,
+   "probe_grad_se": 1.1802298424261113
+  },
+  "C1": {
+   "established": 0,
+   "first_rise": 0,
+   "extinct": 0,
+   "n_mean": 96.54424999999999,
+   "copies_per_ind_state": 0.9463969381672465,
+   "probe_r": 0.04993910780665047,
+   "probe_grad": -16.898778418520013,
+   "probe_grad_se": 0.9453721568344059
+  },
+  "C1X": {
+   "established": 0,
+   "first_rise": 0,
+   "extinct": 0,
+   "n_mean": 96.67646875,
+   "copies_per_ind_state": 0.9466773824102619,
+   "probe_r": 0.039096677220279125,
+   "probe_grad": -18.299065647914162,
+   "probe_grad_se": 0.8243674355042696
+  },
+  "E1": {
+   "established": 35,
+   "first_rise": 115,
+   "extinct": 0,
+   "n_mean": 128.02511875,
+   "copies_per_ind_state": 0.12685634395310927,
+   "probe_r": 0.07014404797198318,
+   "probe_grad": 13.149419994746784,
+   "probe_grad_se": 0.8404658397925223
+  }
+ },
+ "S1_established": 0,
+ "ref_17c_established": 75,
+ "mcnemar_C1_vs_S1": {
+  "discordant": [
+   0,
+   0
+  ],
+  "p": 1.0
+ },
+ "mcnemar_17c_vs_C1": {
+  "discordant": [
+   75,
+   0
+  ],
+  "p": 5.293955920339377e-23
+ },
+ "mcnemar_C1_vs_C1X": {
+  "discordant": [
+   0,
+   0
+  ],
+  "p": 1.0
+ },
+ "predictions": {
+  "p1_probe_r_C1_at_least_030": false,
+  "p2_probe_r_rises_with_rate": false,
+  "p3_C1_at_least_20": false,
+  "p4_C1_more_than_S1_p05": false,
+  "p5_C1X_at_most_2": true,
+  "p6_E1_at_most_5": false
+ },
+ "reading": "no detectable improvement over S1; the probe's relatedness for C1 did not reach 0.30 (measured in the probe, not in the emergence runs)",
+ "note_C1X": "at most 5 established with standing shuffled",
+ "cpu_hours": 52.73086506648747
+}

@@ -1,0 +1,60 @@
+## Smaller issues
+
+- **README.md:567** — The supplied count is for \(w_{\rm end}\geq0.5\). Write “at least half” instead of “above half.” The claim that the 35 established runs ended near 1.0 is not independently verifiable from the supplied summary.
+- **README.md:568** — The rounded range excludes the actual maximum of 156,386. Add “approximately” or give the exact range 62,001–156,386.
+- **README.md:594–595** — The supplied output establishes 0.127 copies per individual-state, but provides no measured birth rate. The comparison with births needs that figure, particularly because the registration anticipated copying at about half the birth rate.
+- **README.md:599–603** — The explanation that richer individuals are preferentially copied follows from the rule. The proposed helper-to-energy pathway is appropriately labelled untested, but “which part of the energy difference makes helpers richer” presupposes that helpers were richer. Whether helpers carried more energy is itself untested in the supplied results.
+
+## Registered verdicts and numbers
+
+**All six prediction verdicts are correct**, including the distinction between the C1 prediction of at least 20 established and the registered reading’s threshold of 38 for largely restored arising.
+
+| Prediction | Observed | Verdict |
+|---|---:|---|
+| C1 probe r ≥ 0.30 | 0.050 | Not met |
+| Strictly increasing r | 0.152, 0.221, 0.050 | Not met |
+| C1 ≥ 20 established | 0 | Not met |
+| C1 significantly above S1 | p = 1 | Not met |
+| C1X ≤ 2 established | 0 | Met |
+| E1 ≤ 5 established | 35 | Not met |
+
+**README.md:584** correctly reproduces the registered C1 reading from `analyse_copy.py:30–45`. The paired comparisons and reported p-values agree with the supplied output. E1’s additional comparison is correctly marked unregistered. The table agrees with the supplied figures to rounding precision, apart from quantities absent from the supplied summary.
+
+The central empirical finding stands. Neutral copying produced no establishments at any tested rate, while energy-biased copying produced 35/200. The main overclaim is interpreting that result as evidence that assortment was unnecessary during emergence.
+tokens used
+28,757
+## Material issues
+
+1. **README.md:596–597, 608–609 — Entry check 11 is challenged, not disproved.** E1 established in 35/200 runs despite low relatedness in the separate probe (0.07). Relatedness during emergence was never measured. The conclusion that copying the richer neighbour “worked without it” is therefore too strong. Assortment could still have developed during emergence, particularly in the successful runs. Suggested wording:
+
+   > E1 shows that low relatedness in the weak-helping probe does not rule out arising. Whether like sits next to like during emergence in E1 remains unknown.
+
+2. **README.md:590 — Wrong direction of effect for C0.25.** The gradient was −5.92 against −7.92 without copying, so selection was *less* negative at the lowest rate. The blanket statement that copying made selection more negative is incorrect. All three gradients were negative, but only the two higher rates had more negative point estimates than S1.
+
+3. **README.md:591–592 — The paper analogy is rejected too strongly.** The registration (`emerge_swap.py:83–84`) says approximately **1.1** copies per individual-state were needed for relatedness 0.30. C1 achieved **0.946**, below that estimate. The observed 0.05 and the nonmonotonic response are poor support for the analogy, but the specified rate was never reached. Say that the analogy predicted the observed pattern poorly, without claiming its numerical threshold was directly tested and falsified.
+
+4. **README.md:604–607 — Ohtsuki comparison needs a stronger qualification.** The \(b/c>k+2\) expression is appropriate for the classic imitation rule under weak selection on regular graphs. Substituting mean occupied degree 2.6 into that condition is only a heuristic here. E1 also differs in its copying rule (pairwise comparison of carried energy), changing neighbourhoods and demographic dynamics, besides standing. The result contradicts the paper check’s expectation, but does not constitute a counterexample to Ohtsuki’s result.
+
+## Smaller issues
+
+- **README.md:567** — The supplied count is for \(w_{\rm end}\geq0.5\). Write “at least half” instead of “above half.” The claim that the 35 established runs ended near 1.0 is not independently verifiable from the supplied summary.
+- **README.md:568** — The rounded range excludes the actual maximum of 156,386. Add “approximately” or give the exact range 62,001–156,386.
+- **README.md:594–595** — The supplied output establishes 0.127 copies per individual-state, but provides no measured birth rate. The comparison with births needs that figure, particularly because the registration anticipated copying at about half the birth rate.
+- **README.md:599–603** — The explanation that richer individuals are preferentially copied follows from the rule. The proposed helper-to-energy pathway is appropriately labelled untested, but “which part of the energy difference makes helpers richer” presupposes that helpers were richer. Whether helpers carried more energy is itself untested in the supplied results.
+
+## Registered verdicts and numbers
+
+**All six prediction verdicts are correct**, including the distinction between the C1 prediction of at least 20 established and the registered reading’s threshold of 38 for largely restored arising.
+
+| Prediction | Observed | Verdict |
+|---|---:|---|
+| C1 probe r ≥ 0.30 | 0.050 | Not met |
+| Strictly increasing r | 0.152, 0.221, 0.050 | Not met |
+| C1 ≥ 20 established | 0 | Not met |
+| C1 significantly above S1 | p = 1 | Not met |
+| C1X ≤ 2 established | 0 | Met |
+| E1 ≤ 5 established | 35 | Not met |
+
+**README.md:584** correctly reproduces the registered C1 reading from `analyse_copy.py:30–45`. The paired comparisons and reported p-values agree with the supplied output. E1’s additional comparison is correctly marked unregistered. The table agrees with the supplied figures to rounding precision, apart from quantities absent from the supplied summary.
+
+The central empirical finding stands. Neutral copying produced no establishments at any tested rate, while energy-biased copying produced 35/200. The main overclaim is interpreting that result as evidence that assortment was unnecessary during emergence.

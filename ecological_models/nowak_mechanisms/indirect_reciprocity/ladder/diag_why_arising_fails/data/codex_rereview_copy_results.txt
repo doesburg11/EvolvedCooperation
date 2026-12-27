@@ -1,0 +1,25 @@
+   117	+  runs is not known.
+   118	+- **Limits:**
+   119	+  - one world and one horizon;
+   120	+  - one rate and one rule for E1;
+   121	+  - no E1 control with standing shuffled;
+   122	+  - relatedness only from the probe;
+   123	+  - a diagnostic, not a level test.
+   124	+
+   125	@@ -648,0 +747,6 @@ Reading (band fixed before the run: 38 or more):
+   126	+- **Copying (section 3i), proposal (2026-12-27):** in the paper check (like_with_like_in_ppg section 6) a clear answer
+   127	+  ~60%; registered predictions 20-85%, one of six met. **Outcome:** a clear answer for neutral copying (no help to
+   128	+  arising), and an unexpected one for copying the richer neighbour (35 of 200; at most 5 predicted at ~85%). The
+   129	+  predictions were too pessimistic about payoff-biased copying and too optimistic about neutral copying raising
+   130	+  relatedness. Level 3 from it ~5%, unchanged, and PredPreyGrass level 1 ~0.7%, unchanged: it opens a second route
+   131	+  in the grid, but the route is untested without standing and in PredPreyGrass.
+
+codex
+All four material points and the smaller scientific concerns are resolved in section 3i. No new material overclaim found.
+
+One minor issue remains in `copy_diff.txt` lines 9–10 (`like_with_like_in_ppg/README.md`): “predicted the pattern poorly well” is contradictory. Delete “well.”
+tokens used
+28,833
+All four material points and the smaller scientific concerns are resolved in section 3i. No new material overclaim found.
+
+One minor issue remains in `copy_diff.txt` lines 9–10 (`like_with_like_in_ppg/README.md`): “predicted the pattern poorly well” is contradictory. Delete “well.”
