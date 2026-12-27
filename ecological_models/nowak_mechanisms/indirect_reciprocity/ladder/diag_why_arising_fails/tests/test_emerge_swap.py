@@ -43,5 +43,15 @@ def test_summarise_g():
 
 
 def test_arms():
-    assert ES.PSWAP == {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0}
+    assert ES.PSWAP == {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
+                        "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0}
     assert ES.MATCHED == {"M1"} and ES.kw(5, 1.0, True)["swapmatch"] is True and "swapmatch" not in ES.kw(5, 1.0)
+
+
+def test_copy_arms_defined():
+    for a in ("C0.25", "C0.5", "C1", "C1X", "E1", "S1v"):
+        assert ES.PSWAP[a] == 1.0
+    assert ES.IMIT["E1"] == (1.0, False) and ES.IMIT["C1"] == (1.0, True) and ES.STAND["C1X"] == "X"
+    k = ES.kw(10, 1.0, imit=(0.5, True))
+    assert k["imit_p"] == 0.5 and k["imit_neutral"] is True and k["pswap"] == 1.0
+    assert ES.kw(10, 1.0).get("imit_p", 0.0) == 0.0 and "imit_neutral" not in ES.kw(10, 1.0)

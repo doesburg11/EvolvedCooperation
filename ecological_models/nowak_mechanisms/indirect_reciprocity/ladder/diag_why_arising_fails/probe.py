@@ -65,6 +65,9 @@ it): band 0-0.2, pswap 1.0 with swapmatch (partner of the same strategy and near
 clones share their genes exactly, so the partner is in practice a member of the same founder lineage. Prediction: r at
 least 0.40 (summary r of the world, arm T; 0.46 unswapped, -0.01 with the random swap) ~70%; grad_mean above 0 ~60%.
 Output: data/probe_swapmatch.json.
+Set "copy" (asked for by the user 2026-12-27, with emerge_swap.py set "copy"; predictions there, written before
+running): band 0-0.2, pswap 1.0 plus lifetime copying of a random neighbour's genes, neutral at p 0.25, 0.5 and 1.0
+(arm T; at 1.0 also X) and rung 17b's energy rule at p 1.0 (arm T). Output: data/probe_copy.json.
 """
 
 from __future__ import annotations
@@ -113,6 +116,13 @@ def kw_17c_swap(g, pswap):
     return k
 
 
+def kw_17c_copy(g, p, neutral):
+    """Set "copy": every newborn swapped to a random cell (pswap 1.0), then lifetime copying of a neighbour's genes."""
+    k = kw_17c_swap(g, 1.0)
+    k.update(imit_p=float(p), imit_neutral=bool(neutral))
+    return k
+
+
 def kw_17c_swapmatch(g, pswap):
     k = kw_17c_swap(g, pswap)
     k["swapmatch"] = True
@@ -153,18 +163,24 @@ WORLDS = {
     "17c_swapfine0.1_band0-0.2": (MS, lambda g: kw_17c_swap(g, 0.1), ("T",)),
     # set "swapmatch" (appended)
     "17c_swapmatch1.0_band0-0.2": (MS, lambda g: kw_17c_swapmatch(g, 1.0), ("T",)),
+    # set "copy" (appended)
+    "17c_copy0.25_band0-0.2": (MS, lambda g: kw_17c_copy(g, 0.25, True), ("T",)),
+    "17c_copy0.5_band0-0.2": (MS, lambda g: kw_17c_copy(g, 0.5, True), ("T",)),
+    "17c_copy1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, True), ("T", "X")),
+    "17c_copyE1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False), ("T",)),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
        "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
        "17c_swap0_band0.4-0.6": 0.4, "17c_swap1.0_band0.4-0.6": 0.4}
-SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band", "17c_swap"))],
+SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band", "17c_swap", "17c_copy"))],
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
         "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
         "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w],
         "swap": [w for w in WORLDS if w.startswith("17c_swap") and not w.startswith(("17c_swapdose", "17c_swapfine", "17c_swapmatch"))],
         "swapdose": [w for w in WORLDS if w.startswith("17c_swapdose")],
         "swapfine": [w for w in WORLDS if w.startswith("17c_swapfine")],
-        "swapmatch": [w for w in WORLDS if w.startswith("17c_swapmatch")]}
+        "swapmatch": [w for w in WORLDS if w.startswith("17c_swapmatch")],
+        "copy": [w for w in WORLDS if w.startswith("17c_copy")]}
 
 
 def nb_stats(pos, G):

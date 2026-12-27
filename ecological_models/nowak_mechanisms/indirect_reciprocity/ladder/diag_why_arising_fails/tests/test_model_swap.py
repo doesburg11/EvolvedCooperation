@@ -167,3 +167,33 @@ def test_swstat_counters_wiring():
     assert abs(mt[2] / mt[1] - r[2] / r[1]) < 1.0                      # mean move about the same
     with pytest.raises(ValueError):
         run(MS, pswap=1.0, gens=5, swstat=np.zeros(3))
+
+
+def test_copy_off_identity_and_validation():
+    # imit_p 0: the copy flag is refused; imit_p > 0 with neutral copying changes the run, reproducibly
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, gens=5, imit_neutral=True)
+    a = run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_neutral=True)
+    b = run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_neutral=True)
+    assert same(a, b)
+    assert not same(a, run(MS, pswap=1.0, gens=300))
+    assert not same(a, run(MS, pswap=1.0, gens=300, imit_p=1.0))
+
+
+def test_neutral_imitate_copies_every_attempt_with_a_neighbour():
+    W, H = 8, 8
+    rng = np.random.default_rng(0)
+    cells = rng.choice(W * H, 30, replace=False).astype(np.int64)
+    grid = -np.ones(W * H, np.int64)
+    grid[cells] = np.arange(30)
+    G = rng.random(30)
+    Bg = rng.random(30)
+    En = np.full(30, 5.0)                           # equal energy: rung 17b's rule would copy nobody
+    row = np.zeros(2, np.int64)
+    assert MS.imitate(G.copy(), Bg.copy(), En, cells, grid, W, H, 1.0, 4.0, row, False) == 0 and row[1] == 0
+    nb = np.empty(8, np.int64)
+    with_nb = sum(any(grid[nb[u]] >= 0 for u in range(MS.neighbours(cells[i], W, H, nb))) for i in range(30))
+    row = np.zeros(2, np.int64)
+    G2, B2 = G.copy(), Bg.copy()
+    assert MS.imitate(G2, B2, En, cells, grid, W, H, 1.0, 4.0, row, True) == 0
+    assert row[0] == 30 and row[1] == with_nb

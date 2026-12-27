@@ -42,7 +42,7 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"] + P.SETS["swapfine"] + P.SETS["swapmatch"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"] + P.SETS["swapfine"] + P.SETS["swapmatch"] + P.SETS["copy"]) == sorted(P.WORLDS)
 
 
 def test_bands_same_world_as_17c():

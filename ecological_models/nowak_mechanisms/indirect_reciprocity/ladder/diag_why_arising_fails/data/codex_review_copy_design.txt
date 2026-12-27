@@ -1,0 +1,40 @@
+## Material issues
+
+1. **The C1X veto overclaims what the control establishes.** `copy_diff.txt:24–26`, `analyse_copy.py:30–33`. Suppose C1 establishes in 75/200 runs and C1X in 6/200. The registered reading says “not attributable to standing,” despite a potentially substantial standing effect. Conversely, C1X alone cannot establish that copying caused emergence under shuffled standing because there is no corresponding no-copy X control. Report the C1X count independently, compare C1 against C1X by paired seed, and retain the C1 restoration bands regardless of C1X. The current veto conflates whether standing is necessary with whether it contributes.
+
+2. **The low-count band can conceal statistically significant restoration.** `copy_diff.txt:27–30,35`, `analyse_copy.py:34–37,79`. Against S1's 0/200, six C1 establishments already give exact two-sided McNemar \(p=0.03125\). At ten, \(p=0.001953125\). Thus prediction 4 can pass while the reading says copying was “not enough.” Distinguish evidence of improvement over S1 from reaching the chosen restoration target. Likewise, 38/200 supports “recovered at least half the observed establishment count,” while “largely stood in for descent” suggests stronger functional equivalence than the threshold establishes.
+
+3. **The relatedness interpretation exceeds what the probe measures.** `copy_diff.txt:27–29,240–242`, `analyse_copy.py:34–36`. The separate probe measures relatedness in the 0–0.2 gene band. It does not establish that the emergence trajectories attained or maintained that relatedness during the relevant selection window. Moreover, the copying intervention changes transmission and drift alongside assortment. A defensible negative reading is “C1 reached the probe relatedness target but established in at most 10/200 runs.” The proposed dilution explanation is appropriately labelled plausible, provided it remains explicitly untested.
+
+4. **Validity permits a failed copying intervention.** `analyse_copy.py:47–54,57–68`. Every copy arm could record zero attempts and zero copies with positive individual-states and still pass. The registration could then interpret an ineffective intervention as evidence against copying. For C1, C1X and E1, require attempts equal individual-states, given the stated counter semantics and \(p=1\). Require attempts ≤ individual-states throughout, and check that copying actually occurred at the arm level. Also validate finite probe relatedness before assigning a reading. A NaN currently takes the below-0.30 branch.
+
+5. **The historical S1 validity check is vulnerable to stale analysis.** `analyse_copy.py:43–54,59`. The dictionary silently collapses duplicate S1 seeds, and `prev["valid"]` describes a previously analysed file. Only the first 20 current S1 rows are compared with S1v. Changed outcomes among the remaining 180 can silently alter the McNemar comparison while validation passes. Validate current S1 seed multiplicity and recompute its registered zero establishments directly. The S1v comparison itself is structurally correct provided `AM.FIELDS` contains only deterministic outcome fields.
+
+## Minor issues
+
+6. **The S1v check runs only after the entire workload.** `copy_diff.txt:128–146`. Putting S1v first in `ex.map` does not gate submission of the experimental arms. A baseline mismatch can therefore waste the full run. Validate the 20 reruns before launching the remaining jobs.
+
+7. **The tests do not establish preservation of the historical positive-imitation random stream.** `copy_diff.txt:318–345`. They establish neutral reproducibility, divergence from other modes and equal-energy behaviour. S1v exercises imitation disabled. A fixed historical positive-imitation trajectory would cover the remaining regression risk.
+
+8. **Prediction 4 depends on an unverified helper convention.** `analyse_copy.py:71,79`. The direction is correct only if `AM.mcnemar` returns first-only successes in `discordant[0]`. Comparing the establishment totals directly for direction and using the helper for the two-sided p-value removes this dependency. The helper implementation was outside the supplied files.
+
+## Checks passed by inspection
+
+- **Neutral branch** — `copy_diff.txt:188–203,224–230`. Both genes come from the pre-imitation snapshots, preventing within-state copying cascades. The neutral branch records the source and copy, bypasses the energy decision and consumes no second draw. With `neutral=False`, the existing random-draw sequence is unchanged in the shown code.
+- **Arm routing** — `copy_diff.txt:47–65,77–87,104–115,265–268`. C1X receives X, all other arms receive T, E1 retains energy-dependent imitation, and S1v receives no imitation override. Initial and continuation calls both receive the intended parameters.
+- **Counter alignment** — `copy_diff.txt:89–96,226–230`. Summing all imitation rows against `counts[1:,2]` correctly pairs each imitation step with its post-spatial population. No apparent off-by-one error given the supplied output contract.
+- **Registration implementation** — `analyse_copy.py:28–37,75–82`. The numerical bands and six predictions match the written registration, subject to the McNemar direction convention above.
+
+Static review only. No code was run, and no files beyond the two supplied were inspected.
+=== Targeted re-review ===
+1. **Partially resolved.** C1X no longer vetoes the reading, but `analyse_copy.py:100` still attributes helping to copying without a no-copy X control, contradicting `copy_diff2.txt:28–30`.
+2. **Resolved.** Detectable low-band improvement is distinguished, and restoration is explicitly benchmarked (`analyse_copy.py:35–42`).
+3. **Resolved.** Relatedness is confined to the probe and dilution labelled untested (`copy_diff2.txt:27–31`).
+4. **Resolved.** Positive copying per arm, full attempts at p=1 and finite relatedness are checked (`analyse_copy.py:62–69`).
+5. **Resolved.** Stored S1 seed coverage and zero establishments are rechecked (`analyse_copy.py:66–67`).
+6. **Resolved.** S1v gates submission of copy jobs (`copy_diff2.txt:136–142`).
+7. **Resolved** by the reported four-run equivalence check, although it remains a one-off check.
+8. **Resolved.** Argument order agrees with the supplied discordance convention (`analyse_copy.py:87–91`).
+
+**No additional material defects found.**
+=== Old-path check (one-off, 2026-12-27): imit_neutral off equals the pre-change model_swap.py on 4 runs (imit_p 0.2/1.0 x pswap 0/1, seed 7, 1500 states): True True True True ===

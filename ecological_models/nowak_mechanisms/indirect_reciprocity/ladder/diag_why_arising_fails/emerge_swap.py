@@ -68,6 +68,38 @@ neighbours over the whole run. Predictions (2026-12-26, before running):
   - M1 fewer established than rung 17c's 75 (exact McNemar paired by seed, two-sided, p < 0.05) ~50%;
   - M1's mean |G key change| per cell below a fifth of S1c's ~70%.
 Output: data/emerge_swap_match.jsonl and data/emerge_swap_match.json. Run: `emerge_swap 28 match`.
+
+Set "copy" (asked for by the user 2026-12-27, reopening the closed probe for this set only; PredPreyGrass
+research_notes/like_with_like_in_ppg section 4b): can copying a neighbour's genes stand in for descent? Every arm has
+S1's mixing (pswap 1.0: every newborn exchanges cells with a random individual; S1 had 0 of 200 established, relatedness
+about 0) and, after each state's spatial step, lifetime copying (model_swap imit_p, imit_neutral): each individual,
+with probability p, picks a random occupied Moore neighbour and copies its genes (G, Bg).
+  C0.25, C0.5, C1  neutral copying (whatever the neighbour's energy) at p 0.25, 0.5, 1.0, standing intact (T);
+  C1X              as C1 with standing shuffled (rung 17c's X arm): copying without a working protection;
+  E1               rung 17b's rule (copy only a neighbour with more carried energy, with probability min(1, d / 4))
+                   at p 1.0, standing intact;
+  S1v              S1 rerun on seeds 2000-2019 (no copying): must equal the stored S1 rows (validity).
+Seeds 2000-2199 per copy arm, horizon 160,000 states. A timing check before registering (seed 2100, 2,000 states, not
+an outcome) gave 0.95 copies per individual-state in C1 and 0.05 in E1. The paper analogy of the note (a copy counts
+as a local birth) asked for about 1.1 copies per individual-state for relatedness 0.3 with births scattered.
+Relatedness of neighbours and the probe's selection gradient from probe.py set "copy".
+Registered reading of C1 (analyse_copy.py), fixed before the run and revised after the Codex design review (also
+before the run): 38 or more established (half of rung 17c's 75): arising largely restored with copying and standing
+intact; 11-37: partly restored; at most 10 with C1 above S1 by the McNemar test (p < 0.05): a small but detectable
+improvement; otherwise no detectable improvement. Stated with it: whether the probe's relatedness for C1 reached 0.30
+(measured in the probe, not in the emergence runs). C1X is reported on its own and against C1 (paired McNemar); it
+does not veto the reading, and without a no-copy X arm in this set (rung 17c's X had 0 of 200 without the swap) it
+does not show what copying alone does. Not tested here: why copying does or does not work (one untested idea: genes
+spreading mostly by neutral copying dilutes selection through births). The S1v reruns run first and gate the copy
+arms. A diagnostic, not a level test.
+Predictions (2026-12-27, before running):
+  1. probe r for C1 (arm T) at least 0.30 ~40%;
+  2. probe r rises with the copying rate (C0.25 < C0.5 < C1) ~85%;
+  3. C1 at least 20 established ~20%;
+  4. C1 more established than S1 (exact two-sided McNemar paired by seed, p < 0.05) ~40%;
+  5. C1X at most 2 established ~85%;
+  6. E1 at most 5 established ~85% (its copy rate is about half the birth rate).
+Output: data/emerge_swap_copy.jsonl and data/emerge_swap_copy.json. Run: `emerge_swap 28 copy`.
 """
 
 from __future__ import annotations
@@ -90,22 +122,28 @@ SEEDS = tuple(range(2000, 2200))
 S0_SEEDS = SEEDS[:20]
 RAW17C = Path.home() / "simulation_results" / "ir_rung17c"
 DATA = Path(__file__).resolve().parent / "data"
-PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0}
+PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
+         "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0}
+IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1.0, True), "E1": (1.0, False)}
+STAND = {"C1X": "X"}                              # standing arm of rung 17c (default "T")
+S1V_SEEDS = SEEDS[:20]                            # set "copy": S1 rerun (no copying) must equal the stored S1 rows
 MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
 COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
 S1C_SEEDS = SEEDS[:20]
 REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
 
 
-def kw(gens, pswap, swapmatch=False):
+def kw(gens, pswap, swapmatch=False, imit=None):
     k = L._kw(gens)
     k.update(pdisp=0.0, pswap=float(pswap))
     if swapmatch:
         k["swapmatch"] = True
+    if imit is not None:                          # set "copy": (imit_p, neutral)
+        k.update(imit_p=float(imit[0]), imit_neutral=bool(imit[1]))
     return k
 
 
-def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=False, swstat=None):
+def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=False, swstat=None, imit=None):
     """rung17c_emergence/emergence.py run_block, copied; only the model (MS) and its keywords (pswap) differ."""
     if run["extinct_at"] >= 0 or run["next_block"] * block >= states:
         return run
@@ -121,17 +159,23 @@ def run_block(arm, seed, run, pswap, block=E.BLOCK, states=E.STATES, swapmatch=F
             if t != 0:
                 raise RuntimeError("missing state")
             out = MS.run_sp(R17.Q, R17.O, R17.E, R17.A, E.MU, E.START, V._arm(arm), E.block_seed(seed, j), E.GRID,
-                            return_state=True, **kw(gens, pswap, swapmatch), swstat=swstat)
+                            return_state=True, **kw(gens, pswap, swapmatch, imit), swstat=swstat)
             c0 = np.asarray(out[0])[0]
             if not (c0[0] == E.N and c0[1] == 0 and c0[2] == E.N):
                 raise RuntimeError("start does not match rung 17c")
         else:
             out = MS.run_sp(R17.Q, R17.O, R17.E, R17.A, E.MU, None, V._arm(arm), E.block_seed(seed, j), E.GRID,
-                            return_state=True, init=state, reseed=first, **kw(gens, pswap, swapmatch), swstat=swstat)
+                            return_state=True, init=state, reseed=first, **kw(gens, pswap, swapmatch, imit),
+                            swstat=swstat)
         first = False
         gs = np.asarray(out[22])
         run["mean_g"][t:t + gens] = gs[1:, 0]
         run["n"].append(float(np.asarray(out[0])[-1][2]))
+        if "copies" in run:                       # set "copy": attempts, copies, individual-states
+            im = np.asarray(out[26])
+            run["attempts"] += int(im[:, 0].sum())
+            run["copies"] += int(im[:, 1].sum())
+            run["ind_states"] += int(np.asarray(out[0])[1:, 2].sum())
         if out[10] >= 0:
             run["extinct_at"] = t + int(out[10])
             state = None
@@ -170,10 +214,17 @@ def job(a):
     t0 = time.process_time()
     run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(HORIZON, np.nan, np.float32), n=[])
     swst = np.zeros(7) if arm_name in COUNTED else None
+    imit = IMIT.get(arm_name)
+    if imit is not None:
+        run.update(attempts=0, copies=0, ind_states=0)
     while run["next_block"] * E.BLOCK < HORIZON and run["extinct_at"] < 0:
-        run_block("T", seed, run, pswap, states=HORIZON, swapmatch=arm_name in MATCHED, swstat=swst)
+        run_block(STAND.get(arm_name, "T"), seed, run, pswap, states=HORIZON, swapmatch=arm_name in MATCHED,
+                  swstat=swst, imit=imit)
     res = dict(arm=arm_name, seed=seed, pswap=pswap, cpu_s=time.process_time() - t0,
                n_mean=float(np.mean(run["n"])), **summarise_g(run["mean_g"], run["extinct_at"]))
+    if imit is not None:
+        res.update(imit_p=imit[0], imit_neutral=imit[1], standing=STAND.get(arm_name, "T"),
+                   attempts=run["attempts"], copies=run["copies"], ind_states=run["ind_states"])
     if swst is not None:
         res["swstat"] = swst.tolist()
     if arm_name == "S0":
@@ -228,6 +279,41 @@ def main_match(workers=28):
     print(json.dumps(summ, indent=1))
 
 
+def main_copy(workers=28):
+    """Set "copy": arms C0.25, C0.5, C1, C1X, E1 on all seeds, plus S1v (S1 rerun) on S1V_SEEDS, which must match the
+    stored S1 rows (imit_p 0: no draws for copying)."""
+    DATA.mkdir(exist_ok=True)
+    arms = ("C1", "C1X", "E1", "C0.5", "C0.25")
+    out = DATA / "emerge_swap_copy.jsonl"
+    stored = {r["seed"]: r for r in (json.loads(x) for x in (DATA / "emerge_swap.jsonl").read_text().splitlines())
+              if r["arm"] == "S1"}
+    fields = ("extinct_at", "first_rise", "established", "high_at_end", "w_max", "w_end", "n_mean")
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        for r in ex.map(job, [("S1v", s) for s in S1V_SEEDS]):          # gate: S1v must equal the stored S1 rows
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+        if not all(all(r[k] == stored[r["seed"]][k] for k in fields) for r in res):
+            raise RuntimeError("S1v differs from the stored S1 rows: run invalid, copy arms not started")
+        for r in ex.map(job, [(a, s) for a in arms for s in SEEDS]):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    summ = {}
+    for a in arms:
+        rr = [r for r in res if r["arm"] == a]
+        summ[a] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+                       first_rise=sum(r["first_rise"] is not None for r in rr),
+                       established=sum(r["established"] is not None for r in rr),
+                       high_at_end=sum(r["high_at_end"] for r in rr),
+                       n_mean=float(np.mean([r["n_mean"] for r in rr])),
+                       copies_per_ind_state=sum(r["copies"] for r in rr) / max(1, sum(r["ind_states"] for r in rr)))
+    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
+    (DATA / "emerge_swap_copy.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
+
+
 def main(workers=28):
     DATA.mkdir(exist_ok=True)
     jobs = [("S0", s) for s in S0_SEEDS] + [("S1", s) for s in SEEDS]
@@ -265,5 +351,7 @@ if __name__ == "__main__":
         main_dose(w, arms=("S0.05", "S0.1"), name="fine")
     elif len(sys.argv) > 2 and sys.argv[2] == "match":
         main_match(w)
+    elif len(sys.argv) > 2 and sys.argv[2] == "copy":
+        main_copy(w)
     else:
         main(w)
