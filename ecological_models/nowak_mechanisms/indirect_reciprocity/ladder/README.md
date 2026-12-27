@@ -72,8 +72,9 @@
 > (relatedness about 0.3 or more) and standing intact.
 > Reopened for one set (2026-12-27, `emerge_swap.py` set `copy`): with every newborn mixed, neutral copying of a random
 > neighbour's genes gave 0 of 200 established at each of three rates, while copying only a neighbour with more energy
-> (rung 17b's rule) gave 35 of 200, at a probe relatedness of only 0.07 (not measured during those runs); not tested
-> without standing.
+> (rung 17b's rule) gave 35 of 200, at a probe relatedness of only 0.07. Set `copyx`: with standing shuffled 0 of 200, and relatedness of
+> neighbours during the runs about 0.08 while helping was rare (0.44 in rung 17c's own runs): a second route, at low
+> sampled relatedness, seen only with standing intact.
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

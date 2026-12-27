@@ -1,0 +1,30 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "S0r": {
+   "runs": 20,
+   "extinct": 0,
+   "first_rise": 11,
+   "established": 10,
+   "high_at_end": 11,
+   "n_mean": 147.4805625
+  },
+  "E1v": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 115,
+   "established": 35,
+   "high_at_end": 74,
+   "n_mean": 128.02511875
+  },
+  "E1X": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 0,
+   "established": 0,
+   "high_at_end": 0,
+   "n_mean": 105.24674375000001
+  },
+  "cpu_hours": 27.452450275180002
+ }
+}

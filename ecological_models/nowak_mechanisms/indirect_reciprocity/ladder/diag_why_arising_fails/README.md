@@ -4,7 +4,7 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
-**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for set `copy` only, below) (conclusion in the note): in rung 17c's world helping arose from none only
+**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx` only, below) (conclusion in the note): in rung 17c's world helping arose from none only
 where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
 0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
 
@@ -107,17 +107,28 @@ in for descent; copying by energy was associated with partial arising at low rel
 during the runs); whether it needs standing was not tested. 52.7 CPU-hours; systemd units `ir-copy-emerge`, `ir-copy-probe`; analysis
 `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`. Write-up: PredPreyGrass note section 3i.
 
-**Files.**
+**Copying the richer neighbour with standing shuffled (`emerge_swap.py` set `copyx`, asked for by the user 2026-12-27).**
+E1 with standing shuffled (E1X, 200 seeds); E1 rerun (E1v) and rung 17c's runs (S0r, 20 seeds) with relatedness of
+neighbours recorded every 200 states during the runs; both reruns equalled the stored runs (gate). Established: E1X 0 of
+200 (no first rise; help gene at most 0.425), against E1's 35 (paired McNemar p ≈ 6e-11). Relatedness while
+helping was rare (mean gene below 0.2): E1 0.08 (0.06 in its established runs), E1X 0.08, rung 17c 0.44. Probe set
+`copyx`: weak help favoured with standing intact and shuffled (+13.9 / +12.5). Predictions written before (commit
+1dd0800): 4 of 6 met (not met: E1's rare-phase relatedness at least 0.30; probe with standing shuffled below 0).
+Registered reading: establishment was strongly reduced when standing was shuffled. In this world arising from none by
+copying the richer neighbour went with low sampled relatedness (about 0.08) and was seen only with standing intact. 27.5
+CPU-hours; systemd units `ir-copyx-emerge`, `ir-copyx-probe`; analysis `analyse_copyx.py`, output
+`data/emerge_swap_copyx_analysis.json`. Write-up: PredPreyGrass note section 3j.
+
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
-  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`.
+  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`; set `copyx`, output `data/probe_copyx.json`.
 - `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
 - `emerge_swap.py` (rung 17c's run_block copied, with `model_swap.py`): output `data/emerge_swap.jsonl`,
   `data/emerge_swap.json`; `analyse_emerge.py`: validity and paired test, output `data/emerge_swap_analysis.json`; set `dose`: output `data/emerge_swap_dose.jsonl`, `data/emerge_swap_dose.json`;
   `analyse_dose.py`, output `data/emerge_swap_dose_analysis.json`; set `fine`: output `data/emerge_swap_fine.jsonl`,
   `data/emerge_swap_fine.json`; `analyse_fine.py`, output `data/emerge_swap_fine_analysis.json`; set `match`: output
   `data/emerge_swap_match.jsonl`, `data/emerge_swap_match.json`; `analyse_match.py`, output
-  `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`.
+  `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`; set `copyx`: output `data/emerge_swap_copyx.jsonl`, `data/emerge_swap_copyx.json`; `analyse_copyx.py`, output `data/emerge_swap_copyx_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 

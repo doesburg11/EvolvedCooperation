@@ -1,0 +1,87 @@
+{
+ "gate": {
+  "stored_E1_ok": true,
+  "complete": true,
+  "reruns_equal": true,
+  "mismatches": [],
+  "p1": true
+ },
+ "runs": {
+  "E1X": 200,
+  "E1v": 200,
+  "S0r": 20
+ },
+ "predictions": {
+  "p1_reruns_equal_stored": true,
+  "p2_E1X_at_most_5": true,
+  "p3_E1_above_E1X_p01": true,
+  "p4_E1_rare_r_at_least_030": false,
+  "p5_E1_rare_r_below_S0r": true,
+  "p6_probe_E1X_grad_below_0": false
+ },
+ "valid": true,
+ "arms": {
+  "E1X": {
+   "established": 0,
+   "first_rise": 0,
+   "extinct": 0,
+   "n_mean": 105.24674375000001,
+   "r_rare": 0.08126018686846603,
+   "states_rare": 15372,
+   "r_rising": 0.0739776176882216,
+   "states_rising": 26855,
+   "r_common": null,
+   "states_common": 0,
+   "r_rare_established_runs": null,
+   "states_rare_established_runs": 0
+  },
+  "E1v": {
+   "established": 35,
+   "first_rise": 115,
+   "extinct": 0,
+   "n_mean": 128.02511875,
+   "r_rare": 0.07932746015703407,
+   "states_rare": 13635,
+   "r_rising": 0.0745809926882213,
+   "states_rising": 28717,
+   "r_common": 0.10575049861200167,
+   "states_common": 1231,
+   "r_rare_established_runs": 0.06243107302299674,
+   "states_rare_established_runs": 731
+  },
+  "S0r": {
+   "established": 10,
+   "first_rise": 11,
+   "extinct": 0,
+   "n_mean": 147.4805625,
+   "r_rare": 0.4357123068223632,
+   "states_rare": 2806,
+   "r_rising": 0.2184950489655731,
+   "states_rising": 1732,
+   "r_common": 0.07419722081385995,
+   "states_common": 1550,
+   "r_rare_established_runs": 0.4317559278550556,
+   "states_rare_established_runs": 806
+  },
+  "probe_T": {
+   "r": 0.07113184304200716,
+   "grad": 13.881610026220574,
+   "grad_se": 0.7777917154067339
+  },
+  "probe_X": {
+   "r": 0.07926596835051111,
+   "grad": 12.543642459200962,
+   "grad_se": 0.8161464659550266
+  }
+ },
+ "E1_established": 35,
+ "mcnemar_E1_vs_E1X": {
+  "discordant": [
+   35,
+   0
+  ],
+  "p": 5.820766091346741e-11
+ },
+ "reading": "establishment was strongly reduced when standing was shuffled",
+ "rare_r": "E1's pooled pre-immigration rare-phase relatedness did not reach 0.30"
+}

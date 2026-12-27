@@ -1,0 +1,30 @@
+133   4. E1's rare-phase relatedness during runs (all runs pooled) at least 0.30 ~30%;
+134   5. E1's rare-phase relatedness below S0r's (both pooled over all runs) ~75%;
+135   6. probe set "copyx" (weak band, everyone with a gene): E1 with standing shuffled has grad below 0 ~70% (the sign of
+136      the probe's estimate, not selection throughout the emergence runs).
+137 Prediction 4 is unevaluable if E1's rare-phase estimate is undefined, prediction 5 if E1's or S0r's is; prediction 1
+138 is unevaluable if a rerun arm is incomplete without a mismatch.
+139 Output: data/emerge_swap_copyx.jsonl and data/emerge_swap_copyx.json. Run: `emerge_swap 28 copyx`.
+140 """
+
+codex
+**Material issues** in `research_notes/why_arising_fails/README.md`:
+
+- **Lines 677–682, 689–691:** “Without related neighbours” overclaims. Relatedness was low but positive (0.079), and the pooled estimate cannot establish that it stayed low throughout. Say “without high sampled rare-phase relatedness.” Likewise, establishment occurred only with intact standing in these runs, which does not establish necessity.
+- **Lines 683–687:** The positive probe gradient supports selection for weak help in the probe only. The emergence summaries do not establish that selection favoured weak help throughout, or that the gene “stayed” between 0.2 and 0.4. The maximum was 0.425.
+- **Lines 639–641:** The measurement description omits the final state and the weighting by within-state gene variation. The latter matters for interpreting the pooled estimates.
+
+**Minor numerical issues:** Lines 650, 658 report 0.42 for 0.425; “never higher than 0.42” is inaccurate against the supplied value. Line 651 reports 147 for 147.5. Line 654 reports 0.07 for E1’s 0.075. Retain the supplied precision where rounding is ambiguous.
+
+**Verdicts correct.** All six prediction outcomes, four-of-six total, registered reading band, validity gate and McNemar result agree with the registration and supplied output.
+tokens used
+35,779
+**Material issues** in `research_notes/why_arising_fails/README.md`:
+
+- **Lines 677–682, 689–691:** “Without related neighbours” overclaims. Relatedness was low but positive (0.079), and the pooled estimate cannot establish that it stayed low throughout. Say “without high sampled rare-phase relatedness.” Likewise, establishment occurred only with intact standing in these runs, which does not establish necessity.
+- **Lines 683–687:** The positive probe gradient supports selection for weak help in the probe only. The emergence summaries do not establish that selection favoured weak help throughout, or that the gene “stayed” between 0.2 and 0.4. The maximum was 0.425.
+- **Lines 639–641:** The measurement description omits the final state and the weighting by within-state gene variation. The latter matters for interpreting the pooled estimates.
+
+**Minor numerical issues:** Lines 650, 658 report 0.42 for 0.425; “never higher than 0.42” is inaccurate against the supplied value. Line 651 reports 147 for 147.5. Line 654 reports 0.07 for E1’s 0.075. Retain the supplied precision where rounding is ambiguous.
+
+**Verdicts correct.** All six prediction outcomes, four-of-six total, registered reading band, validity gate and McNemar result agree with the registration and supplied output.
