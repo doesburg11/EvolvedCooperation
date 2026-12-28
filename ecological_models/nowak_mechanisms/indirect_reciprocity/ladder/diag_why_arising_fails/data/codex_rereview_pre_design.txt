@@ -1,0 +1,350 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bc86-d5ac-7f13-8b7a-32de144358aa
+--------
+user
+Targeted re-review. Your earlier review (data/codex_review_pre_design.txt, last ~40 lines) found 5 issues in a pre-registered design: (1) P0.25 changes signal and p; (2) 'pre' removes birth deduction for all parents, not only births lost to helping; (3) analysis wording claimed 'copy rate matched' for P1 and omitted E1's rate; (4) prediction 7 SE unpaired; (5) probe gate accepts incomplete/duplicate data; plus Ecar captured after generation_sp in the test. Check only whether these are fixed in the updated files: data/pre_design.diff.tmp (see the emerge_swap.py docstring section 'Set "pre"', and tests/test_model_swap.py w_gen) and analyse_pre.py; and whether the fixes introduce a new material defect. Note: probe seeds are SEED0 + 10000*index(world) + 1000*arm + i, so different worlds use different seeds. Be brief, with line numbers. Read only the files named here; do not explore the repository. You are the second-opinion reviewer: do not run codex exec yourself.
+codex
+I’ll check the five findings and the `Ecar` test against the named files, then flag any new material defect in those fixes.
+exec
+/bin/bash -lc "tail -42 data/codex_review_pre_design.txt; nl -ba analyse_pre.py; grep -nE 'Set \"pre\"|w_gen|Ecar|"'^diff |''^@@'"' data/pre_design.diff.tmp" in /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+ succeeded in 0ms:
+### Material findings
+
+1. **The primary comparison changes two parameters.** `data/pre_design.diff.tmp:20–26,31–35`. P0.25 changes both the signal and copying probability. Three short calibration runs establish approximate aggregate rate matching only. Even identical aggregate rates can conceal different copying rates among rare helpers, newborns and successful parents. P1 is the cleaner primary comparison for the effect of changing the signal at fixed probability. P0.25 is valuable as a complementary rate-calibrated comparison.
+
+2. **The intervention does not isolate births lost through helping.** `data/pre_design.diff.tmp:13–17,24–26,162–167`. Pre removes the birth deduction for *every* parent. It consequently rewards food acquisition, received help and accumulated wealth, with potentially much more saturation of the copying probability at energy differences of four. A reduction supports dependence on post-birth accounting generally. It cannot establish that helpers losing births specifically explain the original gain. The carry-over limitation is correctly acknowledged.
+
+3. **The analysis can report false rate matching.** `analyse_pre.py:30–35,107–111`. The strong-reduction wording says “copy rate matched” unconditionally, including for P1, which explicitly has a different rate. No realised matching criterion exists, and the analysis omits E1's corresponding rate. Report actual rates alongside each comparison and use arm-specific wording.
+
+4. **Prediction 7 uses an unpaired standard error.** `analyse_pre.py:115–124`; `data/pre_design.diff.tmp:47–48`. `hypot` assumes zero covariance. If probe worlds share seeds, calculate the SE of the within-seed gradient differences, or explicitly register the independent-sample approximation. The distinction can change the prediction verdict. Validate finite SEs as well.
+
+5. **The probe gate can accept incomplete or duplicate data.** `analyse_pre.py:59–66,88–95`. Dictionary construction silently collapses duplicate keys. Identically incomplete reference and rerun sets pass. Signal worlds require only finite summary gradients, without checking their underlying seed coverage. Require each expected world–arm–seed combination exactly once.
+
+### Other checks
+
+- **`run_sp`** — `data/pre_design.diff.tmp:194–209`. Correct apparent mapping from old survivor slots to new slots, zero-initialised newborns, unchanged default energy argument and no added random draws. The supplied context does not independently establish whether `Ecar` still contains pre-play energy at this point. The test captures it *after* `generation_sp` returns (`:345–349`), so cannot detect in-place modification during generation.
+- **Reading bands** — `analyse_pre.py:30–40`. Faithfully implemented. With 35 baseline successes, ≤10 already guarantees exact two-sided McNemar \(p<0.01\), regardless of overlap. Conversely, 25 successes can represent a statistically significant reduction. “Largely persisted” is defensible as a descriptive threshold, without implying equivalence or unchanged mechanism.
+- **Gates and predictions** — `analyse_pre.py:43–56,86–111,117–126`. Emergence gating, seed pairing, prediction directions and thresholds match the registration, subject to the issues above. The exact McNemar calculation and establishment validation are delegated to `AM.mcnemar` and `AM.ok_est`, whose implementations were outside the permitted files and therefore remain unverified.
+
+Static review only. No tests or simulations run.
+tokens used
+33,091
+**Verdict:** The signal implementation looks correct in the supplied diff. The intervention is informative, but the registered interpretation is stronger than the design supports. I would amend the interpretation and analysis before running.
+
+### Material findings
+
+1. **The primary comparison changes two parameters.** `data/pre_design.diff.tmp:20–26,31–35`. P0.25 changes both the signal and copying probability. Three short calibration runs establish approximate aggregate rate matching only. Even identical aggregate rates can conceal different copying rates among rare helpers, newborns and successful parents. P1 is the cleaner primary comparison for the effect of changing the signal at fixed probability. P0.25 is valuable as a complementary rate-calibrated comparison.
+
+2. **The intervention does not isolate births lost through helping.** `data/pre_design.diff.tmp:13–17,24–26,162–167`. Pre removes the birth deduction for *every* parent. It consequently rewards food acquisition, received help and accumulated wealth, with potentially much more saturation of the copying probability at energy differences of four. A reduction supports dependence on post-birth accounting generally. It cannot establish that helpers losing births specifically explain the original gain. The carry-over limitation is correctly acknowledged.
+
+3. **The analysis can report false rate matching.** `analyse_pre.py:30–35,107–111`. The strong-reduction wording says “copy rate matched” unconditionally, including for P1, which explicitly has a different rate. No realised matching criterion exists, and the analysis omits E1's corresponding rate. Report actual rates alongside each comparison and use arm-specific wording.
+
+4. **Prediction 7 uses an unpaired standard error.** `analyse_pre.py:115–124`; `data/pre_design.diff.tmp:47–48`. `hypot` assumes zero covariance. If probe worlds share seeds, calculate the SE of the within-seed gradient differences, or explicitly register the independent-sample approximation. The distinction can change the prediction verdict. Validate finite SEs as well.
+
+5. **The probe gate can accept incomplete or duplicate data.** `analyse_pre.py:59–66,88–95`. Dictionary construction silently collapses duplicate keys. Identically incomplete reference and rerun sets pass. Signal worlds require only finite summary gradients, without checking their underlying seed coverage. Require each expected world–arm–seed combination exactly once.
+
+### Other checks
+
+- **`run_sp`** — `data/pre_design.diff.tmp:194–209`. Correct apparent mapping from old survivor slots to new slots, zero-initialised newborns, unchanged default energy argument and no added random draws. The supplied context does not independently establish whether `Ecar` still contains pre-play energy at this point. The test captures it *after* `generation_sp` returns (`:345–349`), so cannot detect in-place modification during generation.
+- **Reading bands** — `analyse_pre.py:30–40`. Faithfully implemented. With 35 baseline successes, ≤10 already guarantees exact two-sided McNemar \(p<0.01\), regardless of overlap. Conversely, 25 successes can represent a statistically significant reduction. “Largely persisted” is defensible as a descriptive threshold, without implying equivalence or unchanged mechanism.
+- **Gates and predictions** — `analyse_pre.py:43–56,86–111,117–126`. Emergence gating, seed pairing, prediction directions and thresholds match the registration, subject to the issues above. The exact McNemar calculation and establishment validation are delegated to `AM.mcnemar` and `AM.ok_est`, whose implementations were outside the permitted files and therefore remain unverified.
+
+Static review only. No tests or simulations run.
+     1	"""Analysis of set "pre" (emerge_swap.py main_pre, probe.py set "pre"), written before the run (with its registration
+     2	in the emerge_swap.py docstring). Prints no inference unless valid:
+     3	  1. gates: E1r holds seeds 2000-2019 once and equals the stored E1 rows (data/emerge_swap_copy.jsonl) in every outcome
+     4	     and copy field; the stored E1 rows hold seeds 2000-2199 once with 35 established; the probe's copyx rows (world
+     5	     17c_copyxE1.0_band0-0.2, arms T and X) equal data/probe_copyx.json run by run;
+     6	  2. validity: every arm in emerge_swap.PRE_ARMS holds seeds 2000-2199 once, with its registered p, signal, pswap 1.0
+     7	     and standing T, established states whole and within the horizon; the probe's signal worlds have finite grad;
+     8	  3. per arm: established, first rise, extinct, mean population, copies per individual-state; exact two-sided McNemar
+     9	     paired by seed against the stored E1; the probe's grad (SE) and r for every world and arm; the registered reading
+    10	     on P1 and P0.25 (co-primary), a band per arm, copy rates next to E1's; the seven registered predictions. Revised
+    11	     after the Codex design review (before the run): co-primary arms, reading wording, full probe coverage, finite SEs.
+    12	Output: data/emerge_swap_pre_analysis.json.
+    13	"""
+    14	
+    15	from __future__ import annotations
+    16	
+    17	import json
+    18	
+    19	import numpy as np
+    20	
+    21	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import analyse_match as AM
+    22	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import emerge_swap as ES
+    23	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import probe as P
+    24	
+    25	FIELDS = ("extinct_at", "first_rise", "established", "high_at_end", "w_max", "w_end", "n_mean", "copies", "attempts",
+    26	          "ind_states")
+    27	COPYX = "17c_copyxE1.0_band0-0.2"
+    28	PWORLD = {"P1": "17c_preP1.0_band0-0.2", "P0.25": "17c_preP0.25_band0-0.2", "I0.25": "17c_preI0.25_band0-0.2"}
+    29	
+    30	
+    31	def band(n_est, p):
+    32	    """Per-arm band (reported for P1, P0.25 and I0.25)."""
+    33	    if n_est <= 10 and p < 0.01:
+    34	        return "strongly reduced"
+    35	    if n_est >= 25:
+    36	        return "persisted"
+    37	    if p < 0.05:
+    38	        return "reduced"
+    39	    return "not shown to be reduced"
+    40	
+    41	
+    42	def reading(p1, p025):
+    43	    """Registered reading (fixed before the run; revised after the Codex design review, before the run), on the
+    44	    co-primary arms P1 and P0.25: each a pair (established, McNemar p against E1, direction below E1)."""
+    45	    (n1, q1, lo1), (n2, q2, lo2) = p1, p025
+    46	    if n1 <= 10 and n2 <= 10:
+    47	        return ("establishment by richer-neighbour copying was strongly reduced when funded births stopped counting "
+    48	                "against the copy signal, at E1's copy probability and at about E1's copy rate: consistent with route b "
+    49	                "depending, in this world, on how births are charged in the copy signal; births lost to helping are not "
+    50	                "separated from other births")
+    51	    if n1 >= 25 or n2 >= 25:
+    52	        return "route b persisted in at least one arm without births charged in the copy signal"
+    53	    if q1 < 0.05 and q2 < 0.05 and lo1 and lo2:
+    54	        return "reduced in both arms"
+    55	    return "mixed or not shown to be reduced"
+    56	
+    57	
+    58	def gate_emerge(e1r, e1_rows):
+    59	    seeds = [r["seed"] for r in e1_rows]
+    60	    stored_ok = sorted(seeds) == list(ES.SEEDS) and sum(r["established"] is not None for r in e1_rows) == 35
+    61	    e1 = {r["seed"]: r for r in e1_rows}
+    62	    bad = []
+    63	    if sorted(r["seed"] for r in e1r) != list(ES.E1R_SEEDS):
+    64	        bad.append(dict(arm="E1r", problem="seeds"))
+    65	    for r in e1r:
+    66	        st = e1.get(r["seed"])
+    67	        for k in FIELDS:
+    68	            if st is None or r.get(k) != st.get(k):
+    69	                bad.append(dict(arm="E1r", seed=r["seed"], field=k))
+    70	                break
+    71	    return dict(stored_E1_ok=stored_ok, equal=stored_ok and not bad, mismatches=bad[:20])
+    72	
+    73	
+    74	def coverage(runs, world, arms=("T", "X"), n=P.SEEDS):
+    75	    """Each (arm, run index) of a probe world exactly once: n rows per arm, distinct seeds."""
+    76	    ok = True
+    77	    for arm in arms:
+    78	        rr = [r for r in runs if r["world"] == world and r["arm"] == arm]
+    79	        ok &= len(rr) == n and len({r["seed"] for r in rr}) == n
+    80	    return ok and all(r["arm"] in arms for r in runs if r["world"] == world)
+    81	
+    82	
+    83	def gate_probe(runs_new, runs_old, n=P.SEEDS):
+    84	    """The copyx world's rows of set "pre" must equal the stored set "copyx" rows, run by run, each world, arm and seed
+    85	    exactly once in both."""
+    86	    key = lambda r: (r["world"], r["arm"], r["seed"])
+    87	    new = {key(r): r for r in runs_new if r["world"] == COPYX}
+    88	    old = {key(r): r for r in runs_old if r["world"] == COPYX}
+    89	    full = coverage(runs_new, COPYX, n=n) and coverage(runs_old, COPYX, n=n)
+    90	    bad = [k for k in old if k not in new or json.dumps(new[k], sort_keys=True) != json.dumps(old[k], sort_keys=True)]
+    91	    return dict(rows=len(new), stored_rows=len(old), complete=full,
+    92	                equal=bool(old) and full and set(new) == set(old) and not bad, mismatches=[list(k) for k in bad[:10]])
+    93	
+    94	
+    95	def main():
+    96	    rows = [json.loads(x) for x in (ES.DATA / "emerge_swap_pre.jsonl").read_text().splitlines()]
+    97	    by = {a: [r for r in rows if r["arm"] == a] for a in ("E1r",) + ES.PRE_ARMS}
+    98	    e1_rows = [r for r in (json.loads(x) for x in (ES.DATA / "emerge_swap_copy.jsonl").read_text().splitlines())
+    99	               if r["arm"] == "E1"]
+   100	    pnew = json.loads((ES.DATA / "probe_pre.json").read_text())
+   101	    pold = json.loads((ES.DATA / "probe_copyx.json").read_text())
+   102	    ge, gp = gate_emerge(by["E1r"], e1_rows), gate_probe(pnew["runs"], pold["runs"])
+   103	    res = dict(gate_emerge=ge, gate_probe=gp, runs={a: len(v) for a, v in by.items()},
+   104	               predictions=dict(p1_gates_pass=bool(ge["equal"] and gp["equal"])))
+   105	    out = ES.DATA / "emerge_swap_pre_analysis.json"
+   106	
+   107	    def stop(valid):
+   108	        res["valid"] = valid
+   109	        print(json.dumps(res, indent=1))
+   110	        out.write_text(json.dumps(res, indent=1))
+   111	
+   112	    if not (ge["equal"] and gp["equal"]):
+   113	        return stop(False)
+   114	    ps = pnew["summary"]
+   115	    valid = (len(rows) == sum(len(v) for v in by.values())
+   116	             and all(AM.ok_est(r) for r in rows)
+   117	             and all(sorted(r["seed"] for r in by[a]) == list(ES.SEEDS) for a in ES.PRE_ARMS)
+   118	             and all(r["pswap"] == 1.0 and r["imit_p"] == ES.IMIT[a][0] and r["imit_neutral"] is False
+   119	                     and r["imit_sig"] == ES.IMIT[a][2] and r["standing"] == "T" for a in ES.PRE_ARMS for r in by[a])
+   120	             and all(coverage(pnew["runs"], w) for w in PWORLD.values())
+   121	             and all(ps[f"{w}/{arm}"][f] is not None and np.isfinite(ps[f"{w}/{arm}"][f])
+   122	                     for w in list(PWORLD.values()) + [COPYX] for arm in ("T", "X") for f in ("grad_mean", "grad_se")))
+   123	    if not valid:
+   124	        return stop(False)
+   125	    res["valid"] = True
+   126	    est = lambda r: r["established"] is not None
+   127	    e1 = {r["seed"]: est(r) for r in e1_rows}
+   128	    arms = {}
+   129	    for a in ES.PRE_ARMS:
+   130	        rr = by[a]
+   131	        x = {r["seed"]: est(r) for r in rr}
+   132	        mc = AM.mcnemar(e1, x)
+   133	        n_est = sum(x.values())
+   134	        arms[a] = dict(established=n_est, first_rise=sum(r["first_rise"] is not None for r in rr),
+   135	                       high_at_end=sum(r["high_at_end"] for r in rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+   136	                       n_mean=float(np.mean([r["n_mean"] for r in rr])),
+   137	                       copies_per_ind_state=sum(r["copies"] for r in rr) / max(1, sum(r["ind_states"] for r in rr)),
+   138	                       mcnemar_vs_E1=mc, band=band(n_est, mc["p"]))
+   139	    probe = {f"{w}/{arm}": dict(grad=ps[f"{w}/{arm}"]["grad_mean"], grad_se=ps[f"{w}/{arm}"]["grad_se"],
+   140	                                r=ps[f"{w}/{arm}"]["r"], extinct=ps[f"{w}/{arm}"]["extinct"])
+   141	             for w in [COPYX] + list(PWORLD.values()) for arm in ("T", "X")}
+   142	    pt, ct = probe[f"{PWORLD['P0.25']}/T"], probe[f"{COPYX}/T"]
+   143	    gap_se = float(np.hypot(pt["grad_se"], ct["grad_se"]))     # worlds have their own seeds: independent samples
+   144	    res["predictions"].update(
+   145	        p2_P025_at_most_10=arms["P0.25"]["established"] <= 10,
+   146	        p3_E1_above_P025_p01=sum(e1.values()) > arms["P0.25"]["established"] and arms["P0.25"]["mcnemar_vs_E1"]["p"] < 0.01,
+   147	        p4_I025_at_most_10=arms["I0.25"]["established"] <= 10,
+   148	        p5_P1_at_most_10=arms["P1"]["established"] <= 10,
+   149	        p6a_probe_X_P025_grad_below_0=probe[f"{PWORLD['P0.25']}/X"]["grad"] < 0,
+   150	        p6b_probe_X_I025_grad_below_0=probe[f"{PWORLD['I0.25']}/X"]["grad"] < 0,
+   151	        p7_probe_T_P025_below_copyx_by_3se=ct["grad"] - pt["grad"] > 3 * gap_se)
+   152	    n_e1 = sum(e1.values())
+   153	    rd = lambda a: (arms[a]["established"], arms[a]["mcnemar_vs_E1"]["p"], arms[a]["established"] < n_e1)
+   154	    e1_rate = sum(r["copies"] for r in e1_rows) / max(1, sum(r["ind_states"] for r in e1_rows))
+   155	    res.update(E1_established=n_e1, E1_copies_per_ind_state=e1_rate, arms=arms, probe=probe,
+   156	               probe_T_gap=dict(gap=ct["grad"] - pt["grad"], se=gap_se), reading=reading(rd("P1"), rd("P0.25")))
+   157	    stop(True)
+   158	
+   159	
+   160	if __name__ == "__main__":
+   161	    main()
+1:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py
+5:@@ -137,6 +137,54 @@ Predictions (2026-12-27, before running):
+10:+Set "pre" (asked for by the user 2026-12-28, after set "mech" in measure_copy.py: with richer-neighbour copying about a
+60:@@ -155,16 +203,20 @@ from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_ari
+83:@@ -179,8 +231,10 @@ def kw(gens, pswap, swapmatch=False, imit=None):
+95:@@ -286,7 +340,8 @@ def job(a):
+105:@@ -418,6 +473,45 @@ def main_copyx(workers=28):
+110:+    """Set "pre": E1r (E1 rerun on seeds 2000-2019; gate: must equal the stored E1 rows) first, then the PRE_ARMS on
+151:@@ -459,5 +553,7 @@ if __name__ == "__main__":
+159:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/model_swap.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/model_swap.py
+163:@@ -20,6 +20,17 @@ energy, with probability min(1, d / kappa)). Copying runs after the whole spatia
+181:@@ -3218,7 +3229,7 @@ def check_imitation(G0, B0, G, Bg, src, pos, W, H, row):
+190:@@ -3286,6 +3297,10 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B,
+201:@@ -3411,7 +3426,14 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B,
+205:-                    if imit_p > 0.0 and imitate(G, Bg, Ecar_new, pos, grid, W, H, float(imit_p), float(kappa),
+206:+                    Esig = Ecar_new
+210:+                            if abs(Erep[s_old[u]] - Ecar_new[s_new[u]] - kappa * cost[2][s_old[u]]) > 1e-9:
+212:+                            Esig[s_new[u]] = Erep[s_old[u]] - (lam * Ecar[s_old[u]] if imit_sig == "income" else 0.0)
+217:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/probe.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/probe.py
+221:@@ -70,6 +70,9 @@ running): band 0-0.2, pswap 1.0 plus lifetime copying of a random neighbour's ge
+225:+Set "pre" (2026-12-28, with emerge_swap.py set "pre"; predictions there): the copyx world rerun (its rows must equal
+231:@@ -94,6 +97,7 @@ SEEDS = 200
+239:@@ -118,10 +122,13 @@ def kw_17c_swap(g, pswap):
+255:@@ -172,11 +179,17 @@ WORLDS = {
+274:@@ -185,7 +198,8 @@ SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band",
+284:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_emerge_swap.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_emerge_swap.py
+288:@@ -6,6 +6,7 @@ import numpy as np
+296:@@ -45,7 +46,7 @@ def test_summarise_g():
+305:@@ -106,3 +107,11 @@ def test_record_rel_centres_within_state():
+317:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_model_swap.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_model_swap.py
+321:@@ -197,3 +197,65 @@ def test_neutral_imitate_copies_every_attempt_with_a_neighbour():
+352:+    def w_gen(*args):
+356:+        rec["Erep"], rec["funded"], rec["Ecar"] = np.array(args[21]), np.array(args[26][2]), ecar_before
+362:+        rec["s_old"], rec["s_new"], rec["Ecar_new"] = np.array(args[13]), np.array(args[14]), np.array(args[11])
+369:+        want = rec["Erep"][S_old] - (rec["lam"] * rec["Ecar"][S_old] if sig == "income" else 0.0)
+374:+        assert np.allclose(rec["Erep"][S_old] - rec["Ecar_new"][S_new], 4.0 * rec["funded"][S_old])
+377:+        checked[2] += int((rec["Ecar"][S_old] > 0).sum())
+380:+    monkeypatch.setattr(MS, "generation_sp", w_gen)
+387:diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_probe.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_probe.py
+391:@@ -42,7 +42,15 @@ def test_seeds_distinct():
+
+exec
+/bin/bash -lc "nl -ba data/pre_design.diff.tmp | sed -n '10,57p;350,359p'" in /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+ succeeded in 0ms:
+    10	+Set "pre" (asked for by the user 2026-12-28, after set "mech" in measure_copy.py: with richer-neighbour copying about a
+    11	+fifth of fed helpers lost a birth to the net cost of helping and kept 3-4 more units, and 62% of the copy channel was
+    12	+credited to such sources; a correlation). Intervention: the energy the copy step compares (model_swap imit_sig). In
+    13	+rung 17b's rule ("post", E1) a survivor shows the energy it keeps after paying kappa = 4 per funded birth, so a birth
+    14	+lost to the cost of helping raises it. Arms (pswap 1.0, rung 17b's rule otherwise, standing intact, seeds 2000-2199):
+    15	+  P0.25  signal "pre" (store before births: a funded birth weighs 0 instead of -4), p 0.25;
+    16	+  I0.25  signal "income" (store before births minus lam times carried energy: neither births nor energy kept from
+    17	+         earlier states enter), p 0.25;
+    18	+  P1     signal "pre" at p 1.0 (E1's p);
+    19	+  E1r    E1 rerun on seeds 2000-2019: must equal the stored E1 rows (gate; the other arms start only if it does).
+    20	+The copy rate changes with the signal: a timing check before registering (seeds 2100-2102, 4,000 states, not an
+    21	+outcome) gave 0.056-0.077 copies per individual-state for E1, 0.21 for "pre" and "income" at p 1.0, and 0.052-0.054
+    22	+for both at p 0.25 (E1 over its whole runs in set "copy": 0.05). So P0.25 and I0.25 are matched to E1 on the copy rate
+    23	+(and differ from it in p), P1 on p (and differs in the rate); a match of whole-run rates does not match the rates of
+    24	+particular groups (rare helpers, newborns, parents). P1 and P0.25 are co-primary (revised after the Codex design review,
+    25	+before the run: each differs from E1 in one further thing, the rate or p). "pre" removes the birth deduction for every
+    26	+parent, not only for births lost to helping: a reduction would show dependence on how births are charged in the copy
+    27	+signal, not that births lost to helping explain the gain; it also ranks by food, help received and carried energy, with
+    28	+differences of 4 or more saturating the copy probability more often. "pre" keeps half of the energy kept in the previous
+    29	+state (lam 0.5), so it removes the credit of a birth lost in the current state but not its carry-over; "income" removes
+    30	+both, and also every other carried difference (energy kept for any reason), so it is not a one-variable change.
+    31	+Probe set "pre" (probe.py): the copyx world rerun (gate: each world, arm and seed once, rows equal
+    32	+data/probe_copyx.json) and the three signals, arms T and X, weak band. Each probe world has its own seeds (the seed
+    33	+depends on the world's index), so worlds are independent samples and the SE of a difference of two worlds' mean grad is
+    34	+the root sum of squares of their SEs.
+    35	+Registered reading (analyse_pre.py, fixed before the run; revised after the Codex design review, before the run), only
+    36	+if both gates pass; on P1 and P0.25 against the stored E1 (35 of 200), exact two-sided McNemar paired by seed:
+    37	+  both at most 10 established (then p < 0.01 whatever the overlap): "establishment by richer-neighbour copying was
+    38	+    strongly reduced when funded births stopped counting against the copy signal, at E1's copy probability and at about
+    39	+    E1's copy rate: consistent with route b depending, in this world, on how births are charged in the copy signal;
+    40	+    births lost to helping are not separated from other births";
+    41	+  either 25 or more: "route b persisted in at least one arm without births charged in the copy signal";
+    42	+  otherwise both below E1 with p < 0.05: "reduced in both arms"; otherwise "mixed or not shown to be reduced".
+    43	+I0.25 is reported with its count, McNemar against E1 and the same per-arm bands; it does not change the reading. Each
+    44	+arm's copies per individual-state are reported next to E1's (stored rows). Not tested: whether a copy rule that compared
+    45	+help given would let helping arise (no arm copies by help).
+    46	+Predictions (2026-12-28, before running):
+    47	+  1. both gates pass (E1r equals the stored E1 rows on all 20 seeds; the probe's copyx rows equal data/probe_copyx.json)
+    48	+     ~95%;
+    49	+  2. P0.25 at most 10 established ~60%;
+    50	+  3. E1 more established than P0.25 (exact two-sided McNemar, p < 0.01) ~60%;
+    51	+  4. I0.25 at most 10 established ~65%;
+    52	+  5. P1 at most 10 established ~55%;
+    53	+  6. probe, standing shuffled (X): grad below 0 for P0.25 ~55% and for I0.25 ~65% (one prediction each);
+    54	+  7. probe, standing intact (T): P0.25's grad below the copyx world's T grad (rerun in the same set) by more than 3
+    55	+     SE of the difference ~85%.
+    56	+Output: data/emerge_swap_pre.jsonl and data/emerge_swap_pre.json. Run: `emerge_swap 28 pre`; probe: `probe 28 pre`.
+    57	 """
+   350	+    gen0, remap0, imit0 = MS.generation_sp, MS.remap_sp, MS.imitate
+   351	+
+   352	+    def w_gen(*args):
+   353	+        ecar_before = np.array(args[20])                 # carried energy before play, captured before the call
+   354	+        out = gen0(*args)
+   355	+        assert np.array_equal(ecar_before, args[20])      # generation_sp does not change it
+   356	+        rec["Erep"], rec["funded"], rec["Ecar"] = np.array(args[21]), np.array(args[26][2]), ecar_before
+   357	+        rec["lam"] = float(args[19])
+   358	+        return out
+   359	+
+
+codex
+**Verdict: three findings fixed, two partially fixed.** No new material defect found.
+
+1. **Fixed.** `data/pre_design.diff.tmp:22–25` makes P1 and P0.25 co-primary and explicitly distinguishes their confounds.
+2. **Fixed.** `data/pre_design.diff.tmp:25–30` correctly limits the causal interpretation and acknowledges carry-over.
+3. **Partially fixed.** `analyse_pre.py:137,154–156` reports actual rates including E1. However, `:46–50` still asserts “about E1's copy rate” without checking realised rates. The registration repeats this at `data/pre_design.diff.tmp:37–40`.
+4. **Fixed.** `data/pre_design.diff.tmp:32–34` and `analyse_pre.py:121–122,143` correctly use independent-sample SEs given distinct world seeds and validate finiteness.
+5. **Partially fixed.** `analyse_pre.py:74–80,89,120` rejects duplicates and incorrect counts, but accepts an incorrect set of distinct seeds. Replacing an expected seed with an unrelated unused seed passes coverage.
+
+**Ecar fixed.** `data/pre_design.diff.tmp:352–356` captures carried energy before generation and explicitly checks that it remains unchanged.
+
+Static review only.
+tokens used
+27,144
+**Verdict: three findings fixed, two partially fixed.** No new material defect found.
+
+1. **Fixed.** `data/pre_design.diff.tmp:22–25` makes P1 and P0.25 co-primary and explicitly distinguishes their confounds.
+2. **Fixed.** `data/pre_design.diff.tmp:25–30` correctly limits the causal interpretation and acknowledges carry-over.
+3. **Partially fixed.** `analyse_pre.py:137,154–156` reports actual rates including E1. However, `:46–50` still asserts “about E1's copy rate” without checking realised rates. The registration repeats this at `data/pre_design.diff.tmp:37–40`.
+4. **Fixed.** `data/pre_design.diff.tmp:32–34` and `analyse_pre.py:121–122,143` correctly use independent-sample SEs given distinct world seeds and validate finiteness.
+5. **Partially fixed.** `analyse_pre.py:74–80,89,120` rejects duplicates and incorrect counts, but accepts an incorrect set of distinct seeds. Replacing an expected seed with an unrelated unused seed passes coverage.
+
+**Ecar fixed.** `data/pre_design.diff.tmp:352–356` captures carried energy before generation and explicitly checks that it remains unchanged.
+
+Static review only.

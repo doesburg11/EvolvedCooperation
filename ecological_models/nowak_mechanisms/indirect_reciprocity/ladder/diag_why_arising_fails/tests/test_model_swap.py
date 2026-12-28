@@ -197,3 +197,65 @@ def test_neutral_imitate_copies_every_attempt_with_a_neighbour():
     G2, B2 = G.copy(), Bg.copy()
     assert MS.imitate(G2, B2, En, cells, grid, W, H, 1.0, 4.0, row, True) == 0
     assert row[0] == 30 and row[1] == with_nb
+
+
+def test_imit_sig_validation_and_reproducible():
+    # set "pre": refused without copying, with neutral copying or an unknown name; "post" is the default path; the
+    # other signals change the run, reproducibly
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, gens=5, imit_sig="pre")
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, gens=5, imit_p=1.0, imit_neutral=True, imit_sig="income")
+    with pytest.raises(ValueError):
+        run(MS, pswap=1.0, gens=5, imit_p=1.0, imit_sig="store")
+    post = run(MS, pswap=1.0, gens=300, imit_p=1.0)
+    assert same(post, run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_sig="post"))
+    a = run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_sig="pre")
+    i = run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_sig="income")
+    assert same(a, run(MS, pswap=1.0, gens=300, imit_p=1.0, imit_sig="pre"))
+    assert not same(a, post) and not same(i, post) and not same(a, i)
+
+
+@pytest.mark.parametrize("sig", ["pre", "income"])
+def test_imit_sig_signal(monkeypatch, sig):
+    # independent of the in-run check: the energy handed to imitate is, for each survivor, Erep of its old slot
+    # ("pre") or Erep minus lam times its carried energy before play ("income"); 0 for newborns; and Erep differs from
+    # the kept energy by kappa per funded birth
+    rec = {}
+    gen0, remap0, imit0 = MS.generation_sp, MS.remap_sp, MS.imitate
+
+    def w_gen(*args):
+        ecar_before = np.array(args[20])                 # carried energy before play, captured before the call
+        out = gen0(*args)
+        assert np.array_equal(ecar_before, args[20])      # generation_sp does not change it
+        rec["Erep"], rec["funded"], rec["Ecar"] = np.array(args[21]), np.array(args[26][2]), ecar_before
+        rec["lam"] = float(args[19])
+        return out
+
+    def w_remap(*args):
+        out = remap0(*args)
+        rec["s_old"], rec["s_new"], rec["Ecar_new"] = np.array(args[13]), np.array(args[14]), np.array(args[11])
+        return out
+
+    checked = [0, 0, 0]
+
+    def w_imit(G, Bg, E_, *rest):
+        S_old, S_new = rec["s_old"], rec["s_new"]
+        want = rec["Erep"][S_old] - (rec["lam"] * rec["Ecar"][S_old] if sig == "income" else 0.0)
+        assert np.array_equal(E_[S_new], want)
+        newborn = np.ones(len(E_), bool)
+        newborn[S_new] = False
+        assert (E_[newborn] == 0.0).all()
+        assert np.allclose(rec["Erep"][S_old] - rec["Ecar_new"][S_new], 4.0 * rec["funded"][S_old])
+        checked[0] += 1
+        checked[1] += int((rec["funded"][S_old] > 0).sum())
+        checked[2] += int((rec["Ecar"][S_old] > 0).sum())
+        return imit0(G, Bg, E_, *rest)
+
+    monkeypatch.setattr(MS, "generation_sp", w_gen)
+    monkeypatch.setattr(MS, "remap_sp", w_remap)
+    monkeypatch.setattr(MS, "imitate", w_imit)
+    a = run(MS, pswap=1.0, gens=200, imit_p=1.0, imit_sig=sig)
+    monkeypatch.undo()
+    assert rec["lam"] == 0.5 and checked[0] > 100 and checked[1] > 0 and checked[2] > 0
+    assert same(a, run(MS, pswap=1.0, gens=200, imit_p=1.0, imit_sig=sig))   # the wrappers changed nothing

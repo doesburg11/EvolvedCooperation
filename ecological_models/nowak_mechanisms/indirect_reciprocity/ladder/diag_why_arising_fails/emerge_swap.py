@@ -137,6 +137,55 @@ Predictions (2026-12-27, before running):
 Prediction 4 is unevaluable if E1's rare-phase estimate is undefined, prediction 5 if E1's or S0r's is; prediction 1
 is unevaluable if a rerun arm is incomplete without a mismatch.
 Output: data/emerge_swap_copyx.jsonl and data/emerge_swap_copyx.json. Run: `emerge_swap 28 copyx`.
+
+Set "pre" (asked for by the user 2026-12-28, after set "mech" in measure_copy.py: with richer-neighbour copying about a
+fifth of fed helpers lost a birth to the net cost of helping and kept 3-4 more units, and 62% of the copy channel was
+credited to such sources; a correlation). Intervention: the energy the copy step compares (model_swap imit_sig). In
+rung 17b's rule ("post", E1) a survivor shows the energy it keeps after paying kappa = 4 per funded birth, so a birth
+lost to the cost of helping raises it. Arms (pswap 1.0, rung 17b's rule otherwise, standing intact, seeds 2000-2199):
+  P0.25  signal "pre" (store before births: a funded birth weighs 0 instead of -4), p 0.25;
+  I0.25  signal "income" (store before births minus lam times carried energy: neither births nor energy kept from
+         earlier states enter), p 0.25;
+  P1     signal "pre" at p 1.0 (E1's p);
+  E1r    E1 rerun on seeds 2000-2019: must equal the stored E1 rows (gate; the other arms start only if it does).
+The copy rate changes with the signal: a timing check before registering (seeds 2100-2102, 4,000 states, not an
+outcome) gave 0.056-0.077 copies per individual-state for E1, 0.21 for "pre" and "income" at p 1.0, and 0.052-0.054
+for both at p 0.25 (E1 over its whole runs in set "copy": 0.05). So P0.25 and I0.25 are matched to E1 on the copy rate
+(and differ from it in p), P1 on p (and differs in the rate); a match of whole-run rates does not match the rates of
+particular groups (rare helpers, newborns, parents). P1 and P0.25 are co-primary (revised after the Codex design review,
+before the run: each differs from E1 in one further thing, the rate or p). "pre" removes the birth deduction for every
+parent, not only for births lost to helping: a reduction would show dependence on how births are charged in the copy
+signal, not that births lost to helping explain the gain; it also ranks by food, help received and carried energy, with
+differences of 4 or more saturating the copy probability more often. "pre" keeps half of the energy kept in the previous
+state (lam 0.5), so it removes the credit of a birth lost in the current state but not its carry-over; "income" removes
+both, and also every other carried difference (energy kept for any reason), so it is not a one-variable change.
+Probe set "pre" (probe.py): the copyx world rerun (gate: each world, arm and seed once, rows equal
+data/probe_copyx.json) and the three signals, arms T and X, weak band. Each probe world has its own seeds (the seed
+depends on the world's index), so worlds are independent samples and the SE of a difference of two worlds' mean grad is
+the root sum of squares of their SEs.
+Registered reading (analyse_pre.py, fixed before the run; revised after the Codex design review, before the run), only
+if both gates pass; on P1 and P0.25 against the stored E1 (35 of 200), exact two-sided McNemar paired by seed:
+  both at most 10 established (then p < 0.01 whatever the overlap): "establishment by richer-neighbour copying was
+    strongly reduced when funded births stopped counting against the copy signal, at E1's copy probability (P1) and at a
+    probability chosen to match E1's copy rate (P0.25; realised rates reported, not tested): consistent with route b
+    depending, in this world, on how births are charged in the copy signal; births lost to helping are not separated
+    from other births";
+  either 25 or more: "route b persisted in at least one arm without births charged in the copy signal";
+  otherwise both below E1 with p < 0.05: "reduced in both arms"; otherwise "mixed or not shown to be reduced".
+I0.25 is reported with its count, McNemar against E1 and the same per-arm bands; it does not change the reading. Each
+arm's copies per individual-state are reported next to E1's (stored rows). Not tested: whether a copy rule that compared
+help given would let helping arise (no arm copies by help).
+Predictions (2026-12-28, before running):
+  1. both gates pass (E1r equals the stored E1 rows on all 20 seeds; the probe's copyx rows equal data/probe_copyx.json)
+     ~95%;
+  2. P0.25 at most 10 established ~60%;
+  3. E1 more established than P0.25 (exact two-sided McNemar, p < 0.01) ~60%;
+  4. I0.25 at most 10 established ~65%;
+  5. P1 at most 10 established ~55%;
+  6. probe, standing shuffled (X): grad below 0 for P0.25 ~55% and for I0.25 ~65% (one prediction each);
+  7. probe, standing intact (T): P0.25's grad below the copyx world's T grad (rerun in the same set) by more than 3
+     SE of the difference ~85%.
+Output: data/emerge_swap_pre.jsonl and data/emerge_swap_pre.json. Run: `emerge_swap 28 pre`; probe: `probe 28 pre`.
 """
 
 from __future__ import annotations
@@ -155,16 +204,20 @@ from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_ari
 
 V, L, R17 = E.V, E.L, E.R17
 HORIZON = 160_000
+P_INCOME = 0.25                                   # set "pre": copy probability of the income signal (= probe.P_INCOME)
 SEEDS = tuple(range(2000, 2200))
 S0_SEEDS = SEEDS[:20]
 RAW17C = Path.home() / "simulation_results" / "ir_rung17c"
 DATA = Path(__file__).resolve().parent / "data"
 PSWAP = {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
          "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0,
-         "E1X": 1.0, "E1v": 1.0, "S0r": 0.0}
+         "E1X": 1.0, "E1v": 1.0, "S0r": 0.0, "E1r": 1.0, "P1": 1.0, "P0.25": 1.0, "I0.25": 1.0}
 IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1.0, True), "E1": (1.0, False), "E1X": (1.0, False),
-        "E1v": (1.0, False)}
+        "E1v": (1.0, False), "E1r": (1.0, False),
+        "P1": (1.0, False, "pre"), "P0.25": (0.25, False, "pre"), "I0.25": (P_INCOME, False, "income")}  # third: imit_sig
 STAND = {"C1X": "X", "E1X": "X"}                             # standing arm of rung 17c (default "T")
+E1R_SEEDS = SEEDS[:20]                            # set "pre": E1 rerun (gate)
+PRE_ARMS = ("P0.25", "I0.25", "P1")                   # set "pre": the arms with another copy signal
 S1V_SEEDS = SEEDS[:20]                            # set "copy": S1 rerun (no copying) must equal the stored S1 rows
 MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
 COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
@@ -179,8 +232,10 @@ def kw(gens, pswap, swapmatch=False, imit=None):
     k.update(pdisp=0.0, pswap=float(pswap))
     if swapmatch:
         k["swapmatch"] = True
-    if imit is not None:                          # set "copy": (imit_p, neutral)
+    if imit is not None:                          # set "copy": (imit_p, neutral); set "pre": (imit_p, neutral, sig)
         k.update(imit_p=float(imit[0]), imit_neutral=bool(imit[1]))
+        if len(imit) > 2 and imit[2] != "post":
+            k["imit_sig"] = str(imit[2])
     return k
 
 
@@ -286,7 +341,8 @@ def job(a):
     res = dict(arm=arm_name, seed=seed, pswap=pswap, cpu_s=time.process_time() - t0,
                n_mean=float(np.mean(run["n"])), **summarise_g(run["mean_g"], run["extinct_at"]))
     if imit is not None:
-        res.update(imit_p=imit[0], imit_neutral=imit[1], standing=STAND.get(arm_name, "T"),
+        res.update(imit_p=imit[0], imit_neutral=imit[1], imit_sig=imit[2] if len(imit) > 2 else "post",
+                   standing=STAND.get(arm_name, "T"),
                    attempts=run["attempts"], copies=run["copies"], ind_states=run["ind_states"])
     if swst is not None:
         res["swstat"] = swst.tolist()
@@ -418,6 +474,45 @@ def main_copyx(workers=28):
     print(json.dumps(summ, indent=1))
 
 
+def main_pre(workers=28):
+    """Set "pre": E1r (E1 rerun on seeds 2000-2019; gate: must equal the stored E1 rows) first, then the PRE_ARMS on
+    all seeds."""
+    DATA.mkdir(exist_ok=True)
+    out = DATA / "emerge_swap_pre.jsonl"
+    e1_rows = [r for r in (json.loads(x) for x in (DATA / "emerge_swap_copy.jsonl").read_text().splitlines())
+               if r["arm"] == "E1"]
+    if sorted(r["seed"] for r in e1_rows) != list(SEEDS) or sum(r["established"] is not None for r in e1_rows) != 35:
+        raise RuntimeError("stored E1 rows are not seeds 2000-2199 once with 35 established: not started")
+    stored = {r["seed"]: r for r in e1_rows}
+    fields = ("extinct_at", "first_rise", "established", "high_at_end", "w_max", "w_end", "n_mean", "copies",
+              "attempts", "ind_states")
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        for r in ex.map(job, [("E1r", s) for s in E1R_SEEDS]):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+        bad = [r["seed"] for r in res if any(r[k] != stored[r["seed"]][k] for k in fields)]
+        if bad:
+            raise RuntimeError(f"E1r differs from the stored E1 rows (seeds {bad[:5]}): run invalid, P1 not started")
+        for r in ex.map(job, [(a, s) for a in PRE_ARMS for s in SEEDS]):
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    summ = {}
+    for a in ("E1r",) + PRE_ARMS:
+        rr = [r for r in res if r["arm"] == a]
+        summ[a] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+                       first_rise=sum(r["first_rise"] is not None for r in rr),
+                       established=sum(r["established"] is not None for r in rr),
+                       high_at_end=sum(r["high_at_end"] for r in rr),
+                       n_mean=float(np.mean([r["n_mean"] for r in rr])),
+                       copies_per_ind_state=sum(r["copies"] for r in rr) / max(1, sum(r["ind_states"] for r in rr)))
+    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
+    (DATA / "emerge_swap_pre.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
+
+
 def main(workers=28):
     DATA.mkdir(exist_ok=True)
     jobs = [("S0", s) for s in S0_SEEDS] + [("S1", s) for s in SEEDS]
@@ -459,5 +554,7 @@ if __name__ == "__main__":
         main_copy(w)
     elif len(sys.argv) > 2 and sys.argv[2] == "copyx":
         main_copyx(w)
+    elif len(sys.argv) > 2 and sys.argv[2] == "pre":
+        main_pre(w)
     else:
         main(w)

@@ -20,6 +20,17 @@ energy, with probability min(1, d / kappa)). Copying runs after the whole spatia
 moved by the swap copies a neighbour of its new cell. Only the genes are copied; strategy labels, standing, views and
 energy are not.
 
+Fourth parameter, imit_sig (default "post"; set "pre", added 2026-12-28): with imit_p > 0 and rung 17b's energy rule
+(not imit_neutral), the energy compared by the copy step for each survivor is
+  "post"    rung 17b's: the energy it keeps after paying kappa per funded birth (Epost = Erep - kappa * funded);
+  "pre"     its store before births (Erep, after play: food + lam * carried energy + help received - help paid), so a
+            funded birth weighs 0 in the signal instead of -kappa; energy kept from earlier states still enters through
+            lam * carried energy;
+  "income"  what it gained in this state: Erep - lam * carried energy (food + help received - help paid), so neither
+            births nor energy kept from earlier states enter the signal.
+Newborns compare 0 in every case. Nothing else changes and no random number is added (the same draws, other
+comparisons).
+
 Rung 20a's docstring follows.
 
 Rung 20a (PREREGISTRATION.md in ../rung20a_team_hunt): rung 17i's model (copied) with team hunting in place of dyadic help
@@ -3218,7 +3229,7 @@ def check_imitation(G0, B0, G, Bg, src, pos, W, H, row):
 
 def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, c=C, s=S, heartbeat=None, every=100,
            pe=1.0, r=1.0, memory=True, lam=0.5, kappa=4.0, food=0, starve=True, theta=1.0, return_state=False, ro=0, fcap=0, share=False, forage=False, pdeath=-1.0, catch=0, genes=False, sigma=0.05, rand_place=False, imit_p=0.0, markers=False, disc_defect=False, init=None, reseed=True, moved=False, cfrac=1.0, rcost=0.0, rmode=0, team=None, pdisp=0.0, pswap=0.0, swapmatch=False, swstat=None,
-           imit_neutral=False):
+           imit_neutral=False, imit_sig="post"):
     """Spatial free-space run (module docstring). grid_wh = (W, H) with W * H = n (capacity). markers = True
     (level-3 test, ../../../../level3_arises/README.md Part B): the ALLC label block starts with genes (0, 0), a
     neutral marker lineage of defectors; needs genes. disc_defect = True (calibration only, with markers): the DISC
@@ -3286,6 +3297,10 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
         raise ValueError("swapmatch needs genes")
     if imit_neutral and not imit_p > 0.0:
         raise ValueError("imit_neutral needs imit_p > 0")
+    if imit_sig not in ("post", "pre", "income"):
+        raise ValueError("imit_sig must be 'post', 'pre' or 'income'")
+    if imit_sig != "post" and (not imit_p > 0.0 or imit_neutral):
+        raise ValueError("imit_sig other than 'post' needs imit_p > 0 and rung 17b's energy rule (not imit_neutral)")
     swst = np.zeros(1) if swstat is None else swstat                # diagnostic counters, filled in place (len 7)
     if swstat is not None and not (isinstance(swstat, np.ndarray) and swstat.dtype == np.float64
                                    and swstat.shape == (7,)):
@@ -3411,7 +3426,14 @@ def run_sp(q, o, e, a, mu, start, arm, seed, grid_wh, gens=2000, n=N, k=K, b=B, 
                                                float(pdisp), float(pswap), bool(swapmatch), swst)
                 if genes:
                     G, Bg = Gn, Bn
-                    if imit_p > 0.0 and imitate(G, Bg, Ecar_new, pos, grid, W, H, float(imit_p), float(kappa),
+                    Esig = Ecar_new
+                    if imit_sig != "post":             # set "pre": survivors compare the store before births or income
+                        Esig = np.zeros(new_n)
+                        for u in range(S_):
+                            if abs(Erep[s_old[u]] - Ecar_new[s_new[u]] - kappa * cost[2][s_old[u]]) > 1e-9:
+                                raise ValueError("imit_sig signal check failed")
+                            Esig[s_new[u]] = Erep[s_old[u]] - (lam * Ecar[s_old[u]] if imit_sig == "income" else 0.0)
+                    if imit_p > 0.0 and imitate(G, Bg, Esig, pos, grid, W, H, float(imit_p), float(kappa),
                                                 imhist[g], bool(imit_neutral)) > 0:
                         raise ValueError("imitation check failed")
                     gene_stats(G, Bg, genestate[g + 1])

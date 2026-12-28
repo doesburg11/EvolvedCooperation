@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import emerge_swap as ES
+from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import probe as P
 
 E = ES.E
 H = 4000
@@ -45,7 +46,7 @@ def test_summarise_g():
 def test_arms():
     assert ES.PSWAP == {"S0": 0.0, "S0.05": 0.05, "S0.1": 0.1, "S0.25": 0.25, "S0.5": 0.5, "S0.75": 0.75, "S1": 1.0, "M1": 1.0, "S1c": 1.0,
                         "C0.25": 1.0, "C0.5": 1.0, "C1": 1.0, "C1X": 1.0, "E1": 1.0, "S1v": 1.0,
-                        "E1X": 1.0, "E1v": 1.0, "S0r": 0.0}
+                        "E1X": 1.0, "E1v": 1.0, "S0r": 0.0, "E1r": 1.0, "P1": 1.0, "P0.25": 1.0, "I0.25": 1.0}
     assert ES.MATCHED == {"M1"} and ES.kw(5, 1.0, True)["swapmatch"] is True and "swapmatch" not in ES.kw(5, 1.0)
 
 
@@ -106,3 +107,11 @@ def test_record_rel_centres_within_state():
     assert abs((rel["rare"][0] + rel["rising"][0]) / (rel["rare"][1] + rel["rising"][1]) - 1.0) < 1e-12
     ES.record_rel(rel, (0, 0, None, None, pos, None, None, np.full(4, 0.5), None))   # all equal: adds nothing
     assert rel["rising"][2] == 1
+
+
+def test_pre_arms_defined():
+    assert ES.IMIT["P1"] == (1.0, False, "pre") and ES.IMIT["P0.25"] == (0.25, False, "pre")
+    assert ES.IMIT["I0.25"] == (0.25, False, "income") and ES.P_INCOME == P.P_INCOME == 0.25
+    assert ES.IMIT["E1r"] == (1.0, False) and not set(ES.PRE_ARMS) & set(ES.STAND)
+    assert ES.kw(10, 1.0, imit=ES.IMIT["P1"])["imit_sig"] == "pre" and "imit_sig" not in ES.kw(10, 1.0, imit=ES.IMIT["E1"])
+    assert ES.E1R_SEEDS == tuple(range(2000, 2020)) and ES.PRE_ARMS == ("P0.25", "I0.25", "P1")

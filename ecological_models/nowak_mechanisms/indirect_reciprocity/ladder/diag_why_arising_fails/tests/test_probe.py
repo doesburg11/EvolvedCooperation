@@ -42,7 +42,15 @@ def test_seeds_distinct():
 
 
 def test_sets_cover_worlds():
-    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"] + P.SETS["swapfine"] + P.SETS["swapmatch"] + P.SETS["copy"] + P.SETS["copyx"]) == sorted(P.WORLDS)
+    assert sorted(P.SETS["base"] + P.SETS["dispersal"] + P.SETS["bands"] + P.SETS["nokin"] + P.SETS["swap"] + P.SETS["swapdose"] + P.SETS["swapfine"] + P.SETS["swapmatch"] + P.SETS["copy"] + P.SETS["copyx"] + P.SETS["pre"][1:]) == sorted(P.WORLDS)
+    # set "pre" reruns the copyx world (gate) and adds the three other copy signals
+    assert P.SETS["pre"] == ["17c_copyxE1.0_band0-0.2", "17c_preP1.0_band0-0.2", "17c_preP0.25_band0-0.2",
+                             "17c_preI0.25_band0-0.2"]
+    for w, p, sig in (("17c_preP1.0_band0-0.2", 1.0, "pre"), ("17c_preP0.25_band0-0.2", 0.25, "pre"),
+                      ("17c_preI0.25_band0-0.2", 0.25, "income")):
+        k = P.WORLDS[w][1](10)
+        assert k["imit_sig"] == sig and k["imit_p"] == p and k["imit_neutral"] is False and k["pswap"] == 1.0
+    assert "imit_sig" not in P.WORLDS["17c_copyxE1.0_band0-0.2"][1](10)
 
 
 def test_bands_same_world_as_17c():

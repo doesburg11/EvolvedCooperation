@@ -70,6 +70,9 @@ running): band 0-0.2, pswap 1.0 plus lifetime copying of a random neighbour's ge
 (arm T; at 1.0 also X) and rung 17b's energy rule at p 1.0 (arm T). Output: data/probe_copy.json.
 Set "copyx" (2026-12-27, with emerge_swap.py set "copyx"; predictions there): rung 17b's energy rule at p 1.0 with
 newborns swapped, arms T (same-batch reference for set "copy") and X. Output: data/probe_copyx.json.
+Set "pre" (2026-12-28, with emerge_swap.py set "pre"; predictions there): the copyx world rerun (its rows must equal
+data/probe_copyx.json: gate) and the same world with another copy signal (model_swap imit_sig): the store before births
+at p 1.0 and 0.25, and this state's income at p P_INCOME; arms T and X. Output: data/probe_pre.json.
 """
 
 from __future__ import annotations
@@ -94,6 +97,7 @@ SEEDS = 200
 SEED0 = 31000
 ARMS = {"T": 0, "X": 1, "NC": 3}
 OUT = Path(__file__).resolve().parent / "data" / "probe.json"
+P_INCOME = 0.25                                    # set "pre": copy probability of the income signal (rate-matched to E1)
 
 
 def kw_17c(g):
@@ -118,10 +122,13 @@ def kw_17c_swap(g, pswap):
     return k
 
 
-def kw_17c_copy(g, p, neutral):
-    """Set "copy": every newborn swapped to a random cell (pswap 1.0), then lifetime copying of a neighbour's genes."""
+def kw_17c_copy(g, p, neutral, sig="post"):
+    """Set "copy": every newborn swapped to a random cell (pswap 1.0), then lifetime copying of a neighbour's genes.
+    sig (set "pre"): the copy signal, model_swap imit_sig ("post" is rung 17b's)."""
     k = kw_17c_swap(g, 1.0)
     k.update(imit_p=float(p), imit_neutral=bool(neutral))
+    if sig != "post":
+        k["imit_sig"] = sig
     return k
 
 
@@ -172,11 +179,17 @@ WORLDS = {
     "17c_copyE1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False), ("T",)),
     # set "copyx" (appended): E1 with standing shuffled, and T again as a same-batch reference
     "17c_copyxE1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False), ("T", "X")),
+    # set "pre" (appended): rung 17b's rule with the copy signal taken before births (imit_sig "pre", at p 1.0 and at
+    # p 0.25, the copy rate of E1) or as this state's income (imit_sig "income", at the p matching E1's copy rate);
+    # set "pre" also reruns the copyx world above (same seeds) as its gate and same-batch reference
+    "17c_preP1.0_band0-0.2": (MS, lambda g: kw_17c_copy(g, 1.0, False, "pre"), ("T", "X")),
+    "17c_preP0.25_band0-0.2": (MS, lambda g: kw_17c_copy(g, 0.25, False, "pre"), ("T", "X")),
+    "17c_preI0.25_band0-0.2": (MS, lambda g: kw_17c_copy(g, P_INCOME, False, "income"), ("T", "X")),
 }
 GLO = {"17c_band0.2-0.4": 0.2, "17c_band0.4-0.6": 0.4, "17c_band0.6-0.8": 0.6,   # lower end of the gene band
        "17c_band0.4-0.6_pdisp0": 0.4, "17c_band0.4-0.6_pdisp1.0": 0.4,
        "17c_swap0_band0.4-0.6": 0.4, "17c_swap1.0_band0.4-0.6": 0.4}
-SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band", "17c_swap", "17c_copy"))],
+SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band", "17c_swap", "17c_copy", "17c_pre"))],
         "dispersal": [w for w in WORLDS if w.startswith("17c_pdisp")],
         "bands": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" not in w],
         "nokin": [w for w in WORLDS if w.startswith("17c_band") and "_pdisp" in w],
@@ -185,7 +198,8 @@ SETS = {"base": [w for w in WORLDS if not w.startswith(("17c_pdisp", "17c_band",
         "swapfine": [w for w in WORLDS if w.startswith("17c_swapfine")],
         "swapmatch": [w for w in WORLDS if w.startswith("17c_swapmatch")],
         "copy": [w for w in WORLDS if w.startswith("17c_copy") and not w.startswith("17c_copyx")],
-        "copyx": [w for w in WORLDS if w.startswith("17c_copyx")]}
+        "copyx": [w for w in WORLDS if w.startswith("17c_copyx")],
+        "pre": ["17c_copyxE1.0_band0-0.2"] + [w for w in WORLDS if w.startswith("17c_pre")]}
 
 
 def nb_stats(pos, G):
