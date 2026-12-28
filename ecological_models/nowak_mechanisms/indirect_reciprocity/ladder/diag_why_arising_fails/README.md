@@ -4,7 +4,7 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
-**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech` and the sets `pre` and `rate`, below) (conclusion in the note): in rung 17c's world helping arose from none only
+**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech` and the sets `pre` and `rate`, below; copying route closed 2026-12-28) (conclusion in the note): in rung 17c's world helping arose from none only
 where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
 0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
 
@@ -159,6 +159,12 @@ p increased. Timing of copying, who copies whom and the direct effect of p are n
 unit `ir-rate-emerge`; analysis `analyse_rate.py` (with `tests/test_analyse_rate.py`), output
 `data/emerge_swap_rate.jsonl`, `data/emerge_swap_rate.json`, `data/emerge_swap_rate_analysis.json`. Write-up:
 PredPreyGrass note section 3n.
+
+**Copying route closed (2026-12-28, at the user's request, no further runs).** Across sets `copy`, `copyx`, `mech`,
+`pre` and `rate`, helping became established from none by copying a richer neighbour (35 of 200), but in this world
+that is at most weak, model-specific evidence that helping itself pays: once the copy signal compared the store before
+births, it was established in 13 of 200 runs at the highest copy rate tried and in 2 of 200 at the old rule's rate.
+Reopening needs the user's approval. Closing paragraph: PredPreyGrass note section 3o.
 
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
