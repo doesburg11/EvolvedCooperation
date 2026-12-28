@@ -1,0 +1,306 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bcde-e916-78e2-8ae2-d90c06c5adcf
+--------
+user
+Results review of a registered run (set "pre"). Registration is in emerge_swap.py docstring "Set pre" and in analyse_pre.py lines 42-56 (reading). Read only analyse_pre.py lines 1-200 and the "Set pre" paragraph of emerge_swap.py docstring.
+
+World: IR grid (rung 17c), helping established from rare by copying a richer Moore neighbour (route b). Stored arm E1: copy signal = energy kept after births (births cost 4 each), p=1: 35/200 established.
+New arms (200 seeds each, same seeds 2000-2199): P1 = signal is store before births, p=1; P0.25 = same, p=0.25; I0.25 = this state's income only (store minus carried energy), p=0.25. P1 and P0.25 co-primary.
+
+Gates: E1 rerun of 20 seeds identical to stored rows; probe copyx world rerun identical row-by-row (400 rows). valid=true.
+
+Emergence (established / first_rise / high_at_end; copies per individual-state over whole runs):
+E1    35/?/? ; 0.127 (established runs 0.184, others 0.105)
+P0.25  0/1/1 ; 0.055   McNemar vs E1 discordant 35/0, p 5.8e-11
+I0.25  0/0/0 ; 0.053   35/0, p 5.8e-11
+P1    13/53/33 ; 0.233 (established 0.255) McNemar 32/10, p 0.00094
+Note: an earlier timing check (first 4000 states, 3 seeds) gave E1 0.056-0.077, P0.25 0.052-0.054, which was the basis for choosing p 0.25 as "rate-matched"; over whole runs E1 copies about 2.3x as often as P0.25, and P1 about 1.8x as often as E1.
+
+Probe (selection gradient on help gene, grad +- SE, mean neighbour relatedness r; T standing intact, X shuffled):
+copyx E1 rerun: T +13.88+-0.78 r0.07 ; X +12.54+-0.82 r0.08
+P1:   T -0.43+-1.16 r0.21 ; X +3.41+-1.15 r0.21
+P0.25:T -1.64+-1.28 r0.04 ; X -5.46+-1.14 r0.04
+I0.25:T -4.93+-1.26 r0.04 ; X -6.09+-1.24 r0.04
+Prediction 7 gap (copyx T minus P0.25 T) 15.52, SE 1.50.
+
+Predictions registered: p1 gates ~95% MET; p2 P0.25<=10 ~60% MET; p3 E1>P0.25 p<0.01 ~60% MET; p4 I0.25<=10 ~65% MET; p5 P1<=10 ~55% NOT MET (13); p6a/b probe X grad<0 for P0.25/I0.25 ~55%/~65% MET both; p7 ~85% MET.
+Registered reading returned: "reduced in both arms" (not the strong band, because P1 had 13 > 10).
+
+Proposed write-up wording (decide whether it holds, overstates, or misses a caveat):
+"Registered reading: reduced in both arms. With funded births no longer counted against the copy signal, helping was established in 0 of 200 runs at copy probability 0.25 and in 13 of 200 at probability 1, against 35 of 200 with E1's signal (p 6e-11 and 0.0009). The strong band was missed because P1 had 13 (bar 10). Over whole runs E1 copied 0.127 times per individual-state, between P0.25 (0.055) and P1 (0.23), so the 'rate-matched' arm copied less than half as often as E1; the two arms bracket E1's rate and both were below it. In the probe, weak helping was no longer favoured with standing shuffled at probability 0.25 (gradient -5.5 and -6.1, against +12.5), but still was at probability 1 (+3.4 +- 1.1). Consistent with most of route b in this world depending on how births are charged in the copy signal; a remainder at the higher copy rate is not explained (candidates: half of last state's kept energy still in the store; the higher copy rate itself). Births lost to helping are not separated from other births."
+
+Questions: (1) Is the reading correctly applied and are the predictions correctly scored? (2) Is the proposed wording supported or overstated, especially "most of route b" and the rate bracket? (3) Any material caveat missing? Be brief and specific. You are the second-opinion reviewer: do not run codex exec yourself. Do not explore the repository.
+codex
+I’ll check the two permitted excerpts against your results, then assess what the rate comparison and probe support.
+exec
+/bin/bash -lc "nl -ba analyse_pre.py | head -200
+awk '/Set pre/{p=1} p && /"'^[[:space:]]*$/{exit} p{print NR,$0}'"' emerge_swap.py" in /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+ succeeded in 0ms:
+     1	"""Analysis of set "pre" (emerge_swap.py main_pre, probe.py set "pre"), written before the run (with its registration
+     2	in the emerge_swap.py docstring). Prints no inference unless valid:
+     3	  1. gates: E1r holds seeds 2000-2019 once and equals the stored E1 rows (data/emerge_swap_copy.jsonl) in every outcome
+     4	     and copy field; the stored E1 rows hold seeds 2000-2199 once with 35 established; the probe's copyx rows (world
+     5	     17c_copyxE1.0_band0-0.2, arms T and X) equal data/probe_copyx.json run by run;
+     6	  2. validity: every arm in emerge_swap.PRE_ARMS holds seeds 2000-2199 once, with its registered p, signal, pswap 1.0
+     7	     and standing T, established states whole and within the horizon; the probe's signal worlds have finite grad;
+     8	  3. per arm: established, first rise, extinct, mean population, copies per individual-state; exact two-sided McNemar
+     9	     paired by seed against the stored E1; the probe's grad (SE) and r for every world and arm; the registered reading
+    10	     on P1 and P0.25 (co-primary), a band per arm, copy rates next to E1's; the seven registered predictions. Revised
+    11	     after the Codex design review (before the run): co-primary arms, reading wording, full probe coverage, finite SEs.
+    12	Output: data/emerge_swap_pre_analysis.json.
+    13	"""
+    14	
+    15	from __future__ import annotations
+    16	
+    17	import json
+    18	
+    19	import numpy as np
+    20	
+    21	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import analyse_match as AM
+    22	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import emerge_swap as ES
+    23	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import probe as P
+    24	
+    25	FIELDS = ("extinct_at", "first_rise", "established", "high_at_end", "w_max", "w_end", "n_mean", "copies", "attempts",
+    26	          "ind_states")
+    27	COPYX = "17c_copyxE1.0_band0-0.2"
+    28	PWORLD = {"P1": "17c_preP1.0_band0-0.2", "P0.25": "17c_preP0.25_band0-0.2", "I0.25": "17c_preI0.25_band0-0.2"}
+    29	
+    30	
+    31	def band(n_est, p):
+    32	    """Per-arm band (reported for P1, P0.25 and I0.25)."""
+    33	    if n_est <= 10 and p < 0.01:
+    34	        return "strongly reduced"
+    35	    if n_est >= 25:
+    36	        return "persisted"
+    37	    if p < 0.05:
+    38	        return "reduced"
+    39	    return "not shown to be reduced"
+    40	
+    41	
+    42	def reading(p1, p025):
+    43	    """Registered reading (fixed before the run; revised after the Codex design review, before the run), on the
+    44	    co-primary arms P1 and P0.25: each a pair (established, McNemar p against E1, direction below E1)."""
+    45	    (n1, q1, lo1), (n2, q2, lo2) = p1, p025
+    46	    if n1 <= 10 and n2 <= 10:
+    47	        return ("establishment by richer-neighbour copying was strongly reduced when funded births stopped counting "
+    48	                "against the copy signal, at E1's copy probability (P1) and at a probability chosen to match E1's copy "
+    49	                "rate (P0.25; realised rates reported, not tested): consistent with route b depending, in this world, "
+    50	                "on how births are charged in the copy signal; births lost to helping are not separated from other "
+    51	                "births")
+    52	    if n1 >= 25 or n2 >= 25:
+    53	        return "route b persisted in at least one arm without births charged in the copy signal"
+    54	    if q1 < 0.05 and q2 < 0.05 and lo1 and lo2:
+    55	        return "reduced in both arms"
+    56	    return "mixed or not shown to be reduced"
+    57	
+    58	
+    59	def gate_emerge(e1r, e1_rows):
+    60	    seeds = [r["seed"] for r in e1_rows]
+    61	    stored_ok = sorted(seeds) == list(ES.SEEDS) and sum(r["established"] is not None for r in e1_rows) == 35
+    62	    e1 = {r["seed"]: r for r in e1_rows}
+    63	    bad = []
+    64	    if sorted(r["seed"] for r in e1r) != list(ES.E1R_SEEDS):
+    65	        bad.append(dict(arm="E1r", problem="seeds"))
+    66	    for r in e1r:
+    67	        st = e1.get(r["seed"])
+    68	        for k in FIELDS:
+    69	            if st is None or r.get(k) != st.get(k):
+    70	                bad.append(dict(arm="E1r", seed=r["seed"], field=k))
+    71	                break
+    72	    return dict(stored_E1_ok=stored_ok, equal=stored_ok and not bad, mismatches=bad[:20])
+    73	
+    74	
+    75	def expected_seeds(world, arm, n=P.SEEDS):
+    76	    """probe.job's seeds of a world and arm."""
+    77	    return [P.SEED0 + 10000 * list(P.WORLDS).index(world) + 1000 * P.ARMS[arm] + i for i in range(n)]
+    78	
+    79	
+    80	def coverage(runs, world, arms=("T", "X"), n=P.SEEDS):
+    81	    """Each (arm, seed) of a probe world exactly once, with exactly probe.job's seeds."""
+    82	    ok = True
+    83	    for arm in arms:
+    84	        rr = [r for r in runs if r["world"] == world and r["arm"] == arm]
+    85	        ok &= sorted(r["seed"] for r in rr) == expected_seeds(world, arm, n)
+    86	    return ok and all(r["arm"] in arms for r in runs if r["world"] == world)
+    87	
+    88	
+    89	def gate_probe(runs_new, runs_old, n=P.SEEDS):
+    90	    """The copyx world's rows of set "pre" must equal the stored set "copyx" rows, run by run, each world, arm and seed
+    91	    exactly once in both."""
+    92	    key = lambda r: (r["world"], r["arm"], r["seed"])
+    93	    new = {key(r): r for r in runs_new if r["world"] == COPYX}
+    94	    old = {key(r): r for r in runs_old if r["world"] == COPYX}
+    95	    full = coverage(runs_new, COPYX, n=n) and coverage(runs_old, COPYX, n=n)
+    96	    bad = [k for k in old if k not in new or json.dumps(new[k], sort_keys=True) != json.dumps(old[k], sort_keys=True)]
+    97	    return dict(rows=len(new), stored_rows=len(old), complete=full,
+    98	                equal=bool(old) and full and set(new) == set(old) and not bad, mismatches=[list(k) for k in bad[:10]])
+    99	
+   100	
+   101	def main():
+   102	    rows = [json.loads(x) for x in (ES.DATA / "emerge_swap_pre.jsonl").read_text().splitlines()]
+   103	    by = {a: [r for r in rows if r["arm"] == a] for a in ("E1r",) + ES.PRE_ARMS}
+   104	    e1_rows = [r for r in (json.loads(x) for x in (ES.DATA / "emerge_swap_copy.jsonl").read_text().splitlines())
+   105	               if r["arm"] == "E1"]
+   106	    pnew = json.loads((ES.DATA / "probe_pre.json").read_text())
+   107	    pold = json.loads((ES.DATA / "probe_copyx.json").read_text())
+   108	    ge, gp = gate_emerge(by["E1r"], e1_rows), gate_probe(pnew["runs"], pold["runs"])
+   109	    res = dict(gate_emerge=ge, gate_probe=gp, runs={a: len(v) for a, v in by.items()},
+   110	               predictions=dict(p1_gates_pass=bool(ge["equal"] and gp["equal"])))
+   111	    out = ES.DATA / "emerge_swap_pre_analysis.json"
+   112	
+   113	    def stop(valid):
+   114	        res["valid"] = valid
+   115	        print(json.dumps(res, indent=1))
+   116	        out.write_text(json.dumps(res, indent=1))
+   117	
+   118	    if not (ge["equal"] and gp["equal"]):
+   119	        return stop(False)
+   120	    ps = pnew["summary"]
+   121	    valid = (len(rows) == sum(len(v) for v in by.values())
+   122	             and all(AM.ok_est(r) for r in rows)
+   123	             and all(sorted(r["seed"] for r in by[a]) == list(ES.SEEDS) for a in ES.PRE_ARMS)
+   124	             and all(r["pswap"] == 1.0 and r["imit_p"] == ES.IMIT[a][0] and r["imit_neutral"] is False
+   125	                     and r["imit_sig"] == ES.IMIT[a][2] and r["standing"] == "T" for a in ES.PRE_ARMS for r in by[a])
+   126	             and all(coverage(pnew["runs"], w) for w in PWORLD.values())
+   127	             and all(ps[f"{w}/{arm}"][f] is not None and np.isfinite(ps[f"{w}/{arm}"][f])
+   128	                     for w in list(PWORLD.values()) + [COPYX] for arm in ("T", "X") for f in ("grad_mean", "grad_se")))
+   129	    if not valid:
+   130	        return stop(False)
+   131	    res["valid"] = True
+   132	    est = lambda r: r["established"] is not None
+   133	    e1 = {r["seed"]: est(r) for r in e1_rows}
+   134	    arms = {}
+   135	    for a in ES.PRE_ARMS:
+   136	        rr = by[a]
+   137	        x = {r["seed"]: est(r) for r in rr}
+   138	        mc = AM.mcnemar(e1, x)
+   139	        n_est = sum(x.values())
+   140	        arms[a] = dict(established=n_est, first_rise=sum(r["first_rise"] is not None for r in rr),
+   141	                       high_at_end=sum(r["high_at_end"] for r in rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+   142	                       n_mean=float(np.mean([r["n_mean"] for r in rr])),
+   143	                       copies_per_ind_state=sum(r["copies"] for r in rr) / max(1, sum(r["ind_states"] for r in rr)),
+   144	                       mcnemar_vs_E1=mc, band=band(n_est, mc["p"]))
+   145	    probe = {f"{w}/{arm}": dict(grad=ps[f"{w}/{arm}"]["grad_mean"], grad_se=ps[f"{w}/{arm}"]["grad_se"],
+   146	                                r=ps[f"{w}/{arm}"]["r"], extinct=ps[f"{w}/{arm}"]["extinct"])
+   147	             for w in [COPYX] + list(PWORLD.values()) for arm in ("T", "X")}
+   148	    pt, ct = probe[f"{PWORLD['P0.25']}/T"], probe[f"{COPYX}/T"]
+   149	    gap_se = float(np.hypot(pt["grad_se"], ct["grad_se"]))     # worlds have their own seeds: independent samples
+   150	    res["predictions"].update(
+   151	        p2_P025_at_most_10=arms["P0.25"]["established"] <= 10,
+   152	        p3_E1_above_P025_p01=sum(e1.values()) > arms["P0.25"]["established"] and arms["P0.25"]["mcnemar_vs_E1"]["p"] < 0.01,
+   153	        p4_I025_at_most_10=arms["I0.25"]["established"] <= 10,
+   154	        p5_P1_at_most_10=arms["P1"]["established"] <= 10,
+   155	        p6a_probe_X_P025_grad_below_0=probe[f"{PWORLD['P0.25']}/X"]["grad"] < 0,
+   156	        p6b_probe_X_I025_grad_below_0=probe[f"{PWORLD['I0.25']}/X"]["grad"] < 0,
+   157	        p7_probe_T_P025_below_copyx_by_3se=ct["grad"] - pt["grad"] > 3 * gap_se)
+   158	    n_e1 = sum(e1.values())
+   159	    rd = lambda a: (arms[a]["established"], arms[a]["mcnemar_vs_E1"]["p"], arms[a]["established"] < n_e1)
+   160	    e1_rate = sum(r["copies"] for r in e1_rows) / max(1, sum(r["ind_states"] for r in e1_rows))
+   161	    res.update(E1_established=n_e1, E1_copies_per_ind_state=e1_rate, arms=arms, probe=probe,
+   162	               probe_T_gap=dict(gap=ct["grad"] - pt["grad"], se=gap_se), reading=reading(rd("P1"), rd("P0.25")))
+   163	    stop(True)
+   164	
+   165	
+   166	if __name__ == "__main__":
+   167	    main()
+
+exec
+/bin/bash -lc "grep -in 'set .*pre' emerge_swap.py | head -1" in /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+ succeeded in 0ms:
+2:set "emerge", asked for by the user 2026-12-26; PredPreyGrass research_notes/why_arising_fails section 3e.)
+
+exec
+/bin/bash -lc "awk '/[Ss]et \"pre\"/{p=1} p && /"'^[[:space:]]*$/{exit} p{print NR,$0;if(/"""/)exit}'"' emerge_swap.py" in /home/doesburg/Projects/EvolvedCooperation/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+ succeeded in 0ms:
+141 Set "pre" (asked for by the user 2026-12-28, after set "mech" in measure_copy.py: with richer-neighbour copying about a
+142 fifth of fed helpers lost a birth to the net cost of helping and kept 3-4 more units, and 62% of the copy channel was
+143 credited to such sources; a correlation). Intervention: the energy the copy step compares (model_swap imit_sig). In
+144 rung 17b's rule ("post", E1) a survivor shows the energy it keeps after paying kappa = 4 per funded birth, so a birth
+145 lost to the cost of helping raises it. Arms (pswap 1.0, rung 17b's rule otherwise, standing intact, seeds 2000-2199):
+146   P0.25  signal "pre" (store before births: a funded birth weighs 0 instead of -4), p 0.25;
+147   I0.25  signal "income" (store before births minus lam times carried energy: neither births nor energy kept from
+148          earlier states enter), p 0.25;
+149   P1     signal "pre" at p 1.0 (E1's p);
+150   E1r    E1 rerun on seeds 2000-2019: must equal the stored E1 rows (gate; the other arms start only if it does).
+151 The copy rate changes with the signal: a timing check before registering (seeds 2100-2102, 4,000 states, not an
+152 outcome) gave 0.056-0.077 copies per individual-state for E1, 0.21 for "pre" and "income" at p 1.0, and 0.052-0.054
+153 for both at p 0.25 (E1 over its whole runs in set "copy": 0.05). So P0.25 and I0.25 are matched to E1 on the copy rate
+154 (and differ from it in p), P1 on p (and differs in the rate); a match of whole-run rates does not match the rates of
+155 particular groups (rare helpers, newborns, parents). P1 and P0.25 are co-primary (revised after the Codex design review,
+156 before the run: each differs from E1 in one further thing, the rate or p). "pre" removes the birth deduction for every
+157 parent, not only for births lost to helping: a reduction would show dependence on how births are charged in the copy
+158 signal, not that births lost to helping explain the gain; it also ranks by food, help received and carried energy, with
+159 differences of 4 or more saturating the copy probability more often. "pre" keeps half of the energy kept in the previous
+160 state (lam 0.5), so it removes the credit of a birth lost in the current state but not its carry-over; "income" removes
+161 both, and also every other carried difference (energy kept for any reason), so it is not a one-variable change.
+162 Probe set "pre" (probe.py): the copyx world rerun (gate: each world, arm and seed once, rows equal
+163 data/probe_copyx.json) and the three signals, arms T and X, weak band. Each probe world has its own seeds (the seed
+164 depends on the world's index), so worlds are independent samples and the SE of a difference of two worlds' mean grad is
+165 the root sum of squares of their SEs.
+166 Registered reading (analyse_pre.py, fixed before the run; revised after the Codex design review, before the run), only
+167 if both gates pass; on P1 and P0.25 against the stored E1 (35 of 200), exact two-sided McNemar paired by seed:
+168   both at most 10 established (then p < 0.01 whatever the overlap): "establishment by richer-neighbour copying was
+169     strongly reduced when funded births stopped counting against the copy signal, at E1's copy probability (P1) and at a
+170     probability chosen to match E1's copy rate (P0.25; realised rates reported, not tested): consistent with route b
+171     depending, in this world, on how births are charged in the copy signal; births lost to helping are not separated
+172     from other births";
+173   either 25 or more: "route b persisted in at least one arm without births charged in the copy signal";
+174   otherwise both below E1 with p < 0.05: "reduced in both arms"; otherwise "mixed or not shown to be reduced".
+175 I0.25 is reported with its count, McNemar against E1 and the same per-arm bands; it does not change the reading. Each
+176 arm's copies per individual-state are reported next to E1's (stored rows). Not tested: whether a copy rule that compared
+177 help given would let helping arise (no arm copies by help).
+178 Predictions (2026-12-28, before running):
+179   1. both gates pass (E1r equals the stored E1 rows on all 20 seeds; the probe's copyx rows equal data/probe_copyx.json)
+180      ~95%;
+181   2. P0.25 at most 10 established ~60%;
+182   3. E1 more established than P0.25 (exact two-sided McNemar, p < 0.01) ~60%;
+183   4. I0.25 at most 10 established ~65%;
+184   5. P1 at most 10 established ~55%;
+185   6. probe, standing shuffled (X): grad below 0 for P0.25 ~55% and for I0.25 ~65% (one prediction each);
+186   7. probe, standing intact (T): P0.25's grad below the copyx world's T grad (rerun in the same set) by more than 3
+187      SE of the difference ~85%.
+188 Output: data/emerge_swap_pre.jsonl and data/emerge_swap_pre.json. Run: `emerge_swap 28 pre`; probe: `probe 28 pre`.
+189 """
+
+codex
+**1. Reading and scoring — correct.** `analyse_pre.py:42–56,150–162` correctly implements the registration (`emerge_swap.py:166–187`). Both co-primary arms are significantly below E1, neither reaches 25, and P1 exceeds 10. Only prediction 5 missed. Prediction 7 clears the threshold by a wide margin (10.3 SE). Both reported McNemar p-values agree with the discordant counts.
+
+**2. Wording — three qualifications.**
+
+- **“Most of route b” overstates the evidence.** P1 shows a 63% relative reduction in establishment at fixed copy probability. That is a defensible descriptive effect size. It does not identify the fraction of the mechanism attributable to birth accounting. The registered reading also reserves its stronger interpretation for the ≤10 band (`emerge_swap.py:168–174`).
+- **The rate bracket is descriptively correct.** Say “the two arms bracketed E1’s realised copy rate, and both had lower establishment.” Bracketing cannot exclude a nonmonotonic rate effect. Whole-run rates are themselves influenced by population trajectories and establishment, and may conceal differences among rare helpers, parents and newborns (`emerge_swap.py:151–156`).
+- **The shuffled-probe statement holds**, but add that P1 with standing intact had a gradient indistinguishable from zero (−0.43 ± 1.16). The positive shuffled gradient alone does not explain residual establishment under intact standing.
+
+**3. Material caveat — reconcile the baseline.** `emerge_swap.py:153` explicitly reports E1’s *whole-run* rate as 0.05, versus 0.127 now calculated by `analyse_pre.py:160`. This discrepancy deserves explicit correction or explanation alongside the failed rate match. The earlier timing check alone does not account for it.
+
+**Suggested replacement conclusion:**
+
+> At unchanged copy probability, removing current birth deductions from the copy signal reduced establishment from 35/200 to 13/200 (63% relative reduction). This supports substantial sensitivity of route b to birth accounting in this world. The contribution of altered copying rates, carried energy and changes in neighbour ranking remains unresolved. Births lost specifically to helping were not isolated.
+
+The ranking caveat matters because the intervention also changes how often signal differences saturate copying probability (`emerge_swap.py:156–161`).
+tokens used
+25,304
+**1. Reading and scoring — correct.** `analyse_pre.py:42–56,150–162` correctly implements the registration (`emerge_swap.py:166–187`). Both co-primary arms are significantly below E1, neither reaches 25, and P1 exceeds 10. Only prediction 5 missed. Prediction 7 clears the threshold by a wide margin (10.3 SE). Both reported McNemar p-values agree with the discordant counts.
+
+**2. Wording — three qualifications.**
+
+- **“Most of route b” overstates the evidence.** P1 shows a 63% relative reduction in establishment at fixed copy probability. That is a defensible descriptive effect size. It does not identify the fraction of the mechanism attributable to birth accounting. The registered reading also reserves its stronger interpretation for the ≤10 band (`emerge_swap.py:168–174`).
+- **The rate bracket is descriptively correct.** Say “the two arms bracketed E1’s realised copy rate, and both had lower establishment.” Bracketing cannot exclude a nonmonotonic rate effect. Whole-run rates are themselves influenced by population trajectories and establishment, and may conceal differences among rare helpers, parents and newborns (`emerge_swap.py:151–156`).
+- **The shuffled-probe statement holds**, but add that P1 with standing intact had a gradient indistinguishable from zero (−0.43 ± 1.16). The positive shuffled gradient alone does not explain residual establishment under intact standing.
+
+**3. Material caveat — reconcile the baseline.** `emerge_swap.py:153` explicitly reports E1’s *whole-run* rate as 0.05, versus 0.127 now calculated by `analyse_pre.py:160`. This discrepancy deserves explicit correction or explanation alongside the failed rate match. The earlier timing check alone does not account for it.
+
+**Suggested replacement conclusion:**
+
+> At unchanged copy probability, removing current birth deductions from the copy signal reduced establishment from 35/200 to 13/200 (63% relative reduction). This supports substantial sensitivity of route b to birth accounting in this world. The contribution of altered copying rates, carried energy and changes in neighbour ranking remains unresolved. Births lost specifically to helping were not isolated.
+
+The ranking caveat matters because the intervention also changes how often signal differences saturate copying probability (`emerge_swap.py:156–161`).

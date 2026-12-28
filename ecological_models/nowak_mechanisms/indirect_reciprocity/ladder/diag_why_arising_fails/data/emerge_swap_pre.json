@@ -1,0 +1,42 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "E1r": {
+   "runs": 20,
+   "extinct": 0,
+   "first_rise": 9,
+   "established": 3,
+   "high_at_end": 6,
+   "n_mean": 118.53912500000001,
+   "copies_per_ind_state": 0.11788559939793605
+  },
+  "P0.25": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 1,
+   "established": 0,
+   "high_at_end": 1,
+   "n_mean": 96.23120625,
+   "copies_per_ind_state": 0.05467454391211582
+  },
+  "I0.25": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 0,
+   "established": 0,
+   "high_at_end": 0,
+   "n_mean": 96.18907499999999,
+   "copies_per_ind_state": 0.05265675695567474
+  },
+  "P1": {
+   "runs": 200,
+   "extinct": 0,
+   "first_rise": 53,
+   "established": 13,
+   "high_at_end": 33,
+   "n_mean": 110.03298749999998,
+   "copies_per_ind_state": 0.23282169446755951
+  },
+  "cpu_hours": 31.265435099993315
+ }
+}

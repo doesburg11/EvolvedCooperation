@@ -4,7 +4,7 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
-**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech`, below) (conclusion in the note): in rung 17c's world helping arose from none only
+**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech` and the intervention set `pre`, below) (conclusion in the note): in rung 17c's world helping arose from none only
 where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
 0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
 
@@ -134,19 +134,33 @@ predictions met (commit 4e16a95). Reading as registered: consistent with the can
 channel, under the attribution rule. 12.1 CPU-hours; systemd unit `measure-copy`; analysis `analyse_mech.py`, output
 `data/measure_copy.json`, `data/measure_copy_analysis.json`. Write-up: PredPreyGrass note section 3l.
 
+**Copying that compares the store before births (`emerge_swap.py` set `pre`, asked for by the user 2026-12-28).** The
+intervention named by set `mech`: a new option `imit_sig` in `model_swap.py` (off by default) makes the copy rule compare
+the store before births ("pre": a birth weighs 0 in the signal instead of -4) or this state's income ("income").
+Registered before the run (commit 21ee9ca). Gates passed (E1 rerun on 20 seeds and the copyx probe rerun equal to the
+stored rows). From no helping, of 200 runs: P1 ("pre", p 1.0) 13 established, P0.25 ("pre", p 0.25) 0, I0.25
+("income", p 0.25) 0, against E1's 35 (McNemar p ≈ 0.0009, 6e-11, 6e-11). Copies per individual-state over whole runs:
+E1 0.13, P1 0.23, P0.25 0.055, I0.25 0.053 (the registration's 0.05 for E1 was wrong; the 4,000-state timing check that
+set p 0.25 matched, the whole runs did not). Probe, standing shuffled: gradient +3.4 (P1), -5.5 (P0.25), -6.1 (I0.25)
+against +12.5; standing intact -0.4, -1.6, -4.9 against +13.9. Seven of eight predictions met (P1 at most 10 not met).
+Reading as registered: reduced in both arms (not the strong band). Consistent with route b being sensitive, in this world,
+to the copy signal and the copy rate that changed with it; their separate parts (and those of carried energy and
+ranking) were not identified. 31.9 CPU-hours; systemd units `ir-pre-emerge`, `ir-pre-probe`; analysis `analyse_pre.py`, output
+`data/emerge_swap_pre_analysis.json`. Write-up: PredPreyGrass note section 3m.
+
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
-  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`; set `copyx`, output `data/probe_copyx.json`.
+  set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`; set `copyx`, output `data/probe_copyx.json`. Set `pre`, output `data/probe_pre.json`.
 - `model_swap.py`: copy of `../rung20a_team_hunt/model.py` with pswap.
 - `emerge_swap.py` (rung 17c's run_block copied, with `model_swap.py`): output `data/emerge_swap.jsonl`,
   `data/emerge_swap.json`; `analyse_emerge.py`: validity and paired test, output `data/emerge_swap_analysis.json`; set `dose`: output `data/emerge_swap_dose.jsonl`, `data/emerge_swap_dose.json`;
   `analyse_dose.py`, output `data/emerge_swap_dose_analysis.json`; set `fine`: output `data/emerge_swap_fine.jsonl`,
   `data/emerge_swap_fine.json`; `analyse_fine.py`, output `data/emerge_swap_fine_analysis.json`; set `match`: output
   `data/emerge_swap_match.jsonl`, `data/emerge_swap_match.json`; `analyse_match.py`, output
-  `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`; set `copyx`: output `data/emerge_swap_copyx.jsonl`, `data/emerge_swap_copyx.json`; `analyse_copyx.py`, output `data/emerge_swap_copyx_analysis.json`.
+  `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`; set `copyx`: output `data/emerge_swap_copyx.jsonl`, `data/emerge_swap_copyx.json`; `analyse_copyx.py`, output `data/emerge_swap_copyx_analysis.json`. Set `pre`: output `data/emerge_swap_pre.jsonl`, `data/emerge_swap_pre.json`; `analyse_pre.py` (with `tests/test_analyse_pre.py`), output `data/emerge_swap_pre_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `measure_copy.py` (set `mech`, read-only wrappers) with `tests/test_measure_copy.py` (4 tests: wrapped runs identical, burn-in not recorded, slopes, phase accounting); `analyse_mech.py`.
-- `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
+- `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review). Set `pre`: `data/codex_review_pre_design.txt`, `data/codex_rereview_pre_design.txt`, `data/codex_review_pre_results.txt`.
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
 (then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`, `... 28 swapdose`); `... diag_why_arising_fails.emerge_swap 28` (about 25 minutes) then `... analyse_emerge`;

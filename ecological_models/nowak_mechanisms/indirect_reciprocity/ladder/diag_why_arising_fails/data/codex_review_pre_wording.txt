@@ -1,0 +1,58 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/PredPreyGrass
+model: gpt-reserve
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bce2-6797-7030-a117-3dd71a714d9f
+--------
+user
+Wording review: causal wording, overstatement and numbers. Do not explore the repository; everything you need is below.
+
+Facts (registered run, IR grid world, every newborn mixed, copying a richer Moore neighbour = "route b"):
+- E1 (stored): copy signal = energy kept after births (each birth costs 4; food comes in lumps of 8): 35/200 runs helping established from none.
+- P1: signal = store before births (a birth weighs 0 instead of -4; still contains half of last state's kept energy), copy prob 1 (as E1): 13/200, McNemar 32 vs 10, p 0.0009.
+- P0.25: same signal, prob 0.25: 0/200, p 6e-11. I0.25 (income only) 0/200.
+- Whole-run copies per individual-state: E1 0.13, P1 0.23, P0.25 0.055 (rate match planned from a short timing check failed over whole runs; arms bracket E1).
+- Probe gradients (weak help, standing shuffled): E1 +12.5, P1 +3.4+-1.1, P0.25 -5.5, I0.25 -6.1; standing intact P1 -0.4+-1.2.
+- Earlier read-only measurement: ~21% of fed helpers lost a birth to net help; 62% of the copy channel was credited to sources that lost a birth (correlation, credited by a rule).
+- Registered reading returned: "reduced in both arms" (strong band missed because P1 had 13 > 10). Births lost to helping are not separated from other births.
+
+Texts to check:
+(A) Rule in an instruction file (entry check 11, route b): "Caution (added 2026-12-28, sections 3l-3m): the copy rule must not reward paying the cost itself. In the grid it compared energy kept after births paid in lumps, so a small cost often turned a helper's birth into kept energy and made it look richer; when the rule compared the store before births instead, helping was established in 13 of 200 runs at the same copy probability and 0 of 200 at a quarter of it, against 35 (copy rates and carried energy not separated). Check what the copy signal compares in the first screen. Not tested elsewhere."
+(B) Website sentence: "The intervention followed (same note, section 3m, 2026-12-28): with the copy rule comparing the energy held before births, so that a birth no longer made a parent look poorer, helping became established in 13 of 200 runs at the same copying probability and in none of 200 at a quarter of it, against 35 of 200 before. This supports a substantial sensitivity of the copying route, in that world, to how births are counted in what is copied; the changed copying rates, energy carried over and how neighbours rank are not separated."
+(C) Repo README: "Set `pre` (2026-12-28, the intervention): with copying that compares the store before births, helping became established in 13 of 200 runs at the same copy probability and 0 of 200 at a quarter of it, against 35: reduced in both arms, as registered; consistent with route b depending in substantial part on how births are charged in the copy signal."
+(D) Note, for the goal: "together with section 3l, route b in this world looks in large part like copying that rewards paying the cost (by making the payer look richer), not the help given."
+
+For each: supported, or overstated (quote the words and give a replacement)? Numbers right? Be brief. You are the second-opinion reviewer: do not run codex exec yourself.
+warning: Loaded only 32768 of 34888 bytes from `/home/doesburg/Projects/PredPreyGrass/AGENTS.md` in environment `local` under the 32768-byte project instruction budget. Trim your project instructions to fit the budget. If you need to keep them all, increase `project_doc_max_bytes`.
+warning: Combined user instructions use 43161 bytes, above the 32768-byte `project_doc_max_bytes` setting. The total includes global and thread instructions. The limit applies only to project files.
+codex
+(A) Mostly supported, but “small cost often” is too strong: only ~21% of fed helpers lost a birth to net help, and births lost to helping were not separated from other losses. Replace with: “...a cost of 4 against food lumps of 8 could make a helper appear richer under the post-birth signal; an earlier read-only measure found 62% of copied credit assigned to sources that had lost a birth.”
+
+Numbers are right: 13/200, 0/200, 35/200. Clarify that “same copy probability” means nominal probability; realized whole-run copy rates differed.
+
+(B) “helping became established” and the counts are right. “A birth no longer made a parent look poorer” overstates the intervention: the signal excluded that birth’s immediate cost, but still contained carry-over from the prior state. Replace with: “...so the immediate birth charge was excluded from the copied signal...”
+
+“This supports a substantial sensitivity” is somewhat overstated because signal, realized copying rate, and possibly ranking/carry-over were not isolated. Replace with: “This is consistent with sensitivity of route b to the copy signal and copying rate in this world; their separate contributions were not identified.”
+
+(C) Counts and “reduced in both arms” are right. “Depending in substantial part on how births are charged” is overstated because the realized copy rates also changed substantially. Replace with: “consistent with route b being sensitive to the copy signal and copying rate; their separate contributions were not identified.”
+
+(D) Overstated. “Looks in large part like” and “rewards paying the cost” claim more than the data establishes. Replace with: “Together with section 3l, route b in this world is consistent with some apparent support for helping coming from a post-birth copy signal correlated with paying help costs; the data do not establish that the rule rewards paying the cost or quantify how much.”
+tokens used
+25,033
+(A) Mostly supported, but “small cost often” is too strong: only ~21% of fed helpers lost a birth to net help, and births lost to helping were not separated from other losses. Replace with: “...a cost of 4 against food lumps of 8 could make a helper appear richer under the post-birth signal; an earlier read-only measure found 62% of copied credit assigned to sources that had lost a birth.”
+
+Numbers are right: 13/200, 0/200, 35/200. Clarify that “same copy probability” means nominal probability; realized whole-run copy rates differed.
+
+(B) “helping became established” and the counts are right. “A birth no longer made a parent look poorer” overstates the intervention: the signal excluded that birth’s immediate cost, but still contained carry-over from the prior state. Replace with: “...so the immediate birth charge was excluded from the copied signal...”
+
+“This supports a substantial sensitivity” is somewhat overstated because signal, realized copying rate, and possibly ranking/carry-over were not isolated. Replace with: “This is consistent with sensitivity of route b to the copy signal and copying rate in this world; their separate contributions were not identified.”
+
+(C) Counts and “reduced in both arms” are right. “Depending in substantial part on how births are charged” is overstated because the realized copy rates also changed substantially. Replace with: “consistent with route b being sensitive to the copy signal and copying rate; their separate contributions were not identified.”
+
+(D) Overstated. “Looks in large part like” and “rewards paying the cost” claim more than the data establishes. Replace with: “Together with section 3l, route b in this world is consistent with some apparent support for helping coming from a post-birth copy signal correlated with paying help costs; the data do not establish that the rule rewards paying the cost or quantify how much.”

@@ -150,7 +150,9 @@ lost to the cost of helping raises it. Arms (pswap 1.0, rung 17b's rule otherwis
   E1r    E1 rerun on seeds 2000-2019: must equal the stored E1 rows (gate; the other arms start only if it does).
 The copy rate changes with the signal: a timing check before registering (seeds 2100-2102, 4,000 states, not an
 outcome) gave 0.056-0.077 copies per individual-state for E1, 0.21 for "pre" and "income" at p 1.0, and 0.052-0.054
-for both at p 0.25 (E1 over its whole runs in set "copy": 0.05). So P0.25 and I0.25 are matched to E1 on the copy rate
+for both at p 0.25 (E1 over its whole runs in set "copy": 0.05).
+[Correction after the run, 2026-12-28: E1's whole-run rate in set "copy" is 0.13, not 0.05 (as in the note's section
+3i). Over whole runs P0.25 copied 0.055, P1 0.23; see analyse_pre.py output and the note's section 3m.] So P0.25 and I0.25 are matched to E1 on the copy rate
 (and differ from it in p), P1 on p (and differs in the rate); a match of whole-run rates does not match the rates of
 particular groups (rare helpers, newborns, parents). P1 and P0.25 are co-primary (revised after the Codex design review,
 before the run: each differs from E1 in one further thing, the rate or p). "pre" removes the birth deduction for every
