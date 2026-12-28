@@ -1,0 +1,760 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/EvolvedCooperation
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bcf9-b5d3-7d82-937e-181ce3f7c324
+--------
+user
+Targeted re-review, limited to whether your earlier findings (in ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/data/codex_review_rate_design.txt, read only its final answer after the last line 'codex') were fixed. Read only: that file, /tmp/claude-1000/s/529056340112/scratchpad/rate_diff2.txt (diff of emerge_swap.py), ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/analyse_rate.py, ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/tests/test_analyse_rate.py. Do not explore the repository. For each earlier finding say fixed / partly / not, and name any new material defect with line numbers. Be brief. You are the second-opinion reviewer: do not run codex exec yourself.
+codex
+I’ll check each earlier finding against the supplied diff, analysis, and tests, staying within the four files you named.
+exec
+/bin/bash -lc "d=ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails; awk '/"'^codex$/{out="";next}{out=out $0 ORS}END{printf "%s",out}'"' \""'$d/data/codex_review_rate_design.txt"; cat /tmp/claude-1000/s/529056340112/scratchpad/rate_diff2.txt; cat -n "$d/analyse_rate.py"; cat -n "$d/tests/test_analyse_rate.py"' in /home/doesburg/Projects/EvolvedCooperation
+ succeeded in 0ms:
+**Verdict — amend before running.** The design is useful as a diagnostic of whether the aggregate copy rate alone explains the earlier results. It cannot cleanly identify the causal effect of the signal. There is also a concrete bug that can invalidate a correctly executed run.
+
+Line references to `emerge_swap.py` below use the supplied **diff line numbers**.
+
+## 1. Design and interpretation
+
+**High — Matching whole-run rates does not isolate the signal.** `rate_diff.txt:10–17, 23–32`
+
+The realised rate depends on the evolving population, including establishment itself. The signal and copy probability can affect establishment, which in turn can affect the measured rate through population composition, survival and copying opportunities.
+
+Two arms with equal aggregate rates can therefore differ substantially in:
+
+- Copying while cooperation is rare, when establishment is decided.
+- Which individuals copy and whom they copy.
+- Copying after establishment.
+- The relative contribution of long-lived or populous runs to the pooled rate.
+
+The proposed comparison is informative about two **policies calibrated to similar aggregate rates**. The statement “separates the two” is too strong. Even successful matching leaves timing, individual exposure and the direct effects of changing `p` unresolved.
+
+The registered positive reading is reasonably cautious in saying “consistent with,” but I would narrow it further to “the difference persisted at similar whole-run copy rates, so matching that aggregate alone did not reproduce the old rule's establishment frequency.”
+
+**Medium — The calibration is independent of the new test runs, but the targets are not independent of the test seeds.** `rate_diff.txt:18–26, 113–117`
+
+The calibration seeds are disjoint, which is good. However, the targets come from historical runs on exactly the 200 seeds used for testing, and their establishment outcomes are already known. The chosen probabilities consequently depend indirectly on those seeds through historical rates.
+
+This is a legitimate follow-up diagnostic. The nominal exact McNemar probabilities should not be presented as fully independent confirmatory evidence. The match gate also depends on the test trajectories themselves.
+
+**Medium — Twenty seeds and two calibration points are reasonable for a screen, with a real risk of missing the target.** `rate_diff.txt:19–24, 75–85`
+
+Linear interpolation is plausible locally because `p` directly scales copying opportunities, but the population response need not be linear. Extrapolation is substantially less reliable. `choose_p` accepts decreasing and arbitrarily small nonzero slopes, potentially producing a clipped endpoint from calibration noise.
+
+The pre-fixed rule and subsequent match check protect against discretionary tuning. I would register reporting whether each choice was interpolated, extrapolated or clipped, together with calibration uncertainty. A missed match should remain a missed match.
+
+## 2. Reading logic and bands
+
+**Medium — The low-rate reading can conceal a strong high-rate signal difference.** `analyse_rate.py:20–31`; `tests/test_analyse_rate.py:8–9`
+
+The second branch ignores the high pair entirely. For example, these results would receive the rate-consistent reading:
+
+| Pair | Old established | New established |
+|---|---:|---:|
+| Low | 3 | 0 |
+| High | 35 | 5 |
+
+That is exactly what the current test expects. The low-rate conclusion is defensible locally, but the overall result also contains strong evidence of a difference at the higher rate. Report both pair-specific conclusions, or explicitly qualify this reading as low-rate-only and retain the high-rate finding in the headline.
+
+**Medium — Failure to reject is insufficient evidence for a rate explanation.** `rate_diff.txt:33–35`; `analyse_rate.py:27–30`
+
+With the stored P0.25 result of zero, every established E run is a discordant pair in the same direction. Exact two-sided McNemar gives:
+
+| E establishments | Exact p | Low-rate branch eligible |
+|---:|---:|---|
+| 7 | 0.015625 | Yes |
+| 8 | 0.0078125 | No |
+| 10 | 0.001953125 | No |
+
+Consequently, the effective registered low-rate band is **0–7 establishments**, despite the stated ceiling of 10. The implementation follows the text correctly. The ceiling is redundant for this comparator.
+
+The absolute-count condition is useful, but the result establishes that both frequencies were small under the registered definition. It does not establish equivalence or demonstrate that rate caused the drop.
+
+**Low — The ±20% match band is fair procedurally, but scientifically permissive.** `rate_diff.txt:23–24`; `analyse_rate.py:75–76`
+
+The approximate accepted intervals are 0.0438–0.0656 and 0.1016–0.1524. They are disjoint and fixed before the new runs. I see no outcome-dependent choice of tolerance. However, there is no demonstrated reason that a 20% residual rate difference is negligible for establishment. Report the actual relative differences alongside the binary match decisions.
+
+## 3. Implementation and validity
+
+**High — A chosen probability equal to a calibration probability breaks validation and corrupts the summary.** `rate_diff.txt:129–144`; `analyse_rate.py:55–62`
+
+If E chooses `0.35` or `0.5`, or P chooses `0.45` or `0.65`, the calibration and test arms have identical names.
+
+- `analyse_rate.py:59` collects seeds by arm name without filtering on calibration phase. It gets 220 seeds instead of 20 and rejects a valid experiment.
+- `rate_diff.txt:139–144` combines the 20 calibration and 200 test runs into one summary and labels all 220 as calibration.
+
+This is entirely possible with rounding to hundredths. Group by `(phase, arm)` in the summary and filter by calibration phase in the seed check. The raw JSONL retains enough information to recover the correct result.
+
+**Medium — Historical comparator validation is incomplete.** `rate_diff.txt:113–117`; `analyse_rate.py:66–74`
+
+`main_rate` checks the seed sets for E1 and P0.25, but the analysis does not independently verify them. P1 receives no corresponding check in either supplied implementation.
+
+`by_seed` silently collapses duplicate seeds. The analysis also does not verify the historical establishment totals of 35, 0 and 13, or their registered arm configurations. A changed historical outcome can pass the pooled-rate check and alter the verdict.
+
+Validate all three comparator seed sets, establishment values and expected totals before constructing the dictionaries.
+
+**Medium — The analysis does not fully verify calibration provenance.** `analyse_rate.py:39–67`
+
+- The recorded `cal_rates` are never checked against the recomputed values.
+- The chosen record can appear after test rows and still pass.
+- Missing calibration arms or zero denominators can raise before `stop(False)`.
+- Copy counts and individual-state denominators receive no explicit validity checks.
+
+The chosen probability itself is recomputed correctly for ordinary valid inputs. Verifying the stored target separately is also sound. The remaining gap is that an inconsistent calibration record can still be published as valid, or malformed input can bypass the intended invalid-result output.
+
+**Low — Float formatting is internally consistent.** `rate_diff.txt:64–72, 85, 121, 129–133`; `analyse_rate.py:55–64`
+
+I see no ordinary `E@0.43` formatting bug. Python's default float string representation is used consistently, and JSON round-tripping preserves these values. `0.50` becomes `0.5` consistently. The real issue is the phase collision above.
+
+The job changes correctly supply `pswap=1.0`, non-neutral imitation and the selected signal in the supplied diff. Both probabilities are chosen before test jobs are submitted. I see no concurrency or submission-order bug.
+
+## 4. Prediction scoring
+
+`rate_diff.txt:37–43`; `analyse_rate.py:94–100`
+
+| Prediction | Assessment |
+|---|---|
+| 1a/1b — rate matches | Correct |
+| 2 — E above P0.25, p < 0.01 | Correct literally, even if unmatched |
+| 3 — E1 above P, p < 0.01 | Correct literally, even if unmatched |
+| 4 — P at most 10 | Correct |
+| 5 — E below E1, p < 0.05 | Correct |
+| 6 — both-pairs reading | Correct currently, fragile string-prefix dependency |
+
+Predictions 2 and 3 need an explicit clarification. The registration says unmatched pairs are descriptive only, while their significance predictions are scored regardless of matching. That is consistent with the literal prediction wording, but could misleadingly count an unmatched result as a successful matched-rate prediction. Distinguish the raw statistical prediction from eligibility for interpretation before running.
+
+Prediction 6 would be safer as the same Boolean condition used by `reading`, independent of subsequent wording changes.
+
+## 5. Test coverage
+
+`tests/test_analyse_rate.py:4–11` exercises only the reading function. Lines 8–9 effectively repeat the same case.
+
+The most important missing regression test is a complete valid calibration/test dataset where a chosen probability equals a calibration endpoint. Other uncovered cases include missing or duplicate comparator seeds, inconsistent recorded calibration rates, incorrect chosen probabilities, exact match boundaries, unmatched prediction scoring and the 7-versus-8 establishment boundary.
+
+**Overall:** the calibration and paired comparisons are worth running as a diagnostic after fixing the phase collision and tightening the registered interpretation. The strongest defensible conclusion concerns whether the establishment difference persists at similar aggregate copying rates. A causal separation of signal and rate remains unresolved.
+tokens used
+35,726
+**Verdict — amend before running.** The design is useful as a diagnostic of whether the aggregate copy rate alone explains the earlier results. It cannot cleanly identify the causal effect of the signal. There is also a concrete bug that can invalidate a correctly executed run.
+
+Line references to `emerge_swap.py` below use the supplied **diff line numbers**.
+
+## 1. Design and interpretation
+
+**High — Matching whole-run rates does not isolate the signal.** `rate_diff.txt:10–17, 23–32`
+
+The realised rate depends on the evolving population, including establishment itself. The signal and copy probability can affect establishment, which in turn can affect the measured rate through population composition, survival and copying opportunities.
+
+Two arms with equal aggregate rates can therefore differ substantially in:
+
+- Copying while cooperation is rare, when establishment is decided.
+- Which individuals copy and whom they copy.
+- Copying after establishment.
+- The relative contribution of long-lived or populous runs to the pooled rate.
+
+The proposed comparison is informative about two **policies calibrated to similar aggregate rates**. The statement “separates the two” is too strong. Even successful matching leaves timing, individual exposure and the direct effects of changing `p` unresolved.
+
+The registered positive reading is reasonably cautious in saying “consistent with,” but I would narrow it further to “the difference persisted at similar whole-run copy rates, so matching that aggregate alone did not reproduce the old rule's establishment frequency.”
+
+**Medium — The calibration is independent of the new test runs, but the targets are not independent of the test seeds.** `rate_diff.txt:18–26, 113–117`
+
+The calibration seeds are disjoint, which is good. However, the targets come from historical runs on exactly the 200 seeds used for testing, and their establishment outcomes are already known. The chosen probabilities consequently depend indirectly on those seeds through historical rates.
+
+This is a legitimate follow-up diagnostic. The nominal exact McNemar probabilities should not be presented as fully independent confirmatory evidence. The match gate also depends on the test trajectories themselves.
+
+**Medium — Twenty seeds and two calibration points are reasonable for a screen, with a real risk of missing the target.** `rate_diff.txt:19–24, 75–85`
+
+Linear interpolation is plausible locally because `p` directly scales copying opportunities, but the population response need not be linear. Extrapolation is substantially less reliable. `choose_p` accepts decreasing and arbitrarily small nonzero slopes, potentially producing a clipped endpoint from calibration noise.
+
+The pre-fixed rule and subsequent match check protect against discretionary tuning. I would register reporting whether each choice was interpolated, extrapolated or clipped, together with calibration uncertainty. A missed match should remain a missed match.
+
+## 2. Reading logic and bands
+
+**Medium — The low-rate reading can conceal a strong high-rate signal difference.** `analyse_rate.py:20–31`; `tests/test_analyse_rate.py:8–9`
+
+The second branch ignores the high pair entirely. For example, these results would receive the rate-consistent reading:
+
+| Pair | Old established | New established |
+|---|---:|---:|
+| Low | 3 | 0 |
+| High | 35 | 5 |
+
+That is exactly what the current test expects. The low-rate conclusion is defensible locally, but the overall result also contains strong evidence of a difference at the higher rate. Report both pair-specific conclusions, or explicitly qualify this reading as low-rate-only and retain the high-rate finding in the headline.
+
+**Medium — Failure to reject is insufficient evidence for a rate explanation.** `rate_diff.txt:33–35`; `analyse_rate.py:27–30`
+
+With the stored P0.25 result of zero, every established E run is a discordant pair in the same direction. Exact two-sided McNemar gives:
+
+| E establishments | Exact p | Low-rate branch eligible |
+|---:|---:|---|
+| 7 | 0.015625 | Yes |
+| 8 | 0.0078125 | No |
+| 10 | 0.001953125 | No |
+
+Consequently, the effective registered low-rate band is **0–7 establishments**, despite the stated ceiling of 10. The implementation follows the text correctly. The ceiling is redundant for this comparator.
+
+The absolute-count condition is useful, but the result establishes that both frequencies were small under the registered definition. It does not establish equivalence or demonstrate that rate caused the drop.
+
+**Low — The ±20% match band is fair procedurally, but scientifically permissive.** `rate_diff.txt:23–24`; `analyse_rate.py:75–76`
+
+The approximate accepted intervals are 0.0438–0.0656 and 0.1016–0.1524. They are disjoint and fixed before the new runs. I see no outcome-dependent choice of tolerance. However, there is no demonstrated reason that a 20% residual rate difference is negligible for establishment. Report the actual relative differences alongside the binary match decisions.
+
+## 3. Implementation and validity
+
+**High — A chosen probability equal to a calibration probability breaks validation and corrupts the summary.** `rate_diff.txt:129–144`; `analyse_rate.py:55–62`
+
+If E chooses `0.35` or `0.5`, or P chooses `0.45` or `0.65`, the calibration and test arms have identical names.
+
+- `analyse_rate.py:59` collects seeds by arm name without filtering on calibration phase. It gets 220 seeds instead of 20 and rejects a valid experiment.
+- `rate_diff.txt:139–144` combines the 20 calibration and 200 test runs into one summary and labels all 220 as calibration.
+
+This is entirely possible with rounding to hundredths. Group by `(phase, arm)` in the summary and filter by calibration phase in the seed check. The raw JSONL retains enough information to recover the correct result.
+
+**Medium — Historical comparator validation is incomplete.** `rate_diff.txt:113–117`; `analyse_rate.py:66–74`
+
+`main_rate` checks the seed sets for E1 and P0.25, but the analysis does not independently verify them. P1 receives no corresponding check in either supplied implementation.
+
+`by_seed` silently collapses duplicate seeds. The analysis also does not verify the historical establishment totals of 35, 0 and 13, or their registered arm configurations. A changed historical outcome can pass the pooled-rate check and alter the verdict.
+
+Validate all three comparator seed sets, establishment values and expected totals before constructing the dictionaries.
+
+**Medium — The analysis does not fully verify calibration provenance.** `analyse_rate.py:39–67`
+
+- The recorded `cal_rates` are never checked against the recomputed values.
+- The chosen record can appear after test rows and still pass.
+- Missing calibration arms or zero denominators can raise before `stop(False)`.
+- Copy counts and individual-state denominators receive no explicit validity checks.
+
+The chosen probability itself is recomputed correctly for ordinary valid inputs. Verifying the stored target separately is also sound. The remaining gap is that an inconsistent calibration record can still be published as valid, or malformed input can bypass the intended invalid-result output.
+
+**Low — Float formatting is internally consistent.** `rate_diff.txt:64–72, 85, 121, 129–133`; `analyse_rate.py:55–64`
+
+I see no ordinary `E@0.43` formatting bug. Python's default float string representation is used consistently, and JSON round-tripping preserves these values. `0.50` becomes `0.5` consistently. The real issue is the phase collision above.
+
+The job changes correctly supply `pswap=1.0`, non-neutral imitation and the selected signal in the supplied diff. Both probabilities are chosen before test jobs are submitted. I see no concurrency or submission-order bug.
+
+## 4. Prediction scoring
+
+`rate_diff.txt:37–43`; `analyse_rate.py:94–100`
+
+| Prediction | Assessment |
+|---|---|
+| 1a/1b — rate matches | Correct |
+| 2 — E above P0.25, p < 0.01 | Correct literally, even if unmatched |
+| 3 — E1 above P, p < 0.01 | Correct literally, even if unmatched |
+| 4 — P at most 10 | Correct |
+| 5 — E below E1, p < 0.05 | Correct |
+| 6 — both-pairs reading | Correct currently, fragile string-prefix dependency |
+
+Predictions 2 and 3 need an explicit clarification. The registration says unmatched pairs are descriptive only, while their significance predictions are scored regardless of matching. That is consistent with the literal prediction wording, but could misleadingly count an unmatched result as a successful matched-rate prediction. Distinguish the raw statistical prediction from eligibility for interpretation before running.
+
+Prediction 6 would be safer as the same Boolean condition used by `reading`, independent of subsequent wording changes.
+
+## 5. Test coverage
+
+`tests/test_analyse_rate.py:4–11` exercises only the reading function. Lines 8–9 effectively repeat the same case.
+
+The most important missing regression test is a complete valid calibration/test dataset where a chosen probability equals a calibration endpoint. Other uncovered cases include missing or duplicate comparator seeds, inconsistent recorded calibration rates, incorrect chosen probabilities, exact match boundaries, unmatched prediction scoring and the 7-versus-8 establishment boundary.
+
+**Overall:** the calibration and paired comparisons are worth running as a diagnostic after fixing the phase collision and tightening the registered interpretation. The strongest defensible conclusion concerns whether the establishment difference persists at similar aggregate copying rates. A causal separation of signal and rate remains unresolved.
+diff --git a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py
+index d8cb701..ebd6fde 100644
+--- a/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py
++++ b/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py
+@@ -188,6 +188,52 @@ Predictions (2026-12-28, before running):
+   7. probe, standing intact (T): P0.25's grad below the copyx world's T grad (rerun in the same set) by more than 3
+      SE of the difference ~85%.
+ Output: data/emerge_swap_pre.jsonl and data/emerge_swap_pre.json. Run: `emerge_swap 28 pre`; probe: `probe 28 pre`.
++
++Set "rate" (asked for by the user 2026-12-28, after set "pre"; PredPreyGrass note section 3n): the old rule at matched
++copy rates. Set "pre" changed the copy signal and, with it, the realised copy rate (copies per individual-state over
++whole runs: E1 0.127 at p 1.0; "pre" 0.233 at p 1.0 and 0.0547 at p 0.25). This set separates the two by running each
++signal at the other's realised rate, changing only the copy probability p (no other parameter). It matches the
++aggregate whole-run rate only: when copying happens (while helping is rare or later), who copies whom, and the direct
++effect of a lower p are not matched, so it tests whether a difference persists at similar aggregate copy rates, not a
++clean separation of signal and rate (revised after the Codex design review, before the run):
++  E@p  signal "post" (E1's rule) at p chosen so that its whole-run copy rate matches P0.25's realised rate (0.0547);
++  P@p  signal "pre" at p chosen so that its whole-run copy rate matches E1's realised rate (0.127).
++Not done: raising E1's rate to P1's (0.233) would need p above 1 or a smaller scale in min(1, d / scale), which changes
++the rule's shape; so the pair at P1's rate is not tested.
++Choice of p, fixed before any run (no outcome on the test seeds is seen before both p are fixed; `main_rate` runs the
++calibration and the test in one job): calibration on seeds 2200-2219 (not test seeds), full runs to state 160,000, E@ at
++p 0.35 and 0.5, P@ at p 0.45 and 0.65; per signal, the rate pooled over the 20 seeds at each p; p* by the straight line
++through the two points (extrapolated if needed) to the target rate, clipped to [0.05, 1.0] and rounded to 0.01. Then
++E@p* and P@p* on seeds 2000-2199. The calibration's outcomes are recorded and reported, not tested; whether each p* was
++interpolated, extrapolated or clipped is reported. The targets come from the stored runs on the test seeds themselves
++(their outcomes are known), so the McNemar p-values are those of a follow-up diagnostic, not independent confirmation.
++Match check: a test arm is "matched" if its realised whole-run rate is within 20% of its target (the relative
++differences are reported); a pair whose arm is not matched gets no pair reading (reported descriptively only).
++Registered reading (analyse_rate.py), exact two-sided McNemar paired by seed, against stored rows (E1:
++data/emerge_swap_copy.jsonl; P0.25: data/emerge_swap_pre.jsonl):
++  pair low  (rate about 0.055): E@p* against P0.25 (0 of 200);
++  pair high (rate about 0.127): E1 (35 of 200) against P@p*;
++  per pair (if matched): "difference persisted" if old above new with p < 0.01, else "no difference shown";
++  overall: both persisted: "at similar whole-run copy rates the old signal (energy kept after births) gave more
++    establishment than the store before births, in both pairs: matching the aggregate copy rate did not remove the
++    difference; consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births
++    lost to helping are not separated";
++  both no difference shown: "at similar whole-run copy rates no difference was shown in either pair: the drop in set
++    pre is consistent with the copy rate";
++  one each: "split" with the two pair readings named; a pair not matched: "incomplete" with the matched pair's reading.
++  (Revised after the Codex design review, before the run: per-pair readings; the earlier "at most 10" bar was redundant
++  against P0.25's 0, where 8 or more established already give p < 0.01.)
++Secondary (reported, no reading): E@p* against E1 and P@p* against P1 and P0.25 (rate effects within one signal).
++Predictions (2026-12-28, before running):
++  1. E@p* matched ~75%; P@p* matched ~80%;
++  2. E@p* above P0.25 with p < 0.01 ~65%;
++  3. E1 above P@p* with p < 0.01 ~75%;
++  4. P@p* at most 10 established ~65%;
++  5. E@p* below E1 with p < 0.05 ~55%;
++  6. registered reading "both persisted" ~50%.
++Predictions 2 and 3 are scored as written, whether or not the pair is matched; the analysis also reports whether each
++was eligible for a pair reading.
++Output: data/emerge_swap_rate.jsonl, data/emerge_swap_rate.json. Run: `emerge_swap 24 rate`.
+ """
+ 
+ from __future__ import annotations
+@@ -220,6 +266,11 @@ IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1
+ STAND = {"C1X": "X", "E1X": "X"}                             # standing arm of rung 17c (default "T")
+ E1R_SEEDS = SEEDS[:20]                            # set "pre": E1 rerun (gate)
+ PRE_ARMS = ("P0.25", "I0.25", "P1")                   # set "pre": the arms with another copy signal
++CAL_SEEDS = tuple(range(2200, 2220))              # set "rate": calibration seeds (not test seeds)
++CAL_P = {"E": (0.35, 0.5), "P": (0.45, 0.65)}     # set "rate": calibration copy probabilities per signal
++RATE_SIG = {"E": "post", "P": "pre"}
++RATE_TARGET_FROM = {"E": ("emerge_swap_pre.jsonl", "P0.25"), "P": ("emerge_swap_copy.jsonl", "E1")}
++MATCH_TOL = 0.2
+ S1V_SEEDS = SEEDS[:20]                            # set "copy": S1 rerun (no copying) must equal the stored S1 rows
+ MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
+ COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
+@@ -229,6 +280,30 @@ PHASES = ((0.0, 0.2, "rare"), (0.2, 0.9, "rising"), (0.9, 1.01, "common"))
+ REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
+ 
+ 
++def rate_arm(name):
++    """Set "rate": arm "E@0.43" is signal post at p 0.43, "P@0.55" signal pre at p 0.55; None for other names."""
++    if "@" not in name:
++        return None
++    sig, p = name.split("@")
++    p = float(p)
++    if sig not in RATE_SIG or not 0.0 < p <= 1.0:
++        raise ValueError(f"bad rate arm {name}")
++    return (p, False, RATE_SIG[sig])
++
++
++def pooled_rate(rows):
++    return sum(r["copies"] for r in rows) / sum(r["ind_states"] for r in rows)
++
++
++def choose_p(p_pair, rates, target):
++    """Straight line through (p, rate) at the two calibration p, solved for the target; clipped, rounded to 0.01."""
++    (p0, p1), (r0, r1) = p_pair, rates
++    if r1 == r0:
++        raise RuntimeError("calibration rates equal: no p")
++    p = p0 + (target - r0) * (p1 - p0) / (r1 - r0)
++    return round(min(1.0, max(0.05, p)), 2)
++
++
+ def kw(gens, pswap, swapmatch=False, imit=None):
+     k = L._kw(gens)
+     k.update(pdisp=0.0, pswap=float(pswap))
+@@ -328,11 +403,11 @@ def summarise_g(mean_g, extinct_at):
+ 
+ def job(a):
+     arm_name, seed = a
+-    pswap = PSWAP[arm_name]
++    pswap = 1.0 if rate_arm(arm_name) is not None else PSWAP[arm_name]
+     t0 = time.process_time()
+     run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(HORIZON, np.nan, np.float32), n=[])
+     swst = np.zeros(7) if arm_name in COUNTED else None
+-    imit = IMIT.get(arm_name)
++    imit = rate_arm(arm_name) or IMIT.get(arm_name)
+     if imit is not None:
+         run.update(attempts=0, copies=0, ind_states=0)
+     if arm_name in RELATED:
+@@ -515,6 +590,47 @@ def main_pre(workers=28):
+     print(json.dumps(summ, indent=1))
+ 
+ 
++def main_rate(workers=28):
++    """Set "rate": calibration on CAL_SEEDS, p* per signal by choose_p, then E@p* and P@p* on SEEDS."""
++    DATA.mkdir(exist_ok=True)
++    targets = {}
++    for sig, (fname, arm) in RATE_TARGET_FROM.items():
++        rows = [r for r in (json.loads(x) for x in (DATA / fname).read_text().splitlines()) if r["arm"] == arm]
++        if sorted(r["seed"] for r in rows) != list(SEEDS):
++            raise RuntimeError(f"stored {arm} rows are not seeds 2000-2199 once: not started")
++        targets[sig] = pooled_rate(rows)
++    out = DATA / "emerge_swap_rate.jsonl"
++    res = []
++    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
++        cal = [(f"{sig}@{p}", s) for sig in ("E", "P") for p in CAL_P[sig] for s in CAL_SEEDS]
++        for r in ex.map(job, cal):
++            r["phase"] = "calibration"
++            res.append(r)
++            f.write(json.dumps(r) + "\n")
++            f.flush()
++        chosen = {}
++        for sig in ("E", "P"):
++            rates = tuple(pooled_rate([r for r in res if r["arm"] == f"{sig}@{p}"]) for p in CAL_P[sig])
++            chosen[sig] = dict(p=choose_p(CAL_P[sig], rates, targets[sig]), cal_rates=rates, target=targets[sig])
++        f.write(json.dumps(dict(arm="chosen", phase="chosen", chosen=chosen)) + "\n")
++        f.flush()
++        for r in ex.map(job, [(f"{sig}@{chosen[sig]['p']}", s) for sig in ("E", "P") for s in SEEDS]):
++            r["phase"] = "test"
++            res.append(r)
++            f.write(json.dumps(r) + "\n")
++            f.flush()
++    summ = dict(chosen=chosen, arms={})
++    for ph, a in sorted({(r["phase"], r["arm"]) for r in res}):       # by phase too: p* may equal a calibration p
++        rr = [r for r in res if r["arm"] == a and r["phase"] == ph]
++        summ["arms"][f"{ph}/{a}"] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
++                               first_rise=sum(r["first_rise"] is not None for r in rr),
++                               established=sum(r["established"] is not None for r in rr),
++                               copies_per_ind_state=pooled_rate(rr), n_mean=float(np.mean([r["n_mean"] for r in rr])))
++    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
++    (DATA / "emerge_swap_rate.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
++    print(json.dumps(summ, indent=1))
++
++
+ def main(workers=28):
+     DATA.mkdir(exist_ok=True)
+     jobs = [("S0", s) for s in S0_SEEDS] + [("S1", s) for s in SEEDS]
+@@ -558,5 +674,7 @@ if __name__ == "__main__":
+         main_copyx(w)
+     elif len(sys.argv) > 2 and sys.argv[2] == "pre":
+         main_pre(w)
++    elif len(sys.argv) > 2 and sys.argv[2] == "rate":
++        main_rate(w)
+     else:
+         main(w)
+     1	"""Analysis of set "rate" (emerge_swap.py main_rate), written before the run with its registration in the emerge_swap.py
+     2	docstring; revised after the Codex design review, before the run. Prints no inference unless valid:
+     3	  1. validity: the file is the 80 calibration rows (E@ and P@ at CAL_P, CAL_SEEDS once each), then one "chosen" line,
+     4	     then the 400 test rows (E@p* and P@p* on seeds 2000-2199 once each); the chosen p and the recorded calibration rates
+     5	     equal those recomputed (choose_p) from the calibration rows; every row has its p and signal, pswap 1.0, standing T,
+     6	     copies and individual-states in order, established states whole and within the horizon; the stored comparators
+     7	     (E1, P0.25, P1) hold seeds 2000-2199 once with 35, 0 and 13 established and their registered settings;
+     8	  2. match check per test arm, with the relative difference from its target, and whether p* was interpolated,
+     9	     extrapolated or clipped;
+    10	  3. the two registered pairs (exact two-sided McNemar paired by seed), per-pair and overall readings, the secondary
+    11	     comparisons and the six predictions.
+    12	Output: data/emerge_swap_rate_analysis.json.
+    13	"""
+    14	
+    15	from __future__ import annotations
+    16	
+    17	import json
+    18	
+    19	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import analyse_match as AM
+    20	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import emerge_swap as ES
+    21	
+    22	COMPARATORS = {"E1": ("emerge_swap_copy.jsonl", 35, 1.0, "post"), "P0.25": ("emerge_swap_pre.jsonl", 0, 0.25, "pre"),
+    23	               "P1": ("emerge_swap_pre.jsonl", 13, 1.0, "pre")}
+    24	
+    25	
+    26	def pair_reading(matched, n_old, n_new, p):
+    27	    if not matched:
+    28	        return None
+    29	    return "difference persisted" if n_old > n_new and p < 0.01 else "no difference shown"
+    30	
+    31	
+    32	def reading(low, high):
+    33	    """low, high: per-pair readings (None if the pair's arm was not matched)."""
+    34	    if low is None or high is None:
+    35	        got = low or high
+    36	        return "incomplete" + (f": only the {'low' if low else 'high'}-rate pair matched, {got}" if got else
+    37	                               ": neither pair matched")
+    38	    if low == high == "difference persisted":
+    39	        return ("at similar whole-run copy rates the old signal (energy kept after births) gave more establishment than "
+    40	                "the store before births, in both pairs: matching the aggregate copy rate did not remove the difference; "
+    41	                "consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births "
+    42	                "lost to helping are not separated")
+    43	    if low == high == "no difference shown":
+    44	        return ("at similar whole-run copy rates no difference was shown in either pair: the drop in set pre is "
+    45	                "consistent with the copy rate")
+    46	    return f"split: low-rate pair {low}, high-rate pair {high}"
+    47	
+    48	
+    49	def stored(fname, arm):
+    50	    return [r for r in (json.loads(x) for x in (ES.DATA / fname).read_text().splitlines()) if r["arm"] == arm]
+    51	
+    52	
+    53	def p_kind(p_pair, rates, target, p):
+    54	    lo, hi = sorted(rates)
+    55	    if p in (0.05, 1.0):
+    56	        return "clipped"
+    57	    return "interpolated" if lo <= target <= hi else "extrapolated"
+    58	
+    59	
+    60	def main():
+    61	    lines = [json.loads(x) for x in (ES.DATA / "emerge_swap_rate.jsonl").read_text().splitlines()]
+    62	    out = ES.DATA / "emerge_swap_rate_analysis.json"
+    63	    res = dict(n_lines=len(lines))
+    64	
+    65	    def stop(valid, why=None):
+    66	        res["valid"] = valid
+    67	        if why:
+    68	            res["invalid_because"] = why
+    69	        print(json.dumps(res, indent=1))
+    70	        out.write_text(json.dumps(res, indent=1))
+    71	
+    72	    ncal = 20 * 4
+    73	    if len(lines) != ncal + 1 + 400 or lines[ncal].get("phase") != "chosen":
+    74	        return stop(False, "file shape")
+    75	    cal_rows, chosen, test_rows = lines[:ncal], lines[ncal]["chosen"], lines[ncal + 1:]
+    76	    if not (all(r.get("phase") == "calibration" for r in cal_rows) and all(r.get("phase") == "test" for r in test_rows)):
+    77	        return stop(False, "phases")
+    78	    rows = cal_rows + test_rows
+    79	    if not all(AM.ok_est(r) and r["pswap"] == 1.0 and r["standing"] == "T" and r["imit_neutral"] is False
+    80	               and ES.rate_arm(r["arm"]) == (r["imit_p"], False, r["imit_sig"])
+    81	               and 0 <= r["copies"] <= r["attempts"] and r["ind_states"] > 0 for r in rows):
+    82	        return stop(False, "row settings")
+    83	    targets, kinds = {}, {}
+    84	    for sig in ("E", "P"):
+    85	        for p in ES.CAL_P[sig]:
+    86	            if sorted(r["seed"] for r in cal_rows if r["arm"] == f"{sig}@{p}") != list(ES.CAL_SEEDS):
+    87	                return stop(False, f"calibration seeds {sig}@{p}")
+    88	        rates = [ES.pooled_rate([r for r in cal_rows if r["arm"] == f"{sig}@{p}"]) for p in ES.CAL_P[sig]]
+    89	        targets[sig] = ES.pooled_rate(stored(*ES.RATE_TARGET_FROM[sig]))
+    90	        if (abs(targets[sig] - chosen[sig]["target"]) > 1e-12
+    91	                or any(abs(a - b) > 1e-12 for a, b in zip(rates, chosen[sig]["cal_rates"]))
+    92	                or ES.choose_p(ES.CAL_P[sig], rates, targets[sig]) != chosen[sig]["p"]):
+    93	            return stop(False, f"chosen p {sig}")
+    94	        kinds[sig] = p_kind(ES.CAL_P[sig], rates, targets[sig], chosen[sig]["p"])
+    95	    test = {sig: [r for r in test_rows if r["arm"] == f"{sig}@{chosen[sig]['p']}"] for sig in "EP"}
+    96	    if not all(sorted(r["seed"] for r in test[sig]) == list(ES.SEEDS) for sig in "EP"):
+    97	        return stop(False, "test seeds")
+    98	    est = lambda r: r["established"] is not None
+    99	    comp = {}
+   100	    for a, (f, n_est, p, sig) in COMPARATORS.items():
+   101	        rr = stored(f, a)
+   102	        if (sorted(r["seed"] for r in rr) != list(ES.SEEDS) or sum(est(r) for r in rr) != n_est
+   103	                or any(r["imit_p"] != p or r.get("imit_sig", "post") != sig or r["pswap"] != 1.0 for r in rr)):
+   104	            return stop(False, f"comparator {a}")
+   105	        comp[a] = {r["seed"]: est(r) for r in rr}
+   106	    e1, p025, p1 = comp["E1"], comp["P0.25"], comp["P1"]
+   107	    em, pm = ({r["seed"]: est(r) for r in test[sig]} for sig in "EP")
+   108	    rate = {sig: ES.pooled_rate(test[sig]) for sig in "EP"}
+   109	    rel = {sig: rate[sig] / targets[sig] - 1.0 for sig in "EP"}
+   110	    matched = {sig: abs(rel[sig]) <= ES.MATCH_TOL for sig in "EP"}
+   111	    n = lambda d: sum(d.values())
+   112	    low_mc, high_mc = AM.mcnemar(em, p025), AM.mcnemar(e1, pm)
+   113	    low = pair_reading(matched["E"], n(em), n(p025), low_mc["p"])
+   114	    high = pair_reading(matched["P"], n(e1), n(pm), high_mc["p"])
+   115	    cal = {a: dict(established=sum(est(r) for r in cal_rows if r["arm"] == a),
+   116	                   first_rise=sum(r["first_rise"] is not None for r in cal_rows if r["arm"] == a),
+   117	                   rate=ES.pooled_rate([r for r in cal_rows if r["arm"] == a]))
+   118	           for a in sorted({r["arm"] for r in cal_rows})}
+   119	    sec_e = AM.mcnemar(em, e1)
+   120	    res.update(valid=True, chosen=chosen, p_kind=kinds, calibration=cal, targets=targets, realised_rate=rate,
+   121	               relative_rate_difference=rel, matched=matched,
+   122	               established=dict(E_test=n(em), P_test=n(pm), E1=n(e1), P025=n(p025), P1=n(p1)),
+   123	               first_rise=dict(E_test=sum(r["first_rise"] is not None for r in test["E"]),
+   124	                               P_test=sum(r["first_rise"] is not None for r in test["P"])),
+   125	               extinct=dict(E_test=sum(r["extinct_at"] >= 0 for r in test["E"]),
+   126	                            P_test=sum(r["extinct_at"] >= 0 for r in test["P"])),
+   127	               pair_low=dict(old="E@p*", new="P0.25", mcnemar=low_mc, reading=low),
+   128	               pair_high=dict(old="E1", new="P@p*", mcnemar=high_mc, reading=high),
+   129	               secondary=dict(E_test_vs_E1=sec_e, P_test_vs_P1=AM.mcnemar(pm, p1),
+   130	                              P_test_vs_P025=AM.mcnemar(pm, p025)),
+   131	               reading=reading(low, high))
+   132	    res["predictions"] = dict(
+   133	        p1a_E_matched=matched["E"], p1b_P_matched=matched["P"],
+   134	        p2_E_above_P025_p01=n(em) > n(p025) and low_mc["p"] < 0.01, p2_eligible=matched["E"],
+   135	        p3_E1_above_P_p01=n(e1) > n(pm) and high_mc["p"] < 0.01, p3_eligible=matched["P"],
+   136	        p4_P_at_most_10=n(pm) <= 10,
+   137	        p5_E_below_E1_p05=n(em) < n(e1) and sec_e["p"] < 0.05,
+   138	        p6_reading_both_persisted=low == high == "difference persisted")
+   139	    stop(True)
+   140	
+   141	
+   142	if __name__ == "__main__":
+   143	    main()
+     1	import json
+     2	
+     3	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import analyse_rate as AR
+     4	from ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails import emerge_swap as ES
+     5	
+     6	
+     7	def test_pair_and_overall_reading():
+     8	    assert AR.pair_reading(True, 8, 0, 0.0078) == "difference persisted"
+     9	    assert AR.pair_reading(True, 7, 0, 0.0156) == "no difference shown"
+    10	    assert AR.pair_reading(False, 30, 0, 1e-9) is None
+    11	    d, nd = "difference persisted", "no difference shown"
+    12	    assert AR.reading(d, d).startswith("at similar whole-run copy rates the old signal")
+    13	    assert AR.reading(nd, nd).startswith("at similar whole-run copy rates no difference")
+    14	    assert AR.reading(nd, d) == "split: low-rate pair no difference shown, high-rate pair difference persisted"
+    15	    assert AR.reading(None, d).startswith("incomplete: only the high-rate pair matched")
+    16	    assert AR.reading(None, None) == "incomplete: neither pair matched"
+    17	
+    18	
+    19	def row(arm, seed, est, copies, phase=None, p=None, sig=None):
+    20	    r = dict(arm=arm, seed=seed, established=1000 if est else None, first_rise=None, extinct_at=-1, pswap=1.0,
+    21	             standing="T", imit_neutral=False, copies=copies, attempts=copies + 5, ind_states=100)
+    22	    if phase:
+    23	        r["phase"] = phase
+    24	    ip = ES.rate_arm(arm)
+    25	    r["imit_p"], r["imit_sig"] = (ip[0], ip[2]) if ip else (p, sig)
+    26	    return r
+    27	
+    28	
+    29	def write(path, rows):
+    30	    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    31	
+    32	
+    33	def build(tmp_path, monkeypatch, e_rates=(4, 6), p_rates=(10, 14)):
+    34	    monkeypatch.setattr(ES, "DATA", tmp_path)
+    35	    write(tmp_path / "emerge_swap_copy.jsonl", [row("E1", s, i < 35, 13, p=1.0, sig="post") for i, s in enumerate(ES.SEEDS)])
+    36	    write(tmp_path / "emerge_swap_pre.jsonl", [row("P0.25", s, False, 5, p=0.25, sig="pre") for s in ES.SEEDS]
+    37	          + [row("P1", s, i < 13, 23, p=1.0, sig="pre") for i, s in enumerate(ES.SEEDS)])
+    38	    cal, chosen = [], {}
+    39	    for sig, rr in (("E", e_rates), ("P", p_rates)):
+    40	        for p, c in zip(ES.CAL_P[sig], rr):
+    41	            cal += [row(f"{sig}@{p}", s, False, c, phase="calibration") for s in ES.CAL_SEEDS]
+    42	        rates = tuple(c / 100 for c in rr)
+    43	        target = ES.pooled_rate(AR.stored(*ES.RATE_TARGET_FROM[sig]))
+    44	        chosen[sig] = dict(p=ES.choose_p(ES.CAL_P[sig], rates, target), cal_rates=rates, target=target)
+    45	    test = ([row(f"E@{chosen['E']['p']}", s, i < 20, 5, phase="test") for i, s in enumerate(ES.SEEDS)]
+    46	            + [row(f"P@{chosen['P']['p']}", s, i < 3, 13, phase="test") for i, s in enumerate(ES.SEEDS)])
+    47	    write(tmp_path / "emerge_swap_rate.jsonl", cal + [dict(arm="chosen", phase="chosen", chosen=chosen)] + test)
+    48	    return chosen
+    49	
+    50	
+    51	def test_end_to_end_with_p_equal_to_calibration_p(tmp_path, monkeypatch):
+    52	    chosen = build(tmp_path, monkeypatch, e_rates=(4, 5))       # target 0.05 -> p* = 0.5, a calibration p
+    53	    assert chosen["E"]["p"] == 0.5
+    54	    AR.main()
+    55	    res = json.loads((tmp_path / "emerge_swap_rate_analysis.json").read_text())
+    56	    assert res["valid"] and res["matched"] == {"E": True, "P": True}
+    57	    assert res["established"]["E_test"] == 20 and res["established"]["P_test"] == 3
+    58	    assert res["reading"].startswith("at similar whole-run copy rates the old signal")
+    59	    assert res["calibration"]["E@0.5"]["rate"] == 0.05
+    60	
+    61	
+    62	def test_invalid_comparator_and_chosen(tmp_path, monkeypatch):
+    63	    build(tmp_path, monkeypatch)
+    64	    rows = [json.loads(x) for x in (tmp_path / "emerge_swap_pre.jsonl").read_text().splitlines()]
+    65	    rows[0]["established"] = 1000                                # P0.25 no longer 0 of 200
+    66	    write(tmp_path / "emerge_swap_pre.jsonl", rows)
+    67	    AR.main()
+    68	    res = json.loads((tmp_path / "emerge_swap_rate_analysis.json").read_text())
+    69	    assert not res["valid"]
+    70	    build(tmp_path, monkeypatch)
+    71	    lines = [json.loads(x) for x in (tmp_path / "emerge_swap_rate.jsonl").read_text().splitlines()]
+    72	    lines[80]["chosen"]["E"]["cal_rates"] = [0.0, 1.0]
+    73	    write(tmp_path / "emerge_swap_rate.jsonl", lines)
+    74	    AR.main()
+    75	    res = json.loads((tmp_path / "emerge_swap_rate_analysis.json").read_text())
+    76	    assert not res["valid"] and res["invalid_because"] == "chosen p E"
+
+exec
+/bin/bash -lc "nl -ba /tmp/claude-1000/s/529056340112/scratchpad/rate_diff2.txt | sed -n '9,54p;136,149p'" in /home/doesburg/Projects/EvolvedCooperation
+ succeeded in 0ms:
+     9	+
+    10	+Set "rate" (asked for by the user 2026-12-28, after set "pre"; PredPreyGrass note section 3n): the old rule at matched
+    11	+copy rates. Set "pre" changed the copy signal and, with it, the realised copy rate (copies per individual-state over
+    12	+whole runs: E1 0.127 at p 1.0; "pre" 0.233 at p 1.0 and 0.0547 at p 0.25). This set separates the two by running each
+    13	+signal at the other's realised rate, changing only the copy probability p (no other parameter). It matches the
+    14	+aggregate whole-run rate only: when copying happens (while helping is rare or later), who copies whom, and the direct
+    15	+effect of a lower p are not matched, so it tests whether a difference persists at similar aggregate copy rates, not a
+    16	+clean separation of signal and rate (revised after the Codex design review, before the run):
+    17	+  E@p  signal "post" (E1's rule) at p chosen so that its whole-run copy rate matches P0.25's realised rate (0.0547);
+    18	+  P@p  signal "pre" at p chosen so that its whole-run copy rate matches E1's realised rate (0.127).
+    19	+Not done: raising E1's rate to P1's (0.233) would need p above 1 or a smaller scale in min(1, d / scale), which changes
+    20	+the rule's shape; so the pair at P1's rate is not tested.
+    21	+Choice of p, fixed before any run (no outcome on the test seeds is seen before both p are fixed; `main_rate` runs the
+    22	+calibration and the test in one job): calibration on seeds 2200-2219 (not test seeds), full runs to state 160,000, E@ at
+    23	+p 0.35 and 0.5, P@ at p 0.45 and 0.65; per signal, the rate pooled over the 20 seeds at each p; p* by the straight line
+    24	+through the two points (extrapolated if needed) to the target rate, clipped to [0.05, 1.0] and rounded to 0.01. Then
+    25	+E@p* and P@p* on seeds 2000-2199. The calibration's outcomes are recorded and reported, not tested; whether each p* was
+    26	+interpolated, extrapolated or clipped is reported. The targets come from the stored runs on the test seeds themselves
+    27	+(their outcomes are known), so the McNemar p-values are those of a follow-up diagnostic, not independent confirmation.
+    28	+Match check: a test arm is "matched" if its realised whole-run rate is within 20% of its target (the relative
+    29	+differences are reported); a pair whose arm is not matched gets no pair reading (reported descriptively only).
+    30	+Registered reading (analyse_rate.py), exact two-sided McNemar paired by seed, against stored rows (E1:
+    31	+data/emerge_swap_copy.jsonl; P0.25: data/emerge_swap_pre.jsonl):
+    32	+  pair low  (rate about 0.055): E@p* against P0.25 (0 of 200);
+    33	+  pair high (rate about 0.127): E1 (35 of 200) against P@p*;
+    34	+  per pair (if matched): "difference persisted" if old above new with p < 0.01, else "no difference shown";
+    35	+  overall: both persisted: "at similar whole-run copy rates the old signal (energy kept after births) gave more
+    36	+    establishment than the store before births, in both pairs: matching the aggregate copy rate did not remove the
+    37	+    difference; consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births
+    38	+    lost to helping are not separated";
+    39	+  both no difference shown: "at similar whole-run copy rates no difference was shown in either pair: the drop in set
+    40	+    pre is consistent with the copy rate";
+    41	+  one each: "split" with the two pair readings named; a pair not matched: "incomplete" with the matched pair's reading.
+    42	+  (Revised after the Codex design review, before the run: per-pair readings; the earlier "at most 10" bar was redundant
+    43	+  against P0.25's 0, where 8 or more established already give p < 0.01.)
+    44	+Secondary (reported, no reading): E@p* against E1 and P@p* against P1 and P0.25 (rate effects within one signal).
+    45	+Predictions (2026-12-28, before running):
+    46	+  1. E@p* matched ~75%; P@p* matched ~80%;
+    47	+  2. E@p* above P0.25 with p < 0.01 ~65%;
+    48	+  3. E1 above P@p* with p < 0.01 ~75%;
+    49	+  4. P@p* at most 10 established ~65%;
+    50	+  5. E@p* below E1 with p < 0.05 ~55%;
+    51	+  6. registered reading "both persisted" ~50%.
+    52	+Predictions 2 and 3 are scored as written, whether or not the pair is matched; the analysis also reports whether each
+    53	+was eligible for a pair reading.
+    54	+Output: data/emerge_swap_rate.jsonl, data/emerge_swap_rate.json. Run: `emerge_swap 24 rate`.
+   136	+            f.flush()
+   137	+        chosen = {}
+   138	+        for sig in ("E", "P"):
+   139	+            rates = tuple(pooled_rate([r for r in res if r["arm"] == f"{sig}@{p}"]) for p in CAL_P[sig])
+   140	+            chosen[sig] = dict(p=choose_p(CAL_P[sig], rates, targets[sig]), cal_rates=rates, target=targets[sig])
+   141	+        f.write(json.dumps(dict(arm="chosen", phase="chosen", chosen=chosen)) + "\n")
+   142	+        f.flush()
+   143	+        for r in ex.map(job, [(f"{sig}@{chosen[sig]['p']}", s) for sig in ("E", "P") for s in SEEDS]):
+   144	+            r["phase"] = "test"
+   145	+            res.append(r)
+   146	+            f.write(json.dumps(r) + "\n")
+   147	+            f.flush()
+   148	+    summ = dict(chosen=chosen, arms={})
+   149	+    for ph, a in sorted({(r["phase"], r["arm"]) for r in res}):       # by phase too: p* may equal a calibration p
+
+codex
+**Verdict — partly fixed.** The phase collision is resolved. One new material interpretation defect remains. References to `emerge_swap.py` use `rate_diff2.txt` line numbers.
+
+| Earlier finding | Status | Assessment |
+|---|---|---|
+| Aggregate matching cannot isolate signal | Partly | Diff 12–16 retains “separates the two” despite the appropriate caveat immediately afterward. |
+| Historical test-seed dependence | Fixed | Diff 26–27 explicitly identifies diagnostic inference. |
+| Calibration uncertainty | Partly | `analyse_rate.py:53–57,115–120` reports calibration type and rates, without uncertainty. Rounded endpoints can be incorrectly labelled clipped. |
+| Low-rate reading conceals high-rate result | Fixed | `analyse_rate.py:32–46` preserves both readings. |
+| Non-rejection supports rate explanation | Partly | `analyse_rate.py:43–45` retains a rate interpretation without establishing equivalence. |
+| Permissive match tolerance | Fixed | `analyse_rate.py:109–110,120–121` reports actual relative differences. |
+| Calibration/test phase collision | Fixed | Diff 149–151 and `analyse_rate.py:75–96` separate phases correctly. |
+| Historical comparator validation | Partly | `analyse_rate.py:100–105` checks seeds and totals, but omits establishment validity, standing and neutrality. |
+| Calibration provenance | Partly | `analyse_rate.py:73–93` improves ordering and validation, but `zip` accepts truncated calibration-rate lists. Missing historical targets can still raise before invalid-result output. |
+| Predictions 2/3 eligibility and 6 scoring | Fixed | `analyse_rate.py:134–138` separates eligibility and removes headline-prefix dependence. |
+| Regression coverage | Partly | `tests/test_analyse_rate.py:7–76` covers the collision, 7/8 boundary and two invalid inputs. Duplicate seeds, incorrect chosen probabilities, match boundaries and unmatched scoring remain uncovered. |
+
+**New material defect — `analyse_rate.py:26–29,43–46`; diff 34–41.** A statistically significant reversal is classified as “no difference shown.” For example, matched E1 = 35 versus P@p* = 80 with p < 0.01 receives that label. Combined with a nonsignificant low pair, this produces the rate-consistent headline despite strong evidence favouring the new signal. The registration and implementation share this defect. A significant reversal needs its own reading.
+
+Float formatting and submission order remain sound. Static review only.
+tokens used
+31,880
+**Verdict — partly fixed.** The phase collision is resolved. One new material interpretation defect remains. References to `emerge_swap.py` use `rate_diff2.txt` line numbers.
+
+| Earlier finding | Status | Assessment |
+|---|---|---|
+| Aggregate matching cannot isolate signal | Partly | Diff 12–16 retains “separates the two” despite the appropriate caveat immediately afterward. |
+| Historical test-seed dependence | Fixed | Diff 26–27 explicitly identifies diagnostic inference. |
+| Calibration uncertainty | Partly | `analyse_rate.py:53–57,115–120` reports calibration type and rates, without uncertainty. Rounded endpoints can be incorrectly labelled clipped. |
+| Low-rate reading conceals high-rate result | Fixed | `analyse_rate.py:32–46` preserves both readings. |
+| Non-rejection supports rate explanation | Partly | `analyse_rate.py:43–45` retains a rate interpretation without establishing equivalence. |
+| Permissive match tolerance | Fixed | `analyse_rate.py:109–110,120–121` reports actual relative differences. |
+| Calibration/test phase collision | Fixed | Diff 149–151 and `analyse_rate.py:75–96` separate phases correctly. |
+| Historical comparator validation | Partly | `analyse_rate.py:100–105` checks seeds and totals, but omits establishment validity, standing and neutrality. |
+| Calibration provenance | Partly | `analyse_rate.py:73–93` improves ordering and validation, but `zip` accepts truncated calibration-rate lists. Missing historical targets can still raise before invalid-result output. |
+| Predictions 2/3 eligibility and 6 scoring | Fixed | `analyse_rate.py:134–138` separates eligibility and removes headline-prefix dependence. |
+| Regression coverage | Partly | `tests/test_analyse_rate.py:7–76` covers the collision, 7/8 boundary and two invalid inputs. Duplicate seeds, incorrect chosen probabilities, match boundaries and unmatched scoring remain uncovered. |
+
+**New material defect — `analyse_rate.py:26–29,43–46`; diff 34–41.** A statistically significant reversal is classified as “no difference shown.” For example, matched E1 = 35 versus P@p* = 80 with p < 0.01 receives that label. Combined with a nonsignificant low pair, this produces the rate-consistent headline despite strong evidence favouring the new signal. The registration and implementation share this defect. A significant reversal needs its own reading.
+
+Float formatting and submission order remain sound. Static review only.

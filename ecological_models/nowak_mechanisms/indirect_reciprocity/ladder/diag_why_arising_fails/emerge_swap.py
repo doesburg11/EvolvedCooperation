@@ -188,6 +188,54 @@ Predictions (2026-12-28, before running):
   7. probe, standing intact (T): P0.25's grad below the copyx world's T grad (rerun in the same set) by more than 3
      SE of the difference ~85%.
 Output: data/emerge_swap_pre.jsonl and data/emerge_swap_pre.json. Run: `emerge_swap 28 pre`; probe: `probe 28 pre`.
+
+Set "rate" (asked for by the user 2026-12-28, after set "pre"; PredPreyGrass note section 3n): the old rule at matched
+copy rates. Set "pre" changed the copy signal and, with it, the realised copy rate (copies per individual-state over
+whole runs: E1 0.127 at p 1.0; "pre" 0.233 at p 1.0 and 0.0547 at p 0.25). This set compares the two signals at each
+other's realised rates, running each signal at the other's realised rate, changing only the copy probability p (no other parameter). It matches the
+aggregate whole-run rate only: when copying happens (while helping is rare or later), who copies whom, and the direct
+effect of a lower p are not matched, so it tests whether a difference persists at similar aggregate copy rates, not a
+clean separation of signal and rate (revised after the Codex design review, before the run):
+  E@p  signal "post" (E1's rule) at p chosen so that its whole-run copy rate matches P0.25's realised rate (0.0547);
+  P@p  signal "pre" at p chosen so that its whole-run copy rate matches E1's realised rate (0.127).
+Not done: raising E1's rate to P1's (0.233) would need p above 1 or a smaller scale in min(1, d / scale), which changes
+the rule's shape; so the pair at P1's rate is not tested.
+Choice of p, fixed before any run (no outcome on the test seeds is seen before both p are fixed; `main_rate` runs the
+calibration and the test in one job): calibration on seeds 2200-2219 (not test seeds), full runs to state 160,000, E@ at
+p 0.35 and 0.5, P@ at p 0.45 and 0.65; per signal, the rate pooled over the 20 seeds at each p; p* by the straight line
+through the two points (extrapolated if needed) to the target rate, clipped to [0.05, 1.0] and rounded to 0.01. Then
+E@p* and P@p* on seeds 2000-2199. The calibration's outcomes are recorded and reported, not tested; whether each p* was
+interpolated, extrapolated or clipped is reported. The targets come from the stored runs on the test seeds themselves
+(their outcomes are known), so the McNemar p-values are those of a follow-up diagnostic, not independent confirmation.
+Match check: a test arm is "matched" if its realised whole-run rate is within 20% of its target (the relative
+differences are reported); a pair whose arm is not matched gets no pair reading (reported descriptively only).
+Registered reading (analyse_rate.py), exact two-sided McNemar paired by seed, against stored rows (E1:
+data/emerge_swap_copy.jsonl; P0.25: data/emerge_swap_pre.jsonl):
+  pair low  (rate about 0.055): E@p* against P0.25 (0 of 200);
+  pair high (rate about 0.127): E1 (35 of 200) against P@p*;
+  per pair (if matched): "difference persisted" if old above new with p < 0.01, "reversed" if new above old with
+    p < 0.01, else "no difference shown" (not a test of equivalence);
+  overall: both persisted: "at similar whole-run copy rates the old signal (energy kept after births) gave more
+    establishment than the store before births, in both pairs: matching the aggregate copy rate did not remove the
+    difference; consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births
+    lost to helping are not separated";
+  both no difference shown: "at similar whole-run copy rates no difference was shown in either pair (not a test of
+    equivalence): the drop in set pre was not shown to depend on the signal beyond the aggregate copy rate";
+  any other combination (including a reversal): "split" with the two pair readings named; a pair not matched: "incomplete" with the matched pair's reading.
+  (Revised after the Codex design review, before the run: per-pair readings; the earlier "at most 10" bar was redundant
+  against P0.25's 0, where 8 or more established already give p < 0.01. After the targeted re-review: a reversal gets its
+  own pair reading; "clipped" is judged on the unrounded p.)
+Secondary (reported, no reading): E@p* against E1 and P@p* against P1 and P0.25 (rate effects within one signal).
+Predictions (2026-12-28, before running):
+  1. E@p* matched ~75%; P@p* matched ~80%;
+  2. E@p* above P0.25 with p < 0.01 ~65%;
+  3. E1 above P@p* with p < 0.01 ~75%;
+  4. P@p* at most 10 established ~65%;
+  5. E@p* below E1 with p < 0.05 ~55%;
+  6. registered reading "both persisted" ~50%.
+Predictions 2 and 3 are scored as written, whether or not the pair is matched; the analysis also reports whether each
+was eligible for a pair reading.
+Output: data/emerge_swap_rate.jsonl, data/emerge_swap_rate.json. Run: `emerge_swap 24 rate`.
 """
 
 from __future__ import annotations
@@ -220,6 +268,11 @@ IMIT = {"C0.25": (0.25, True), "C0.5": (0.5, True), "C1": (1.0, True), "C1X": (1
 STAND = {"C1X": "X", "E1X": "X"}                             # standing arm of rung 17c (default "T")
 E1R_SEEDS = SEEDS[:20]                            # set "pre": E1 rerun (gate)
 PRE_ARMS = ("P0.25", "I0.25", "P1")                   # set "pre": the arms with another copy signal
+CAL_SEEDS = tuple(range(2200, 2220))              # set "rate": calibration seeds (not test seeds)
+CAL_P = {"E": (0.35, 0.5), "P": (0.45, 0.65)}     # set "rate": calibration copy probabilities per signal
+RATE_SIG = {"E": "post", "P": "pre"}
+RATE_TARGET_FROM = {"E": ("emerge_swap_pre.jsonl", "P0.25"), "P": ("emerge_swap_copy.jsonl", "E1")}
+MATCH_TOL = 0.2
 S1V_SEEDS = SEEDS[:20]                            # set "copy": S1 rerun (no copying) must equal the stored S1 rows
 MATCHED = {"M1"}                                  # arms with model_swap's swapmatch
 COUNTED = {"M1", "S1c"}                           # arms that record swap counters (S1c: S1 rerun on S1C_SEEDS)
@@ -227,6 +280,30 @@ S1C_SEEDS = SEEDS[:20]
 RELATED = {"E1X", "E1v", "S0r"}                   # set "copyx": arms recording relatedness during the run
 PHASES = ((0.0, 0.2, "rare"), (0.2, 0.9, "rising"), (0.9, 1.01, "common"))
 REF = dict(first_rise=107, established=75, high_at_end=96, runs=200)
+
+
+def rate_arm(name):
+    """Set "rate": arm "E@0.43" is signal post at p 0.43, "P@0.55" signal pre at p 0.55; None for other names."""
+    if "@" not in name:
+        return None
+    sig, p = name.split("@")
+    p = float(p)
+    if sig not in RATE_SIG or not 0.0 < p <= 1.0:
+        raise ValueError(f"bad rate arm {name}")
+    return (p, False, RATE_SIG[sig])
+
+
+def pooled_rate(rows):
+    return sum(r["copies"] for r in rows) / sum(r["ind_states"] for r in rows)
+
+
+def choose_p(p_pair, rates, target):
+    """Straight line through (p, rate) at the two calibration p, solved for the target; clipped, rounded to 0.01."""
+    (p0, p1), (r0, r1) = p_pair, rates
+    if r1 == r0:
+        raise RuntimeError("calibration rates equal: no p")
+    p = p0 + (target - r0) * (p1 - p0) / (r1 - r0)
+    return round(min(1.0, max(0.05, p)), 2)
 
 
 def kw(gens, pswap, swapmatch=False, imit=None):
@@ -328,11 +405,11 @@ def summarise_g(mean_g, extinct_at):
 
 def job(a):
     arm_name, seed = a
-    pswap = PSWAP[arm_name]
+    pswap = 1.0 if rate_arm(arm_name) is not None else PSWAP[arm_name]
     t0 = time.process_time()
     run = dict(state=None, next_block=0, extinct_at=-1, mean_g=np.full(HORIZON, np.nan, np.float32), n=[])
     swst = np.zeros(7) if arm_name in COUNTED else None
-    imit = IMIT.get(arm_name)
+    imit = rate_arm(arm_name) or IMIT.get(arm_name)
     if imit is not None:
         run.update(attempts=0, copies=0, ind_states=0)
     if arm_name in RELATED:
@@ -515,6 +592,47 @@ def main_pre(workers=28):
     print(json.dumps(summ, indent=1))
 
 
+def main_rate(workers=28):
+    """Set "rate": calibration on CAL_SEEDS, p* per signal by choose_p, then E@p* and P@p* on SEEDS."""
+    DATA.mkdir(exist_ok=True)
+    targets = {}
+    for sig, (fname, arm) in RATE_TARGET_FROM.items():
+        rows = [r for r in (json.loads(x) for x in (DATA / fname).read_text().splitlines()) if r["arm"] == arm]
+        if sorted(r["seed"] for r in rows) != list(SEEDS):
+            raise RuntimeError(f"stored {arm} rows are not seeds 2000-2199 once: not started")
+        targets[sig] = pooled_rate(rows)
+    out = DATA / "emerge_swap_rate.jsonl"
+    res = []
+    with ProcessPoolExecutor(max_workers=workers) as ex, out.open("w") as f:
+        cal = [(f"{sig}@{p}", s) for sig in ("E", "P") for p in CAL_P[sig] for s in CAL_SEEDS]
+        for r in ex.map(job, cal):
+            r["phase"] = "calibration"
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+        chosen = {}
+        for sig in ("E", "P"):
+            rates = tuple(pooled_rate([r for r in res if r["arm"] == f"{sig}@{p}"]) for p in CAL_P[sig])
+            chosen[sig] = dict(p=choose_p(CAL_P[sig], rates, targets[sig]), cal_rates=rates, target=targets[sig])
+        f.write(json.dumps(dict(arm="chosen", phase="chosen", chosen=chosen)) + "\n")
+        f.flush()
+        for r in ex.map(job, [(f"{sig}@{chosen[sig]['p']}", s) for sig in ("E", "P") for s in SEEDS]):
+            r["phase"] = "test"
+            res.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+    summ = dict(chosen=chosen, arms={})
+    for ph, a in sorted({(r["phase"], r["arm"]) for r in res}):       # by phase too: p* may equal a calibration p
+        rr = [r for r in res if r["arm"] == a and r["phase"] == ph]
+        summ["arms"][f"{ph}/{a}"] = dict(runs=len(rr), extinct=sum(r["extinct_at"] >= 0 for r in rr),
+                               first_rise=sum(r["first_rise"] is not None for r in rr),
+                               established=sum(r["established"] is not None for r in rr),
+                               copies_per_ind_state=pooled_rate(rr), n_mean=float(np.mean([r["n_mean"] for r in rr])))
+    summ["cpu_hours"] = sum(r["cpu_s"] for r in res) / 3600
+    (DATA / "emerge_swap_rate.json").write_text(json.dumps(dict(horizon=HORIZON, summary=summ), indent=1))
+    print(json.dumps(summ, indent=1))
+
+
 def main(workers=28):
     DATA.mkdir(exist_ok=True)
     jobs = [("S0", s) for s in S0_SEEDS] + [("S1", s) for s in SEEDS]
@@ -558,5 +676,7 @@ if __name__ == "__main__":
         main_copyx(w)
     elif len(sys.argv) > 2 and sys.argv[2] == "pre":
         main_pre(w)
+    elif len(sys.argv) > 2 and sys.argv[2] == "rate":
+        main_rate(w)
     else:
         main(w)

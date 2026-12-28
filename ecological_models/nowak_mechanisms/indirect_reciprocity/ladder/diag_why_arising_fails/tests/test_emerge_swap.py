@@ -115,3 +115,25 @@ def test_pre_arms_defined():
     assert ES.IMIT["E1r"] == (1.0, False) and not set(ES.PRE_ARMS) & set(ES.STAND)
     assert ES.kw(10, 1.0, imit=ES.IMIT["P1"])["imit_sig"] == "pre" and "imit_sig" not in ES.kw(10, 1.0, imit=ES.IMIT["E1"])
     assert ES.E1R_SEEDS == tuple(range(2000, 2020)) and ES.PRE_ARMS == ("P0.25", "I0.25", "P1")
+
+
+def test_rate_arms_and_choice():
+    assert ES.rate_arm("E@0.43") == (0.43, False, "post") and ES.rate_arm("P@0.55") == (0.55, False, "pre")
+    assert ES.rate_arm("E1") is None
+    for bad in ("X@0.5", "E@0", "E@1.5"):
+        with pytest.raises(ValueError):
+            ES.rate_arm(bad)
+    assert ES.choose_p((0.3, 0.5), (0.04, 0.06), 0.05) == 0.4
+    assert ES.choose_p((0.4, 0.6), (0.1, 0.2), 0.15) == 0.5
+    assert ES.choose_p((0.4, 0.6), (0.1, 0.2), 0.5) == 1.0 and ES.choose_p((0.4, 0.6), (0.1, 0.2), -1.0) == 0.05
+    assert not set(ES.CAL_SEEDS) & set(ES.SEEDS)
+    k = ES.kw(10, 1.0, imit=ES.rate_arm("P@0.55"))
+    assert k["imit_p"] == 0.55 and k["imit_sig"] == "pre" and "imit_sig" not in ES.kw(10, 1.0, imit=ES.rate_arm("E@0.4"))
+
+
+def test_rate_arm_job_short(monkeypatch):
+    """A rate arm runs through job with p and signal recorded (short horizon)."""
+    monkeypatch.setattr(ES, "HORIZON", 1200)
+    r = ES.job(("P@0.5", 2200))
+    assert r["imit_p"] == 0.5 and r["imit_sig"] == "pre" and r["pswap"] == 1.0 and r["standing"] == "T"
+    assert 0 <= r["copies"] <= r["attempts"]
