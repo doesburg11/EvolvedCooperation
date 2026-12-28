@@ -74,7 +74,10 @@
 > neighbour's genes gave 0 of 200 established at each of three rates, while copying only a neighbour with more energy
 > (rung 17b's rule) gave 35 of 200, at a probe relatedness of only 0.07. Set `copyx`: with standing shuffled 0 of 200, and relatedness of
 > neighbours during the runs about 0.08 while helping was rare (0.44 in rung 17c's own runs): a second route, at low
-> sampled relatedness, seen only with standing intact.
+> sampled relatedness, seen only with standing intact. Set `mech` (2026-12-28, read-only replays): a fifth of fed
+> helpers lost a birth to net help, and in the probe copying added more to the help gene than births took away (+17.7
+> against -5.1 with standing shuffled), about 60% of it credited to those who had just lost a birth: consistent with
+> copying by kept energy rewarding the payment of the cost (births in lumps of 4).
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

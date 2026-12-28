@@ -4,7 +4,7 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
-**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx` only, below) (conclusion in the note): in rung 17c's world helping arose from none only
+**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech`, below) (conclusion in the note): in rung 17c's world helping arose from none only
 where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
 0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
 
@@ -119,6 +119,21 @@ copying the richer neighbour went with low sampled relatedness (about 0.08) and 
 CPU-hours; systemd units `ir-copyx-emerge`, `ir-copyx-probe`; analysis `analyse_copyx.py`, output
 `data/emerge_swap_copyx_analysis.json`. Write-up: PredPreyGrass note section 3j.
 
+**Measuring the lumpy-births candidate (`measure_copy.py` set `mech`, asked for by the user 2026-12-28).** Read only:
+three model functions wrapped inside each worker (no draw added) to record food, store, births, energy kept and copies
+in replays of probe set `copyx` (T and X, 200 seeds each) and of the 200 E1X runs; the replays equalled every stored
+row, and the measurement invariants held (gate passed). Probe, standing shuffled: about 21% of fed individuals lost
+a birth to net help; among the fed, per unit of help gene, the chance of losing a birth rose by 1.25 (SE 0.03) and the
+energy kept after births by 5.5 (SE 0.1). Change in the mean gene, in the probe's gradient units: births channel -5.1
+(SE 1.0), copy channel +17.7 (SE 0.9), summed over all 400 states (the probe's gradient, from the last 10 states, is +12.5); 62% of the copy channel came from copies credited to
+sources that had lost a birth to net help that state (attribution rule in the docstring; 21% of the channel from
+copies with more than one matching source). Standing intact: the same pattern (-5.3, +19.1, 60%). E1X while helping
+was rare: the same signs (lost slope 0.83, kept 3.5; copy channel +2.0 against births -0.5 per run); while rising
+(mean gene 0.2-0.9, in E1X about 0.2-0.43), copy +2.2 and births -2.2 per run. The free-space cap never bound. All six
+predictions met (commit 4e16a95). Reading as registered: consistent with the candidate carrying much of the copy
+channel, under the attribution rule. 12.1 CPU-hours; systemd unit `measure-copy`; analysis `analyse_mech.py`, output
+`data/measure_copy.json`, `data/measure_copy_analysis.json`. Write-up: PredPreyGrass note section 3l.
+
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
   set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`; set `copyx`, output `data/probe_copyx.json`.
@@ -130,6 +145,7 @@ CPU-hours; systemd units `ir-copyx-emerge`, `ir-copyx-probe`; analysis `analyse_
   `data/emerge_swap_match.jsonl`, `data/emerge_swap_match.json`; `analyse_match.py`, output
   `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`; set `copyx`: output `data/emerge_swap_copyx.jsonl`, `data/emerge_swap_copyx.json`; `analyse_copyx.py`, output `data/emerge_swap_copyx_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
+- `measure_copy.py` (set `mech`, read-only wrappers) with `tests/test_measure_copy.py` (4 tests: wrapped runs identical, burn-in not recorded, slopes, phase accounting); `analyse_mech.py`.
 - `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review).
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
