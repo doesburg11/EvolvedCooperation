@@ -80,7 +80,10 @@
 > copying by kept energy rewarding the payment of the cost (births in lumps of 4). Set `pre` (2026-12-28, the intervention): with copying
 > that compares the store before births, helping became established in 13 of 200 runs at the same copy probability and
 > 0 of 200 at a quarter of it, against 35: reduced in both arms, as registered; consistent with route b being sensitive
-> to the copy signal and the copy rate that changed with it; their separate parts were not identified.
+> to the copy signal and the copy rate that changed with it; their separate parts were not identified. Set `rate`
+> (2026-12-28): at E1's copy rate the store-before-births signal gave 2 of 200 against 35; at the low rate both gave
+> almost none (0 and 2, p = 0.5): split, consistent with a difference between the copy signals at the higher rate; not
+> isolated, because when copying happened and who copied whom were not matched.
 >
 > Later diagnostic, not a rung (2026-12-13, [`diag_decisions_per_life/`](diag_decisions_per_life/RESULTS.md)): in rung 17a2's model helping was kept in 20/20 runs when neighbours saw at least 5% of acts and in 0/20 at 2% or less; it was also lost with one large act per step instead of ten small ones.
 

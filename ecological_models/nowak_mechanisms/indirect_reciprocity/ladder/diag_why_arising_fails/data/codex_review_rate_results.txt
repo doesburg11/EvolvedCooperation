@@ -1,0 +1,181 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/EvolvedCooperation
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bd39-b5e3-7032-aee0-4e5d0eef92e8
+--------
+user
+Results review of a registered diagnostic run (set 'rate'). Registration: the 'Set rate' paragraph near the end of the module docstring of ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/emerge_swap.py; reading logic in ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/analyse_rate.py (pair_reading, reading, predictions). Read only those two places. Do not explore the repository.
+World: IR grid, helping established from no helping by copying a richer Moore neighbour, every newborn mixed. Two copy signals: old = energy kept after births (each birth -4), new = store before births. Establishment of 200 runs (seeds 2000-2199), copies per individual-state over whole runs:
+old p1.0 (stored E1): 35, rate 0.127
+old p0.56 (new, chosen by calibration, extrapolated from p 0.35/0.5 rates 0.0325/0.0483): 2, rate 0.0566 (target 0.0547, +3.5%, matched); first rise 40
+new p0.25 (stored): 0, rate 0.0547
+new p0.57 (new, interpolated from 0.45/0.65 rates 0.100/0.146): 2, rate 0.128 (target 0.127, +1%, matched); first rise 13
+new p1.0 (stored): 13, rate 0.233
+Calibration (seeds 2200-2219): old 0.35: 0 est; old 0.5: 0; new 0.45: 0; new 0.65: 0.
+McNemar: low pair old0.56 vs new0.25: 2 vs 0, p 0.5 -> 'no difference shown'. High pair E1 vs new0.57: 34 vs 1, p 2.1e-9 -> 'difference persisted'. Secondary: old0.56 vs E1 2 vs 35 p 1e-8; new0.57 vs new1.0 2 vs 13 p 0.0074.
+Analysis output: reading 'split: low-rate pair no difference shown, high-rate pair difference persisted'. Predictions: p1a,p1b matched MET; p2 old above P0.25 p<0.01 NOT MET; p3 E1 above new p<0.01 MET; p4 new at most 10 MET; p5 old0.56 below E1 p<0.05 MET; p6 both persisted NOT MET.
+Proposed write-up: 'Registered reading: split. At E1's copy rate (about 0.127) the old signal gave 35 established runs and the new 2: matching the aggregate rate did not remove the difference there. At the new rule's low rate (about 0.055) both rules gave almost none (2 and 0); this pair is near a floor and cannot separate signal from rate. Establishment rose steeply with the copy rate under both signals (old: 2 at 0.057, 35 at 0.127; new: 0 at 0.055, 2 at 0.128, 13 at 0.233). So set pre's 0 of 200 at p 0.25 is consistent with the lower rate alone, while its 13 at p 1.0 came at almost twice E1's rate; at the same aggregate rate the old signal gave far more establishment, consistent with the copy signal mattering beyond the aggregate rate. Timing of copying, the direct effect of p and births lost to helping are not separated; the targets came from runs on the same seeds.'
+Questions: (1) reading and predictions applied/scored correctly? (2) is the proposed wording supported or overstated? (3) missing caveat? Brief, with line numbers. You are the second-opinion reviewer: do not run codex exec yourself.
+codex
+I’ll check the supplied results against the registration and the three analysis functions, keeping the review to those two locations.
+exec
+/bin/bash -lc "d=ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+awk '/Set rate/{p=1}p{print NR,"'$0}p&&/"""/{exit}'"' \""'$d/emerge_swap.py"
+awk '"'/"'^def /{p=($2~/''^(pair_reading|reading|predictions)'"\\(/)}p{print NR,"'$0}'"' \""'$d/analyse_rate.py"' in /home/doesburg/Projects/EvolvedCooperation
+ succeeded in 0ms:
+26 def pair_reading(matched, n_old, n_new, p):
+27     if not matched:
+28         return None
+29     if p < 0.01 and n_old != n_new:
+30         return "difference persisted" if n_old > n_new else "reversed"
+31     return "no difference shown"
+32 
+33 
+34 def reading(low, high):
+35     """low, high: per-pair readings (None if the pair's arm was not matched)."""
+36     if low is None or high is None:
+37         got = low or high
+38         return "incomplete" + (f": only the {'low' if low else 'high'}-rate pair matched, {got}" if got else
+39                                ": neither pair matched")
+40     if low == high == "difference persisted":
+41         return ("at similar whole-run copy rates the old signal (energy kept after births) gave more establishment than "
+42                 "the store before births, in both pairs: matching the aggregate copy rate did not remove the difference; "
+43                 "consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births "
+44                 "lost to helping are not separated")
+45     if low == high == "no difference shown":
+46         return ("at similar whole-run copy rates no difference was shown in either pair (not a test of equivalence): "
+47                 "the drop in set pre was not shown to depend on the signal beyond the aggregate copy rate")
+48     return f"split: low-rate pair {low}, high-rate pair {high}"
+49 
+50 
+
+exec
+/bin/bash -lc "d=ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails
+grep -in 'rate' \""'$d/emerge_swap.py" | head -25
+grep -in '"'predic\\|p1a\\|p[2-6] ' \""'$d/analyse_rate.py"' in /home/doesburg/Projects/EvolvedCooperation
+ succeeded in 0ms:
+48:Set "match" (asked for by the user 2026-12-26: separate relatedness from the swap's other changes): arm M1, pswap 1.0
+49:with model_swap's swapmatch: every newborn swaps cells with the individual most like it (same strategy block, nearest
+50:genes), so individuals move as in S1 while the map of strategies and genes stays nearly as it was. Seeds 2000-2199,
+53:run (model_swap swstat): individuals moved and their mean move, and per occupied cell the change in strategy block and
+56:in more than relatedness (shorter moves among clustered clones, newborns alone in their strategy block do not swap),
+97:  2. probe r rises with the copying rate (C0.25 < C0.5 < C1) ~85%;
+101:  6. E1 at most 5 established ~85% (its copy rate is about half the birth rate).
+151:The copy rate changes with the signal: a timing check before registering (seeds 2100-2102, 4,000 states, not an
+154:[Correction after the run, 2026-12-28: E1's whole-run rate in set "copy" is 0.13, not 0.05 (as in the note's section
+155:3i). Over whole runs P0.25 copied 0.055, P1 0.23; see analyse_pre.py output and the note's section 3m.] So P0.25 and I0.25 are matched to E1 on the copy rate
+156:(and differ from it in p), P1 on p (and differs in the rate); a match of whole-run rates does not match the rates of
+158:before the run: each differs from E1 in one further thing, the rate or p). "pre" removes the birth deduction for every
+172:    probability chosen to match E1's copy rate (P0.25; realised rates reported, not tested): consistent with route b
+173:    depending, in this world, on how births are charged in the copy signal; births lost to helping are not separated
+192:Set "rate" (asked for by the user 2026-12-28, after set "pre"; PredPreyGrass note section 3n): the old rule at matched
+193:copy rates. Set "pre" changed the copy signal and, with it, the realised copy rate (copies per individual-state over
+195:other's realised rates, running each signal at the other's realised rate, changing only the copy probability p (no other parameter). It matches the
+196:aggregate whole-run rate only: when copying happens (while helping is rare or later), who copies whom, and the direct
+197:effect of a lower p are not matched, so it tests whether a difference persists at similar aggregate copy rates, not a
+198:clean separation of signal and rate (revised after the Codex design review, before the run):
+199:  E@p  signal "post" (E1's rule) at p chosen so that its whole-run copy rate matches P0.25's realised rate (0.0547);
+200:  P@p  signal "pre" at p chosen so that its whole-run copy rate matches E1's realised rate (0.127).
+201:Not done: raising E1's rate to P1's (0.233) would need p above 1 or a smaller scale in min(1, d / scale), which changes
+202:the rule's shape; so the pair at P1's rate is not tested.
+203:Choice of p, fixed before any run (no outcome on the test seeds is seen before both p are fixed; `main_rate` runs the
+11:     comparisons and the six predictions.
+137:    res["predictions"] = dict(
+138:        p1a_E_matched=matched["E"], p1b_P_matched=matched["P"],
+
+exec
+/bin/bash -lc 'd=ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails; nl -ba "$d/emerge_swap.py" | sed -n '"'203,246p'; nl -ba \""'$d/analyse_rate.py" | sed -n '"'137,149p'" in /home/doesburg/Projects/EvolvedCooperation
+ succeeded in 0ms:
+   203	Choice of p, fixed before any run (no outcome on the test seeds is seen before both p are fixed; `main_rate` runs the
+   204	calibration and the test in one job): calibration on seeds 2200-2219 (not test seeds), full runs to state 160,000, E@ at
+   205	p 0.35 and 0.5, P@ at p 0.45 and 0.65; per signal, the rate pooled over the 20 seeds at each p; p* by the straight line
+   206	through the two points (extrapolated if needed) to the target rate, clipped to [0.05, 1.0] and rounded to 0.01. Then
+   207	E@p* and P@p* on seeds 2000-2199. The calibration's outcomes are recorded and reported, not tested; whether each p* was
+   208	interpolated, extrapolated or clipped is reported. The targets come from the stored runs on the test seeds themselves
+   209	(their outcomes are known), so the McNemar p-values are those of a follow-up diagnostic, not independent confirmation.
+   210	Match check: a test arm is "matched" if its realised whole-run rate is within 20% of its target (the relative
+   211	differences are reported); a pair whose arm is not matched gets no pair reading (reported descriptively only).
+   212	Registered reading (analyse_rate.py), exact two-sided McNemar paired by seed, against stored rows (E1:
+   213	data/emerge_swap_copy.jsonl; P0.25: data/emerge_swap_pre.jsonl):
+   214	  pair low  (rate about 0.055): E@p* against P0.25 (0 of 200);
+   215	  pair high (rate about 0.127): E1 (35 of 200) against P@p*;
+   216	  per pair (if matched): "difference persisted" if old above new with p < 0.01, "reversed" if new above old with
+   217	    p < 0.01, else "no difference shown" (not a test of equivalence);
+   218	  overall: both persisted: "at similar whole-run copy rates the old signal (energy kept after births) gave more
+   219	    establishment than the store before births, in both pairs: matching the aggregate copy rate did not remove the
+   220	    difference; consistent with the copy signal mattering beyond the aggregate rate; the timing of copying and births
+   221	    lost to helping are not separated";
+   222	  both no difference shown: "at similar whole-run copy rates no difference was shown in either pair (not a test of
+   223	    equivalence): the drop in set pre was not shown to depend on the signal beyond the aggregate copy rate";
+   224	  any other combination (including a reversal): "split" with the two pair readings named; a pair not matched: "incomplete" with the matched pair's reading.
+   225	  (Revised after the Codex design review, before the run: per-pair readings; the earlier "at most 10" bar was redundant
+   226	  against P0.25's 0, where 8 or more established already give p < 0.01. After the targeted re-review: a reversal gets its
+   227	  own pair reading; "clipped" is judged on the unrounded p.)
+   228	Secondary (reported, no reading): E@p* against E1 and P@p* against P1 and P0.25 (rate effects within one signal).
+   229	Predictions (2026-12-28, before running):
+   230	  1. E@p* matched ~75%; P@p* matched ~80%;
+   231	  2. E@p* above P0.25 with p < 0.01 ~65%;
+   232	  3. E1 above P@p* with p < 0.01 ~75%;
+   233	  4. P@p* at most 10 established ~65%;
+   234	  5. E@p* below E1 with p < 0.05 ~55%;
+   235	  6. registered reading "both persisted" ~50%.
+   236	Predictions 2 and 3 are scored as written, whether or not the pair is matched; the analysis also reports whether each
+   237	was eligible for a pair reading.
+   238	Output: data/emerge_swap_rate.jsonl, data/emerge_swap_rate.json. Run: `emerge_swap 24 rate`.
+   239	"""
+   240	
+   241	from __future__ import annotations
+   242	
+   243	import json
+   244	import sys
+   245	import time
+   246	from concurrent.futures import ProcessPoolExecutor
+   137	    res["predictions"] = dict(
+   138	        p1a_E_matched=matched["E"], p1b_P_matched=matched["P"],
+   139	        p2_E_above_P025_p01=n(em) > n(p025) and low_mc["p"] < 0.01, p2_eligible=matched["E"],
+   140	        p3_E1_above_P_p01=n(e1) > n(pm) and high_mc["p"] < 0.01, p3_eligible=matched["P"],
+   141	        p4_P_at_most_10=n(pm) <= 10,
+   142	        p5_E_below_E1_p05=n(em) < n(e1) and sec_e["p"] < 0.05,
+   143	        p6_reading_both_persisted=low == high == "difference persisted")
+   144	    stop(True)
+   145	
+   146	
+   147	if __name__ == "__main__":
+   148	    main()
+
+codex
+**1. Reading and predictions — correct.** Both arms meet the ±20% tolerance. Low pair “no difference shown”, high pair “difference persisted”, overall **split**. P1a, P1b, P3, P4 and P5 met. P2 and P6 missed. Both pairs eligible. (`emerge_swap.py:210–237`, `analyse_rate.py:26–48,137–143`)
+
+**2. Wording — two qualifications.**
+
+- “Consistent with the lower rate alone” is logically compatible with the observations but risks implying evidence for that explanation. Prefer “At the low rate, the comparison cannot distinguish a rate-only explanation from an additional signal effect.” The floor makes this particularly important. (`emerge_swap.py:216–224`)
+- “Establishment rose steeply with the copy rate” is descriptively supported. Add “as p increased” to avoid attributing the increase to the realised rate itself. Restrict the signal interpretation explicitly to the high-rate pair and use “similar aggregate rates” instead of “the same”. (`emerge_swap.py:195–198,218–224`)
+
+**3. Missing caveats and reporting.**
+
+- Matching also leaves **who copies whom** uncontrolled. Explicitly describe the p-values as follow-up diagnostics, not independent confirmation, because the stored targets and outcomes were already known. (`emerge_swap.py:196–198,208–209`)
+- The registered secondary comparison P@0.57 versus P0.25 is missing from the supplied summary. It gives 2 versus 0, exact McNemar p = 0.5. Report it alongside the other secondary comparisons. (`emerge_swap.py:228`)
+
+No change to the registered verdict or prediction scores is warranted.
+tokens used
+24,021
+**1. Reading and predictions — correct.** Both arms meet the ±20% tolerance. Low pair “no difference shown”, high pair “difference persisted”, overall **split**. P1a, P1b, P3, P4 and P5 met. P2 and P6 missed. Both pairs eligible. (`emerge_swap.py:210–237`, `analyse_rate.py:26–48,137–143`)
+
+**2. Wording — two qualifications.**
+
+- “Consistent with the lower rate alone” is logically compatible with the observations but risks implying evidence for that explanation. Prefer “At the low rate, the comparison cannot distinguish a rate-only explanation from an additional signal effect.” The floor makes this particularly important. (`emerge_swap.py:216–224`)
+- “Establishment rose steeply with the copy rate” is descriptively supported. Add “as p increased” to avoid attributing the increase to the realised rate itself. Restrict the signal interpretation explicitly to the high-rate pair and use “similar aggregate rates” instead of “the same”. (`emerge_swap.py:195–198,218–224`)
+
+**3. Missing caveats and reporting.**
+
+- Matching also leaves **who copies whom** uncontrolled. Explicitly describe the p-values as follow-up diagnostics, not independent confirmation, because the stored targets and outcomes were already known. (`emerge_swap.py:196–198,208–209`)
+- The registered secondary comparison P@0.57 versus P0.25 is missing from the supplied summary. It gives 2 versus 0, exact McNemar p = 0.5. Report it alongside the other secondary comparisons. (`emerge_swap.py:228`)
+
+No change to the registered verdict or prediction scores is warranted.

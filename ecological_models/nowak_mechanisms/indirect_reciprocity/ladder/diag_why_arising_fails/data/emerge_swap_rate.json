@@ -1,0 +1,74 @@
+{
+ "horizon": 160000,
+ "summary": {
+  "chosen": {
+   "E": {
+    "p": 0.56,
+    "cal_rates": [
+     0.03254597901645939,
+     0.04833527340053889
+    ],
+    "target": 0.05467454391211582
+   },
+   "P": {
+    "p": 0.57,
+    "cal_rates": [
+     0.10048237462660634,
+     0.14589809851156083
+    ],
+    "target": 0.12685634395310927
+   }
+  },
+  "arms": {
+   "calibration/E@0.35": {
+    "runs": 20,
+    "extinct": 0,
+    "first_rise": 2,
+    "established": 0,
+    "copies_per_ind_state": 0.03254597901645939,
+    "n_mean": 99.3654375
+   },
+   "calibration/E@0.5": {
+    "runs": 20,
+    "extinct": 0,
+    "first_rise": 3,
+    "established": 0,
+    "copies_per_ind_state": 0.04833527340053889,
+    "n_mean": 101.5078125
+   },
+   "calibration/P@0.45": {
+    "runs": 20,
+    "extinct": 0,
+    "first_rise": 0,
+    "established": 0,
+    "copies_per_ind_state": 0.10048237462660634,
+    "n_mean": 96.43331250000001
+   },
+   "calibration/P@0.65": {
+    "runs": 20,
+    "extinct": 0,
+    "first_rise": 1,
+    "established": 0,
+    "copies_per_ind_state": 0.14589809851156083,
+    "n_mean": 96.7268125
+   },
+   "test/E@0.56": {
+    "runs": 200,
+    "extinct": 0,
+    "first_rise": 40,
+    "established": 2,
+    "copies_per_ind_state": 0.05658588000596987,
+    "n_mean": 103.24722500000001
+   },
+   "test/P@0.57": {
+    "runs": 200,
+    "extinct": 0,
+    "first_rise": 13,
+    "established": 2,
+    "copies_per_ind_state": 0.1280787430495444,
+    "n_mean": 98.5496
+   }
+  },
+  "cpu_hours": 25.10488268257167
+ }
+}

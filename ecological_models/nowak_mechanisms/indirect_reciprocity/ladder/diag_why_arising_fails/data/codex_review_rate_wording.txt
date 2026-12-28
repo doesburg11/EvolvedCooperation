@@ -1,0 +1,69 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /home/doesburg/Projects/EvolvedCooperation
+model: gpt-reserve
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2bd3b-129e-7473-8d97-3119f9d78ac4
+--------
+user
+Wording review (causal wording, overstatement, numbers); everything needed is here, do not explore the repository. Facts: IR grid, helping established from none by copying a richer neighbour. Old copy signal = energy kept after births; new = store before births. Established of 200: old at copy rate 0.127 (p 1): 35; old at 0.057 (p 0.56): 2; new at 0.055 (p 0.25): 0; new at 0.128 (p 0.57): 2; new at 0.233 (p 1): 13. McNemar old vs new at ~0.127: 34 vs 1, p 2e-9; at ~0.055: 2 vs 0, p 0.5. Only aggregate whole-run rates matched; timing of copying, who copies whom, direct effect of p not matched; targets from stored runs on the same seeds. Earlier read-only measurement: 62% of the copying gain was credited (by a rule, a correlation) to individuals who had just lost a birth to the cost of helping.
+Texts: (A) website: 'A follow-up ran each rule at the other's overall copying rate (same note, section 3n, 2026-12-28): at the old rule's rate the new rule gave 2 of 200 against 35, so matching the overall rate did not remove the difference there; at the lower rate both rules gave almost none, which cannot tell the two apart. Under both rules helping arose far more often as copying became more likely. When copying happened and who copied whom were not matched.'
+(B) repo README: 'at E1's copy rate the store-before-births signal gave 2 of 200 against 35; at the low rate both gave almost none: split, consistent with the copy signal mattering beyond the aggregate rate where helping did arise.'
+(C) note, for the goal: 'in this world route b needs both frequent copying and a copy signal in which a birth counts against the parent. At E1's rate, with births no longer counted, establishment almost vanished. Together with section 3l, this fits the reading that much of route b went with copying that compares the energy kept after births. That would make route b weak evidence that helping itself pays.'
+For each: supported or overstated (quote and give a replacement)? Numbers right? Brief. You are the second-opinion reviewer: do not run codex exec yourself.
+codex
+A. **Partly supported; causal wording is overstated.**
+
+- Numbers are right: 2/200 vs 35/200 at ~0.127; 0/200 vs 2/200 at the low rate.
+- “Under both rules helping arose far more often as copying became more likely” is only an observational pattern: copy rates, timing, and copying partners were not matched. Also, the high-rate new rule reached 13/200, not 35/200.
+- Replacement:
+
+> “In these runs, establishment was more common at higher overall copying rates under both rules, but the rates and copying dynamics were not otherwise matched. At approximately 0.127, the new rule established helping in 2/200 runs versus 35/200 for the old rule; at the low rate, neither rule established it often enough to distinguish them.”
+
+B. **Supported but slightly overinterpreted.**
+
+- Numbers are right: 2/200 vs 35/200 at E1’s rate, and 0/200 vs 2/200 at the low rate.
+- “Consistent with the copy signal mattering beyond the aggregate rate” is reasonable at the high rate, especially given McNemar’s p≈2×10⁻⁹, but the data do not isolate the signal because copying timing and partners were not matched. The low-rate comparison is uninformative (p=0.5).
+- Replacement:
+
+> “At approximately E1’s overall copying rate, the store-before-births signal established helping in 2/200 runs versus 35/200 for the old signal. At the low rate, both rules established it almost never (0/200 versus 2/200; McNemar p=0.5). This is consistent with a difference between the copy signals at the high rate, but does not isolate a direct signal effect because copying dynamics were not matched.”
+
+C. **Overstated.**
+
+- “Needs both” is too strong: these runs show that establishment was much rarer under the new signal at one matched aggregate rate, not a necessity claim.
+- “A birth counts against the parent” accurately describes the old signal, but “much of route b went with” is not established by the aggregate result or the 62% attribution, which was a rule-based correlation and concerned individuals who had just lost a birth.
+- “Helping itself pays” is an additional causal interpretation not tested here.
+- Replacement:
+
+> “In this world, establishment was sensitive to both the overall copying rate and the copy signal: at approximately E1’s rate, removing the birth-related contribution reduced establishment from 35/200 to 2/200. Together with section 3l, this is consistent with the possibility that some of route b’s apparent copying gain was associated with copying based on energy retained after births. Because the 62% attribution is correlational and the copying dynamics were not matched, these results do not by themselves show that helping pays.”
+tokens used
+19,564
+A. **Partly supported; causal wording is overstated.**
+
+- Numbers are right: 2/200 vs 35/200 at ~0.127; 0/200 vs 2/200 at the low rate.
+- “Under both rules helping arose far more often as copying became more likely” is only an observational pattern: copy rates, timing, and copying partners were not matched. Also, the high-rate new rule reached 13/200, not 35/200.
+- Replacement:
+
+> “In these runs, establishment was more common at higher overall copying rates under both rules, but the rates and copying dynamics were not otherwise matched. At approximately 0.127, the new rule established helping in 2/200 runs versus 35/200 for the old rule; at the low rate, neither rule established it often enough to distinguish them.”
+
+B. **Supported but slightly overinterpreted.**
+
+- Numbers are right: 2/200 vs 35/200 at E1’s rate, and 0/200 vs 2/200 at the low rate.
+- “Consistent with the copy signal mattering beyond the aggregate rate” is reasonable at the high rate, especially given McNemar’s p≈2×10⁻⁹, but the data do not isolate the signal because copying timing and partners were not matched. The low-rate comparison is uninformative (p=0.5).
+- Replacement:
+
+> “At approximately E1’s overall copying rate, the store-before-births signal established helping in 2/200 runs versus 35/200 for the old signal. At the low rate, both rules established it almost never (0/200 versus 2/200; McNemar p=0.5). This is consistent with a difference between the copy signals at the high rate, but does not isolate a direct signal effect because copying dynamics were not matched.”
+
+C. **Overstated.**
+
+- “Needs both” is too strong: these runs show that establishment was much rarer under the new signal at one matched aggregate rate, not a necessity claim.
+- “A birth counts against the parent” accurately describes the old signal, but “much of route b went with” is not established by the aggregate result or the 62% attribution, which was a rule-based correlation and concerned individuals who had just lost a birth.
+- “Helping itself pays” is an additional causal interpretation not tested here.
+- Replacement:
+
+> “In this world, establishment was sensitive to both the overall copying rate and the copy signal: at approximately E1’s rate, removing the birth-related contribution reduced establishment from 35/200 to 2/200. Together with section 3l, this is consistent with the possibility that some of route b’s apparent copying gain was associated with copying based on energy retained after births. Because the 62% attribution is correlational and the copying dynamics were not matched, these results do not by themselves show that helping pays.”

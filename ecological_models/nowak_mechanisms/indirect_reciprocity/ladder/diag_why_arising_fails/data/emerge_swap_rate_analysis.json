@@ -1,0 +1,138 @@
+{
+ "n_lines": 481,
+ "valid": true,
+ "chosen": {
+  "E": {
+   "p": 0.56,
+   "cal_rates": [
+    0.03254597901645939,
+    0.04833527340053889
+   ],
+   "target": 0.05467454391211582
+  },
+  "P": {
+   "p": 0.57,
+   "cal_rates": [
+    0.10048237462660634,
+    0.14589809851156083
+   ],
+   "target": 0.12685634395310927
+  }
+ },
+ "p_kind": {
+  "E": "extrapolated",
+  "P": "interpolated"
+ },
+ "calibration": {
+  "E@0.35": {
+   "established": 0,
+   "first_rise": 2,
+   "rate": 0.03254597901645939
+  },
+  "E@0.5": {
+   "established": 0,
+   "first_rise": 3,
+   "rate": 0.04833527340053889
+  },
+  "P@0.45": {
+   "established": 0,
+   "first_rise": 0,
+   "rate": 0.10048237462660634
+  },
+  "P@0.65": {
+   "established": 0,
+   "first_rise": 1,
+   "rate": 0.14589809851156083
+  }
+ },
+ "targets": {
+  "E": 0.05467454391211582,
+  "P": 0.12685634395310927
+ },
+ "realised_rate": {
+  "E": 0.05658588000596987,
+  "P": 0.1280787430495444
+ },
+ "relative_rate_difference": {
+  "E": 0.034958427763500666,
+  "P": 0.009636089598222819
+ },
+ "matched": {
+  "E": true,
+  "P": true
+ },
+ "established": {
+  "E_test": 2,
+  "P_test": 2,
+  "E1": 35,
+  "P025": 0,
+  "P1": 13
+ },
+ "first_rise": {
+  "E_test": 40,
+  "P_test": 13
+ },
+ "extinct": {
+  "E_test": 0,
+  "P_test": 0
+ },
+ "pair_low": {
+  "old": "E@p*",
+  "new": "P0.25",
+  "mcnemar": {
+   "discordant": [
+    2,
+    0
+   ],
+   "p": 0.5
+  },
+  "reading": "no difference shown"
+ },
+ "pair_high": {
+  "old": "E1",
+  "new": "P@p*",
+  "mcnemar": {
+   "discordant": [
+    34,
+    1
+   ],
+   "p": 2.0954757928848267e-09
+  },
+  "reading": "difference persisted"
+ },
+ "secondary": {
+  "E_test_vs_E1": {
+   "discordant": [
+    2,
+    35
+   ],
+   "p": 1.0244548320770264e-08
+  },
+  "P_test_vs_P1": {
+   "discordant": [
+    2,
+    13
+   ],
+   "p": 0.00738525390625
+  },
+  "P_test_vs_P025": {
+   "discordant": [
+    2,
+    0
+   ],
+   "p": 0.5
+  }
+ },
+ "reading": "split: low-rate pair no difference shown, high-rate pair difference persisted",
+ "predictions": {
+  "p1a_E_matched": true,
+  "p1b_P_matched": true,
+  "p2_E_above_P025_p01": false,
+  "p2_eligible": true,
+  "p3_E1_above_P_p01": true,
+  "p3_eligible": true,
+  "p4_P_at_most_10": true,
+  "p5_E_below_E1_p05": true,
+  "p6_reading_both_persisted": false
+ }
+}

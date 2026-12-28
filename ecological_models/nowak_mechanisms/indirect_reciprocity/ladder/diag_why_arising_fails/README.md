@@ -4,7 +4,7 @@ Not a rung: a short probe of the worlds of rungs 17c, 19a, 19b and 20a, each cal
 no model changed. Asked for by the user on 2026-12-26. The write-up, with method, tables, predictions and reading, is
 in PredPreyGrass [`research_notes/why_arising_fails/README.md`](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/why_arising_fails/README.md).
 
-**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech` and the intervention set `pre`, below) (conclusion in the note): in rung 17c's world helping arose from none only
+**Closed 2026-12-26** at the user's request (reopened 2026-12-27 for sets `copy` and `copyx`, and 2026-12-28 for the read-only set `mech` and the sets `pre` and `rate`, below) (conclusion in the note): in rung 17c's world helping arose from none only
 where like sat next to like (established runs 75, 43, 16, 1, 0 of 200 at neighbour relatedness 0.46, 0.35, 0.27, 0.14,
 0.05 or less; a trait-matched swap kept it at 80) and standing worked (shuffled control: no first rise).
 
@@ -148,6 +148,18 @@ to the copy signal and the copy rate that changed with it; their separate parts 
 ranking) were not identified. 31.9 CPU-hours; systemd units `ir-pre-emerge`, `ir-pre-probe`; analysis `analyse_pre.py`, output
 `data/emerge_swap_pre_analysis.json`. Write-up: PredPreyGrass note section 3m.
 
+**The two copy signals at each other's copy rates (`emerge_swap.py` set `rate`, asked for by the user 2026-12-28).**
+Only p changed; p chosen from a calibration on seeds 2200-2219 inside the same job (registered before the run, commit
+a164bf9). Old signal at p 0.56 (rate 0.057, target 0.055): 2 of 200 established, against 0 for the new signal at
+p 0.25 (p = 0.5). New signal at p 0.57 (rate 0.128, target 0.127): 2 of 200, against E1's 35 (34 vs 1, p ≈ 2e-9).
+Five of seven predictions met. Reading as registered: split (low-rate pair no difference shown, near a floor;
+high-rate pair difference persisted). At similar aggregate copy rates the old signal gave far more establishment,
+consistent with the copy signal mattering beyond the aggregate rate; under both signals establishment rose steeply as
+p increased. Timing of copying, who copies whom and the direct effect of p are not matched. 25.1 CPU-hours; systemd
+unit `ir-rate-emerge`; analysis `analyse_rate.py` (with `tests/test_analyse_rate.py`), output
+`data/emerge_swap_rate.jsonl`, `data/emerge_swap_rate.json`, `data/emerge_swap_rate_analysis.json`. Write-up:
+PredPreyGrass note section 3n.
+
 - `probe.py`: set `base`, output `data/probe.json`; set `dispersal`, output `data/probe_dispersal.json`;
   set `bands`, output `data/probe_bands.json`; set `nokin`, output `data/probe_nokin.json`;
   set `swap`, output `data/probe_swap.json`; set `swapdose`, output `data/probe_swapdose.json`; set `swapfine`, output `data/probe_swapfine.json`; set `swapmatch`, output `data/probe_swapmatch.json`; set `copy`, output `data/probe_copy.json`; set `copyx`, output `data/probe_copyx.json`. Set `pre`, output `data/probe_pre.json`.
@@ -160,7 +172,7 @@ ranking) were not identified. 31.9 CPU-hours; systemd units `ir-pre-emerge`, `ir
   `data/emerge_swap_match_analysis.json`; set `copy`: output `data/emerge_swap_copy.jsonl`, `data/emerge_swap_copy.json`; `analyse_copy.py`, output `data/emerge_swap_copy_analysis.json`; set `copyx`: output `data/emerge_swap_copyx.jsonl`, `data/emerge_swap_copyx.json`; `analyse_copyx.py`, output `data/emerge_swap_copyx_analysis.json`. Set `pre`: output `data/emerge_swap_pre.jsonl`, `data/emerge_swap_pre.json`; `analyse_pre.py` (with `tests/test_analyse_pre.py`), output `data/emerge_swap_pre_analysis.json`.
 - `tests/test_analyse_dose.py` (1 test, the bracket verdict) and `tests/test_probe.py` (10 tests) and `tests/test_emerge_swap.py` (4 tests: identity with rung 17c's run_block and stored run, the swap runs, the definitions) and `tests/test_model_swap.py` (9 tests: identity with rung 20a at pswap 0, reproducibility, validation, direct tests of `swap_cells`).
 - `measure_copy.py` (set `mech`, read-only wrappers) with `tests/test_measure_copy.py` (4 tests: wrapped runs identical, burn-in not recorded, slopes, phase accounting); `analyse_mech.py`.
-- `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review). Set `pre`: `data/codex_review_pre_design.txt`, `data/codex_rereview_pre_design.txt`, `data/codex_review_pre_results.txt`.
+- `data/codex_review.txt` (full review), `data/codex_rereview.txt` (targeted re-review). Set `pre`: `data/codex_review_pre_design.txt`, `data/codex_rereview_pre_design.txt`, `data/codex_review_pre_results.txt`. Set `rate`: `data/codex_review_rate_design.txt`, `data/codex_rereview_rate_design.txt`, `data/codex_review_rate_results.txt`.
 
 Run: `PYTHONPATH=. .conda/bin/python -m ecological_models.nowak_mechanisms.indirect_reciprocity.ladder.diag_why_arising_fails.probe 28 base`
 (then `... 28 dispersal`, `... 28 bands`, `... 28 nokin`, `... 28 swap`, `... 28 swapdose`); `... diag_why_arising_fails.emerge_swap 28` (about 25 minutes) then `... analyse_emerge`;
