@@ -6,8 +6,12 @@ hunt closer to their camp? In every earlier run a predator hunted on a ground dr
 the hunting range is 3 (the reference), 2, 1 and 0 camps, at the level test's fuel cost of 1.90, with everything else
 unchanged.
 
-**Status (2026-12-31): registered, not yet run.** Registration, with the forecast and the Codex reviews:
-[PREREG.md](PREREG.md).
+**Status (2026-12-31): NOT PASSED, closed.** The four checks (helping arises from none, is kept from full helping, and
+is lost in both controls) held at hunting ranges 3 and 2. At range 1 (9 grounds) helping did not reliably arise (11 of
+20 runs, 18 needed) and was not reliably kept (17 of 20); mean fuel there was 0.29 to 0.36 against 0.47 at range 3. At
+range 0 (own ground only) helping was lost. Without following (reported arms) helping stayed at every range, also at
+range 0. Registered decision: no further step on the route through camps into PredPreyGrass is proposed; more needs the
+user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and the Codex reviews: [PREREG.md](PREREG.md).
 
 Why it was asked: the paper note `PredPreyGrass/research_notes/camp_fire_in_predpreygrass` found that the camp fire
 and PredPreyGrass differ most in how related a predator is to those it competes with for prey. This step gives no
@@ -17,3 +21,4 @@ framework level.
 - [`run_ranges.py`](run_ranges.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.
 - [`pilot.py`](pilot.py): the world without helpers at each range, seen before registering.
 - [`tests/`](tests): 47 tests.
+- [`data/`](data): the pilot, every run, the verdict (`judge.json`) and the log.

@@ -8,6 +8,10 @@ graded "partial tests point to level 1". This module runs the research framework
 ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). Level 1 means: helping starting rare arises and lasts while
 defectors keep arising. Approved by the user on 2026-12-31 as one test with a hard stop; the line ends here.
 
+**Follow-up (2026-12-31):** this level was shown with hunting on the 49 grounds around a camp (hunting range 3). With
+hunting closer to home the screen's four checks held at range 2 (25 grounds) and not at range 1 (9 grounds)
+([`../camp_fire_hunting_range`](../camp_fire_hunting_range/README.md)); the level test itself was not run there.
+
 - **Lasts:** single never-helpers and half-helpers among helpers never fixed in 100,000 trials each (neutral markers:
   78 and 80 times); in both controls they out-grew the markers and fixed far more often.
 - **Arises:** a single helper among non-helpers that follow warm camps fixed 902 times in 100,000 trials (marker: 115);
