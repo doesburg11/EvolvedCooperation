@@ -20,7 +20,11 @@ reviews: [PREREG.md](PREREG.md). This check gives no framework level.
 **Follow-up (2026-12-31):** one reading of this result, that a full camp is what keeps followers out and that camps
 do not fill when hunting is local, was tested with a limit on joining a camp as a setting of its own
 ([`../camp_fire_join_limit`](../camp_fire_join_limit/README.md)): not passed. A tighter limit gave the four checks on
-9 grounds and not on the own ground, where helping was lost at every limit.
+9 grounds and not on the own ground, where helping was lost at every limit. A second follow-up asked whether the
+arrival of newcomers is enough for the loss on the own ground
+([`../camp_fire_random_moves`](../camp_fire_random_moves/README.md)): passed. Helping arose and stayed with moves to
+camps drawn at random at least as frequent as moves to warmer camps at their most; it was also lost when a predator
+that had seen a warmer camp left and landed at random.
 
 - [`run_following.py`](run_following.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict. The world
   is [`../camp_fire_hunting_range/world.py`](../camp_fire_hunting_range/world.py), unchanged.

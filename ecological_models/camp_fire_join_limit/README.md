@@ -24,6 +24,12 @@ did not bring helping back there. Why helping is lost on the own ground at every
 further step is proposed; more needs the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and
 the Codex reviews: [PREREG.md](PREREG.md). This test gives no framework level.
 
+**Follow-up (2026-12-31):** whether the arrival of newcomers is enough for the loss on the own ground was tested with
+moves to camps drawn at random ([`../camp_fire_random_moves`](../camp_fire_random_moves/README.md)): passed. Helping
+arose and stayed with random moves at least as frequent as moves to warmer camps at their most; it was also lost
+when a predator that had seen a warmer camp left and landed at random. Which part of the rule for leaving does it
+was not isolated.
+
 - [`world.py`](world.py): the world of [`../camp_fire_hunting_range`](../camp_fire_hunting_range/world.py) with the
   limit on joining as its own setting and six counting columns; with the limit at 14 its rows equal that world's.
 - [`run_limits.py`](run_limits.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.

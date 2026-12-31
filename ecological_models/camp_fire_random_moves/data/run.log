@@ -1,0 +1,125 @@
+2026-12-31 23:15:55 tests
+........................................................................ [ 71%]
+.............................                                            [100%]
+101 passed in 24.59s
+2026-12-31 23:16:20 start evolve
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+2026-12-31 23:24:45 start judge
+PASSED
+{
+ "reference": {
+  "without moves helping arises and stays": true,
+  "with moves to warmer camps helping is lost": true,
+  "fuel lower with moves to warmer camps than with no moves": true,
+  "holds": true
+ },
+ "the rate of random moves that is tested": "1.2",
+ "R: random moves at that rate keep helping, with more fuel than moves to warmer camps": {
+  "helping arises and stays": true,
+  "fuel higher than with moves to warmer camps": true,
+  "holds": true,
+  "kept runs from 0 and 1": [
+   20,
+   20
+  ]
+ }
+}
+{
+ "random moves as often as moves to warmer camps on average": {
+  "rate": "0.6",
+  "helping arises and stays": true,
+  "fuel higher than with moves to warmer camps": true,
+  "holds": true,
+  "kept runs from 0 and 1": [
+   20,
+   20
+  ]
+ },
+ "leaving as for warmth, landing at random": {
+  "helping arises and stays": false,
+  "fuel higher than with moves to warmer camps": false,
+  "holds": false,
+  "kept runs from 0 and 1": [
+   0,
+   0
+  ]
+ },
+ "random moves at the tested rate lower fuel against no moves": {
+  "rate": "1.2",
+  "shown": false
+ }
+}
+own, no moves: kept [20, 20] lost [0, 0] fuel 0.520 moves per 1000: mean 0.000 peak 0.000 gain nan mover fuel nan born away 1.419 r 0.421 predators 1323
+own, to warmer camps: kept [0, 0] lost [20, 20] fuel 0.006 moves per 1000: mean 0.480 peak 0.932 gain 0.083 mover fuel 0.004 born away 0.932 r 0.574 predators 996
+own, leaves for warmth, lands at random: kept [0, 0] lost [20, 20] fuel 0.018 moves per 1000: mean 1.591 peak 2.858 gain 0.015 mover fuel 0.008 born away 0.919 r 0.405 predators 1046
+own, random moves 0.15: kept [20, 20] lost [0, 0] fuel 0.509 moves per 1000: mean 0.132 peak 0.142 gain -0.058 mover fuel 0.509 born away 1.408 r 0.405 predators 1319
+own, random moves 0.3: kept [20, 20] lost [0, 0] fuel 0.497 moves per 1000: mean 0.265 peak 0.287 gain -0.056 mover fuel 0.497 born away 1.392 r 0.391 predators 1315
+own, random moves 0.6: kept [20, 20] lost [0, 0] fuel 0.482 moves per 1000: mean 0.532 peak 0.574 gain -0.053 mover fuel 0.481 born away 1.372 r 0.364 predators 1309
+own, random moves 1.2: kept [20, 20] lost [0, 0] fuel 0.438 moves per 1000: mean 1.076 peak 1.140 gain -0.047 mover fuel 0.437 born away 1.313 r 0.325 predators 1283
+own, random moves 2.4: kept [18, 20] lost [0, 0] fuel 0.319 moves per 1000: mean 2.203 peak 2.280 gain -0.034 mover fuel 0.320 born away 1.169 r 0.274 predators 1221
+own, random moves 4.8: kept [2, 3] lost [0, 1] fuel 0.210 moves per 1000: mean 4.476 peak 4.558 gain -0.019 mover fuel 0.208 born away 1.068 r 0.197 predators 1173
+no moves: four checks hold [20, 20] {'random fire': [20, 19], 'random birth': [20, 20]}
+random moves 0.15: four checks hold [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]}
+random moves 0.3: four checks hold [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]}
+random moves 0.6: four checks hold [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]}
+random moves 1.2: four checks hold [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]}
+random moves 2.4: four checks hold [18, 20] {'random fire': [20, 20], 'random birth': [20, 20]}
+random moves 4.8: four checks do not hold [2, 3] {'random fire': [20, 20], 'random birth': [20, 20]}
+2026-12-31 23:24:45 finished
