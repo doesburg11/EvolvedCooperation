@@ -10,8 +10,19 @@ joining a camp is a setting of its own, apart from the 14 places for newborns. E
 four limits (none, 14, 10, 7), both controls included, at hunting ranges 3 (the reference), 1 and 0, at the fuel cost
 of 1.90; one more arm, without following, measures how often a first follower would find a warmer camp closed.
 
-**Status (2026-12-31): registered, not yet run.** Registration, with the tests, the forecast and the Codex reviews:
-[PREREG.md](PREREG.md). This test gives no framework level.
+**Status (2026-12-31): NOT PASSED, closed.** A tighter limit on joining worked with hunting on 9 grounds and not with
+hunting on the own ground only. With 9 grounds a limit of 7 (and, reported, of 10) gave the screen's four checks,
+with helping arising and staying in 20 of 20 runs each, and more fuel than the limit of 14 (0.54 against 0.36); the
+limit of 14 again missed the bar there (17 and 16 of 20 runs). With the own ground only helping was lost at every
+limit (fuel at most 0.022 in every run), also where 85% of the looks at a warmer camp were turned away; without
+following it stayed (0.52). With 49 grounds fuel was lower without a limit than with 14 (0.32 against 0.48), as
+registered, but helping still met the checks without one. The tested reading, "a full camp is what keeps followers
+out, and with local hunting camps do not fill", is not confirmed as a whole. Without following, the share of the
+warmer camps that the limit of 14 would close was 0.33 with 9 grounds against 0.36 with 49, a difference that missed
+the registered bar of 0.10. With the own ground it was lower, 0.17, as the reading has it, but tightening the limit
+did not bring helping back there. Why helping is lost on the own ground at every limit was not tested. No port and no
+further step is proposed; more needs the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and
+the Codex reviews: [PREREG.md](PREREG.md). This test gives no framework level.
 
 - [`world.py`](world.py): the world of [`../camp_fire_hunting_range`](../camp_fire_hunting_range/world.py) with the
   limit on joining as its own setting and six counting columns; with the limit at 14 its rows equal that world's.

@@ -1,0 +1,41 @@
+2026-12-31 21:49:24 tests
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 23.49s
+2026-12-31 21:49:48 start evolve
+2026-12-31 22:06:33 start judge
+NOT PASSED
+{
+ "reference: the four checks hold at range 3, limit 14": true,
+ "W: at range 3 fuel is lower without a limit than with 14": true,
+ "L": {
+  "range 1": {
+   "the four checks hold at limit 7": true,
+   "fuel higher at limit 7 than at 14": true,
+   "holds": true
+  },
+  "range 0": {
+   "the four checks hold at limit 7": false,
+   "fuel higher at limit 7 than at 14": false,
+   "holds": false
+  }
+ }
+}
+range 3 limit none: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.324 moves per 1000 4.36 turned away 0.00 kept out 0.00 largest 36.0
+range 3 limit 14: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.477 moves per 1000 2.11 turned away 0.54 kept out 0.54 largest 14.0
+range 3 limit 10: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.546 moves per 1000 0.23 turned away 0.91 kept out 0.91 largest 14.0
+range 3 limit 7: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.548 moves per 1000 0.05 turned away 0.98 kept out 0.98 largest 14.0
+range 3 without following: fuel 0.550 kept out 0.364 closed 0.246
+range 1 limit none: does not hold [0, 1] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.094 moves per 1000 2.15 turned away 0.00 kept out 0.00 largest 22.9
+range 1 limit 14: does not hold [17, 16] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.358 moves per 1000 2.25 turned away 0.45 kept out 0.44 largest 14.0
+range 1 limit 10: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.537 moves per 1000 0.31 turned away 0.90 kept out 0.90 largest 14.0
+range 1 limit 7: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.544 moves per 1000 0.07 turned away 0.97 kept out 0.97 largest 14.0
+range 1 without following: fuel 0.548 kept out 0.331 closed 0.220
+range 0 limit none: does not hold [0, 0] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.006 moves per 1000 0.55 turned away 0.00 kept out 0.00 largest 19.3
+range 0 limit 14: does not hold [0, 0] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.006 moves per 1000 0.49 turned away 0.12 kept out 0.12 largest 14.0
+range 0 limit 10: does not hold [0, 0] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.007 moves per 1000 0.27 turned away 0.57 kept out 0.56 largest 14.0
+range 0 limit 7: does not hold [0, 0] {'random fire': [20, 20], 'random birth': [20, 20]} fuel 0.015 moves per 1000 0.14 turned away 0.85 kept out 0.85 largest 14.0
+range 0 without following: fuel 0.520 kept out 0.166 closed 0.100
+range 1 against range 3 {'from 0': (0.032, '9e-07', False), 'from 1': (0.034, '1.3e-07', False)} not shown
+range 0 against range 3 {'from 0': (0.199, '3.4e-08', True), 'from 1': (0.199, '3.4e-08', True)} shown
+2026-12-31 22:06:33 finished

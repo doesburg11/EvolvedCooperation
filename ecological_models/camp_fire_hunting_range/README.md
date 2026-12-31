@@ -16,7 +16,9 @@ user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and the
 **Follow-up (2026-12-31):** the contrast with the arms without following was run as a registered comparison
 ([`../camp_fire_following_check`](../camp_fire_following_check/README.md)): passed. At ranges 1 and 0 the four checks
 held when nobody could follow, and fuel was lower with following. With following, helping at range 1 arose in 18 of 20
-runs in that batch (11 of 20 here) and stayed in 17 of 20 (as here).
+runs in that batch (11 of 20 here) and stayed in 17 of 20 (as here). A test of a limit on joining a camp
+([`../camp_fire_join_limit`](../camp_fire_join_limit/README.md)) was not passed: a tighter limit gave the four checks
+at range 1 and not at range 0, where helping was lost at every limit.
 
 Why it was asked: the paper note `PredPreyGrass/research_notes/camp_fire_in_predpreygrass` found that the camp fire
 and PredPreyGrass differ most in how related a predator is to those it competes with for prey. This step gives no

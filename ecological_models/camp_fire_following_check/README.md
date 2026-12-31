@@ -17,6 +17,11 @@ is not a route into PredPreyGrass: it shows that the failure with hunting close 
 switched off, not why. No port and no further step is proposed; more needs the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and the Codex
 reviews: [PREREG.md](PREREG.md). This check gives no framework level.
 
+**Follow-up (2026-12-31):** one reading of this result, that a full camp is what keeps followers out and that camps
+do not fill when hunting is local, was tested with a limit on joining a camp as a setting of its own
+([`../camp_fire_join_limit`](../camp_fire_join_limit/README.md)): not passed. A tighter limit gave the four checks on
+9 grounds and not on the own ground, where helping was lost at every limit.
+
 - [`run_following.py`](run_following.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict. The world
   is [`../camp_fire_hunting_range/world.py`](../camp_fire_hunting_range/world.py), unchanged.
 - [`pilot.py`](pilot.py): the one arm never run before (a random fire, nobody following), seen before registering.
