@@ -1,0 +1,166 @@
+{
+ "residents": [
+  {
+   "kind": "helping",
+   "number": 0,
+   "predators": 1457.1,
+   "fuel": 0.47558808281106846,
+   "move": 0.8804069362404073,
+   "never": 0.014241025957479623,
+   "r": 0.08799771791964832,
+   "births per predator-step": 0.006750556608403425,
+   "move at the end": [
+    0.32,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "kind": "helping",
+   "number": 1,
+   "predators": 1461.35,
+   "fuel": 0.4756028447865702,
+   "move": 0.730802249935766,
+   "never": 0.01258639842859057,
+   "r": 0.09614770770066651,
+   "births per predator-step": 0.006772143200312846,
+   "move at the end": [
+    0.67,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "kind": "following",
+   "number": 0,
+   "predators": 1158.15,
+   "fuel": 0.0,
+   "move": 0.5076986076683867,
+   "never": 1.0,
+   "r": 0.37951161671205713,
+   "births per predator-step": 0.008321004230502103,
+   "move at the end": [
+    0.34,
+    0.43,
+    0.69
+   ]
+  },
+  {
+   "kind": "following",
+   "number": 1,
+   "predators": 1145.95,
+   "fuel": 0.0,
+   "move": 0.42017965342258023,
+   "never": 1.0,
+   "r": 0.38817653061934965,
+   "births per predator-step": 0.008319247328562252,
+   "move at the end": [
+    0.12,
+    0.65,
+    0.93
+   ]
+  }
+ ],
+ "trials": {
+  "helping": {
+   "trials": 12000,
+   "both lost": 11984,
+   "lineage 1 fixed": 9,
+   "lineage 2 fixed": 7,
+   "censored": 0,
+   "steps of a trial: median, 90%, 99%, longest": [
+    225,
+    1775,
+    20732,
+    501400
+   ],
+   "steps to a fixation": [
+    60361,
+    74050,
+    74280,
+    88212,
+    88876,
+    111732,
+    118994,
+    132678,
+    139451,
+    146809,
+    166473,
+    176138,
+    254944,
+    285643,
+    299093,
+    501400
+   ],
+   "sum of sizes at the marks, lineage 1 and 2": [
+    [
+     11555,
+     11784
+    ],
+    [
+     12113,
+     11390
+    ],
+    [
+     13070,
+     11319
+    ],
+    [
+     12214,
+     13856
+    ],
+    [
+     8809,
+     13874
+    ]
+   ],
+   "CPU-seconds per trial": 0.15915071758700003
+  },
+  "following": {
+   "trials": 6000,
+   "both lost": 5992,
+   "lineage 1 fixed": 3,
+   "lineage 2 fixed": 5,
+   "censored": 0,
+   "steps of a trial: median, 90%, 99%, longest": [
+    201,
+    1522,
+    17334,
+    232174
+   ],
+   "steps to a fixation": [
+    48181,
+    56409,
+    64966,
+    69066,
+    70481,
+    89006,
+    105435,
+    130825
+   ],
+   "sum of sizes at the marks, lineage 1 and 2": [
+    [
+     5996,
+     6179
+    ],
+    [
+     6148,
+     5989
+    ],
+    [
+     6600,
+     5489
+    ],
+    [
+     5897,
+     4945
+    ],
+    [
+     7590,
+     6153
+    ]
+   ],
+   "CPU-seconds per trial": 0.09709142364599997
+  }
+ }
+}
