@@ -10,7 +10,9 @@ defectors keep arising. Approved by the user on 2026-12-31 as one test with a ha
 
 **Follow-up (2026-12-31):** this level was shown with hunting on the 49 grounds around a camp (hunting range 3). With
 hunting closer to home the screen's four checks held at range 2 (25 grounds) and not at range 1 (9 grounds)
-([`../camp_fire_hunting_range`](../camp_fire_hunting_range/README.md)); the level test itself was not run there.
+([`../camp_fire_hunting_range`](../camp_fire_hunting_range/README.md)); the level test itself was not run there. A
+registered comparison then found that at ranges 1 and 0 the four checks held when nobody could follow warm camps, and
+that fuel was lower with following ([`../camp_fire_following_check`](../camp_fire_following_check/README.md)).
 
 - **Lasts:** single never-helpers and half-helpers among helpers never fixed in 100,000 trials each (neutral markers:
   78 and 80 times); in both controls they out-grew the markers and fixed far more often.

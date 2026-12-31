@@ -1,0 +1,644 @@
+{
+ "stage": "judge",
+ "hash": "54b82487c4110754",
+ "began": "2026-12-31 20:56:16",
+ "ended": "2026-12-31 20:56:16",
+ "verdict": "PASSED",
+ "cost": 1.897564207580674,
+ "looking range": 3,
+ "ranges": [
+  {
+   "hunting range": 3,
+   "with following": {
+    "holds": true,
+    "checks": {
+     "1 arises": true,
+     "2 kept": true,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": true,
+    "kept runs from 0 and 1": [
+     20,
+     20
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "without following": {
+    "holds": true,
+    "checks": {
+     "1 arises": true,
+     "2 kept": true,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": true,
+    "kept runs from 0 and 1": [
+     20,
+     20
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "fuel lower with following": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.48160180489606413,
+     "mean without": 0.5488710770400437,
+     "drop": 0.06726927214397954,
+     "p": 3.397807564086679e-08,
+     "shown": false
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.48068528009128686,
+     "mean without": 0.5468756041867591,
+     "drop": 0.06619032409547221,
+     "p": 3.397807564086679e-08,
+     "shown": false
+    }
+   },
+   "following lowers fuel": false,
+   "died out": {
+    "own, from 0": 0,
+    "own, from 1": 0,
+    "random fire, from 0": 0,
+    "random fire, from 1": 0,
+    "random birth, from 0": 0,
+    "random birth, from 1": 0,
+    "own, no following, from 0": 0,
+    "own, no following, from 1": 0,
+    "random fire, no following, from 0": 0,
+    "random fire, no following, from 1": 0,
+    "random birth, no following, from 0": 0,
+    "random birth, no following, from 1": 0
+   },
+   "reported": {
+    "r x b over c when rare": 3.811606258216558,
+    "r x b over c at least 1.5": true,
+    "room when rare": 3.4235430015468227,
+    "rare": {
+     "rb": 0.02255471068069813,
+     "b": 0.05864730845535,
+     "c": 0.005770055620161475,
+     "r": 0.3848392591780643,
+     "r_c": 0.01531970869349292,
+     "camp_mates": 9.122914648610001,
+     "predators": 1146.6533333333332
+    },
+    "no run with nobody or everybody helping died out": true,
+    "mixed runs in which helpers fall": 10,
+    "predators, all help / none": 1.2812183862603055,
+    "dilemma": true
+   },
+   "evolved, both starts": {
+    "own": {
+     "fuel": 0.4811435424936755,
+     "move": 0.8341747875425526,
+     "never": 0.007452452483423728,
+     "camp_mates": 10.920975425226299,
+     "r": 0.08902663411457476,
+     "r_c": 0.00476807392397915,
+     "sorting": 1.485498912256573,
+     "warmth": 0.804859831591165,
+     "below_ceiling": 0.7585432850805803,
+     "predators": 1455.1575,
+     "room": 0.924594198695508
+    },
+    "random fire": {
+     "fuel": 0.05197211204894192,
+     "move": 0.6249268141150173,
+     "never": 0.758057266695926,
+     "camp_mates": 8.757959027104032,
+     "r": 0.21091163150509687,
+     "r_c": 0.00789134007238729,
+     "sorting": 1.5740805517556395,
+     "warmth": 0.0693224913150878,
+     "below_ceiling": 1.0,
+     "predators": 1177.375,
+     "room": 1.7921861443766876
+    },
+    "random birth": {
+     "fuel": 0.06749484635311807,
+     "move": 0.7083422141928597,
+     "never": 0.6808805374992252,
+     "camp_mates": 8.719410848869785,
+     "r": 3.31680291689845e-05,
+     "r_c": -7.954349389855573e-07,
+     "sorting": 0.1557966560774715,
+     "warmth": 0.10099330740213461,
+     "below_ceiling": 1.0,
+     "predators": 1191.87375,
+     "room": 0.0002961411618472067
+    },
+    "own, no following": {
+     "fuel": 0.5478733406134013,
+     "move": 0.0,
+     "never": 0.0031856781754382073,
+     "camp_mates": 10.656369134349315,
+     "r": 0.1942455129056585,
+     "r_c": 0.008457711668229945,
+     "sorting": 2.630509363424764,
+     "warmth": 0.8636264100525768,
+     "below_ceiling": 0.5625459912385942,
+     "predators": 1474.57875,
+     "room": 1.9967109965386673
+    },
+    "random fire, no following": {
+     "fuel": 0.054743175029231116,
+     "move": 0.0,
+     "never": 0.7411671281637284,
+     "camp_mates": 9.243471832690835,
+     "r": 0.3718615950618468,
+     "r_c": 0.01479949936968511,
+     "sorting": 3.1447648152428798,
+     "warmth": 0.0728398736847387,
+     "below_ceiling": 1.0,
+     "predators": 1178.81,
+     "room": 3.3500728247097475
+    },
+    "random birth, no following": {
+     "fuel": 0.05177685811699813,
+     "move": 0.0,
+     "never": 0.7484551320011621,
+     "camp_mates": 8.08038441474318,
+     "r": -5.66596786072743e-05,
+     "r_c": -2.421254791804465e-07,
+     "sorting": 0.0076574005767898285,
+     "warmth": 0.06924321725058515,
+     "below_ceiling": 1.0,
+     "predators": 1180.8600000000001,
+     "room": -0.00045587540663514364
+    }
+   },
+   "mean fuel": {
+    "own, from 0": 0.48160180489606413,
+    "own, from 1": 0.48068528009128686,
+    "random fire, from 0": 0.05062469117765184,
+    "random fire, from 1": 0.053319532920232005,
+    "random birth, from 0": 0.06698521281539911,
+    "random birth, from 1": 0.06800447989083705,
+    "own, no following, from 0": 0.5488710770400437,
+    "own, no following, from 1": 0.5468756041867591,
+    "random fire, no following, from 0": 0.054075394797545154,
+    "random fire, no following, from 1": 0.05541095526091707,
+    "random birth, no following, from 0": 0.0502422265631013,
+    "random birth, no following, from 1": 0.05331148967089496
+   }
+  },
+  {
+   "hunting range": 1,
+   "with following": {
+    "holds": false,
+    "checks": {
+     "1 arises": true,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     18,
+     17
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "without following": {
+    "holds": true,
+    "checks": {
+     "1 arises": true,
+     "2 kept": true,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": true,
+    "kept runs from 0 and 1": [
+     20,
+     20
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "fuel lower with following": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.35420545806039605,
+     "mean without": 0.546058046746811,
+     "drop": 0.19185258868641497,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.3551899334443384,
+     "mean without": 0.5457351648266958,
+     "drop": 0.1905452313823574,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    }
+   },
+   "following lowers fuel": true,
+   "died out": {
+    "own, from 0": 0,
+    "own, from 1": 0,
+    "random fire, from 0": 0,
+    "random fire, from 1": 0,
+    "random birth, from 0": 0,
+    "random birth, from 1": 0,
+    "own, no following, from 0": 0,
+    "own, no following, from 1": 0,
+    "random fire, no following, from 0": 0,
+    "random fire, no following, from 1": 0,
+    "random birth, no following, from 0": 0,
+    "random birth, no following, from 1": 0
+   },
+   "reported": {
+    "r x b over c when rare": 3.6345802041922313,
+    "r x b over c at least 1.5": true,
+    "room when rare": 3.2637025983650685,
+    "rare": {
+     "rb": 0.024305730096682198,
+     "b": 0.05719983980206793,
+     "c": 0.005770055620161475,
+     "r": 0.42507282280108905,
+     "r_c": 0.09202799082558573,
+     "camp_mates": 8.897752858099455,
+     "predators": 1139.1333333333332
+    },
+    "no run with nobody or everybody helping died out": true,
+    "mixed runs in which helpers fall": 10,
+    "predators, all help / none": 1.2708023643705744,
+    "dilemma": true
+   },
+   "evolved, both starts": {
+    "own": {
+     "fuel": 0.35469769575236726,
+     "move": 0.7607962995543625,
+     "never": 0.13644775580085153,
+     "camp_mates": 10.38996804845934,
+     "r": 0.12452452063590447,
+     "r_c": 0.03051136461058519,
+     "sorting": 1.6828725777287814,
+     "warmth": 0.5874348800261584,
+     "below_ceiling": 0.9287593864689608,
+     "predators": 1357.6225,
+     "room": 1.0075349535639897
+    },
+    "random fire": {
+     "fuel": 0.05318010470135851,
+     "move": 0.7907628890076394,
+     "never": 0.7612201673002651,
+     "camp_mates": 8.561048188948869,
+     "r": 0.18700722851597057,
+     "r_c": 0.03385940999894834,
+     "sorting": 1.4010505831078401,
+     "warmth": 0.06914355081961443,
+     "below_ceiling": 1.0,
+     "predators": 1169.19625,
+     "room": 1.3570549337495448
+    },
+    "random birth": {
+     "fuel": 0.045576058938449494,
+     "move": 0.5313216857530815,
+     "never": 0.7828538411821947,
+     "camp_mates": 8.38402369631184,
+     "r": -7.221941303809481e-05,
+     "r_c": -3.068391278311547e-05,
+     "sorting": 0.10720453078813845,
+     "warmth": 0.06682535167543538,
+     "below_ceiling": 1.0,
+     "predators": 1171.4737499999999,
+     "room": -0.0003482239335031087
+    },
+    "own, no following": {
+     "fuel": 0.5458966057867535,
+     "move": 0.0,
+     "never": 0.0030496364587660955,
+     "camp_mates": 10.44001807174106,
+     "r": 0.2234878771823985,
+     "r_c": 0.050743477336206655,
+     "sorting": 2.8921851200710633,
+     "warmth": 0.8483029529804785,
+     "below_ceiling": 0.6061353779260419,
+     "predators": 1454.66875,
+     "room": 1.8998601675398252
+    },
+    "random fire, no following": {
+     "fuel": 0.061067461940258805,
+     "move": 0.0,
+     "never": 0.7150943878198242,
+     "camp_mates": 9.028363439959262,
+     "r": 0.4104923696528777,
+     "r_c": 0.0876913562597669,
+     "sorting": 3.4985188107877745,
+     "warmth": 0.0793606404792125,
+     "below_ceiling": 1.0,
+     "predators": 1171.2287499999998,
+     "room": 3.1944944155653383
+    },
+    "random birth, no following": {
+     "fuel": 0.053356156504257304,
+     "move": 0.0,
+     "never": 0.7389397857956059,
+     "camp_mates": 8.014096028897011,
+     "r": 2.4395499293214086e-05,
+     "r_c": 1.558712834515083e-06,
+     "sorting": 0.014155565107800486,
+     "warmth": 0.07044931584821482,
+     "below_ceiling": 1.0,
+     "predators": 1174.59375,
+     "room": 0.00018301648494157272
+    }
+   },
+   "mean fuel": {
+    "own, from 0": 0.35420545806039605,
+    "own, from 1": 0.3551899334443384,
+    "random fire, from 0": 0.05327033907978832,
+    "random fire, from 1": 0.05308987032292871,
+    "random birth, from 0": 0.04323001510122784,
+    "random birth, from 1": 0.047922102775671147,
+    "own, no following, from 0": 0.546058046746811,
+    "own, no following, from 1": 0.5457351648266958,
+    "random fire, no following, from 0": 0.05983087563666757,
+    "random fire, no following, from 1": 0.062304048243850066,
+    "random birth, no following, from 0": 0.0547611969432617,
+    "random birth, no following, from 1": 0.05195111606525291
+   }
+  },
+  {
+   "hunting range": 0,
+   "with following": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "without following": {
+    "holds": true,
+    "checks": {
+     "1 arises": true,
+     "2 kept": true,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": true,
+    "kept runs from 0 and 1": [
+     20,
+     20
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      19,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "fuel lower with following": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.006242287145033935,
+     "mean without": 0.5156388099624716,
+     "drop": 0.5093965228174376,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean with following": 0.006429321160462307,
+     "mean without": 0.5132394818399689,
+     "drop": 0.5068101606795066,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    }
+   },
+   "following lowers fuel": true,
+   "died out": {
+    "own, from 0": 0,
+    "own, from 1": 0,
+    "random fire, from 0": 0,
+    "random fire, from 1": 0,
+    "random birth, from 0": 0,
+    "random birth, from 1": 0,
+    "own, no following, from 0": 0,
+    "own, no following, from 1": 0,
+    "random fire, no following, from 0": 0,
+    "random fire, no following, from 1": 0,
+    "random birth, no following, from 0": 0,
+    "random birth, no following, from 1": 0
+   },
+   "reported": {
+    "r x b over c when rare": -0.00279651571534429,
+    "r x b over c at least 1.5": false,
+    "room when rare": 0.0,
+    "rare": {
+     "rb": 0.030849503819758706,
+     "b": 0.04783082595410921,
+     "c": 0.005770055620161475,
+     "r": 0.6450909018537259,
+     "r_c": 0.6450909018537259,
+     "camp_mates": 7.440350703972543,
+     "predators": 1011.2333333333333
+    },
+    "no run with nobody or everybody helping died out": true,
+    "mixed runs in which helpers fall": 10,
+    "predators, all help / none": 1.3074595378580607,
+    "dilemma": true
+   },
+   "evolved, both starts": {
+    "own": {
+     "fuel": 0.006335804152748122,
+     "move": 0.6481047642110765,
+     "never": 0.9829969028195247,
+     "camp_mates": 7.496073375486105,
+     "r": 0.5756926583830847,
+     "r_c": 0.5756926583830847,
+     "sorting": 1.0054074997244675,
+     "warmth": 0.009776473529388121,
+     "below_ceiling": 0.9999276686645322,
+     "predators": 999.1475,
+     "room": 0.0
+    },
+    "random fire": {
+     "fuel": 0.058868915653357126,
+     "move": 0.9483949785703221,
+     "never": 0.7241162132207278,
+     "camp_mates": 7.766740469114748,
+     "r": 0.1905194474500181,
+     "r_c": 0.1905194474500181,
+     "sorting": 1.2793039517657547,
+     "warmth": 0.07392968390144923,
+     "below_ceiling": 1.0,
+     "predators": 1093.52875,
+     "room": 0.0
+    },
+    "random birth": {
+     "fuel": 0.021062046079049313,
+     "move": 0.1151979197408715,
+     "never": 0.9092871689418074,
+     "camp_mates": 7.4271601690269735,
+     "r": 0.00013828534151439758,
+     "r_c": 0.00013828534151439758,
+     "sorting": 0.024991787229378247,
+     "warmth": 0.02671717215737025,
+     "below_ceiling": 1.0,
+     "predators": 1109.09125,
+     "room": 0.0
+    },
+    "own, no following": {
+     "fuel": 0.5144391459012203,
+     "move": 0.0,
+     "never": 0.010444716652892521,
+     "camp_mates": 9.445920709963172,
+     "r": 0.4236795712639241,
+     "r_c": 0.4236795712639241,
+     "sorting": 5.052924613624188,
+     "warmth": 0.7436340378921933,
+     "below_ceiling": 0.7796424565482978,
+     "predators": 1315.44875,
+     "room": 0.0
+    },
+    "random fire, no following": {
+     "fuel": 0.11166115953357054,
+     "move": 0.0,
+     "never": 0.5379212013789525,
+     "camp_mates": 7.798853852110217,
+     "r": 0.6164926068391139,
+     "r_c": 0.6164926068391139,
+     "sorting": 4.832046618799928,
+     "warmth": 0.135967624690396,
+     "below_ceiling": 0.9999923647469459,
+     "predators": 1078.0875,
+     "room": 0.0
+    },
+    "random birth, no following": {
+     "fuel": 0.04061907974660393,
+     "move": 0.0,
+     "never": 0.8003313995841562,
+     "camp_mates": 7.472336768907347,
+     "r": 3.400778904490898e-05,
+     "r_c": 3.400778904490898e-05,
+     "sorting": 0.0030486173882368173,
+     "warmth": 0.0497579255564917,
+     "below_ceiling": 1.0,
+     "predators": 1121.75125,
+     "room": 0.0
+    }
+   },
+   "mean fuel": {
+    "own, from 0": 0.006242287145033935,
+    "own, from 1": 0.006429321160462307,
+    "random fire, from 0": 0.06061939074992143,
+    "random fire, from 1": 0.05711844055679283,
+    "random birth, from 0": 0.020985287663799056,
+    "random birth, from 1": 0.021138804494299564,
+    "own, no following, from 0": 0.5156388099624716,
+    "own, no following, from 1": 0.5132394818399689,
+    "random fire, no following, from 0": 0.112834908058502,
+    "random fire, no following, from 1": 0.11048741100863906,
+    "random birth, no following, from 0": 0.04163290227652469,
+    "random birth, no following, from 1": 0.039605257216683155
+   }
+  }
+ ],
+ "following lowers fuel more than at the reference range": {
+  "range 1 against range 3": {
+   "runs": [
+    40,
+    40,
+    40,
+    40
+   ],
+   "extra drop": 0.12446911191466042,
+   "standard error": 0.015154533925104031,
+   "p": 1.0757312359750431e-16,
+   "shown": true
+  },
+  "range 0 against range 3": {
+   "runs": [
+    40,
+    40,
+    40,
+    40
+   ],
+   "extra drop": 0.44137354362874637,
+   "standard error": 0.0031437582851674673,
+   "p": 0.0,
+   "shown": true
+  }
+ },
+ "cpu hours": 3.582050135778885
+}

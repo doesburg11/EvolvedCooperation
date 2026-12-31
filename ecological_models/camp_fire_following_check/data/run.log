@@ -1,0 +1,73 @@
+2026-12-31 20:48:49 tests
+.......................................                                  [100%]
+39 passed in 8.32s
+2026-12-31 20:48:58 start fixed
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+2026-12-31 20:49:04 start evolve
+2026-12-31 20:56:15 start judge
+PASSED
+range 3 with following: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} | without: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} | lower with following: {'from 0': (0.067, '3.4e-08', False), 'from 1': (0.066, '3.4e-08', False)} | room 3.42 dilemma True
+range 1 with following: does not hold [18, 17] {'random fire': [20, 20], 'random birth': [20, 20]} | without: holds [20, 20] {'random fire': [20, 20], 'random birth': [20, 20]} | lower with following: {'from 0': (0.192, '3.4e-08', True), 'from 1': (0.191, '3.4e-08', True)} | room 3.26 dilemma True
+range 0 with following: does not hold [0, 0] {'random fire': [20, 20], 'random birth': [20, 20]} | without: holds [20, 20] {'random fire': [19, 20], 'random birth': [20, 20]} | lower with following: {'from 0': (0.509, '3.4e-08', True), 'from 1': (0.507, '3.4e-08', True)} | room 0.00 dilemma True
+range 1 against range 3 extra drop 0.124 se 0.015 p 1.1e-16 shown
+range 0 against range 3 extra drop 0.441 se 0.003 p 0 shown
+2026-12-31 20:56:16 finished

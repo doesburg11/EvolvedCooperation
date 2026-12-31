@@ -7,8 +7,15 @@ predators hunt on their own ground and was unreliable on 9 grounds, while two re
 to a warmer camp kept it. This check runs that contrast as a registered comparison: every arm with following and
 without, both controls included, at hunting ranges 3 (the reference), 1 and 0, at the fuel cost of 1.90.
 
-**Status (2026-12-31): REGISTERED, run pending.** Registration, with the forecast and the Codex reviews:
-[PREREG.md](PREREG.md). This check gives no framework level.
+**Status (2026-12-31): PASSED, closed.** With hunting on 9 grounds and on the own ground only, the screen's four
+checks held when nobody could follow: helping arose from none and stayed from full helping in 20 of 20 runs each, and
+both controls lost it (one of them, the random fire on the own ground, in 19 of 20 runs from one start). With following, fuel was lower: 0.35 against 0.55 on 9 grounds and 0.006 against 0.51 on the own
+ground. No run died out, so by the registered reading that difference is an effect of the one switch in this model.
+With wide hunting (49 grounds) the drop was smaller (0.48 against 0.55). Which part of following does it, and by what
+route, was not tested. Predators that cannot move to a warmer camp are an assumption that favours helpers, so this
+is not a route into PredPreyGrass: it shows that the failure with hunting close to home went away when following was
+switched off, not why. No port and no further step is proposed; more needs the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and the Codex
+reviews: [PREREG.md](PREREG.md). This check gives no framework level.
 
 - [`run_following.py`](run_following.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict. The world
   is [`../camp_fire_hunting_range/world.py`](../camp_fire_hunting_range/world.py), unchanged.
