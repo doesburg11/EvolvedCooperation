@@ -9,13 +9,15 @@ Plots per-step mean cooperation for each seed as thin lines, with a bold
 ensemble mean and ±1 std shaded band. Shows how cooperation invades a
 defector-dominated population over 1000 steps.
 
+The figure is written to this module's ``data`` folder only. It is not copied
+into the website repository: a figure a page needs is placed there by hand.
+
 Run from repo root:
     ./.conda/bin/python -m moran_models.nowak_mechanisms.kin_selection.utils.plot_invasion_trajectories
 """
 
 from __future__ import annotations
 
-import shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -29,12 +31,6 @@ from moran_models.nowak_mechanisms.kin_selection.kin_selection_model import run_
 SEEDS = [0, 1, 2, 3, 4]
 SIM_STEPS = 1000
 OUT_DIR = Path("moran_models/nowak_mechanisms/kin_selection/data")
-STATIC_PATH = Path(
-    "moran_models/nowak_mechanisms/kin_selection/data"
-)
-WEBSITE_STATIC = Path(
-    "/home/doesburg/Projects/human-cooperation-site/static/img/evolved-cooperation/kin-selection"
-)
 
 CONDITIONS = [
     (
@@ -127,10 +123,6 @@ def main() -> None:
         all_trajectories.append((label, trajectories, colour))
 
     _plot(all_trajectories, png_path)
-
-    website_png = WEBSITE_STATIC / "kin_selection_invasion_trajectories.png"
-    shutil.copy(png_path, website_png)
-    print(f"[plot_invasion_trajectories] copied -> {website_png}")
 
 
 if __name__ == "__main__":
