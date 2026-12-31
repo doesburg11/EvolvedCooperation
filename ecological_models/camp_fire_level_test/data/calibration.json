@@ -1,0 +1,84 @@
+{
+ "hash": "4f1d13e4358df34b",
+ "stage": "calibration",
+ "wall seconds": 270.7884771823883,
+ "cpu hours": 2.131064614438336,
+ "ok": true,
+ "kinds": {
+  "helping": {
+   "trials": 20000,
+   "both lost": 19977,
+   "tagged fixed": 11,
+   "marker fixed": 12,
+   "censored": 0,
+   "died out": 0,
+   "cpu hours": 0.9693238629883333,
+   "R at the marks": [
+    1.0351813962772594,
+    1.0293396181039873,
+    0.9888778924548753,
+    0.954990118577075,
+    0.9672518387287271
+   ],
+   "steps to a fixation, median": 150617.0,
+   "unresolved": 0,
+   "R": 0.954990118577075,
+   "lower": 0.6946224923000083,
+   "upper": 1.3129988597491449,
+   "lower 99%": 0.6377349455285526,
+   "upper 99%": 1.4494914584773377,
+   "p, fixations of founder 1 against founder 2": 1.0,
+   "ok": true
+  },
+  "following": {
+   "trials": 20000,
+   "both lost": 19965,
+   "tagged fixed": 17,
+   "marker fixed": 18,
+   "censored": 0,
+   "died out": 0,
+   "cpu hours": 0.6435280772319444,
+   "R at the marks": [
+    0.9065735495213909,
+    0.9451235104587531,
+    1.058570019211797,
+    1.014961038961039,
+    1.0603190428713858
+   ],
+   "steps to a fixation, median": 107690.0,
+   "unresolved": 0,
+   "R": 1.014961038961039,
+   "lower": 0.7133530426213353,
+   "upper": 1.4625,
+   "lower 99%": 0.6349553998088563,
+   "upper 99%": 1.646050173472111,
+   "p, fixations of founder 1 against founder 2": 1.0,
+   "ok": true
+  },
+  "staying": {
+   "trials": 20000,
+   "both lost": 19968,
+   "tagged fixed": 16,
+   "marker fixed": 16,
+   "censored": 0,
+   "died out": 0,
+   "cpu hours": 0.5182126742180557,
+   "R at the marks": [
+    0.973511890108808,
+    1.137092051323005,
+    1.1892005462758692,
+    1.2187908775521812,
+    1.3225326500247976
+   ],
+   "steps to a fixation, median": 92254.5,
+   "unresolved": 0,
+   "R": 1.2187908775521812,
+   "lower": 0.8760094040682818,
+   "upper": 1.6966208689194207,
+   "lower 99%": 0.7772889877211641,
+   "upper 99%": 1.8893337362139295,
+   "p, fixations of founder 1 against founder 2": 1.0,
+   "ok": true
+  }
+ }
+}

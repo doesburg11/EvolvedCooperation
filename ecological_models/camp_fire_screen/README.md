@@ -6,6 +6,9 @@ camp. Fuel and following warm camps are inherited and evolve. The model is descr
 **Status: NOT PASSED, closed 2026-12-22 (confirmed by the owner)** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)). Helping arose, stayed and was lost in both controls at fuel costs over a factor 1.36; 1.5 was needed.
 Predators that follow warm camps went with the narrow range.
 
+**Follow-up (2026-12-31):** the framework's full level test at one cost inside the band (1.90) passed: level 1 with a dilemma, against never-helpers and
+half-helpers ([`../camp_fire_level_test/`](../camp_fire_level_test/RESULTS.md)).
+
 - **Goal (PredPreyGrass/CLAUDE.md section 1):** level 2 first, then level 1, with a dilemma, for a benefit that comes from saving energy.
 - **Origin:** candidate A of `PredPreyGrass/research_notes/kin_help_that_saves_energy`. Approved by the user on 2026-12-22 as **one screen with a
   hard stop**; the user accepted a fixed rule for warmth per unit of fuel as "produced by the ecology".

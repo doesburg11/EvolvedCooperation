@@ -1,0 +1,769 @@
+{
+ "hash": "4f1d13e4358df34b",
+ "stage": "residents",
+ "wall seconds": 18.72834062576294,
+ "cpu hours": 0.0858044611388889,
+ "gate": true,
+ "residents": [
+  {
+   "kind": "helping",
+   "number": 0,
+   "died out": false,
+   "predators at the end": 1483,
+   "predators": 1461.25,
+   "fuel": 0.4946264456126275,
+   "move": 0.8364941865595696,
+   "never": 0.009817287856271693,
+   "camp mates": 10.95544896858945,
+   "r": 0.08723672014203455,
+   "births per predator-step": 0.006706446144054879,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.405,
+    0.505,
+    0.634
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.571,
+    1.0,
+    1.0
+   ],
+   "fuel at the end": 0.4921714336779897,
+   "fuel of every resident in the trials": 0.4921714336779897,
+   "cpu": 14.551123921
+  },
+  {
+   "kind": "helping",
+   "number": 1,
+   "died out": false,
+   "predators at the end": 1410,
+   "predators": 1451.5,
+   "fuel": 0.4678090462030381,
+   "move": 0.8278140601529547,
+   "never": 0.010912822246799413,
+   "camp mates": 10.892253534933884,
+   "r": 0.08755329647855428,
+   "births per predator-step": 0.006794050711084852,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.256,
+    0.332,
+    0.632
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.608,
+    1.0,
+    1.0
+   ],
+   "fuel at the end": 0.43751717253180894,
+   "fuel of every resident in the trials": 0.43751717253180894,
+   "cpu": 14.345570306
+  },
+  {
+   "kind": "helping",
+   "number": 2,
+   "died out": false,
+   "predators at the end": 1382,
+   "predators": 1436.2,
+   "fuel": 0.4576578368351966,
+   "move": 0.8313354848092877,
+   "never": 0.007117510898512545,
+   "camp mates": 10.800280181285252,
+   "r": 0.08820312701793429,
+   "births per predator-step": 0.006833423150839147,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.361,
+    0.399,
+    0.778
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.723,
+    0.942,
+    1.0
+   ],
+   "fuel at the end": 0.4572663737724157,
+   "fuel of every resident in the trials": 0.4572663737724157,
+   "cpu": 14.820089243
+  },
+  {
+   "kind": "helping",
+   "number": 3,
+   "died out": false,
+   "predators at the end": 1414,
+   "predators": 1439.7,
+   "fuel": 0.46498675407254303,
+   "move": 0.8219463067345292,
+   "never": 0.008803540521954312,
+   "camp mates": 10.8982031940435,
+   "r": 0.09272332284605227,
+   "births per predator-step": 0.006797073457702895,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.391,
+    0.458,
+    0.724
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.383,
+    0.9,
+    1.0
+   ],
+   "fuel at the end": 0.5056744886505214,
+   "fuel of every resident in the trials": 0.5056744886505214,
+   "cpu": 18.511220772
+  },
+  {
+   "kind": "helping",
+   "number": 4,
+   "died out": false,
+   "predators at the end": 1459,
+   "predators": 1440.55,
+   "fuel": 0.46568528193410363,
+   "move": 0.8849275397969892,
+   "never": 0.014191025530120702,
+   "camp mates": 10.862687953479696,
+   "r": 0.08459852092903615,
+   "births per predator-step": 0.00680029895152529,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.283,
+    0.483,
+    0.627
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.502,
+    0.9,
+    1.0
+   ],
+   "fuel at the end": 0.4740898712383067,
+   "fuel of every resident in the trials": 0.4740898712383067,
+   "cpu": 18.449637967
+  },
+  {
+   "kind": "helping",
+   "number": 5,
+   "died out": false,
+   "predators at the end": 1436,
+   "predators": 1460.6,
+   "fuel": 0.46942692778351247,
+   "move": 0.8447515911068683,
+   "never": 0.013829141767538782,
+   "camp mates": 10.971621663897206,
+   "r": 0.08709854619568133,
+   "births per predator-step": 0.006787139857982441,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.423,
+    0.507,
+    0.551
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.8,
+    0.96,
+    1.0
+   ],
+   "fuel at the end": 0.4930179662439576,
+   "fuel of every resident in the trials": 0.4930179662439576,
+   "cpu": 15.3687504
+  },
+  {
+   "kind": "helping",
+   "number": 6,
+   "died out": false,
+   "predators at the end": 1452,
+   "predators": 1472.75,
+   "fuel": 0.47840465089217676,
+   "move": 0.8353907332994515,
+   "never": 0.01498488967339843,
+   "camp mates": 10.974765892526602,
+   "r": 0.08865586112452103,
+   "births per predator-step": 0.006753205483444579,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.333,
+    0.449,
+    0.549
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.592,
+    0.9,
+    1.0
+   ],
+   "fuel at the end": 0.46342223249166464,
+   "fuel of every resident in the trials": 0.46342223249166464,
+   "cpu": 14.848238848000001
+  },
+  {
+   "kind": "helping",
+   "number": 7,
+   "died out": false,
+   "predators at the end": 1463,
+   "predators": 1460.45,
+   "fuel": 0.47816293155937795,
+   "move": 0.8818427381420861,
+   "never": 0.0027906544372251546,
+   "camp mates": 10.938448825632383,
+   "r": 0.08511574844929021,
+   "births per predator-step": 0.006750411907140571,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.429,
+    0.448,
+    0.636
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.406,
+    0.997,
+    1.0
+   ],
+   "fuel at the end": 0.4910457560392817,
+   "fuel of every resident in the trials": 0.4910457560392817,
+   "cpu": 14.494898781
+  },
+  {
+   "kind": "helping",
+   "number": 8,
+   "died out": false,
+   "predators at the end": 1332,
+   "predators": 1434.9,
+   "fuel": 0.4620036051789064,
+   "move": 0.8341399562215279,
+   "never": 0.005792305237656009,
+   "camp mates": 10.8772427454019,
+   "r": 0.09131065381159972,
+   "births per predator-step": 0.006797450993989408,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.197,
+    0.397,
+    0.672
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.53,
+    0.932,
+    1.0
+   ],
+   "fuel at the end": 0.394629580524003,
+   "fuel of every resident in the trials": 0.394629580524003,
+   "cpu": 18.389558615000002
+  },
+  {
+   "kind": "helping",
+   "number": 9,
+   "died out": false,
+   "predators at the end": 1384,
+   "predators": 1442.85,
+   "fuel": 0.4945063029613469,
+   "move": 0.8337882113256342,
+   "never": 0.007091290815936046,
+   "camp mates": 10.893360451875129,
+   "r": 0.0920321437831592,
+   "births per predator-step": 0.006701825115306601,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.453,
+    0.553,
+    0.653
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.508,
+    0.793,
+    1.0
+   ],
+   "fuel at the end": 0.5219697332506842,
+   "fuel of every resident in the trials": 0.5219697332506842,
+   "cpu": 14.176103398
+  },
+  {
+   "kind": "following",
+   "number": 0,
+   "died out": false,
+   "predators at the end": 1156,
+   "predators": 1155.1,
+   "fuel": 0.0,
+   "move": 0.44679939168536276,
+   "never": 1.0,
+   "camp mates": 9.24716774432298,
+   "r": 0.38045112118079766,
+   "births per predator-step": 0.00831474266143214,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.1,
+    0.631,
+    0.911
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 11.480524293
+  },
+  {
+   "kind": "following",
+   "number": 1,
+   "died out": false,
+   "predators at the end": 1171,
+   "predators": 1147.5,
+   "fuel": 0.0,
+   "move": 0.4652756298781068,
+   "never": 1.0,
+   "camp mates": 9.118122888845297,
+   "r": 0.3912632798985297,
+   "births per predator-step": 0.008320156343859398,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.167,
+    0.569,
+    0.88
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 15.517397478000001
+  },
+  {
+   "kind": "following",
+   "number": 2,
+   "died out": false,
+   "predators at the end": 1182,
+   "predators": 1137.4,
+   "fuel": 0.0,
+   "move": 0.5289299481159895,
+   "never": 1.0,
+   "camp mates": 9.09450796977428,
+   "r": 0.39675423127138015,
+   "births per predator-step": 0.008314745541349953,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.313,
+    0.578,
+    0.836
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 11.485743912
+  },
+  {
+   "kind": "following",
+   "number": 3,
+   "died out": false,
+   "predators at the end": 1201,
+   "predators": 1160.65,
+   "fuel": 0.0,
+   "move": 0.49012728445691334,
+   "never": 1.0,
+   "camp mates": 9.181153512262279,
+   "r": 0.3860176033032413,
+   "births per predator-step": 0.008308582714769086,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.148,
+    0.546,
+    0.911
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 15.393609726
+  },
+  {
+   "kind": "following",
+   "number": 4,
+   "died out": false,
+   "predators at the end": 1142,
+   "predators": 1151.5,
+   "fuel": 0.0,
+   "move": 0.46484139037836397,
+   "never": 1.0,
+   "camp mates": 9.16703874045142,
+   "r": 0.37519947556727984,
+   "births per predator-step": 0.008318034709286439,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.163,
+    0.52,
+    0.642
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 11.378817527999999
+  },
+  {
+   "kind": "following",
+   "number": 5,
+   "died out": false,
+   "predators at the end": 1140,
+   "predators": 1130.85,
+   "fuel": 0.0,
+   "move": 0.5594260653935772,
+   "never": 1.0,
+   "camp mates": 9.081841636073264,
+   "r": 0.3786652252535986,
+   "births per predator-step": 0.008323911166640609,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.114,
+    0.526,
+    0.959
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 11.980183055
+  },
+  {
+   "kind": "following",
+   "number": 6,
+   "died out": false,
+   "predators at the end": 1144,
+   "predators": 1163.8,
+   "fuel": 0.0,
+   "move": 0.6336751630205104,
+   "never": 1.0,
+   "camp mates": 9.25748657839093,
+   "r": 0.3866351483438174,
+   "births per predator-step": 0.008319453419638564,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.022,
+    0.219,
+    0.74
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 15.32739057
+  },
+  {
+   "kind": "following",
+   "number": 7,
+   "died out": false,
+   "predators at the end": 1167,
+   "predators": 1161.35,
+   "fuel": 0.0,
+   "move": 0.5738161267351028,
+   "never": 1.0,
+   "camp mates": 9.239775111308962,
+   "r": 0.37844174386325374,
+   "births per predator-step": 0.008318985610574155,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.325,
+    0.743,
+    0.883
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 15.690662532000001
+  },
+  {
+   "kind": "following",
+   "number": 8,
+   "died out": false,
+   "predators at the end": 1145,
+   "predators": 1144.3,
+   "fuel": 0.0,
+   "move": 0.5154745029557939,
+   "never": 1.0,
+   "camp mates": 9.116195481621308,
+   "r": 0.3881404126015214,
+   "births per predator-step": 0.008323662626782417,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.146,
+    0.497,
+    0.952
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 11.875647278
+  },
+  {
+   "kind": "following",
+   "number": 9,
+   "died out": false,
+   "predators at the end": 1154,
+   "predators": 1154.0,
+   "fuel": 0.0,
+   "move": 0.503474601404903,
+   "never": 1.0,
+   "camp mates": 9.152588378691686,
+   "r": 0.3877055365137737,
+   "births per predator-step": 0.008320527802486932,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.482,
+    0.677,
+    0.894
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 15.603803913
+  },
+  {
+   "kind": "staying",
+   "number": 0,
+   "died out": false,
+   "predators at the end": 1176,
+   "predators": 1174.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.382397668965197,
+   "r": 0.37538255937012865,
+   "births per predator-step": 0.008303760080870444,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.565448685
+  },
+  {
+   "kind": "staying",
+   "number": 1,
+   "died out": false,
+   "predators at the end": 1106,
+   "predators": 1094.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 8.902633259017357,
+   "r": 0.4222159374297282,
+   "births per predator-step": 0.008335826844311296,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.61129043
+  },
+  {
+   "kind": "staying",
+   "number": 2,
+   "died out": false,
+   "predators at the end": 1154,
+   "predators": 1194.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.223365139645345,
+   "r": 0.38416212546525635,
+   "births per predator-step": 0.008306923220651638,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.542378239
+  },
+  {
+   "kind": "staying",
+   "number": 3,
+   "died out": false,
+   "predators at the end": 1148,
+   "predators": 1138.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.091237922257642,
+   "r": 0.38296416278386614,
+   "births per predator-step": 0.008311264483901522,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.609332476
+  },
+  {
+   "kind": "staying",
+   "number": 4,
+   "died out": false,
+   "predators at the end": 1095,
+   "predators": 1112.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 8.941389923599905,
+   "r": 0.4065218057933526,
+   "births per predator-step": 0.008323114723903163,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.609696634
+  },
+  {
+   "kind": "staying",
+   "number": 5,
+   "died out": false,
+   "predators at the end": 1181,
+   "predators": 1164.5,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.234844975763172,
+   "r": 0.3687565503596001,
+   "births per predator-step": 0.008313426025998554,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.524899766
+  },
+  {
+   "kind": "staying",
+   "number": 6,
+   "died out": false,
+   "predators at the end": 1104,
+   "predators": 1105.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 8.868685627800929,
+   "r": 0.38327881113421236,
+   "births per predator-step": 0.008313970431289876,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.120418266
+  },
+  {
+   "kind": "staying",
+   "number": 7,
+   "died out": false,
+   "predators at the end": 1162,
+   "predators": 1170.5,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.262725201058688,
+   "r": 0.3986798002928948,
+   "births per predator-step": 0.008304035736556224,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.521604931
+  },
+  {
+   "kind": "staying",
+   "number": 8,
+   "died out": false,
+   "predators at the end": 1164,
+   "predators": 1165.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 9.20692383865891,
+   "r": 0.36152409869454993,
+   "births per predator-step": 0.008336510934822777,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.5570392659999999
+  },
+  {
+   "kind": "staying",
+   "number": 9,
+   "died out": false,
+   "predators at the end": 1123,
+   "predators": 1124.0,
+   "fuel": 0.0,
+   "move": 0.0,
+   "never": 1.0,
+   "camp mates": 8.88531196200653,
+   "r": 0.38438377624553505,
+   "births per predator-step": 0.008299948556059929,
+   "fuel at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "move at the end, 10%, 50%, 90%": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fuel at the end": 0.0,
+   "cpu": 1.544978871
+  }
+ ]
+}

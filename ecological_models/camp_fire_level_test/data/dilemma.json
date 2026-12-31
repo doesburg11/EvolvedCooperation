@@ -1,0 +1,608 @@
+{
+ "hash": "4f1d13e4358df34b",
+ "stage": "dilemma",
+ "wall seconds": 4.124042749404907,
+ "cpu hours": 0.030315453472222222,
+ "runs": [
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 0,
+   "seed": 501000,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1438.9333333333334,
+   "cpu": 1.463539209
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 1,
+   "seed": 501001,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1464.0,
+   "cpu": 1.8807241319999999
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 2,
+   "seed": 501002,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1460.3333333333333,
+   "cpu": 2.064385411
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 3,
+   "seed": 501003,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1462.6,
+   "cpu": 2.1399878130000003
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 4,
+   "seed": 501004,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1456.0666666666666,
+   "cpu": 2.112656126
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 5,
+   "seed": 501005,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1476.4666666666667,
+   "cpu": 2.127873857
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 6,
+   "seed": 501006,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1447.7333333333333,
+   "cpu": 2.085807237
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 7,
+   "seed": 501007,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1489.4666666666667,
+   "cpu": 2.073110207
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 8,
+   "seed": 501008,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1454.6,
+   "cpu": 2.1122632379999997
+  },
+  {
+   "what": "all",
+   "arm": "own",
+   "s": 9,
+   "seed": 501009,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1477.7333333333333,
+   "cpu": 2.0872141939999995
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 0,
+   "seed": 501200,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1430.4666666666667,
+   "cpu": 2.260718906
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 1,
+   "seed": 501201,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1449.3333333333333,
+   "cpu": 2.263276816
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 2,
+   "seed": 501202,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1426.0666666666666,
+   "cpu": 1.937659248
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 3,
+   "seed": 501203,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1454.0666666666666,
+   "cpu": 2.2015476599999997
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 4,
+   "seed": 501204,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1450.0666666666666,
+   "cpu": 1.503173669
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 5,
+   "seed": 501205,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1428.9333333333334,
+   "cpu": 2.247360766
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 6,
+   "seed": 501206,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1411.8666666666666,
+   "cpu": 2.241005801
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 7,
+   "seed": 501207,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1445.3333333333333,
+   "cpu": 2.211997019
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 8,
+   "seed": 501208,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1454.4,
+   "cpu": 2.255031478
+  },
+  {
+   "what": "all",
+   "arm": "random birth",
+   "s": 9,
+   "seed": 501209,
+   "died out": false,
+   "helpers at the end": 1.0,
+   "predators": 1429.2666666666667,
+   "cpu": 2.25701585
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 0,
+   "seed": 500200,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1148.8666666666666,
+   "cpu": 1.734123886
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 1,
+   "seed": 500201,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1142.7333333333333,
+   "cpu": 1.800596345
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 2,
+   "seed": 500202,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1145.6666666666667,
+   "cpu": 1.79106169
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 3,
+   "seed": 500203,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1156.8666666666666,
+   "cpu": 1.8049131809999999
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 4,
+   "seed": 500204,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1159.8,
+   "cpu": 1.2046594069999998
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 5,
+   "seed": 500205,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1161.6,
+   "cpu": 1.812630438
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 6,
+   "seed": 500206,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1166.2,
+   "cpu": 1.807720748
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 7,
+   "seed": 500207,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1145.4666666666667,
+   "cpu": 1.813491747
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 8,
+   "seed": 500208,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1150.6666666666667,
+   "cpu": 1.812164984
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 9,
+   "seed": 500209,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1153.5333333333333,
+   "cpu": 1.7355449410000001
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 10,
+   "seed": 500210,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1157.0666666666666,
+   "cpu": 1.82860307
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 11,
+   "seed": 500211,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1154.8666666666666,
+   "cpu": 1.799513099
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 12,
+   "seed": 500212,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1152.2666666666667,
+   "cpu": 1.803878081
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 13,
+   "seed": 500213,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1150.5333333333333,
+   "cpu": 1.81300495
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 14,
+   "seed": 500214,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1163.8666666666666,
+   "cpu": 1.768273158
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 15,
+   "seed": 500215,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1171.6,
+   "cpu": 1.826092209
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 16,
+   "seed": 500216,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1142.4,
+   "cpu": 1.7986845630000001
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 17,
+   "seed": 500217,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1160.6,
+   "cpu": 1.801642291
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 18,
+   "seed": 500218,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1149.8666666666666,
+   "cpu": 1.7494187890000001
+  },
+  {
+   "what": "mixed",
+   "arm": "random birth",
+   "s": 19,
+   "seed": 500219,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1158.5333333333333,
+   "cpu": 1.7529953550000001
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 0,
+   "seed": 502000,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1157.4666666666667,
+   "cpu": 1.766355185
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 1,
+   "seed": 502001,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1158.0666666666666,
+   "cpu": 1.694174447
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 2,
+   "seed": 502002,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1150.6666666666667,
+   "cpu": 1.607434047
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 3,
+   "seed": 502003,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1143.6,
+   "cpu": 1.2692234740000004
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 4,
+   "seed": 502004,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1155.6666666666667,
+   "cpu": 1.558951489
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 5,
+   "seed": 502005,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1145.1333333333334,
+   "cpu": 1.5433495269999997
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 6,
+   "seed": 502006,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1153.2666666666667,
+   "cpu": 1.5044983140000001
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 7,
+   "seed": 502007,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1147.4,
+   "cpu": 1.577807188
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 8,
+   "seed": 502008,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1145.6666666666667,
+   "cpu": 1.5894140140000004
+  },
+  {
+   "what": "none",
+   "arm": "own",
+   "s": 9,
+   "seed": 502009,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1137.7333333333333,
+   "cpu": 1.164065134
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 0,
+   "seed": 502200,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1181.8,
+   "cpu": 1.7694962230000002
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 1,
+   "seed": 502201,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1160.2,
+   "cpu": 1.7293298480000001
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 2,
+   "seed": 502202,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1148.4,
+   "cpu": 1.7402597039999999
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 3,
+   "seed": 502203,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1152.6666666666667,
+   "cpu": 1.7119376000000002
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 4,
+   "seed": 502204,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1150.6,
+   "cpu": 1.564968427
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 5,
+   "seed": 502205,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1167.6,
+   "cpu": 1.7806724700000003
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 6,
+   "seed": 502206,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1151.2666666666667,
+   "cpu": 1.800431186
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 7,
+   "seed": 502207,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1175.8666666666666,
+   "cpu": 1.804714688
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 8,
+   "seed": 502208,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1160.7333333333333,
+   "cpu": 1.7456945309999998
+  },
+  {
+   "what": "none",
+   "arm": "random birth",
+   "s": 9,
+   "seed": 502209,
+   "died out": false,
+   "helpers at the end": 0.0,
+   "predators": 1143.5333333333333,
+   "cpu": 1.427493435
+  }
+ ]
+}
