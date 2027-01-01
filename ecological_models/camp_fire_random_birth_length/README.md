@@ -28,7 +28,10 @@ after it. This test gives no framework level.
   that of the tested setting. In a look after the verdict, every run of that control reached both 0.15 or less
   and 0.25 or more during the second half (on average over the runs down to 0.06 and up to 0.50); 0.26 is a mean
   over those swings.
-- What holds helping there, and what drives the swings, was not tested.
+- What holds helping there, and what drives the swings, was not tested here. A follow-up changed two things
+  about that control, one at a time ([`../camp_fire_random_birth_cause`](../camp_fire_random_birth_cause/README.md),
+  2027-01-01, verdict MOVES): without moves helping was lost there, and with a tenth of the fuel mutations it was
+  not lost and fuel stood higher (0.44 against 0.28). What holds the level is not resolved.
 
 Three settings, 120 runs of 1,000,000 steps: the tested setting of the test before and its controls with a random
 fire and with random birth, from nobody helping and from everybody helping, 20 runs each, on new seeds.

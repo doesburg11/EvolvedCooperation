@@ -1,0 +1,253 @@
+2027-01-01 16:54:43 tests
+........................................................................ [ 70%]
+..............................                                           [100%]
+102 passed in 59.29s
+2027-01-01 16:55:43 start evolve
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+2027-01-01 17:21:40 start judge
+MOVES
+{
+ "reference": {
+  "in the tested setting helping is kept": true,
+  "with a random fire helping is lost": true,
+  "with random birth fuel is above the bar for lost in 18 of 20 runs from each start": true,
+  "fuel higher with random birth than with a random fire": true,
+  "holds": true,
+  "kept runs in the tested setting, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "runs above the bar for lost with random birth, from 0 and 1": [
+   20,
+   20
+  ]
+ },
+ "A: with random birth, a tenth of the fuel mutations from step 200,001": {
+  "with a tenth of the fuel mutations helping is lost": false,
+  "fuel lower with a tenth of the fuel mutations than at the usual rate, with random birth": false,
+  "the tested setting keeps helping with a tenth of the fuel mutations": true,
+  "with a tenth of the fuel mutations fuel is above the bar for lost in 18 of 20 runs from each start": true,
+  "with a tenth of the fuel mutations mean fuel is less than 0.05 below that at the usual rate": true,
+  "with a tenth of the fuel mutations fuel over the last fifth is less than 0.05 below the third fifth's": true,
+  "outcome": "HOLDS",
+  "lost runs, from 0 and 1": [
+   1,
+   0
+  ],
+  "runs above the bar for lost, from 0 and 1": [
+   19,
+   20
+  ],
+  "kept runs in the tested setting with a tenth of the fuel mutations, from 0 and 1": [
+   20,
+   19
+  ],
+  "mean fuel less that at the usual rate, from 0 and 1": [
+   0.16552640901403798,
+   0.1503016307392382
+  ],
+  "change of fuel from the third fifth to the last fifth, from 0 and 1": [
+   0.05035244531698339,
+   0.003957207007609898
+  ]
+ },
+ "B: with random birth, no moves": {
+  "with no moves helping is lost": true,
+  "fuel lower with no moves than with moves, with random birth": true,
+  "with no moves and newborns near their mother helping is kept": true,
+  "with no moves fuel is above the bar for lost in 18 of 20 runs from each start": false,
+  "with no moves mean fuel is less than 0.05 below that with moves": false,
+  "outcome": "LOST",
+  "lost runs, from 0 and 1": [
+   20,
+   20
+  ],
+  "runs above the bar for lost, from 0 and 1": [
+   0,
+   0
+  ],
+  "kept runs with no moves and newborns near their mother, from 0 and 1": [
+   20,
+   20
+  ],
+  "mean fuel less that with moves, from 0 and 1": [
+   -0.23171506922119223,
+   -0.24430787669471535
+  ]
+ }
+}
+{
+ "with a tenth of the fuel mutations the three checks of the test before hold": {
+  "holds": false,
+  "kept runs in the tested setting, from 0 and 1": [
+   20,
+   19
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with random birth, from 0 and 1": [
+   1,
+   0
+  ]
+ },
+ "with random birth and a tenth of the fuel mutations a fall of fuel is shown": {
+  "holds": false,
+  "change from 0 and 1": [
+   0.1726924548442173,
+   0.15398971146458232
+  ],
+  "p of a fall from 0 and 1": [
+   0.9999521541342147,
+   0.9997905943118438
+  ]
+ },
+ "in the tested setting with a tenth of the fuel mutations a fall of fuel is shown": {
+  "holds": false,
+  "change from 0 and 1": [
+   0.041281101288159365,
+   -0.006409562016017586
+  ],
+  "p of a fall from 0 and 1": [
+   0.9997905943118438,
+   0.9991964377064496
+  ]
+ },
+ "with random birth and a tenth of the fuel mutations from the start helping is lost": {
+  "holds": false,
+  "lost runs from 0 and 1": [
+   0,
+   2
+  ],
+  "kept runs from 0 and 1": [
+   20,
+   18
+  ]
+ },
+ "with random birth more own fuel goes with a lower balance of energy": {
+  "holds": true,
+  "slope per state": {
+   "rare": -0.1469024092803332,
+   "between": -0.11476555195999734,
+   "common": -0.05768392170758622
+  }
+ },
+ "with random birth more own fuel goes with fewer births less deaths": {
+  "holds": true,
+  "slope per state": {
+   "rare": -0.00041421341535019724,
+   "between": -0.00026350814556186695,
+   "common": -0.000121042809530037
+  }
+ }
+}
+following held fixed at 1, newcomers hunt at home: second half: kept [20, 20] lost [0, 0] fuel 0.546 moves per 1000 2.154 predators 1423 r 0.0950 fuel mutations per 1000 births, up to the switch 9.997 after it 10.006
+   from 0: fuel per fifth [0.368, 0.544, 0.547, 0.547, 0.547] kept [16, 20, 20, 20, 20] lost [1, 0, 0, 0, 0] rows 21-40 0.493 second half 0.547 change 0.053
+      net slope in fuel's costs, rare / between / common: [-0.146, -0.032, 0.021]
+   from 1: fuel per fifth [0.532, 0.548, 0.543, 0.548, 0.546] kept [20, 20, 20, 20, 20] lost [0, 0, 0, 0, 0] rows 21-40 0.544 second half 0.546 change 0.002
+      net slope in fuel's costs, rare / between / common: [nan, 0.084, 0.011]
+following held fixed at 1, newcomers hunt at home, random fire: second half: kept [0, 0] lost [20, 20] fuel 0.060 moves per 1000 5.841 predators 1081 r 0.1716 fuel mutations per 1000 births, up to the switch 10.000 after it 10.013
+   from 0: fuel per fifth [0.058, 0.062, 0.06, 0.059, 0.059] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.060 second half 0.059 change -0.001
+      net slope in fuel's costs, rare / between / common: [-0.408, -0.475, nan]
+   from 1: fuel per fifth [0.081, 0.062, 0.061, 0.06, 0.062] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.065 second half 0.061 change -0.003
+      net slope in fuel's costs, rare / between / common: [-0.408, -0.4, -0.544]
+following held fixed at 1, newcomers hunt at home, random birth: second half: kept [12, 14] lost [0, 0] fuel 0.279 moves per 1000 3.922 predators 1275 r -0.0001 fuel mutations per 1000 births, up to the switch 10.008 after it 10.004
+   from 0: fuel per fifth [0.221, 0.291, 0.287, 0.26, 0.278] kept [6, 11, 13, 8, 11] lost [3, 1, 2, 2, 0] rows 21-40 0.277 second half 0.274 change -0.003
+      net slope in fuel's costs, rare / between / common: [-0.145, -0.113, -0.053]
+   from 1: fuel per fifth [0.271, 0.249, 0.284, 0.264, 0.301] kept [11, 8, 13, 11, 12] lost [1, 2, 2, 1, 2] rows 21-40 0.267 second half 0.285 change 0.018
+      net slope in fuel's costs, rare / between / common: [-0.149, -0.117, -0.062]
+following held fixed at 1, newcomers hunt at home, random birth, a tenth of the fuel mutations from step 200,001: second half: kept [19, 18] lost [1, 0] fuel 0.437 moves per 1000 3.241 predators 1372 r -0.0002 fuel mutations per 1000 births, up to the switch 10.004 after it 1.001
+   from 0: fuel per fifth [0.228, 0.302, 0.398, 0.446, 0.449] kept [8, 11, 16, 18, 18] lost [3, 4, 0, 1, 1] rows 21-40 0.266 second half 0.439 change 0.173
+      net slope in fuel's costs, rare / between / common: [-0.117, -0.078, -0.02]
+   from 1: fuel per fifth [0.28, 0.342, 0.436, 0.432, 0.44] kept [12, 15, 17, 17, 18] lost [1, 3, 1, 2, 0] rows 21-40 0.281 second half 0.435 change 0.154
+      net slope in fuel's costs, rare / between / common: [-0.084, -0.079, -0.034]
+following held fixed at 1, newcomers hunt at home, a tenth of the fuel mutations from step 200,001: second half: kept [20, 19] lost [0, 1] fuel 0.546 moves per 1000 1.860 predators 1424 r 0.1084 fuel mutations per 1000 births, up to the switch 10.015 after it 1.000
+   from 0: fuel per fifth [0.388, 0.557, 0.559, 0.558, 0.556] kept [18, 20, 20, 20, 20] lost [0, 0, 0, 0, 0] rows 21-40 0.516 second half 0.557 change 0.041
+      net slope in fuel's costs, rare / between / common: [-0.155, -0.021, 0.01]
+   from 1: fuel per fifth [0.528, 0.549, 0.532, 0.536, 0.536] kept [20, 20, 19, 19, 19] lost [0, 0, 1, 1, 1] rows 21-40 0.541 second half 0.535 change -0.006
+      net slope in fuel's costs, rare / between / common: [-0.146, -0.004, -0.004]
+following held fixed at 1, newcomers hunt at home, random fire, a tenth of the fuel mutations from step 200,001: second half: kept [0, 0] lost [20, 20] fuel 0.008 moves per 1000 2.292 predators 1036 r 0.3779 fuel mutations per 1000 births, up to the switch 9.994 after it 1.003
+   from 0: fuel per fifth [0.06, 0.01, 0.008, 0.009, 0.008] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.059 second half 0.008 change -0.051
+      net slope in fuel's costs, rare / between / common: [-0.396, -0.589, nan]
+   from 1: fuel per fifth [0.076, 0.01, 0.007, 0.008, 0.007] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.061 second half 0.008 change -0.054
+      net slope in fuel's costs, rare / between / common: [-0.392, -0.402, -0.561]
+no moves (following held fixed at 0), random birth: second half: kept [0, 0] lost [20, 20] fuel 0.041 moves per 1000 0.000 predators 1122 r 0.0001 fuel mutations per 1000 births, up to the switch 10.004 after it 10.005
+   from 0: fuel per fifth [0.04, 0.042, 0.042, 0.041, 0.042] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.040 second half 0.042 change 0.002
+      net slope in fuel's costs, rare / between / common: [-0.626, nan, nan]
+   from 1: fuel per fifth [0.054, 0.041, 0.04, 0.04, 0.041] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.042 second half 0.041 change -0.002
+      net slope in fuel's costs, rare / between / common: [-0.627, -0.648, -0.739]
+no moves (following held fixed at 0): second half: kept [20, 20] lost [0, 0] fuel 0.517 moves per 1000 0.000 predators 1321 r 0.4205 fuel mutations per 1000 births, up to the switch 9.990 after it 10.004
+   from 0: fuel per fifth [0.497, 0.517, 0.514, 0.514, 0.521] kept [20, 20, 20, 20, 20] lost [0, 0, 0, 0, 0] rows 21-40 0.518 second half 0.517 change -0.001
+      net slope in fuel's costs, rare / between / common: [0.129, 0.092, 0.02]
+   from 1: fuel per fifth [0.519, 0.522, 0.518, 0.515, 0.519] kept [20, 20, 20, 20, 20] lost [0, 0, 0, 0, 0] rows 21-40 0.517 second half 0.517 change -0.001
+      net slope in fuel's costs, rare / between / common: [nan, nan, 0.004]
+following held fixed at 1, newcomers hunt at home, random birth, a tenth of the fuel mutations from the start: second half: kept [20, 18] lost [0, 2] fuel 0.438 moves per 1000 3.192 predators 1372 r -0.0002 fuel mutations per 1000 births, up to the switch nan after it 0.996
+   from 0: fuel per fifth [0.162, 0.356, 0.427, 0.433, 0.487] kept [2, 14, 17, 17, 20] lost [10, 2, 0, 2, 0] rows 21-40 0.228 second half 0.450 change 0.222
+      net slope in fuel's costs, rare / between / common: [0.011, 0.0, -0.003]
+   from 1: fuel per fifth [0.32, 0.445, 0.416, 0.445, 0.416] kept [14, 17, 17, 17, 14] lost [3, 1, 2, 2, 0] rows 21-40 0.359 second half 0.427 change 0.068
+      net slope in fuel's costs, rare / between / common: [-0.014, -0.029, -0.031]
+2027-01-01 17:21:41 finished
