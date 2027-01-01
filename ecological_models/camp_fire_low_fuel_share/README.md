@@ -1,6 +1,10 @@
 # Camp fire: from which share do low-fuel predators grow among helpers?
 
-**Status (2027-01-01): REGISTERED, not yet run.** One attempt, hard stop after it. No framework level.
+**Status (2027-01-01): GROWS AT THE HIGHER TESTED SHARES (35% and 50%), closed.** At 2% to 20% low fuel changed little (it
+shrank at 5% and 10%). When nobody could move it grew at every share; with newborns near their mother it shrank at every
+share. So in this set-up moves to warmer camps hold low fuel back, enough to stop it at the small shares and not at the two
+largest. Why is not shown, and following is set by hand. Forecast 35%. No framework level; hard stop.
+Results: [RESULTS.md](RESULTS.md).
 
 Where newborns start in a random camp, helping in the camp fire model keeps falling and coming back, and the record of
 descent in [`../camp_fire_fall_trace`](../camp_fire_fall_trace/README.md) found no excess of descendants for low-fuel

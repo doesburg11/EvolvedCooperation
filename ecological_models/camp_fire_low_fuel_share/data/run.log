@@ -1,0 +1,12 @@
+2027-01-01 19:32:29 tests
+....................                                                     [100%]
+20 passed in 7.61s
+2027-01-01 19:32:37 start evolve
+2027-01-01 19:47:17 start judge
+verdict: GROWS AT THE HIGHER TESTED SHARES | checks: {'growth of the label, all shares pooled, within its margin': True, 'low fuel grows from every share with a random fire': True} | label: -0.0069 0.0061
+  random birth: 0.02 WITHIN THE MARGIN -0.038 [-0.082, +0.006]; 0.05 SHRINKS -0.038 [-0.067, -0.009]; 0.1 SHRINKS -0.023 [-0.045, -0.002]; 0.2 WITHIN THE MARGIN +0.016 [-0.001, +0.034]; 0.35 GROWS +0.083 [+0.068, +0.098]; 0.5 GROWS +0.151 [+0.137, +0.166]
+  newborns near their mother: 0.02 SHRINKS -0.376 [-0.425, -0.328]; 0.05 SHRINKS -0.388 [-0.420, -0.356]; 0.1 SHRINKS -0.424 [-0.448, -0.401]; 0.2 SHRINKS -0.454 [-0.472, -0.435]; 0.35 SHRINKS -0.475 [-0.494, -0.456]; 0.5 SHRINKS -0.452 [-0.474, -0.429]
+  random birth, nobody can move: 0.02 GROWS +1.501 [+1.350, +1.652]; 0.05 GROWS +1.493 [+1.398, +1.587]; 0.1 GROWS +1.403 [+1.341, +1.465]; 0.2 GROWS +1.239 [+1.200, +1.278]; 0.35 GROWS +1.034 [+1.008, +1.061]; 0.5 GROWS +0.888 [+0.867, +0.909]
+  random fire: 0.02 GROWS +0.989 [+0.870, +1.109]; 0.05 GROWS +0.882 [+0.810, +0.954]; 0.1 GROWS +0.891 [+0.841, +0.942]; 0.2 GROWS +0.806 [+0.773, +0.840]; 0.35 GROWS +0.688 [+0.664, +0.712]; 0.5 GROWS +0.623 [+0.603, +0.644]
+  random birth, a label only: 0.02 WITHIN THE MARGIN -0.027 [-0.097, +0.042]; 0.05 WITHIN THE MARGIN -0.005 [-0.051, +0.040]; 0.1 WITHIN THE MARGIN -0.003 [-0.036, +0.030]; 0.2 WITHIN THE MARGIN -0.004 [-0.029, +0.021]; 0.35 WITHIN THE MARGIN -0.002 [-0.022, +0.018]; 0.5 WITHIN THE MARGIN +0.000 [-0.019, +0.019]
+2027-01-01 19:47:18 finished
