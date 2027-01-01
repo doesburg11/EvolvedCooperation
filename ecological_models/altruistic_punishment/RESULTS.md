@@ -65,6 +65,11 @@ OMP_NUM_THREADS=1 .conda/bin/python -m ecological_models.altruistic_punishment.c
 - One plausible explanation is that the paper's program had about twice as many conflicts per group as a reading of
   its text gives (for example, each group drawn once as attacker and once as opponent). That is not established; the
   original program was not available.
+- Another rebuild at the stated rate also falls short of the printed figure (added 2027-01-01, from reading, no new run):
+  Guzmán, Rodríguez-Sickert & Rowthorn (2007), whose model without conformism corresponds to Boyd's with births and deaths
+  added. Read by eye, its curve with punishment lies closer to ours (mean difference 0.07 over n = 4-256) than to Boyd's figure
+  (0.18). Consistent with more conflicts in the original program than its text states, not proof of it. See
+  [the paper note](https://github.com/doesburg11/PredPreyGrass/blob/main/research_notes/conformity_and_cooperation/README.md).
 - The registered verdict stands: R1 and R2 asked for the pattern, not the levels. Steps 2 and 3 were judged against
   their own same-batch controls at the stated rate. Whether more conflicts would change them was not tested, and the
   line stays closed.
