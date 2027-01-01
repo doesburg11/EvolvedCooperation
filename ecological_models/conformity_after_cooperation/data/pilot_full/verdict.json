@@ -1,0 +1,35 @@
+{
+ "label": "no level",
+ "parts": {
+  "arises": "INCONCLUSIVE",
+  "lasts": "INCONCLUSIVE",
+  "long_run": "PASSED",
+  "punisher_fixes_more_than_cheaters": "PASSED"
+ },
+ "arises": {
+  "A1_A2": "PASSED",
+  "A3": "INCONCLUSIVE"
+ },
+ "lasts": {
+  "M_D": "INCONCLUSIVE",
+  "M_H": "INCONCLUSIVE",
+  "RX_D": "INCONCLUSIVE",
+  "RX_H": "INCONCLUSIVE"
+ },
+ "majority_copying_needed_for_the_long_run": true,
+ "punishment_not_needed_in_the_long_run": false,
+ "habit_favoured": true,
+ "came_first_in_M": {
+  "cooperation": 6,
+  "copiers": 0,
+  "same": 0,
+  "neither": 0
+ },
+ "D_kept_out_as_cheater_not_only_as_newcomer": {
+  "ci95": [
+   0.15689572997533144,
+   0.8012408903149427
+  ],
+  "yes": true
+ }
+}
