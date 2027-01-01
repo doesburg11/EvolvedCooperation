@@ -1,6 +1,6 @@
 # Majority copying on top of punishment
 
-**Status (2027-01-01): PASSED, level 2, with a dilemma; arises: assumed, not tested.** Hard stop reached; an exception to the stop on new
+**Status (2027-01-01): PASSED, level 2, with a dilemma; arises: assumed, not tested.** **Line closed by the user the same day.** An exception to the stop on new
 cooperation lines, for this one test.
 
 - With punishment and majority copying, cooperation held in 60 of 60 runs (45 needed; random copying 34, mechanism off 0). Single cheaters

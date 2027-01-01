@@ -141,4 +141,5 @@ The miss on MX matters most. I expected the payoff learners, 70% of each group, 
 
 ## Decision
 
-The registered hard stop is reached. Nothing further is run (other shares, births, groups of cheaters, PredPreyGrass) without a new decision of the user.
+The registered hard stop is reached. **The user closed the line on 2027-01-01**, after this result. Not run: other shares, births, groups of cheaters arriving
+together, PredPreyGrass. Reopening needs the user's approval.
