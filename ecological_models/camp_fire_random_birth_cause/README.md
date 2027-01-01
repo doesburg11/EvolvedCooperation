@@ -19,7 +19,9 @@ Each is read against the setting itself at the usual rate, run again in the same
 made to the setting in which newborns start near their mother. The two changes are made one at a time; the setting
 with both is not run.
 
-**Status (2027-01-01): MOVES, closed.** Results: [RESULTS.md](RESULTS.md). Registration, with the tests, the
+**Status (2027-01-01): MOVES, closed.** Followed by a measurement of what a fall of helping is made of in the two
+random-birth settings: [`../camp_fire_fall_trace`](../camp_fire_fall_trace/README.md). Results:
+[RESULTS.md](RESULTS.md). Registration, with the tests, the
 forecast (lost with either change about 57%; MOVES about 6%) and the Codex review: [PREREG.md](PREREG.md). One
 attempt, hard stop after it. This test gives no framework level.
 

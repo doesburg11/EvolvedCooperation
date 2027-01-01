@@ -24,9 +24,31 @@ Two settings are run beside the verdict for question B only: newborns near their
 and a fire that warms a random camp (where helping was lost in every earlier run; the check that the method can see
 a large excess).
 
-**Status (2027-01-01): REGISTERED, not yet run.** Registration, with the definitions, the two tests, the readings,
-the forecast (NO EXCESS FOUND about 61%, UNDECIDED about 36%) and the Codex review: [PREREG.md](PREREG.md). One
-attempt, hard stop after it. This measurement gives no framework level.
+**Status (2027-01-01): NO EXCESS FOUND, closed.** Results: [RESULTS.md](RESULTS.md). Registration, with the
+definitions, the two tests, the readings, the forecast (NO EXCESS FOUND about 61%, UNDECIDED about 36%) and the
+Codex review: [PREREG.md](PREREG.md). One attempt, hard stop after it. This measurement gives no framework level.
+
+- **Question B.** With newborns in a random camp, no excess of descendants was found for low-fuel mutants of
+  helpers born while helping was up and few predators brought low fuel (at most 5%): 5,000 steps later they had
+  0.97 times as many descendants as their twins at the usual rate of fuel mutations (interval 0.86 to 1.10; the
+  registered outcome SAME) and 0.87 times as many with a tenth of them (0.78 to 0.97; FEWER). At the usual rate
+  the figure was near 1 at every time counted, from 1,000 to 20,000 steps, each with an interval that holds 1.
+- The same count found a difference where one was expected: 4.90 times as many with a random fire (4.06 to 6.02;
+  the check of the method passed) and 0.52 times as many with newborns near their mother (0.48 to 0.56). The
+  intervals for random birth lie between these, apart from both.
+- **Question A.** At the usual rate 172 of 325 falls were made of new low-fuel lines (53%; 48% to 58%; the
+  registered outcome BOTH), with a tenth 99 of 133 (74%; 68% to 81%; UNCLEAR, a hair under the 75% that NEW asks).
+  At the median nine tenths of a fall's low-fuel predators were of 2 lines and of 1 line, and the largest line had
+  come to low fuel about 50,000 and 42,000 steps before the last row with helping up.
+- So the reading the test before pointed to, a fall started by a low-fuel mutant that gains among helpers from the
+  moment it is rare, is not supported (and not excluded: the test counts descendants at one moment, and the two
+  tests read different sets of lines). That is not the same as helping being protected there: at the usual rate
+  the interval holds 1, and with a tenth the shortfall is small.
+- Not shown: what makes a low-fuel line take over (at the usual rate such mutants left 1.27 times the descendants
+  of their twins when born with low fuel already at 10% to 20% of predators, a reported figure for one class of
+  births and no test), why falls were rarer with a tenth of the mutations (0.48 against 3.83 per 100 rows with
+  helping up), how helping comes back, anything where following can evolve (it is held fixed by hand). A twin is a
+  reference of about the same moment, not a neutral copy.
 
 Four settings, 720 runs (80 and 200 of 1,000,000 steps in the two judged settings, 40 of 1,000,000 steps with
 newborns near their mother, 400 of 20,000 steps with a random fire), on new seeds.

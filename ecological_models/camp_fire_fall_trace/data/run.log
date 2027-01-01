@@ -1,0 +1,11 @@
+2027-01-01 18:36:21 tests
+...............................................                          [100%]
+47 passed in 19.78s
+2027-01-01 18:36:41 start evolve
+2027-01-01 19:03:07 start judge
+verdict: NO EXCESS FOUND ; check of the method: True ; beside the verdict: {'random birth above newborns near their mother': True, 'random birth with a tenth above newborns near their mother': True, 'random fire above random birth': True, 'random fire above random birth with a tenth': True}
+  following held fixed at 1, newcomers hunt at home, random birth: NO EXCESS FOUND; A BOTH (172 of 325 falls), B SAME (ratio 0.968, 47818 pairs)
+  following held fixed at 1, newcomers hunt at home, random birth, a tenth of the fuel mutations from the start: NO EXCESS FOUND; A UNCLEAR (99 of 133 falls), B FEWER (ratio 0.870, 82839 pairs)
+  following held fixed at 1, newcomers hunt at home: beside the verdict; A TOO FEW (0 of 0 falls), B FEWER (ratio 0.518, 175119 pairs)
+  following held fixed at 1, newcomers hunt at home, random fire, everybody starts with fuel 0.5: beside the verdict; A NEW (237 of 237 falls), B MORE (ratio 4.903, 17521 pairs)
+2027-01-01 19:03:09 finished

@@ -1,0 +1,2101 @@
+{
+ "stage": "judge",
+ "hash": "c8cccc0c99cf5f84",
+ "began": "2027-01-01 19:03:07",
+ "ended": "2027-01-01 19:03:09",
+ "verdict": "NO EXCESS FOUND",
+ "check of the method": true,
+ "beside the verdict": {
+  "random birth above newborns near their mother": true,
+  "random birth with a tenth above newborns near their mother": true,
+  "random fire above random birth": true,
+  "random fire above random birth with a tenth": true
+ },
+ "arms where too many runs died out": [],
+ "table": {
+  "following held fixed at 1, newcomers hunt at home, random birth": {
+   "runs": 80,
+   "died out": {
+    "0.0": 0,
+    "1.0": 0
+   },
+   "test A": {
+    "falls": 325,
+    "falls made of new lines": 172,
+    "share": 0.5292307692307693,
+    "interval": [
+     0.4788702469776164,
+     0.5833399053627759
+    ],
+    "outcome": "BOTH"
+   },
+   "test B": {
+    "pairs": 47818,
+    "descendants of the lines": 42041,
+    "descendants of the twins": 43449,
+    "lines alive": 788,
+    "twins alive": 820,
+    "lines large": 555,
+    "twins large": 590,
+    "ratio": 0.9675941908904693,
+    "interval": [
+     0.8576097275715423,
+     1.0995134711076613
+    ],
+    "outcome": "SAME"
+   },
+   "reading": "NO EXCESS FOUND",
+   "test A per start": {
+    "0.0": {
+     "falls": 166,
+     "falls made of new lines": 84,
+     "share": 0.5060240963855421,
+     "interval": [
+      0.4301675977653631,
+      0.5878378378378378
+     ],
+     "outcome": "BOTH"
+    },
+    "1.0": {
+     "falls": 159,
+     "falls made of new lines": 88,
+     "share": 0.5534591194968553,
+     "interval": [
+      0.49390243902439024,
+      0.6209150326797386
+     ],
+     "outcome": "BOTH"
+    }
+   },
+   "test B per start": {
+    "0.0": {
+     "pairs": 25061,
+     "descendants of the lines": 21190,
+     "descendants of the twins": 23216,
+     "lines alive": 408,
+     "twins alive": 435,
+     "lines large": 280,
+     "twins large": 309,
+     "ratio": 0.9127325982081324,
+     "interval": [
+      0.7636311020717285,
+      1.1090908702722382
+     ],
+     "outcome": "SAME"
+    },
+    "1.0": {
+     "pairs": 22757,
+     "descendants of the lines": 20851,
+     "descendants of the twins": 20233,
+     "lines alive": 380,
+     "twins alive": 385,
+     "lines large": 275,
+     "twins large": 281,
+     "ratio": 1.0305441605298276,
+     "interval": [
+      0.8787176254969655,
+      1.2214910833196087
+     ],
+     "outcome": "SAME"
+    }
+   },
+   "falls": {
+    "from 0": {
+     "falls": 166,
+     "runs": 40,
+     "runs with a fall": 39,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 2.0,
+     "share of the largest line": 0.8586309667338612,
+     "age of the largest line at the last high row": 56644.5,
+     "largest line started after the last high row": 0.018072289156626505,
+     "largest line a new value from a helper": 0.5421686746987951,
+     "low share at the last high row": 0.4428833497322915,
+     "share in new lines": 0.5710388026302515,
+     "rows up before the fall, falls of new lines": 33.0,
+     "rows up before the fall, other falls": 3.0,
+     "fuel lines started while up": 4975.5,
+     "low mutants of helpers while up": 136.0,
+     "falls per 1,000 low mutants of helpers": 2.1534948886928547
+    },
+    "from 1": {
+     "falls": 159,
+     "runs": 40,
+     "runs with a fall": 40,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 2.0,
+     "share of the largest line": 0.8630460448642266,
+     "age of the largest line at the last high row": 41541.0,
+     "largest line started after the last high row": 0.018867924528301886,
+     "largest line a new value from a helper": 0.5094339622641509,
+     "low share at the last high row": 0.44357366771159873,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 35.5,
+     "rows up before the fall, other falls": 4.0,
+     "fuel lines started while up": 5901.0,
+     "low mutants of helpers while up": 189.0,
+     "falls per 1,000 low mutants of helpers": 1.8744252941315163
+    },
+    "together": {
+     "falls": 325,
+     "runs": 80,
+     "runs with a fall": 79,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 2.0,
+     "share of the largest line": 0.8592964824120602,
+     "age of the largest line at the last high row": 49765.0,
+     "largest line started after the last high row": 0.018461538461538463,
+     "largest line a new value from a helper": 0.5261538461538462,
+     "low share at the last high row": 0.44357366771159873,
+     "share in new lines": 0.7214611872146118,
+     "rows up before the fall, falls of new lines": 34.0,
+     "rows up before the fall, other falls": 4.0,
+     "fuel lines started while up": 5212.0,
+     "low mutants of helpers while up": 169.0,
+     "falls per 1,000 low mutants of helpers": 2.0072879995058983
+    }
+   },
+   "times": {
+    "rows up": 8491,
+    "rows down": 4309,
+    "rows before either": 0,
+    "falls": 325,
+    "falls per 100 rows up": 3.8275821458014367,
+    "fuel, rows up": 0.35095372146979065,
+    "low share, rows up": 0.25064744117300636,
+    "spread of fuel, rows up": 0.220281455541161,
+    "fuel, rows down": 0.14042898329078676,
+    "low share, rows down": 0.7150476634950094,
+    "spread of fuel, rows down": 0.19345347667672314
+   },
+   "fates": {
+    "per horizon": {
+     "1000": {
+      "pairs": 48093,
+      "descendants of the lines": 42298,
+      "descendants of the twins": 40688,
+      "lines alive": 3733,
+      "twins alive": 3589,
+      "lines large": 659,
+      "twins large": 629,
+      "ratio": 1.039569406213134,
+      "interval": [
+       0.9742467715479923,
+       1.11553547387822
+      ]
+     },
+     "2000": {
+      "pairs": 48023,
+      "descendants of the lines": 41911,
+      "descendants of the twins": 42056,
+      "lines alive": 1958,
+      "twins alive": 1869,
+      "lines large": 774,
+      "twins large": 790,
+      "ratio": 0.9965522160928286,
+      "interval": [
+       0.9176666202982684,
+       1.092450699244118
+      ]
+     },
+     "5000": {
+      "pairs": 47818,
+      "descendants of the lines": 42041,
+      "descendants of the twins": 43449,
+      "lines alive": 788,
+      "twins alive": 820,
+      "lines large": 555,
+      "twins large": 590,
+      "ratio": 0.9675941908904693,
+      "interval": [
+       0.8576097275715423,
+       1.0995134711076613
+      ]
+     },
+     "10000": {
+      "pairs": 47543,
+      "descendants of the lines": 43735,
+      "descendants of the twins": 43503,
+      "lines alive": 391,
+      "twins alive": 421,
+      "lines large": 333,
+      "twins large": 352,
+      "ratio": 1.0053329655426062,
+      "interval": [
+       0.8371366825574917,
+       1.2166244799583648
+      ]
+     },
+     "20000": {
+      "pairs": 46905,
+      "descendants of the lines": 44670,
+      "descendants of the twins": 42092,
+      "lines alive": 221,
+      "twins alive": 198,
+      "lines large": 205,
+      "twins large": 182,
+      "ratio": 1.0612467927397131,
+      "interval": [
+       0.8222767422278934,
+       1.378839571160888
+      ]
+     }
+    },
+    "per mean fuel": {
+     "at most 0.15": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "between": {
+      "pairs": 9,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.25 to 0.35": {
+      "pairs": 1359,
+      "descendants of the lines": 636,
+      "descendants of the twins": 1107,
+      "lines alive": 17,
+      "twins alive": 23,
+      "lines large": 11,
+      "twins large": 18,
+      "ratio": 0.5745257452574526,
+      "interval": [
+       0.22929268543250464,
+       1.2494387985859199
+      ]
+     },
+     "0.35 to 0.45": {
+      "pairs": 15265,
+      "descendants of the lines": 12172,
+      "descendants of the twins": 14661,
+      "lines alive": 238,
+      "twins alive": 259,
+      "lines large": 172,
+      "twins large": 195,
+      "ratio": 0.8302298615374122,
+      "interval": [
+       0.67386720217948,
+       1.0288384831613546
+      ]
+     },
+     "0.45 or more": {
+      "pairs": 31194,
+      "descendants of the lines": 29233,
+      "descendants of the twins": 27681,
+      "lines alive": 533,
+      "twins alive": 538,
+      "lines large": 372,
+      "twins large": 377,
+      "ratio": 1.0560673386077093,
+      "interval": [
+       0.9187834664893965,
+       1.2258913425364077
+      ]
+     }
+    },
+    "per low share": {
+     "0": {
+      "pairs": 25003,
+      "descendants of the lines": 21269,
+      "descendants of the twins": 23819,
+      "lines alive": 399,
+      "twins alive": 424,
+      "lines large": 271,
+      "twins large": 321,
+      "ratio": 0.892942608841681,
+      "interval": [
+       0.7560718324812615,
+       1.0564507369487963
+      ]
+     },
+     "1": {
+      "pairs": 22815,
+      "descendants of the lines": 20772,
+      "descendants of the twins": 19630,
+      "lines alive": 389,
+      "twins alive": 396,
+      "lines large": 284,
+      "twins large": 269,
+      "ratio": 1.0581762608252674,
+      "interval": [
+       0.8976298613317976,
+       1.2528454926909351
+      ]
+     },
+     "2": {
+      "pairs": 28571,
+      "descendants of the lines": 26898,
+      "descendants of the twins": 24912,
+      "lines alive": 484,
+      "twins alive": 477,
+      "lines large": 350,
+      "twins large": 343,
+      "ratio": 1.0797206165703275,
+      "interval": [
+       0.9059971118455571,
+       1.3060112578833787
+      ]
+     },
+     "3": {
+      "pairs": 39549,
+      "descendants of the lines": 40212,
+      "descendants of the twins": 31630,
+      "lines alive": 736,
+      "twins alive": 623,
+      "lines large": 530,
+      "twins large": 427,
+      "ratio": 1.2713246917483403,
+      "interval": [
+       1.0864039444848121,
+       1.498508940107325
+      ]
+     },
+     "4": {
+      "pairs": 48276,
+      "descendants of the lines": 47445,
+      "descendants of the twins": 41215,
+      "lines alive": 838,
+      "twins alive": 723,
+      "lines large": 601,
+      "twins large": 499,
+      "ratio": 1.1511585587771442,
+      "interval": [
+       0.9909560948772591,
+       1.3314698292797917
+      ]
+     },
+     "5": {
+      "pairs": 3699,
+      "descendants of the lines": 4033,
+      "descendants of the twins": 4161,
+      "lines alive": 71,
+      "twins alive": 68,
+      "lines large": 46,
+      "twins large": 45,
+      "ratio": 0.969238163902908,
+      "interval": [
+       0.6469599076140147,
+       1.4542236280033962
+      ]
+     }
+    },
+    "up, any low share": {
+     "pairs": 167913,
+     "descendants of the lines": 160629,
+     "descendants of the twins": 145367,
+     "lines alive": 2917,
+     "twins alive": 2711,
+     "lines large": 2082,
+     "twins large": 1904,
+     "ratio": 1.1049894405195126,
+     "interval": [
+      1.0259727656333097,
+      1.1888239720381228
+     ]
+    },
+    "low from between": {
+     "pairs": 28254,
+     "descendants of the lines": 25228,
+     "descendants of the twins": 26714,
+     "lines alive": 488,
+     "twins alive": 486,
+     "lines large": 347,
+     "twins large": 329,
+     "ratio": 0.9443737366175039,
+     "interval": [
+      0.7975648122563725,
+      1.1215264190032668
+     ]
+    },
+    "lower helper from a helper": {
+     "pairs": 208389,
+     "descendants of the lines": 174093,
+     "descendants of the twins": 178096,
+     "lines alive": 3379,
+     "twins alive": 3453,
+     "lines large": 2322,
+     "twins large": 2402,
+     "ratio": 0.977523358188842,
+     "interval": [
+      0.9247258676184492,
+      1.0349893236340393
+     ]
+    },
+    "higher helper from a helper": {
+     "pairs": 317593,
+     "descendants of the lines": 245914,
+     "descendants of the twins": 273706,
+     "lines alive": 4968,
+     "twins alive": 5315,
+     "lines large": 3385,
+     "twins large": 3642,
+     "ratio": 0.8984603918072677,
+     "interval": [
+      0.8463747180363486,
+      0.9488926085046422
+     ]
+    },
+    "helper from low, helping down": {
+     "pairs": 358097,
+     "descendants of the lines": 178743,
+     "descendants of the twins": 336222,
+     "lines alive": 3771,
+     "twins alive": 5440,
+     "lines large": 2488,
+     "twins large": 4006,
+     "ratio": 0.5316219640594607,
+     "interval": [
+      0.5036373286948461,
+      0.5624860969662429
+     ]
+    },
+    "helper from low, helping down, per horizon": {
+     "1000": {
+      "pairs": 359590,
+      "descendants of the lines": 282238,
+      "descendants of the twins": 340653,
+      "lines alive": 23227,
+      "twins alive": 25400,
+      "lines large": 4620,
+      "twins large": 5857,
+      "ratio": 0.8285205179464147,
+      "interval": [
+       0.8082283415932641,
+       0.8486410104307968
+      ]
+     },
+     "2000": {
+      "pairs": 359223,
+      "descendants of the lines": 248509,
+      "descendants of the twins": 338480,
+      "lines alive": 11221,
+      "twins alive": 13268,
+      "lines large": 4689,
+      "twins large": 6288,
+      "ratio": 0.7341910895769321,
+      "interval": [
+       0.7069038429410688,
+       0.7621362059271186
+      ]
+     },
+     "5000": {
+      "pairs": 358097,
+      "descendants of the lines": 178743,
+      "descendants of the twins": 336222,
+      "lines alive": 3771,
+      "twins alive": 5440,
+      "lines large": 2488,
+      "twins large": 4006,
+      "ratio": 0.5316219640594607,
+      "interval": [
+       0.5036373286948461,
+       0.5624860969662429
+      ]
+     },
+     "10000": {
+      "pairs": 356160,
+      "descendants of the lines": 120435,
+      "descendants of the twins": 340176,
+      "lines alive": 1416,
+      "twins alive": 2789,
+      "lines large": 1116,
+      "twins large": 2381,
+      "ratio": 0.3540373218569211,
+      "interval": [
+       0.32547561232764205,
+       0.3848459700257368
+      ]
+     },
+     "20000": {
+      "pairs": 350504,
+      "descendants of the lines": 82610,
+      "descendants of the twins": 338545,
+      "lines alive": 504,
+      "twins alive": 1437,
+      "lines large": 446,
+      "twins large": 1321,
+      "ratio": 0.24401482816169195,
+      "interval": [
+       0.20755356548814405,
+       0.2860019505472857
+      ]
+     }
+    }
+   },
+   "fuel lines per run": 91694.625,
+   "longest wait for a twin": 2
+  },
+  "following held fixed at 1, newcomers hunt at home, random birth, a tenth of the fuel mutations from the start": {
+   "runs": 200,
+   "died out": {
+    "0.0": 0,
+    "1.0": 0
+   },
+   "test A": {
+    "falls": 133,
+    "falls made of new lines": 99,
+    "share": 0.7443609022556391,
+    "interval": [
+     0.676056338028169,
+     0.8098591549295775
+    ],
+    "outcome": "UNCLEAR"
+   },
+   "test B": {
+    "pairs": 82839,
+    "descendants of the lines": 64848,
+    "descendants of the twins": 74578,
+    "lines alive": 1326,
+    "twins alive": 1426,
+    "lines large": 905,
+    "twins large": 1025,
+    "ratio": 0.8695325699267881,
+    "interval": [
+     0.7792655179162923,
+     0.9705210682300737
+    ],
+    "outcome": "FEWER"
+   },
+   "reading": "NO EXCESS FOUND",
+   "test A per start": {
+    "0.0": {
+     "falls": 68,
+     "falls made of new lines": 49,
+     "share": 0.7205882352941176,
+     "interval": [
+      0.6101694915254238,
+      0.8245614035087719
+     ],
+     "outcome": "UNCLEAR"
+    },
+    "1.0": {
+     "falls": 65,
+     "falls made of new lines": 50,
+     "share": 0.7692307692307693,
+     "interval": [
+      0.6933333333333334,
+      0.8513513513513513
+     ],
+     "outcome": "NEW"
+    }
+   },
+   "test B per start": {
+    "0.0": {
+     "pairs": 39632,
+     "descendants of the lines": 31441,
+     "descendants of the twins": 34176,
+     "lines alive": 618,
+     "twins alive": 664,
+     "lines large": 431,
+     "twins large": 473,
+     "ratio": 0.9199730805243446,
+     "interval": [
+      0.7808470835775794,
+      1.0852909067806744
+     ],
+     "outcome": "SAME"
+    },
+    "1.0": {
+     "pairs": 43207,
+     "descendants of the lines": 33407,
+     "descendants of the twins": 40402,
+     "lines alive": 708,
+     "twins alive": 762,
+     "lines large": 474,
+     "twins large": 552,
+     "ratio": 0.8268650066828375,
+     "interval": [
+      0.7197969973325403,
+      0.9536366131217491
+     ],
+     "outcome": "FEWER"
+    }
+   },
+   "falls": {
+    "from 0": {
+     "falls": 68,
+     "runs": 100,
+     "runs with a fall": 50,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 1.0,
+     "share of the largest line": 1.0,
+     "age of the largest line at the last high row": 40878.5,
+     "largest line started after the last high row": 0.04411764705882353,
+     "largest line a new value from a helper": 0.6029411764705882,
+     "low share at the last high row": 0.4823652573281102,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 58.0,
+     "rows up before the fall, other falls": 7.0,
+     "fuel lines started while up": 2075.0,
+     "low mutants of helpers while up": 114.5,
+     "falls per 1,000 low mutants of helpers": 6.2009848623016595
+    },
+    "from 1": {
+     "falls": 65,
+     "runs": 100,
+     "runs with a fall": 49,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 1.0,
+     "share of the largest line": 1.0,
+     "age of the largest line at the last high row": 45061.0,
+     "largest line started after the last high row": 0.03076923076923077,
+     "largest line a new value from a helper": 0.7846153846153846,
+     "low share at the last high row": 0.4624413145539906,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 102.0,
+     "rows up before the fall, other falls": 4.0,
+     "fuel lines started while up": 3469.0,
+     "low mutants of helpers while up": 221.0,
+     "falls per 1,000 low mutants of helpers": 4.004188997720693
+    },
+    "together": {
+     "falls": 133,
+     "runs": 200,
+     "runs with a fall": 99,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 1.0,
+     "share of the largest line": 1.0,
+     "age of the largest line at the last high row": 42025.0,
+     "largest line started after the last high row": 0.03759398496240601,
+     "largest line a new value from a helper": 0.6917293233082706,
+     "low share at the last high row": 0.47836166924265844,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 83.0,
+     "rows up before the fall, other falls": 5.5,
+     "fuel lines started while up": 2598.0,
+     "low mutants of helpers while up": 157.0,
+     "falls per 1,000 low mutants of helpers": 4.8898856575609395
+    }
+   },
+   "times": {
+    "rows up": 27792,
+    "rows down": 4208,
+    "rows before either": 0,
+    "falls": 133,
+    "falls per 100 rows up": 0.47855497985031664,
+    "fuel, rows up": 0.4805731876079422,
+    "low share, rows up": 0.03341244577576286,
+    "spread of fuel, rows up": 0.10275674215601543,
+    "fuel, rows down": 0.12261816563688212,
+    "low share, rows down": 0.7453478429182512,
+    "spread of fuel, rows down": 0.09558687713878337
+   },
+   "fates": {
+    "per horizon": {
+     "1000": {
+      "pairs": 83263,
+      "descendants of the lines": 74125,
+      "descendants of the twins": 72587,
+      "lines alive": 6632,
+      "twins alive": 6625,
+      "lines large": 1153,
+      "twins large": 1071,
+      "ratio": 1.0211883670629727,
+      "interval": [
+       0.9748966180335626,
+       1.0692971965158966
+      ]
+     },
+     "2000": {
+      "pairs": 83151,
+      "descendants of the lines": 71165,
+      "descendants of the twins": 72452,
+      "lines alive": 3357,
+      "twins alive": 3418,
+      "lines large": 1351,
+      "twins large": 1382,
+      "ratio": 0.9822365152100702,
+      "interval": [
+       0.9162863742252876,
+       1.0529950243424748
+      ]
+     },
+     "5000": {
+      "pairs": 82839,
+      "descendants of the lines": 64848,
+      "descendants of the twins": 74578,
+      "lines alive": 1326,
+      "twins alive": 1426,
+      "lines large": 905,
+      "twins large": 1025,
+      "ratio": 0.8695325699267881,
+      "interval": [
+       0.7792655179162923,
+       0.9705210682300737
+      ]
+     },
+     "10000": {
+      "pairs": 82265,
+      "descendants of the lines": 59435,
+      "descendants of the twins": 76562,
+      "lines alive": 613,
+      "twins alive": 768,
+      "lines large": 500,
+      "twins large": 651,
+      "ratio": 0.7762989472584311,
+      "interval": [
+       0.6616338129877789,
+       0.91157342699967
+      ]
+     },
+     "20000": {
+      "pairs": 81164,
+      "descendants of the lines": 58136,
+      "descendants of the twins": 68609,
+      "lines alive": 295,
+      "twins alive": 381,
+      "lines large": 272,
+      "twins large": 354,
+      "ratio": 0.8473523881706482,
+      "interval": [
+       0.682557716247908,
+       1.0556502021616878
+      ]
+     }
+    },
+    "per mean fuel": {
+     "at most 0.15": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "between": {
+      "pairs": 316,
+      "descendants of the lines": 266,
+      "descendants of the twins": 462,
+      "lines alive": 4,
+      "twins alive": 9,
+      "lines large": 3,
+      "twins large": 7,
+      "ratio": 0.5757575757575758,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.25 to 0.35": {
+      "pairs": 2488,
+      "descendants of the lines": 1632,
+      "descendants of the twins": 1750,
+      "lines alive": 30,
+      "twins alive": 33,
+      "lines large": 22,
+      "twins large": 23,
+      "ratio": 0.9325714285714286,
+      "interval": [
+       0.41531982277138135,
+       1.8932483274594873
+      ]
+     },
+     "0.35 to 0.45": {
+      "pairs": 6915,
+      "descendants of the lines": 5330,
+      "descendants of the twins": 5140,
+      "lines alive": 104,
+      "twins alive": 105,
+      "lines large": 71,
+      "twins large": 77,
+      "ratio": 1.0369649805447472,
+      "interval": [
+       0.6959812564167582,
+       1.5343330986058146
+      ]
+     },
+     "0.45 or more": {
+      "pairs": 73436,
+      "descendants of the lines": 57886,
+      "descendants of the twins": 67688,
+      "lines alive": 1192,
+      "twins alive": 1288,
+      "lines large": 812,
+      "twins large": 925,
+      "ratio": 0.8551885119962179,
+      "interval": [
+       0.7660982765665777,
+       0.9567206292028816
+      ]
+     }
+    },
+    "per low share": {
+     "0": {
+      "pairs": 78556,
+      "descendants of the lines": 61253,
+      "descendants of the twins": 71192,
+      "lines alive": 1247,
+      "twins alive": 1355,
+      "lines large": 846,
+      "twins large": 971,
+      "ratio": 0.860391617035622,
+      "interval": [
+       0.7680185915186051,
+       0.965914841211721
+      ]
+     },
+     "1": {
+      "pairs": 4283,
+      "descendants of the lines": 3595,
+      "descendants of the twins": 3386,
+      "lines alive": 79,
+      "twins alive": 71,
+      "lines large": 59,
+      "twins large": 54,
+      "ratio": 1.061724748966332,
+      "interval": [
+       0.708582484356162,
+       1.620529612874044
+      ]
+     },
+     "2": {
+      "pairs": 2966,
+      "descendants of the lines": 3309,
+      "descendants of the twins": 1946,
+      "lines alive": 61,
+      "twins alive": 40,
+      "lines large": 43,
+      "twins large": 26,
+      "ratio": 1.7004110996916753,
+      "interval": [
+       0.97975215518013,
+       2.954860656589268
+      ]
+     },
+     "3": {
+      "pairs": 2301,
+      "descendants of the lines": 1243,
+      "descendants of the twins": 1735,
+      "lines alive": 32,
+      "twins alive": 38,
+      "lines large": 17,
+      "twins large": 26,
+      "ratio": 0.7164265129682997,
+      "interval": [
+       0.3453061485088724,
+       1.4208938372055813
+      ]
+     },
+     "4": {
+      "pairs": 1763,
+      "descendants of the lines": 968,
+      "descendants of the twins": 1506,
+      "lines alive": 20,
+      "twins alive": 25,
+      "lines large": 13,
+      "twins large": 19,
+      "ratio": 0.6427622841965471,
+      "interval": [
+       0.29782044372926897,
+       1.3118361254678308
+      ]
+     },
+     "5": {
+      "pairs": 188,
+      "descendants of the lines": 140,
+      "descendants of the twins": 44,
+      "lines alive": 3,
+      "twins alive": 2,
+      "lines large": 3,
+      "twins large": 1,
+      "ratio": 3.1818181818181817,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    },
+    "up, any low share": {
+     "pairs": 90057,
+     "descendants of the lines": 70508,
+     "descendants of the twins": 79809,
+     "lines alive": 1442,
+     "twins alive": 1531,
+     "lines large": 981,
+     "twins large": 1097,
+     "ratio": 0.8834592589808167,
+     "interval": [
+      0.7924867555105611,
+      0.986144816377686
+     ]
+    },
+    "low from between": {
+     "pairs": 15995,
+     "descendants of the lines": 14724,
+     "descendants of the twins": 14195,
+     "lines alive": 270,
+     "twins alive": 254,
+     "lines large": 192,
+     "twins large": 174,
+     "ratio": 1.03726664318422,
+     "interval": [
+      0.8324260986947711,
+      1.307876388644524
+     ]
+    },
+    "lower helper from a helper": {
+     "pairs": 398429,
+     "descendants of the lines": 325579,
+     "descendants of the twins": 340022,
+     "lines alive": 6561,
+     "twins alive": 6812,
+     "lines large": 4427,
+     "twins large": 4669,
+     "ratio": 0.9575233367252707,
+     "interval": [
+      0.907294482920974,
+      1.011102722817239
+     ]
+    },
+    "higher helper from a helper": {
+     "pairs": 544164,
+     "descendants of the lines": 451349,
+     "descendants of the twins": 473243,
+     "lines alive": 9015,
+     "twins alive": 9395,
+     "lines large": 6092,
+     "twins large": 6461,
+     "ratio": 0.9537362412122313,
+     "interval": [
+      0.9159588607314665,
+      0.9922631514366298
+     ]
+    },
+    "helper from low, helping down": {
+     "pairs": 44497,
+     "descendants of the lines": 39249,
+     "descendants of the twins": 42704,
+     "lines alive": 676,
+     "twins alive": 663,
+     "lines large": 500,
+     "twins large": 507,
+     "ratio": 0.9190942300487074,
+     "interval": [
+      0.7899873865115341,
+      1.068197189551449
+     ]
+    },
+    "helper from low, helping down, per horizon": {
+     "1000": {
+      "pairs": 44719,
+      "descendants of the lines": 41990,
+      "descendants of the twins": 42045,
+      "lines alive": 3135,
+      "twins alive": 3200,
+      "lines large": 707,
+      "twins large": 706,
+      "ratio": 0.9986918777500298,
+      "interval": [
+       0.9361218665258909,
+       1.0658677890003216
+      ]
+     },
+     "2000": {
+      "pairs": 44670,
+      "descendants of the lines": 42279,
+      "descendants of the twins": 40817,
+      "lines alive": 1688,
+      "twins alive": 1585,
+      "lines large": 770,
+      "twins large": 744,
+      "ratio": 1.0358184089962517,
+      "interval": [
+       0.9476608346375549,
+       1.1297511555629036
+      ]
+     },
+     "5000": {
+      "pairs": 44497,
+      "descendants of the lines": 39249,
+      "descendants of the twins": 42704,
+      "lines alive": 676,
+      "twins alive": 663,
+      "lines large": 500,
+      "twins large": 507,
+      "ratio": 0.9190942300487074,
+      "interval": [
+       0.7899873865115341,
+       1.068197189551449
+      ]
+     },
+     "10000": {
+      "pairs": 44246,
+      "descendants of the lines": 33476,
+      "descendants of the twins": 43991,
+      "lines alive": 339,
+      "twins alive": 351,
+      "lines large": 286,
+      "twins large": 310,
+      "ratio": 0.760973835557273,
+      "interval": [
+       0.6199510634790804,
+       0.9305887437540253
+      ]
+     },
+     "20000": {
+      "pairs": 43777,
+      "descendants of the lines": 29471,
+      "descendants of the twins": 46727,
+      "lines alive": 157,
+      "twins alive": 195,
+      "lines large": 143,
+      "twins large": 174,
+      "ratio": 0.6307060157938665,
+      "interval": [
+       0.4727472313969566,
+       0.828476268723151
+      ]
+     }
+    }
+   },
+   "fuel lines per run": 9524.63,
+   "longest wait for a twin": 2
+  },
+  "following held fixed at 1, newcomers hunt at home": {
+   "runs": 40,
+   "died out": {
+    "0.0": 0,
+    "1.0": 0
+   },
+   "test A": {
+    "falls": 0,
+    "falls made of new lines": 0,
+    "share": null,
+    "interval": [
+     null,
+     null
+    ],
+    "outcome": "TOO FEW"
+   },
+   "test B": {
+    "pairs": 175119,
+    "descendants of the lines": 77339,
+    "descendants of the twins": 149305,
+    "lines alive": 2183,
+    "twins alive": 3039,
+    "lines large": 1283,
+    "twins large": 2047,
+    "ratio": 0.5179933692776532,
+    "interval": [
+     0.4829685079166706,
+     0.556171074974267
+    ],
+    "outcome": "FEWER"
+   },
+   "reading": "NO EXCESS FOUND",
+   "test A per start": {
+    "0.0": {
+     "falls": 0,
+     "falls made of new lines": 0,
+     "share": null,
+     "interval": [
+      null,
+      null
+     ],
+     "outcome": "TOO FEW"
+    },
+    "1.0": {
+     "falls": 0,
+     "falls made of new lines": 0,
+     "share": null,
+     "interval": [
+      null,
+      null
+     ],
+     "outcome": "TOO FEW"
+    }
+   },
+   "test B per start": {
+    "0.0": {
+     "pairs": 86156,
+     "descendants of the lines": 39601,
+     "descendants of the twins": 72400,
+     "lines alive": 1108,
+     "twins alive": 1492,
+     "lines large": 660,
+     "twins large": 988,
+     "ratio": 0.546975138121547,
+     "interval": [
+      0.5004901234192815,
+      0.6008925605112919
+     ],
+     "outcome": "FEWER"
+    },
+    "1.0": {
+     "pairs": 88963,
+     "descendants of the lines": 37738,
+     "descendants of the twins": 76905,
+     "lines alive": 1075,
+     "twins alive": 1547,
+     "lines large": 623,
+     "twins large": 1059,
+     "ratio": 0.490709316689422,
+     "interval": [
+      0.44128275577427567,
+      0.5470619948963396
+     ],
+     "outcome": "FEWER"
+    }
+   },
+   "falls": {
+    "from 0": {
+     "falls": 0,
+     "runs": 20,
+     "runs with a fall": 0,
+     "rows from the last high row to the low row": null,
+     "lines holding nine tenths": null,
+     "share of the largest line": null,
+     "age of the largest line at the last high row": null,
+     "largest line started after the last high row": null,
+     "largest line a new value from a helper": null,
+     "low share at the last high row": null,
+     "share in new lines": null,
+     "rows up before the fall, falls of new lines": null,
+     "rows up before the fall, other falls": null,
+     "fuel lines started while up": null,
+     "low mutants of helpers while up": null,
+     "falls per 1,000 low mutants of helpers": null
+    },
+    "from 1": {
+     "falls": 0,
+     "runs": 20,
+     "runs with a fall": 0,
+     "rows from the last high row to the low row": null,
+     "lines holding nine tenths": null,
+     "share of the largest line": null,
+     "age of the largest line at the last high row": null,
+     "largest line started after the last high row": null,
+     "largest line a new value from a helper": null,
+     "low share at the last high row": null,
+     "share in new lines": null,
+     "rows up before the fall, falls of new lines": null,
+     "rows up before the fall, other falls": null,
+     "fuel lines started while up": null,
+     "low mutants of helpers while up": null,
+     "falls per 1,000 low mutants of helpers": null
+    },
+    "together": {
+     "falls": 0,
+     "runs": 40,
+     "runs with a fall": 0,
+     "rows from the last high row to the low row": null,
+     "lines holding nine tenths": null,
+     "share of the largest line": null,
+     "age of the largest line at the last high row": null,
+     "largest line started after the last high row": null,
+     "largest line a new value from a helper": null,
+     "low share at the last high row": null,
+     "share in new lines": null,
+     "rows up before the fall, falls of new lines": null,
+     "rows up before the fall, other falls": null,
+     "fuel lines started while up": null,
+     "low mutants of helpers while up": null,
+     "falls per 1,000 low mutants of helpers": null
+    }
+   },
+   "times": {
+    "rows up": 6400,
+    "rows down": 0,
+    "rows before either": 0,
+    "falls": 0,
+    "falls per 100 rows up": 0.0,
+    "fuel, rows up": 0.5469383270312487,
+    "low share, rows up": 0.031511342968750085,
+    "spread of fuel, rows up": 0.15101961468750016,
+    "fuel, rows down": null,
+    "low share, rows down": null,
+    "spread of fuel, rows down": null
+   },
+   "fates": {
+    "per horizon": {
+     "1000": {
+      "pairs": 175946,
+      "descendants of the lines": 134468,
+      "descendants of the twins": 149547,
+      "lines alive": 13983,
+      "twins alive": 13741,
+      "lines large": 1685,
+      "twins large": 2176,
+      "ratio": 0.8991688231793349,
+      "interval": [
+       0.8726959853471172,
+       0.926291984742718
+      ]
+     },
+     "2000": {
+      "pairs": 175758,
+      "descendants of the lines": 116627,
+      "descendants of the twins": 148414,
+      "lines alive": 6838,
+      "twins alive": 7203,
+      "lines large": 2154,
+      "twins large": 2777,
+      "ratio": 0.7858220922554476,
+      "interval": [
+       0.7474535701178797,
+       0.8254197681942557
+      ]
+     },
+     "5000": {
+      "pairs": 175119,
+      "descendants of the lines": 77339,
+      "descendants of the twins": 149305,
+      "lines alive": 2183,
+      "twins alive": 3039,
+      "lines large": 1283,
+      "twins large": 2047,
+      "ratio": 0.5179933692776532,
+      "interval": [
+       0.4829685079166706,
+       0.556171074974267
+      ]
+     },
+     "10000": {
+      "pairs": 174109,
+      "descendants of the lines": 45937,
+      "descendants of the twins": 147520,
+      "lines alive": 784,
+      "twins alive": 1517,
+      "lines large": 570,
+      "twins large": 1261,
+      "ratio": 0.3113950650759219,
+      "interval": [
+       0.2768021829890732,
+       0.3493226218916407
+      ]
+     },
+     "20000": {
+      "pairs": 171954,
+      "descendants of the lines": 24037,
+      "descendants of the twins": 142220,
+      "lines alive": 231,
+      "twins alive": 737,
+      "lines large": 188,
+      "twins large": 667,
+      "ratio": 0.16901279707495429,
+      "interval": [
+       0.13526008846425325,
+       0.20762991735546107
+      ]
+     }
+    },
+    "per mean fuel": {
+     "at most 0.15": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "between": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.25 to 0.35": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.35 to 0.45": {
+      "pairs": 6,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.45 or more": {
+      "pairs": 175113,
+      "descendants of the lines": 77339,
+      "descendants of the twins": 149305,
+      "lines alive": 2183,
+      "twins alive": 3039,
+      "lines large": 1283,
+      "twins large": 2047,
+      "ratio": 0.5179933692776532,
+      "interval": [
+       0.4829685079166706,
+       0.556171074974267
+      ]
+     }
+    },
+    "per low share": {
+     "0": {
+      "pairs": 118274,
+      "descendants of the lines": 50608,
+      "descendants of the twins": 98241,
+      "lines alive": 1463,
+      "twins alive": 2034,
+      "lines large": 849,
+      "twins large": 1351,
+      "ratio": 0.5151413361020348,
+      "interval": [
+       0.47558020290206515,
+       0.5583137161813436
+      ]
+     },
+     "1": {
+      "pairs": 56845,
+      "descendants of the lines": 26731,
+      "descendants of the twins": 51064,
+      "lines alive": 720,
+      "twins alive": 1005,
+      "lines large": 434,
+      "twins large": 696,
+      "ratio": 0.523480338398872,
+      "interval": [
+       0.46245271802931553,
+       0.5907747893369909
+      ]
+     },
+     "2": {
+      "pairs": 28729,
+      "descendants of the lines": 14576,
+      "descendants of the twins": 26230,
+      "lines alive": 373,
+      "twins alive": 536,
+      "lines large": 244,
+      "twins large": 372,
+      "ratio": 0.5556995806328632,
+      "interval": [
+       0.46646890702900795,
+       0.6559876301174492
+      ]
+     },
+     "3": {
+      "pairs": 10542,
+      "descendants of the lines": 5851,
+      "descendants of the twins": 8881,
+      "lines alive": 143,
+      "twins alive": 175,
+      "lines large": 92,
+      "twins large": 113,
+      "ratio": 0.6588222047066772,
+      "interval": [
+       0.49706285578321413,
+       0.8782639037067529
+      ]
+     },
+     "4": {
+      "pairs": 1241,
+      "descendants of the lines": 996,
+      "descendants of the twins": 1338,
+      "lines alive": 23,
+      "twins alive": 21,
+      "lines large": 15,
+      "twins large": 15,
+      "ratio": 0.7443946188340808,
+      "interval": [
+       0.351581390328152,
+       1.5635251041723779
+      ]
+     },
+     "5": {
+      "pairs": 3,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    },
+    "up, any low share": {
+     "pairs": 215634,
+     "descendants of the lines": 98762,
+     "descendants of the twins": 185754,
+     "lines alive": 2722,
+     "twins alive": 3771,
+     "lines large": 1634,
+     "twins large": 2547,
+     "ratio": 0.5316816865316494,
+     "interval": [
+      0.49877641723492006,
+      0.5670238785140859
+     ]
+    },
+    "low from between": {
+     "pairs": 19272,
+     "descendants of the lines": 9153,
+     "descendants of the twins": 16329,
+     "lines alive": 245,
+     "twins alive": 320,
+     "lines large": 148,
+     "twins large": 217,
+     "ratio": 0.560536468859085,
+     "interval": [
+      0.44323153233173374,
+      0.7156994951888197
+     ]
+    },
+    "lower helper from a helper": {
+     "pairs": 930401,
+     "descendants of the lines": 766124,
+     "descendants of the twins": 793621,
+     "lines alive": 15974,
+     "twins alive": 16153,
+     "lines large": 10725,
+     "twins large": 11010,
+     "ratio": 0.9653524793320741,
+     "interval": [
+      0.9309732796379262,
+      1.002383526146622
+     ]
+    },
+    "higher helper from a helper": {
+     "pairs": 1086794,
+     "descendants of the lines": 764533,
+     "descendants of the twins": 919540,
+     "lines alive": 16451,
+     "twins alive": 18710,
+     "lines large": 10990,
+     "twins large": 12776,
+     "ratio": 0.8314298453574613,
+     "interval": [
+      0.807984109797834,
+      0.8565115110236202
+     ]
+    },
+    "helper from low, helping down": {
+     "pairs": 0,
+     "descendants of the lines": 0,
+     "descendants of the twins": 0,
+     "lines alive": 0,
+     "twins alive": 0,
+     "lines large": 0,
+     "twins large": 0,
+     "ratio": null,
+     "interval": [
+      null,
+      null
+     ]
+    },
+    "helper from low, helping down, per horizon": {
+     "1000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "2000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "5000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "10000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "20000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "fuel lines per run": 95008.575,
+   "longest wait for a twin": 2
+  },
+  "following held fixed at 1, newcomers hunt at home, random fire, everybody starts with fuel 0.5": {
+   "runs": 400,
+   "died out": {
+    "0.5": 0
+   },
+   "test A": {
+    "falls": 237,
+    "falls made of new lines": 237,
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "outcome": "NEW"
+   },
+   "test B": {
+    "pairs": 17521,
+    "descendants of the lines": 75778,
+    "descendants of the twins": 15454,
+    "lines alive": 694,
+    "twins alive": 307,
+    "lines large": 608,
+    "twins large": 207,
+    "ratio": 4.903455416073508,
+    "interval": [
+     4.06239393196718,
+     6.019097393843084
+    ],
+    "outcome": "MORE"
+   },
+   "reading": "NEW AND MORE",
+   "test A per start": {
+    "0.5": {
+     "falls": 237,
+     "falls made of new lines": 237,
+     "share": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "outcome": "NEW"
+    }
+   },
+   "test B per start": {
+    "0.5": {
+     "pairs": 17521,
+     "descendants of the lines": 75778,
+     "descendants of the twins": 15454,
+     "lines alive": 694,
+     "twins alive": 307,
+     "lines large": 608,
+     "twins large": 207,
+     "ratio": 4.903455416073508,
+     "interval": [
+      4.06239393196718,
+      6.019097393843084
+     ],
+     "outcome": "MORE"
+    }
+   },
+   "falls": {
+    "from 0.5": {
+     "falls": 237,
+     "runs": 400,
+     "runs with a fall": 237,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 2.0,
+     "share of the largest line": 0.7700534759358288,
+     "age of the largest line at the last high row": 6576.0,
+     "largest line started after the last high row": 0.004219409282700422,
+     "largest line a new value from a helper": 0.9367088607594937,
+     "low share at the last high row": 0.25183374083129584,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 3.0,
+     "rows up before the fall, other falls": null,
+     "fuel lines started while up": 1809.0,
+     "low mutants of helpers while up": 79.0,
+     "falls per 1,000 low mutants of helpers": 12.488802234283606
+    },
+    "together": {
+     "falls": 237,
+     "runs": 400,
+     "runs with a fall": 237,
+     "rows from the last high row to the low row": 2.0,
+     "lines holding nine tenths": 2.0,
+     "share of the largest line": 0.7700534759358288,
+     "age of the largest line at the last high row": 6576.0,
+     "largest line started after the last high row": 0.004219409282700422,
+     "largest line a new value from a helper": 0.9367088607594937,
+     "low share at the last high row": 0.25183374083129584,
+     "share in new lines": 1.0,
+     "rows up before the fall, falls of new lines": 3.0,
+     "rows up before the fall, other falls": null,
+     "fuel lines started while up": 1809.0,
+     "low mutants of helpers while up": 79.0,
+     "falls per 1,000 low mutants of helpers": 12.488802234283606
+    }
+   },
+   "times": {
+    "rows up": 1263,
+    "rows down": 337,
+    "rows before either": 0,
+    "falls": 237,
+    "falls per 100 rows up": 18.764845605700714,
+    "fuel, rows up": 0.3508189295328587,
+    "low share, rows up": 0.2475374608076013,
+    "spread of fuel, rows up": 0.16586157086302478,
+    "fuel, rows down": 0.10737655786350143,
+    "low share, rows down": 0.7945814362017797,
+    "spread of fuel, rows down": 0.15342989317507413
+   },
+   "fates": {
+    "per horizon": {
+     "1000": {
+      "pairs": 17689,
+      "descendants of the lines": 23791,
+      "descendants of the twins": 15497,
+      "lines alive": 1798,
+      "twins alive": 1424,
+      "lines large": 413,
+      "twins large": 221,
+      "ratio": 1.5352003613602632,
+      "interval": [
+       1.4011546105130126,
+       1.6871903838518632
+      ]
+     },
+     "2000": {
+      "pairs": 17663,
+      "descendants of the lines": 32557,
+      "descendants of the twins": 15363,
+      "lines alive": 1116,
+      "twins alive": 749,
+      "lines large": 598,
+      "twins large": 291,
+      "ratio": 2.1191824513441384,
+      "interval": [
+       1.860725561974898,
+       2.4268618067516567
+      ]
+     },
+     "5000": {
+      "pairs": 17521,
+      "descendants of the lines": 75778,
+      "descendants of the twins": 15454,
+      "lines alive": 694,
+      "twins alive": 307,
+      "lines large": 608,
+      "twins large": 207,
+      "ratio": 4.903455416073508,
+      "interval": [
+       4.06239393196718,
+       6.019097393843084
+      ]
+     },
+     "10000": {
+      "pairs": 16428,
+      "descendants of the lines": 164779,
+      "descendants of the twins": 14043,
+      "lines alive": 528,
+      "twins alive": 135,
+      "lines large": 505,
+      "twins large": 97,
+      "ratio": 11.733888770205796,
+      "interval": [
+       9.004644663451607,
+       15.786220258433907
+      ]
+     },
+     "20000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    },
+    "per mean fuel": {
+     "at most 0.15": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "between": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.25 to 0.35": {
+      "pairs": 63,
+      "descendants of the lines": 90,
+      "descendants of the twins": 0,
+      "lines alive": 2,
+      "twins alive": 0,
+      "lines large": 2,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "0.35 to 0.45": {
+      "pairs": 1655,
+      "descendants of the lines": 5340,
+      "descendants of the twins": 1674,
+      "lines alive": 50,
+      "twins alive": 26,
+      "lines large": 46,
+      "twins large": 21,
+      "ratio": 3.1899641577060933,
+      "interval": [
+       1.7544257361333495,
+       6.782751322751323
+      ]
+     },
+     "0.45 or more": {
+      "pairs": 15803,
+      "descendants of the lines": 70348,
+      "descendants of the twins": 13780,
+      "lines alive": 642,
+      "twins alive": 281,
+      "lines large": 560,
+      "twins large": 186,
+      "ratio": 5.105079825834543,
+      "interval": [
+       4.198558542881635,
+       6.294566550935561
+      ]
+     }
+    },
+    "per low share": {
+     "0": {
+      "pairs": 12460,
+      "descendants of the lines": 55132,
+      "descendants of the twins": 11252,
+      "lines alive": 496,
+      "twins alive": 219,
+      "lines large": 432,
+      "twins large": 151,
+      "ratio": 4.89975115535016,
+      "interval": [
+       3.945869401883215,
+       6.191909396071911
+      ]
+     },
+     "1": {
+      "pairs": 5061,
+      "descendants of the lines": 20646,
+      "descendants of the twins": 4202,
+      "lines alive": 198,
+      "twins alive": 88,
+      "lines large": 176,
+      "twins large": 56,
+      "ratio": 4.913374583531652,
+      "interval": [
+       3.6146409997572975,
+       7.023314119914606
+      ]
+     },
+     "2": {
+      "pairs": 4187,
+      "descendants of the lines": 11486,
+      "descendants of the twins": 3774,
+      "lines alive": 133,
+      "twins alive": 66,
+      "lines large": 108,
+      "twins large": 40,
+      "ratio": 3.043455219925808,
+      "interval": [
+       1.9714893018220168,
+       5.143756759272391
+      ]
+     },
+     "3": {
+      "pairs": 4409,
+      "descendants of the lines": 11261,
+      "descendants of the twins": 3788,
+      "lines alive": 122,
+      "twins alive": 74,
+      "lines large": 105,
+      "twins large": 48,
+      "ratio": 2.972808870116156,
+      "interval": [
+       1.9828911997055585,
+       4.661321966827241
+      ]
+     },
+     "4": {
+      "pairs": 4722,
+      "descendants of the lines": 6893,
+      "descendants of the twins": 4301,
+      "lines alive": 98,
+      "twins alive": 77,
+      "lines large": 70,
+      "twins large": 58,
+      "ratio": 1.6026505463845617,
+      "interval": [
+       1.0590883546090115,
+       2.4897114056784617
+      ]
+     },
+     "5": {
+      "pairs": 173,
+      "descendants of the lines": 30,
+      "descendants of the twins": 145,
+      "lines alive": 2,
+      "twins alive": 2,
+      "lines large": 0,
+      "twins large": 1,
+      "ratio": 0.20689655172413793,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    },
+    "up, any low share": {
+     "pairs": 31012,
+     "descendants of the lines": 105448,
+     "descendants of the twins": 27462,
+     "lines alive": 1049,
+     "twins alive": 526,
+     "lines large": 891,
+     "twins large": 354,
+     "ratio": 3.839778603160731,
+     "interval": [
+      3.3484999744301103,
+      4.453555062209519
+     ]
+    },
+    "low from between": {
+     "pairs": 2538,
+     "descendants of the lines": 9589,
+     "descendants of the twins": 1615,
+     "lines alive": 92,
+     "twins alive": 27,
+     "lines large": 77,
+     "twins large": 19,
+     "ratio": 5.9374613003095975,
+     "interval": [
+      3.6361995371073,
+      11.100152667244503
+     ]
+    },
+    "lower helper from a helper": {
+     "pairs": 84661,
+     "descendants of the lines": 108396,
+     "descendants of the twins": 70809,
+     "lines alive": 1790,
+     "twins alive": 1492,
+     "lines large": 1320,
+     "twins large": 986,
+     "ratio": 1.5308223530907088,
+     "interval": [
+      1.3949131475191536,
+      1.6791342301144025
+     ]
+    },
+    "higher helper from a helper": {
+     "pairs": 116924,
+     "descendants of the lines": 49296,
+     "descendants of the twins": 100563,
+     "lines alive": 1322,
+     "twins alive": 2027,
+     "lines large": 759,
+     "twins large": 1375,
+     "ratio": 0.4902001730258644,
+     "interval": [
+      0.44483288457177467,
+      0.5394536809385463
+     ]
+    },
+    "helper from low, helping down": {
+     "pairs": 5822,
+     "descendants of the lines": 751,
+     "descendants of the twins": 6761,
+     "lines alive": 32,
+     "twins alive": 102,
+     "lines large": 14,
+     "twins large": 74,
+     "ratio": 0.11107824286348174,
+     "interval": [
+      0.05853955257680819,
+      0.1907417176009566
+     ]
+    },
+    "helper from low, helping down, per horizon": {
+     "1000": {
+      "pairs": 21631,
+      "descendants of the lines": 12577,
+      "descendants of the twins": 19134,
+      "lines alive": 1231,
+      "twins alive": 1554,
+      "lines large": 167,
+      "twins large": 320,
+      "ratio": 0.6573115919305947,
+      "interval": [
+       0.5983161134124668,
+       0.7218335255694643
+      ]
+     },
+     "2000": {
+      "pairs": 16519,
+      "descendants of the lines": 6728,
+      "descendants of the twins": 14308,
+      "lines alive": 400,
+      "twins alive": 627,
+      "lines large": 129,
+      "twins large": 268,
+      "ratio": 0.4702264467430808,
+      "interval": [
+       0.404710561828394,
+       0.550129190809941
+      ]
+     },
+     "5000": {
+      "pairs": 5822,
+      "descendants of the lines": 751,
+      "descendants of the twins": 6761,
+      "lines alive": 32,
+      "twins alive": 102,
+      "lines large": 14,
+      "twins large": 74,
+      "ratio": 0.11107824286348174,
+      "interval": [
+       0.05853955257680819,
+       0.1907417176009566
+      ]
+     },
+     "10000": {
+      "pairs": 183,
+      "descendants of the lines": 0,
+      "descendants of the twins": 329,
+      "lines alive": 0,
+      "twins alive": 3,
+      "lines large": 0,
+      "twins large": 2,
+      "ratio": 0.0,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "20000": {
+      "pairs": 0,
+      "descendants of the lines": 0,
+      "descendants of the twins": 0,
+      "lines alive": 0,
+      "twins alive": 0,
+      "lines large": 0,
+      "twins large": 0,
+      "ratio": null,
+      "interval": [
+       null,
+       null
+      ]
+     }
+    }
+   },
+   "fuel lines per run": 1861.0375,
+   "longest wait for a twin": 2
+  }
+ }
+}
