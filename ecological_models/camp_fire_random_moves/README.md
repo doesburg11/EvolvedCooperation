@@ -29,6 +29,13 @@ the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and
 ([`../camp_fire_travel_cost`](../camp_fire_travel_cost/README.md)): not passed. No price up to the upkeep of 16 steps
 brought helping back on the own ground, and up to 8 steps the price lowered the rate of moves little.
 
+**Follow-up (2027-01-01):** one measurement, approved by the user, counted what goes together with a predator's own
+fuel in seven of these settings ([`../camp_fire_crowding_check`](../camp_fire_crowding_check/README.md)). Its
+registered verdict stage gave no verdict (a margin of rounding in a check); an amended stage gave PASSED. With moves
+to warmer camps on the own ground those with more fuel sat in fuller camps and lost more in food than they got in
+warmth; without moves and with random moves food and warmth together rose with own fuel. A pattern, not shown to be
+the cause.
+
 - [`world.py`](world.py): the world of [`../camp_fire_join_limit`](../camp_fire_join_limit/world.py) with random
   moves and landing at random as two settings and three more counting columns; with both off its rows equal that
   world's.
