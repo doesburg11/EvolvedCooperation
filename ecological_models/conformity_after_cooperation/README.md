@@ -1,7 +1,7 @@
 # Cooperation first, then the habit of copying the majority
 
 **Status (2027-01-01): PASSED, level 1, with a dilemma** (cooperation starting rare spreads, and lasts while cheaters keep arising), in one setting. An exception to the stop
-on new cooperation lines, for this one test; hard stop after it.
+on new cooperation lines, for this one test. **Line closed by the user the same day.**
 
 - From cheaters only, cooperation rose and held in 59 of 60 long runs (45 needed); with random copying, and with the mechanism off, in none.
 - A lone punisher's lineage took over 1,507 times against 21 for a neutral marker. Lone cheaters among cooperators never did (0 against 75 and 80).

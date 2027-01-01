@@ -135,4 +135,7 @@ two could not be told apart (interval 0.38 to 1.11, which still leaves room for 
   have recurrent mutation and do not follow a founding lineage.
 - Entry checks 5 (strict does as well as lenient) and 9 (refusing pays the refuser) are missing, as registered.
 
-**Hard stop, as registered.** Anything further needs the user.
+## Closing decision
+
+**Line closed by the user, 2027-01-01.** The registered hard stop was reached and the question was answered: level 1 in one setting. Another setting would only map where this simple
+model works. No design for PredPreyGrass follows. Reopening needs the user's approval.
