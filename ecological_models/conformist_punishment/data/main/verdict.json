@@ -1,0 +1,22 @@
+{
+ "part_A_held": "PASSED",
+ "part_B": {
+  "M_D": "PASSED",
+  "M_H": "PASSED",
+  "RX_D": "PASSED",
+  "RX_H": "PASSED"
+ },
+ "part_B_invaders": "PASSED",
+ "lasts": "PASSED",
+ "label": "level 2, dilemma (arises: assumed, not tested)",
+ "majority_copying_lowers_cheating_under_mutation": true,
+ "label_credited_to_majority_copying": true,
+ "C_kept_out_partial_test": "PASSED",
+ "kept_out_as_a_cheater_not_only_as_a_newcomer": {
+  "ci95": [
+   0.03834035968748228,
+   0.05044411421956774
+  ],
+  "yes": true
+ }
+}

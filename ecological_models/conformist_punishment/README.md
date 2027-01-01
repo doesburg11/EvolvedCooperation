@@ -1,7 +1,14 @@
 # Majority copying on top of punishment
 
-**Status (2027-01-01): pre-registered, not run.** Waiting for the user's go-ahead. An exception to the stop on new cooperation
-lines, for this one test.
+**Status (2027-01-01): PASSED, level 2, with a dilemma; arises: assumed, not tested.** Hard stop reached; an exception to the stop on new
+cooperation lines, for this one test.
+
+- With punishment and majority copying, cooperation held in 60 of 60 runs (45 needed; random copying 34, mechanism off 0). Single cheaters
+  never took over (0 against 47 and 53 takeovers by neutral markers).
+- **It looks like habit.** Cooperation also held in 60 of 60 runs without punishment, and when cheating brought no gain. From all defectors the bar was met in 0 of
+  60 runs. Majority copying kept in place what was common at the start.
+
+Details: [`RESULTS.md`](RESULTS.md).
 
 **Question.** In a grass commons, punishment alone narrowly failed to keep cheaters out. Does it succeed when some individuals always copy what most
 of their group does? Cooperation is common at the start; whether it arises is assumed, not tested.
