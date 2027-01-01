@@ -39,6 +39,14 @@ No port and no further step is proposed; more needs the user. Results: [RESULTS.
 the tests, the forecast, the amendment and the Codex reviews: [PREREG.md](PREREG.md). This check gives no framework
 level.
 
+**Follow-up (2027-01-01):** one test, approved by the user, changed the rule this check could only measure around
+([`../camp_fire_food_at_home`](../camp_fire_food_at_home/README.md)): a predator that moves keeps hunting on the
+ground it started on. Not passed: fuel was higher than with the hunt going along (0.20 and 0.44 against 0.006), so
+in this model the rule raised the fuel, but helping was kept in 5 and in 16 of 20 runs (18 needed from each start).
+Where helping was rare more own fuel still went with a lower balance of energy: the food slope was above the one
+without any moves, the warmth slope close to the one with the hunt going along. Which of the things the rule
+changes raised the fuel is not shown.
+
 - [`world.py`](world.py): the world of [`../camp_fire_random_moves`](../camp_fire_random_moves/world.py) with more
   counting; its rows equal that world's for the same settings and seed.
 - [`run_crowding.py`](run_crowding.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.
