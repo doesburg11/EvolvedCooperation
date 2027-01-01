@@ -11,9 +11,24 @@ setting and its two control worlds for 1,000,000 steps, with two outcomes regist
 a random camp helping **falls** (it is lost at the bar over the second half of the longer runs) or it **holds**
 (it stays above the bar for lost, does not fall, and stays above the level with a random fire).
 
-**Status (2027-01-01): registered, not yet run.** Registration, with the tests, the forecast (HOLDS about 70%,
-FALLS about 3%) and the Codex review: [PREREG.md](PREREG.md). One attempt, hard stop after it. This test gives no
-framework level.
+**Status (2027-01-01): HOLDS, closed.** Results: [RESULTS.md](RESULTS.md). Registration, with the tests, the
+forecast (HOLDS about 70%, FALLS about 3%) and the Codex review: [PREREG.md](PREREG.md). One attempt, hard stop
+after it. This test gives no framework level.
+
+- The miss of the test before came back on new seeds: over the rows that test read, helping with newborns in a
+  random camp was lost in 1 and 3 of 20 runs (there 3 and 2), with fuel 0.26 and 0.27.
+- Over steps 500,001 to 1,000,000 the tested setting kept helping in 20 of 20 runs from each start (fuel 0.55) and
+  the random fire lost it in 20 of 20 (fuel 0.06).
+- With newborns in a random camp helping was lost in no run over that second half. Fuel was above the bar for lost
+  (0.15) in 20 of 20 runs from each start (0.27 and 0.26); over the last fifth of the runs it differed by -0.010
+  and +0.003 from its level at the length of the test before (a fall of 0.05 would have failed); and over the
+  second half it was 0.21 and 0.19 above the random fire's. So, by the
+  registered bars, the miss of the test before was not a matter of runs five times too short.
+- Helping there is not kept at the screen's bar either (kept in 13 and 8 of 20 runs); its level is about half
+  that of the tested setting. In a look after the verdict, every run of that control reached both 0.15 or less
+  and 0.25 or more during the second half (on average over the runs down to 0.06 and up to 0.50); 0.26 is a mean
+  over those swings.
+- What holds helping there, and what drives the swings, was not tested.
 
 Three settings, 120 runs of 1,000,000 steps: the tested setting of the test before and its controls with a random
 fire and with random birth, from nobody helping and from everybody helping, 20 runs each, on new seeds.

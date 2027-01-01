@@ -1,0 +1,1913 @@
+{
+ "stage": "judge",
+ "hash": "1f8860175099a11f",
+ "began": "2027-01-01 15:24:51",
+ "ended": "2027-01-01 15:24:51",
+ "verdict": "HOLDS",
+ "tests": {
+  "reference": {
+   "with random birth helping is again not lost at the bar over rows 21 to 40": true,
+   "holds": true,
+   "lost runs with random birth over rows 21 to 40, from 0 and 1": [
+    1,
+    3
+   ]
+  },
+  "L: what becomes of helping at the longer length, over the second half of the runs": {
+   "in the tested setting helping is kept": true,
+   "with a random fire helping is lost": true,
+   "with random birth helping is lost": false,
+   "with random birth fuel is above the bar for lost in 18 of 20 runs from each start": true,
+   "with random birth fuel over the last fifth is less than 0.05 below that over rows 21 to 40": true,
+   "fuel higher with random birth than with a random fire": true,
+   "with random birth helping holds": true,
+   "kept runs in the tested setting, from 0 and 1": [
+    20,
+    20
+   ],
+   "lost runs with a random fire, from 0 and 1": [
+    20,
+    20
+   ],
+   "lost runs with random birth, from 0 and 1": [
+    0,
+    0
+   ],
+   "runs above the bar for lost with random birth, from 0 and 1": [
+    20,
+    20
+   ],
+   "change of fuel with random birth, from 0 and 1": [
+    -0.010061759935526333,
+    0.002916973609083573
+   ]
+  }
+ },
+ "tests outside the verdict": {
+  "rows 21 to 40: in the tested setting helping arises and stays": {
+   "holds": true,
+   "kept runs from 0 and 1": [
+    19,
+    20
+   ]
+  },
+  "rows 21 to 40: with a random fire helping is lost": {
+   "holds": true,
+   "lost runs from 0 and 1": [
+    20,
+    20
+   ]
+  },
+  "with random birth a fall of fuel is shown": {
+   "holds": false,
+   "change from 0 and 1": [
+    -0.010061759935526333,
+    0.002916973609083573
+   ],
+   "p of a fall from 0 and 1": [
+    0.26895087366562953,
+    0.4480204200048514
+   ]
+  },
+  "with random birth a rise of fuel is shown": {
+   "holds": false,
+   "change from 0 and 1": [
+    -0.010061759935526333,
+    0.002916973609083573
+   ],
+   "p of a rise from 0 and 1": [
+    0.7432255532499327,
+    0.5667071856804744
+   ]
+  },
+  "with random birth helping is kept at the bar over the second half": {
+   "holds": false,
+   "kept runs from 0 and 1": [
+    13,
+    8
+   ]
+  },
+  "in the tested setting a fall of fuel is shown": {
+   "holds": false,
+   "change from 0 and 1": [
+    0.05319196159991191,
+    -0.0030179437976587896
+   ],
+   "p of a fall from 0 and 1": [
+    0.9901835836249139,
+    0.143668634176016
+   ]
+  },
+  "fuel lower with random birth than in the tested setting": {
+   "holds": true,
+   "from 0: gap": 0.2789376430992381,
+   "from 0: p": 3.397807564086679e-08,
+   "from 0: shown": true,
+   "from 1: gap": 0.2921737247638474,
+   "from 1: p": 3.397807564086679e-08,
+   "from 1: shown": true
+  },
+  "with random birth more own fuel goes with a lower balance of energy": {
+   "holds": true,
+   "net slope in fuel's costs": {
+    "rare": -0.14493096732222122,
+    "between": -0.11619540718619671,
+    "common": -0.06125684802015076
+   }
+  }
+ },
+ "cost": 1.897564207580674,
+ "fuel's cost in energy per step": 0.012198627048732905,
+ "looking range": 3,
+ "table": {
+  "kept runs from 0 and 1": {
+   "early": {
+    "following held fixed at 1, newcomers hunt at home": [
+     19,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     8,
+     10
+    ]
+   },
+   "second half": {
+    "following held fixed at 1, newcomers hunt at home": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     13,
+     8
+    ]
+   },
+   "last fifth": {
+    "following held fixed at 1, newcomers hunt at home": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     12,
+     12
+    ]
+   }
+  },
+  "lost runs from 0 and 1": {
+   "early": {
+    "following held fixed at 1, newcomers hunt at home": [
+     1,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     1,
+     3
+    ]
+   },
+   "second half": {
+    "following held fixed at 1, newcomers hunt at home": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     0,
+     0
+    ]
+   },
+   "last fifth": {
+    "following held fixed at 1, newcomers hunt at home": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     0,
+     1
+    ]
+   }
+  },
+  "runs above the bar for lost": {
+   "early": {
+    "following held fixed at 1, newcomers hunt at home": [
+     19,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     19,
+     17
+    ]
+   },
+   "second half": {
+    "following held fixed at 1, newcomers hunt at home": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     20,
+     20
+    ]
+   },
+   "last fifth": {
+    "following held fixed at 1, newcomers hunt at home": [
+     20,
+     20
+    ],
+    "following held fixed at 1, newcomers hunt at home, random fire": [
+     0,
+     0
+    ],
+    "following held fixed at 1, newcomers hunt at home, random birth": [
+     20,
+     19
+    ]
+   }
+  },
+  "change of fuel from rows 21 to 40 to the last fifth": {
+   "following held fixed at 1, newcomers hunt at home": {
+    "from 0": {
+     "runs": 20,
+     "mean early": 0.49307287830431096,
+     "mean last fifth": 0.5462648399042229,
+     "change": 0.05319196159991191,
+     "p of a fall": 0.9901835836249139,
+     "p of a rise": 0.010839107635484162,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    },
+    "from 1": {
+     "runs": 20,
+     "mean early": 0.5494742101638953,
+     "mean last fifth": 0.5464562663662366,
+     "change": -0.0030179437976587896,
+     "p of a fall": 0.143668634176016,
+     "p of a rise": 0.8646199365686051,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire": {
+    "from 0": {
+     "runs": 20,
+     "mean early": 0.062069211287057766,
+     "mean last fifth": 0.06278054490924628,
+     "change": 0.0007113336221885064,
+     "p of a fall": 0.6796278408947973,
+     "p of a rise": 0.3338431078727913,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    },
+    "from 1": {
+     "runs": 20,
+     "mean early": 0.06091265651273765,
+     "mean last fifth": 0.06144339044271918,
+     "change": 0.0005307339299815379,
+     "p of a fall": 0.847706976232375,
+     "p of a rise": 0.16125434131039768,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth": {
+    "from 0": {
+     "runs": 20,
+     "mean early": 0.263942739982445,
+     "mean last fifth": 0.2538809800469186,
+     "change": -0.010061759935526333,
+     "p of a fall": 0.26895087366562953,
+     "p of a rise": 0.7432255532499327,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    },
+    "from 1": {
+     "runs": 20,
+     "mean early": 0.2689693915097294,
+     "mean last fifth": 0.2718863651188131,
+     "change": 0.002916973609083573,
+     "p of a fall": 0.4480204200048514,
+     "p of a rise": 0.5667071856804744,
+     "fall shown": false,
+     "rise shown": false,
+     "holds": true
+    }
+   }
+  },
+  "fuel higher with random birth than with a random fire": {
+   "from 0": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.06104124011407228,
+    "mean high": 0.26706234212585445,
+    "gap": 0.20602110201178217,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "from 1": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.060732369822408594,
+    "mean high": 0.25529319672546213,
+    "gap": 0.19456082690305354,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "shown": true
+  },
+  "fuel lower with random birth than in the tested setting": {
+   "from 0": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.26706234212585445,
+    "mean high": 0.5459999852250925,
+    "gap": 0.2789376430992381,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "from 1": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.25529319672546213,
+    "mean high": 0.5474669214893095,
+    "gap": 0.2921737247638474,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "shown": true
+  },
+  "rate of moves from 0 and 1": {
+   "following held fixed at 1, newcomers hunt at home": [
+    0.0021562469625325173,
+    0.0021435199977344376
+   ],
+   "following held fixed at 1, newcomers hunt at home, random fire": [
+    0.005842189953990999,
+    0.005848927868064044
+   ],
+   "following held fixed at 1, newcomers hunt at home, random birth": [
+    0.003963938530166454,
+    0.003993339013620994
+   ]
+  },
+  "fifth by fifth": {
+   "following held fixed at 1, newcomers hunt at home, from 0": {
+    "mean fuel": [
+     0.3732830757575197,
+     0.5484782727612216,
+     0.5474668423794615,
+     0.5461052185338557,
+     0.5462648399042229
+    ],
+    "kept": [
+     17,
+     20,
+     20,
+     20,
+     20
+    ],
+    "lost": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "in between": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "following held fixed at 1, newcomers hunt at home, from 1": {
+    "mean fuel": [
+     0.5334443201339003,
+     0.5463456657163995,
+     0.5494573928678246,
+     0.5475465065162404,
+     0.5464562663662366
+    ],
+    "kept": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "in between": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire, from 0": {
+    "mean fuel": [
+     0.059548459646890005,
+     0.06076813302444021,
+     0.06296195333559876,
+     0.05863937315294972,
+     0.06278054490924628
+    ],
+    "kept": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lost": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "in between": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire, from 1": {
+    "mean fuel": [
+     0.0789858262303422,
+     0.0586983940904239,
+     0.05993578669783674,
+     0.06102605417722684,
+     0.06144339044271918
+    ],
+    "kept": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "lost": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "in between": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth, from 0": {
+    "mean fuel": [
+     0.23100886539995033,
+     0.23658793966295938,
+     0.29786663288860005,
+     0.2519686994128846,
+     0.2538809800469186
+    ],
+    "kept": [
+     9,
+     8,
+     15,
+     10,
+     12
+    ],
+    "lost": [
+     3,
+     5,
+     2,
+     3,
+     0
+    ],
+    "in between": [
+     8,
+     7,
+     3,
+     7,
+     8
+    ]
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth, from 1": {
+    "mean fuel": [
+     0.267491665952534,
+     0.2747945671672762,
+     0.28515896813603153,
+     0.22937576085569478,
+     0.2718863651188131
+    ],
+    "kept": [
+     12,
+     8,
+     11,
+     8,
+     12
+    ],
+    "lost": [
+     1,
+     2,
+     1,
+     4,
+     1
+    ],
+    "in between": [
+     7,
+     10,
+     8,
+     8,
+     7
+    ]
+   }
+  },
+  "slopes, runs pooled": {
+   "following held fixed at 1, newcomers hunt at home": {
+    "both starts": {
+     "rare": {
+      "steps": 1155535500.0,
+      "fuel": 0.06603101455692058,
+      "spread": 0.038827066095312876,
+      "members around a predator": 9.956401999765477,
+      "hunters on its ground": 8.725656921834076,
+      "share of guests": 0.23323410747657689,
+      "warmth per step": 0.005128592666756813,
+      "trait for following": 1.0,
+      "food": -0.005312178372507138,
+      "food as caught": -0.005506883021910635,
+      "warmth": 0.01593507107574146,
+      "members": 3.3297686112737996,
+      "hunters": 0.4678988077989856,
+      "guest": -0.168362774576412,
+      "births": -0.00047803279049436065,
+      "deaths": -8.993974746837313e-05,
+      "arrivals": 0.047116729678762514,
+      "following": 1.5933717418129392e-20,
+      "food and warmth": 0.010622892703234323,
+      "net": -0.0015757343454985816,
+      "food / cost": -0.4354734636353133,
+      "food as caught / cost": -0.4514346573520867,
+      "warmth / cost": 1.3063003739750094,
+      "food and warmth / cost": 0.8708269103396963,
+      "net / cost": -0.12917308966030372
+     },
+     "between": {
+      "steps": 314945819.0,
+      "fuel": 0.19724172199690398,
+      "spread": 0.10557897810159353,
+      "members around a predator": 10.764745214795184,
+      "hunters on its ground": 9.306408014262288,
+      "share of guests": 0.30165172314924427,
+      "warmth per step": 0.015048364976822137,
+      "trait for following": 1.0,
+      "food": -0.0037319212798526897,
+      "food as caught": -0.0037140104932614983,
+      "warmth": 0.01572395684208245,
+      "members": 2.2207525493200637,
+      "hunters": 0.34032311023216333,
+      "guest": -0.16743624531263918,
+      "births": -0.00025701633934760757,
+      "deaths": -0.00020495742277983948,
+      "arrivals": 0.032799229814588805,
+      "following": 7.094388803299931e-20,
+      "food and warmth": 0.01199203556222976,
+      "net": -0.0002065914865031441,
+      "food / cost": -0.3059296152709523,
+      "food as caught / cost": -0.30446135277553876,
+      "warmth / cost": 1.2889939809837638,
+      "food and warmth / cost": 0.9830643657128116,
+      "net / cost": -0.01693563428718834
+     },
+     "common": {
+      "steps": 54886592421.0,
+      "fuel": 0.5437555126735242,
+      "spread": 0.027554298251537483,
+      "members around a predator": 11.776436727154058,
+      "hunters on its ground": 10.626430399983166,
+      "share of guests": 0.25537570477115484,
+      "warmth per step": 0.03845860191167304,
+      "trait for following": 1.0,
+      "food": 0.0013398233547241255,
+      "food as caught": 0.0013597897983383313,
+      "warmth": 0.011057387284053711,
+      "members": 1.5282690136366641,
+      "hunters": -0.1587366547456467,
+      "guest": -0.24704018081236126,
+      "births": 7.926049439267586e-06,
+      "deaths": -3.854265954667974e-05,
+      "arrivals": 0.030874804806635642,
+      "following": 1.9416858637191549e-19,
+      "food and warmth": 0.012397210638777837,
+      "net": 0.00019858359004493176,
+      "food / cost": 0.10983394683447557,
+      "food as caught / cost": 0.11147072477140575,
+      "warmth / cost": 0.9064452286212212,
+      "food and warmth / cost": 1.0162791754556968,
+      "net / cost": 0.016279175455696796
+     }
+    },
+    "from 0": {
+     "rare": {
+      "steps": 1155535500.0,
+      "fuel": 0.06603101455692058,
+      "spread": 0.038827066095312876,
+      "members around a predator": 9.956401999765477,
+      "hunters on its ground": 8.725656921834076,
+      "share of guests": 0.23323410747657689,
+      "warmth per step": 0.005128592666756813,
+      "trait for following": 1.0,
+      "food": -0.005312178372507138,
+      "food as caught": -0.005506883021910635,
+      "warmth": 0.01593507107574146,
+      "members": 3.3297686112737996,
+      "hunters": 0.4678988077989856,
+      "guest": -0.168362774576412,
+      "births": -0.00047803279049436065,
+      "deaths": -8.993974746837313e-05,
+      "arrivals": 0.047116729678762514,
+      "following": 1.5933717418129392e-20,
+      "food and warmth": 0.010622892703234323,
+      "net": -0.0015757343454985816,
+      "food / cost": -0.4354734636353133,
+      "food as caught / cost": -0.4514346573520867,
+      "warmth / cost": 1.3063003739750094,
+      "food and warmth / cost": 0.8708269103396963,
+      "net / cost": -0.12917308966030372
+     },
+     "between": {
+      "steps": 311171877.0,
+      "fuel": 0.19710038436273206,
+      "spread": 0.10574629679119305,
+      "members around a predator": 10.76327840513685,
+      "hunters on its ground": 9.305994265670737,
+      "share of guests": 0.30156787594272216,
+      "warmth per step": 0.015039256697503967,
+      "trait for following": 1.0,
+      "food": -0.0037267570331949986,
+      "food as caught": -0.0037148170582585204,
+      "warmth": 0.015721800999743043,
+      "members": 2.221136469940697,
+      "hunters": 0.3401465219710555,
+      "guest": -0.16714493600695163,
+      "births": -0.0002568093308404224,
+      "deaths": -0.0002043225041950451,
+      "arrivals": 0.03279059984088775,
+      "following": 7.946438296635934e-20,
+      "food and warmth": 0.011995043966548043,
+      "net": -0.00020358308218486158,
+      "food / cost": -0.30550626872243825,
+      "food as caught / cost": -0.30452747210141046,
+      "warmth / cost": 1.2888172527068198,
+      "food and warmth / cost": 0.9833109839843814,
+      "net / cost": -0.01668901601561859
+     },
+     "common": {
+      "steps": 26474643756.0,
+      "fuel": 0.5415036663090438,
+      "spread": 0.028556466848137056,
+      "members around a predator": 11.771872795280531,
+      "hunters on its ground": 10.620083923746074,
+      "share of guests": 0.25597070629002044,
+      "warmth per step": 0.038337321707821705,
+      "trait for following": 1.0,
+      "food": 0.0012204918871115164,
+      "food as caught": 0.001224750964156296,
+      "warmth": 0.011227463000175474,
+      "members": 1.541871489805413,
+      "hunters": -0.14583302119445227,
+      "guest": -0.24422610004208264,
+      "births": 2.2381899987966116e-06,
+      "deaths": -5.1187469334885364e-05,
+      "arrivals": 0.03083667650398807,
+      "following": -1.815777907048246e-19,
+      "food and warmth": 0.012447954887286991,
+      "net": 0.0002493278385540861,
+      "food / cost": 0.10005157811905491,
+      "food as caught / cost": 0.10040072208646736,
+      "warmth / cost": 0.9203874301035946,
+      "food and warmth / cost": 1.0204390082226495,
+      "net / cost": 0.020439008222649473
+     }
+    },
+    "from 1": {
+     "rare": {
+      "steps": 0.0,
+      "fuel": null,
+      "spread": null,
+      "members around a predator": null,
+      "hunters on its ground": null,
+      "share of guests": null,
+      "warmth per step": null,
+      "trait for following": null,
+      "food": null,
+      "food as caught": null,
+      "warmth": null,
+      "members": null,
+      "hunters": null,
+      "guest": null,
+      "births": null,
+      "deaths": null,
+      "arrivals": null,
+      "following": null,
+      "food and warmth": null,
+      "net": null,
+      "food / cost": null,
+      "food as caught / cost": null,
+      "warmth / cost": null,
+      "food and warmth / cost": null,
+      "net / cost": null
+     },
+     "between": {
+      "steps": 3773942.0,
+      "fuel": 0.20889539789229833,
+      "spread": 0.09178309287075054,
+      "members around a predator": 10.885687697373198,
+      "hunters on its ground": 9.34052272133488,
+      "share of guests": 0.308565155479337,
+      "warmth per step": 0.01579936760793714,
+      "trait for following": 1.0,
+      "food": -0.0042225066291276285,
+      "food as caught": -0.0036373896428248003,
+      "warmth": 0.01592875431539521,
+      "members": 2.184281434702247,
+      "hunters": 0.3570983766932347,
+      "guest": -0.1951096092998026,
+      "births": -0.00027668142266602255,
+      "deaths": -0.0002652724650946061,
+      "arrivals": 0.03361904709733952,
+      "following": -7.384732951398497e-19,
+      "food and warmth": 0.01170624768626758,
+      "net": -0.0004923793624653245,
+      "food / cost": -0.346146054982985,
+      "food as caught / cost": -0.29818024834217904,
+      "warmth / cost": 1.3057825484589891,
+      "food and warmth / cost": 0.959636493476004,
+      "net / cost": -0.040363506523995986
+     },
+     "common": {
+      "steps": 28411948665.0,
+      "fuel": 0.5458538140253887,
+      "spread": 0.02662046379719369,
+      "members around a predator": 11.780689461519552,
+      "hunters on its ground": 10.632344133654305,
+      "share of guests": 0.25482127418872697,
+      "warmth per step": 0.038571612470345996,
+      "trait for following": 1.0,
+      "food": 0.0014591048133065633,
+      "food as caught": 0.0014947720408998312,
+      "warmth": 0.010887382842691144,
+      "members": 1.5146722379478865,
+      "hunters": -0.17163488068548338,
+      "guest": -0.2498530822671334,
+      "births": 1.3611525230730786e-05,
+      "deaths": -2.5903148902839507e-05,
+      "arrivals": 0.030912917130602353,
+      "following": 5.697574969204708e-19,
+      "food and warmth": 0.012346487655997707,
+      "net": 0.00014786060726480234,
+      "food / cost": 0.11961221598771013,
+      "food as caught / cost": 0.12253608827684391,
+      "warmth / cost": 0.8925088699897614,
+      "food and warmth / cost": 1.0121210859774716,
+      "net / cost": 0.012121085977471613
+     }
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire": {
+    "both starts": {
+     "rare": {
+      "steps": 42742066797.0,
+      "fuel": 0.06090377400948726,
+      "spread": 0.01991640459681667,
+      "members around a predator": 8.969889899449356,
+      "hunters on its ground": 8.657867918707515,
+      "share of guests": 0.39745174676935263,
+      "warmth per step": 0.0033542718850552134,
+      "trait for following": 1.0,
+      "food": 0.0007578505121703742,
+      "food as caught": 0.0007433946079096147,
+      "warmth": 0.006428500685765639,
+      "members": -0.024073993831770488,
+      "hunters": -0.04569374286666803,
+      "guest": -0.021548938797126594,
+      "births": -0.0002781537599158692,
+      "deaths": 0.0007139544353343799,
+      "arrivals": 0.000174154639531601,
+      "following": -1.6819549931745667e-20,
+      "food and warmth": 0.007186351197936013,
+      "net": -0.005012275850796892,
+      "food / cost": 0.06212588590033938,
+      "food as caught / cost": 0.060940842353798534,
+      "warmth / cost": 0.5269855910902186,
+      "food and warmth / cost": 0.589111476990558,
+      "net / cost": -0.410888523009442
+     },
+     "between": {
+      "steps": 375627875.0,
+      "fuel": 0.1796019408108971,
+      "spread": 0.037181064396823754,
+      "members around a predator": 9.337681416747891,
+      "hunters on its ground": 9.055675884011537,
+      "share of guests": 0.41758606706171636,
+      "warmth per step": 0.010422187565522592,
+      "trait for following": 1.0,
+      "food": 0.0003855180365300895,
+      "food as caught": 0.0007576143102239849,
+      "warmth": 0.006429006075582348,
+      "members": 0.007748189788409336,
+      "hunters": -0.01055786286651082,
+      "guest": -0.01637930687610634,
+      "births": -0.00019614343090870658,
+      "deaths": 0.0006198940216846114,
+      "arrivals": -6.674769047076046e-05,
+      "following": 7.52960662252219e-20,
+      "food and warmth": 0.006814524112112437,
+      "net": -0.005384102936620468,
+      "food / cost": 0.031603395610830975,
+      "food as caught / cost": 0.062106522906008495,
+      "warmth / cost": 0.5270270211474447,
+      "food and warmth / cost": 0.5586304167582756,
+      "net / cost": -0.4413695832417243
+     },
+     "common": {
+      "steps": 219560761.0,
+      "fuel": 0.6259182491181309,
+      "spread": 0.07776182966683756,
+      "members around a predator": 10.442967789677136,
+      "hunters on its ground": 10.287714251454977,
+      "share of guests": 0.30818207083915145,
+      "warmth per step": 0.033110106545046696,
+      "trait for following": 1.0,
+      "food": 0.0013603814026230598,
+      "food as caught": 0.0013981171488244427,
+      "warmth": 0.004455156345573431,
+      "members": -0.025798414434570233,
+      "hunters": -0.11695178063168099,
+      "guest": -0.02567517289167903,
+      "births": -0.0001921222862771426,
+      "deaths": 0.0009764909860340015,
+      "arrivals": 0.0007628330774090311,
+      "following": -9.62181130348222e-19,
+      "food and warmth": 0.005815537748196491,
+      "net": -0.006383089300536414,
+      "food / cost": 0.11151922238366696,
+      "food as caught / cost": 0.11461266446125737,
+      "warmth / cost": 0.3652178501543907,
+      "food and warmth / cost": 0.47673707253805764,
+      "net / cost": -0.5232629274619424
+     }
+    },
+    "from 0": {
+     "rare": {
+      "steps": 21546121414.0,
+      "fuel": 0.06068154657058942,
+      "spread": 0.019920301210658253,
+      "members around a predator": 8.969546605424137,
+      "hunters on its ground": 8.657265388971506,
+      "share of guests": 0.3965884083641969,
+      "warmth per step": 0.003341179984402407,
+      "trait for following": 1.0,
+      "food": 0.000754822489422727,
+      "food as caught": 0.0007584732242580481,
+      "warmth": 0.006428303911315545,
+      "members": -0.022963888488871383,
+      "hunters": -0.045489106930173,
+      "guest": -0.021374710214488085,
+      "births": -0.00027753799960112226,
+      "deaths": 0.0007115965406382666,
+      "arrivals": 0.0001658427736714728,
+      "following": -1.5310809457845575e-20,
+      "food and warmth": 0.007183126400738272,
+      "net": -0.005015500647994633,
+      "food / cost": 0.06187765937980142,
+      "food as caught / cost": 0.06217693361949549,
+      "warmth / cost": 0.5269694602216128,
+      "food and warmth / cost": 0.5888471196014142,
+      "net / cost": -0.4111528803985857
+     },
+     "between": {
+      "steps": 90457297.0,
+      "fuel": 0.16410541739473866,
+      "spread": 0.04076752698550459,
+      "members around a predator": 9.285562910419488,
+      "hunters on its ground": 8.999769880366864,
+      "share of guests": 0.4170046336891981,
+      "warmth per step": 0.009441663111848655,
+      "trait for following": 1.0,
+      "food": 0.0001903339058175559,
+      "food as caught": 7.639118373780719e-06,
+      "warmth": 0.006430703940227405,
+      "members": 0.031878763742427985,
+      "hunters": 0.05258686357627054,
+      "guest": -0.0229325958171338,
+      "births": -0.0002623959783030076,
+      "deaths": 0.0005612495960504649,
+      "arrivals": -0.0004396120759206833,
+      "following": 3.314062367129165e-19,
+      "food and warmth": 0.00662103784604496,
+      "net": -0.0055775892026879445,
+      "food / cost": 0.015602895724017256,
+      "food as caught / cost": 0.000626227717534344,
+      "warmth / cost": 0.5271662060440954,
+      "food and warmth / cost": 0.5427691017681125,
+      "net / cost": -0.45723089823188745
+     },
+     "common": {
+      "steps": 0.0,
+      "fuel": null,
+      "spread": null,
+      "members around a predator": null,
+      "hunters on its ground": null,
+      "share of guests": null,
+      "warmth per step": null,
+      "trait for following": null,
+      "food": null,
+      "food as caught": null,
+      "warmth": null,
+      "members": null,
+      "hunters": null,
+      "guest": null,
+      "births": null,
+      "deaths": null,
+      "arrivals": null,
+      "following": null,
+      "food and warmth": null,
+      "net": null,
+      "food / cost": null,
+      "food as caught / cost": null,
+      "warmth / cost": null,
+      "food and warmth / cost": null,
+      "net / cost": null
+     }
+    },
+    "from 1": {
+     "rare": {
+      "steps": 21195945383.0,
+      "fuel": 0.06112967284501909,
+      "spread": 0.019912443607419072,
+      "members around a predator": 8.970238864999816,
+      "hunters on its ground": 8.658480402775249,
+      "share of guests": 0.39832934829939687,
+      "warmth per step": 0.003367580075650554,
+      "trait for following": 1.0,
+      "food": 0.0007609297751915698,
+      "food as caught": 0.0007280608308537456,
+      "warmth": 0.006428700790037695,
+      "members": -0.025202884403902642,
+      "hunters": -0.04590184165738763,
+      "guest": -0.02172611568001854,
+      "births": -0.0002787799401414284,
+      "deaths": 0.0007163522303810839,
+      "arrivals": 0.00018260715898513427,
+      "following": -1.835382134812495e-20,
+      "food and warmth": 0.007189630565229265,
+      "net": -0.00500899648350364,
+      "food / cost": 0.06237831291601042,
+      "food as caught / cost": 0.0596838339220618,
+      "warmth / cost": 0.5270019949257696,
+      "food and warmth / cost": 0.5893803078417801,
+      "net / cost": -0.41061969215821986
+     },
+     "between": {
+      "steps": 285170578.0,
+      "fuel": 0.18451750268601771,
+      "spread": 0.036043423501893525,
+      "members around a predator": 9.354213624380282,
+      "hunters on its ground": 9.073409501593114,
+      "share of guests": 0.41777050015306977,
+      "warmth per step": 0.01073321401272412,
+      "trait for following": 1.0,
+      "food": 0.0004555460372880903,
+      "food as caught": 0.0010266897883975563,
+      "warmth": 0.006428396917111232,
+      "members": -0.000909357548939342,
+      "hunters": -0.03321287552074857,
+      "guest": -0.01402812329753173,
+      "births": -0.00017237339682750008,
+      "deaths": 0.0006409344201420503,
+      "arrivals": 6.70282849202655e-05,
+      "following": -1.6590928622009894e-20,
+      "food and warmth": 0.006883942954399322,
+      "net": -0.005314684094333583,
+      "food / cost": 0.03734404170798949,
+      "food as caught / cost": 0.08416437229337219,
+      "warmth / cost": 0.5269770845055027,
+      "food and warmth / cost": 0.5643211262134923,
+      "net / cost": -0.4356788737865077
+     },
+     "common": {
+      "steps": 219560761.0,
+      "fuel": 0.6259182491181309,
+      "spread": 0.07776182966683756,
+      "members around a predator": 10.442967789677136,
+      "hunters on its ground": 10.287714251454977,
+      "share of guests": 0.30818207083915145,
+      "warmth per step": 0.033110106545046696,
+      "trait for following": 1.0,
+      "food": 0.0013603814026230598,
+      "food as caught": 0.0013981171488244427,
+      "warmth": 0.004455156345573431,
+      "members": -0.025798414434570233,
+      "hunters": -0.11695178063168099,
+      "guest": -0.02567517289167903,
+      "births": -0.0001921222862771426,
+      "deaths": 0.0009764909860340015,
+      "arrivals": 0.0007628330774090311,
+      "following": -9.62181130348222e-19,
+      "food and warmth": 0.005815537748196491,
+      "net": -0.006383089300536414,
+      "food / cost": 0.11151922238366696,
+      "food as caught / cost": 0.11461266446125737,
+      "warmth / cost": 0.3652178501543907,
+      "food and warmth / cost": 0.47673707253805764,
+      "net / cost": -0.5232629274619424
+     }
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth": {
+    "both starts": {
+     "rare": {
+      "steps": 11709947694.0,
+      "fuel": 0.10568433886227037,
+      "spread": 0.032822842225517464,
+      "members around a predator": 9.854208684051189,
+      "hunters on its ground": 8.764887836910606,
+      "share of guests": 0.364200166426465,
+      "warmth per step": 0.007205178568175909,
+      "trait for following": 1.0,
+      "food": 0.0023178593338801265,
+      "food as caught": 0.002397213359410247,
+      "warmth": 0.008112808896676905,
+      "members": 2.3051426513807645,
+      "hunters": -0.2645169530272983,
+      "guest": -0.08113983975622366,
+      "births": 6.99111639674831e-07,
+      "deaths": 0.0003999663722990457,
+      "arrivals": 0.05722019519411886,
+      "following": 3.718827961743618e-20,
+      "food and warmth": 0.010430668230557032,
+      "net": -0.0017679588181758726,
+      "food / cost": 0.1900098531269457,
+      "food as caught / cost": 0.19651501352025103,
+      "warmth / cost": 0.665059179550833,
+      "food and warmth / cost": 0.8550690326777788,
+      "net / cost": -0.14493096732222122
+     },
+     "between": {
+      "steps": 13563380827.0,
+      "fuel": 0.1972461214931929,
+      "spread": 0.04898783251080783,
+      "members around a predator": 10.260443064384658,
+      "hunters on its ground": 9.14082903166721,
+      "share of guests": 0.3624696104686024,
+      "warmth per step": 0.013576775109162803,
+      "trait for following": 1.0,
+      "food": 0.0020792290013378423,
+      "food as caught": 0.0020888249555342515,
+      "warmth": 0.00870197361035499,
+      "members": 1.743766760666794,
+      "hunters": -0.23363716125511289,
+      "guest": -0.07268763655389572,
+      "births": 4.2932896860874536e-05,
+      "deaths": 0.0003092333834051375,
+      "arrivals": 0.04162831055290069,
+      "following": 5.3683119032011633e-20,
+      "food and warmth": 0.010781202611692832,
+      "net": -0.001417424437040073,
+      "food / cost": 0.17044778834793672,
+      "food as caught / cost": 0.17123443049693218,
+      "warmth / cost": 0.7133568044658666,
+      "food and warmth / cost": 0.8838045928138033,
+      "net / cost": -0.11619540718619671
+     },
+     "common": {
+      "steps": 25218175177.0,
+      "fuel": 0.3836650525295972,
+      "spread": 0.05314528062813281,
+      "members around a predator": 10.938574966303955,
+      "hunters on its ground": 9.951649829361482,
+      "share of guests": 0.34635427062804086,
+      "warmth per step": 0.027216166965331145,
+      "trait for following": 1.0,
+      "food": 0.002542414704120146,
+      "food as caught": 0.002541863326880182,
+      "warmth": 0.008908962901434028,
+      "members": 1.2547158533132978,
+      "hunters": -0.27556907129650204,
+      "guest": -0.07041629323637648,
+      "births": 0.00012173337856885691,
+      "deaths": 0.00024839379324041554,
+      "arrivals": 0.02931689716036885,
+      "following": 4.410980808498415e-21,
+      "food and warmth": 0.011451377605554173,
+      "net": -0.0007472494431787317,
+      "food / cost": 0.20841810262444507,
+      "food as caught / cost": 0.20837290268204486,
+      "warmth / cost": 0.7303250493554042,
+      "food and warmth / cost": 0.9387431519798493,
+      "net / cost": -0.06125684802015076
+     }
+    },
+    "from 0": {
+     "rare": {
+      "steps": 6411880592.0,
+      "fuel": 0.10577109984967077,
+      "spread": 0.03280324049794779,
+      "members around a predator": 9.852833505636813,
+      "hunters on its ground": 8.765696074428705,
+      "share of guests": 0.36330781657201516,
+      "warmth per step": 0.007210976253440568,
+      "trait for following": 1.0,
+      "food": 0.002315471990674291,
+      "food as caught": 0.002426389333551145,
+      "warmth": 0.008111968608865374,
+      "members": 2.3071520639303436,
+      "hunters": -0.2652144621163321,
+      "guest": -0.08126349005490657,
+      "births": 5.3327067316781445e-06,
+      "deaths": 0.0003980485968790814,
+      "arrivals": 0.05727086119043066,
+      "following": 5.211327840966187e-20,
+      "food and warmth": 0.010427440599539664,
+      "net": -0.0017711864491932409,
+      "food / cost": 0.1898141472334629,
+      "food as caught / cost": 0.1989067559699826,
+      "warmth / cost": 0.6649902957487318,
+      "food and warmth / cost": 0.8548044429821947,
+      "net / cost": -0.14519555701780534
+     },
+     "between": {
+      "steps": 6822456623.0,
+      "fuel": 0.19615382225550773,
+      "spread": 0.04969451953444254,
+      "members around a predator": 10.254636876860946,
+      "hunters on its ground": 9.137327337610541,
+      "share of guests": 0.36266929402799075,
+      "warmth per step": 0.013505179497223206,
+      "trait for following": 1.0,
+      "food": 0.002083217211960281,
+      "food as caught": 0.0020813713720307923,
+      "warmth": 0.008689170408872628,
+      "members": 1.7425453883735758,
+      "hunters": -0.23242067545970913,
+      "guest": -0.07262326329079301,
+      "births": 3.9545793005656694e-05,
+      "deaths": 0.00030545305881041863,
+      "arrivals": 0.041623215953515286,
+      "following": 1.3949358567249483e-19,
+      "food and warmth": 0.010772387620832909,
+      "net": -0.001426239427899996,
+      "food / cost": 0.17077472765073745,
+      "food as caught / cost": 0.17062341226728367,
+      "warmth / cost": 0.7123072436069917,
+      "food and warmth / cost": 0.8830819712577291,
+      "net / cost": -0.11691802874227081
+     },
+     "common": {
+      "steps": 11935666429.0,
+      "fuel": 0.38446207594235443,
+      "spread": 0.05297993493347665,
+      "members around a predator": 10.945754618994137,
+      "hunters on its ground": 9.960724993297314,
+      "share of guests": 0.3469488753420993,
+      "warmth per step": 0.027355633300863134,
+      "trait for following": 1.0,
+      "food": 0.0025786858665316674,
+      "food as caught": 0.002588427158241772,
+      "warmth": 0.008942976157976623,
+      "members": 1.2573508289718422,
+      "hunters": -0.27853859346447635,
+      "guest": -0.0708980920430893,
+      "births": 0.00012868946435224963,
+      "deaths": 0.00024032592647652625,
+      "arrivals": 0.029404592273284687,
+      "following": -3.811430051675546e-20,
+      "food and warmth": 0.01152166202450829,
+      "net": -0.0006769650242246152,
+      "food / cost": 0.21139148333906319,
+      "food as caught / cost": 0.2121900397398113,
+      "warmth / cost": 0.7331133349884279,
+      "food and warmth / cost": 0.944504818327491,
+      "net / cost": -0.05549518167250903
+     }
+    },
+    "from 1": {
+     "rare": {
+      "steps": 5298067102.0,
+      "fuel": 0.10557933809868145,
+      "spread": 0.03284656482739358,
+      "members around a predator": 9.85587296644247,
+      "hunters on its ground": 8.763909683490454,
+      "share of guests": 0.36528011513282643,
+      "warmth per step": 0.007198162034615403,
+      "trait for following": 1.0,
+      "food": 0.002320744757752891,
+      "food as caught": 0.0023619502886915084,
+      "warmth": 0.008113824496991707,
+      "members": 2.3027140073020194,
+      "hunters": -0.26367391991331257,
+      "guest": -0.0809903918164293,
+      "births": -4.901208357259297e-06,
+      "deaths": 0.00040228426063861826,
+      "arrivals": 0.05715895855460342,
+      "following": 1.9149420474441488e-20,
+      "food and warmth": 0.010434569254744598,
+      "net": -0.0017640577939883068,
+      "food / cost": 0.1902463898995872,
+      "food as caught / cost": 0.19362427257228498,
+      "warmth / cost": 0.6651424348475762,
+      "food and warmth / cost": 0.8553888247471634,
+      "net / cost": -0.1446111752528366
+     },
+     "between": {
+      "steps": 6740924204.0,
+      "fuel": 0.1983516322425973,
+      "spread": 0.04827259800899814,
+      "members around a predator": 10.266319478556772,
+      "hunters on its ground": 9.144373079202182,
+      "share of guests": 0.36226751170869564,
+      "warmth per step": 0.013649236680020584,
+      "trait for following": 1.0,
+      "food": 0.002075073654797461,
+      "food as caught": 0.002096590900053399,
+      "warmth": 0.008715313361943386,
+      "members": 1.745039317613658,
+      "hunters": -0.2349046269232781,
+      "guest": -0.07275470753921978,
+      "births": 4.6461945755008014e-05,
+      "deaths": 0.00031317213193506727,
+      "arrivals": 0.041633618654185925,
+      "following": -3.572344933646797e-20,
+      "food and warmth": 0.010790387016740847,
+      "net": -0.0014082400319920581,
+      "food / cost": 0.17010714783783826,
+      "food as caught / cost": 0.1718710549701719,
+      "warmth / cost": 0.7144503497915089,
+      "food and warmth / cost": 0.8845574976293472,
+      "net / cost": -0.11544250237065283
+     },
+     "common": {
+      "steps": 13282508748.0,
+      "fuel": 0.38294884704678833,
+      "spread": 0.05329386031999143,
+      "members around a predator": 10.932123328197639,
+      "hunters on its ground": 9.943494884269283,
+      "share of guests": 0.3458199586498778,
+      "warmth per step": 0.02709084247350761,
+      "trait for following": 1.0,
+      "food": 0.0025100134158874514,
+      "food as caught": 0.002500267524020381,
+      "warmth": 0.008878578616627672,
+      "members": 1.252362010752919,
+      "hunters": -0.27291637595174645,
+      "guest": -0.06998589892396506,
+      "births": 0.00011551945749619055,
+      "deaths": 0.00025560087619722527,
+      "arrivals": 0.029238558490161735,
+      "following": 4.239911809957953e-20,
+      "food and warmth": 0.011388592032515124,
+      "net": -0.0008100350162177812,
+      "food / cost": 0.20576196041243602,
+      "food as caught / cost": 0.20496302690720333,
+      "warmth / cost": 0.7278342539007213,
+      "food and warmth / cost": 0.9335962143131574,
+      "net / cost": -0.06640378568684262
+     }
+    }
+   }
+  },
+  "camps, runs pooled": {
+   "following held fixed at 1, newcomers hunt at home": {
+    "rare": {
+     "colder": {
+      "share of the predator-steps": 0.6712822522544742,
+      "members per camp": 6.304141025488694,
+      "members around a predator": 8.652334742546206,
+      "hunters on its ground": 8.58232055790635,
+      "share of guests": 0.17431899411764465,
+      "prey on the ground": 24.83224305484269,
+      "food caught": 0.1468796239811495,
+      "food from the hunt": 0.14685478315096834,
+      "warmth": 0.0010759020337676255,
+      "fuel trait": 0.017297165528976574,
+      "fuel's cost": 0.00021100167128818405,
+      "balance": -0.0022803164865522153,
+      "births per 1000": 8.114967527775734,
+      "deaths per 1000": 8.473462326512292,
+      "net arrivals per camp per 1000 steps": -9.498921992460717
+     },
+     "warmer": {
+      "share of the predator-steps": 0.32871774774552576,
+      "members per camp": 12.116084067362545,
+      "members around a predator": 12.61946844969488,
+      "hunters on its ground": 9.018367485432421,
+      "share of guests": 0.3535460476095689,
+      "prey on the ground": 21.92418601409231,
+      "food caught": 0.14126141238121304,
+      "food from the hunt": 0.14125532218209857,
+      "warmth": 0.013404687627952966,
+      "fuel trait": 0.1655515550830176,
+      "fuel's cost": 0.002019501677795494,
+      "balance": 0.002640508132256052,
+      "births per 1000": 8.39258058787222,
+      "deaths per 1000": 7.660284571791959,
+      "net arrivals per camp per 1000 steps": 37.28144113145579
+     }
+    },
+    "between": {
+     "colder": {
+      "share of the predator-steps": 0.5594449405915117,
+      "members per camp": 6.43254693085518,
+      "members around a predator": 8.982377759122294,
+      "hunters on its ground": 9.087130715997962,
+      "share of guests": 0.2573963784241247,
+      "prey on the ground": 23.441647553703614,
+      "food caught": 0.13948467107536547,
+      "food from the hunt": 0.13948893187890132,
+      "warmth": 0.005892166786847209,
+      "fuel trait": 0.09834385662613242,
+      "fuel's cost": 0.0011996600295162496,
+      "balance": -0.005818561363767712,
+      "births per 1000": 7.486382476172898,
+      "deaths per 1000": 8.58945674602455,
+      "net arrivals per camp per 1000 steps": -11.587794713825065
+     },
+     "warmer": {
+      "share of the predator-steps": 0.44055505940848827,
+      "members per camp": 12.770401482037256,
+      "members around a predator": 13.028109200876672,
+      "hunters on its ground": 9.584860326818319,
+      "share of guests": 0.35784998525487827,
+      "prey on the ground": 20.55086449413698,
+      "food caught": 0.13355567507583765,
+      "food from the hunt": 0.13351304109885265,
+      "warmth": 0.026675489993430217,
+      "fuel trait": 0.3228285453370928,
+      "fuel's cost": 0.003938065025252157,
+      "balance": 0.006250466067030712,
+      "births per 1000": 8.21978374004063,
+      "deaths per 1000": 6.795764907567423,
+      "net arrivals per camp per 1000 steps": 29.21322730032202
+     }
+    },
+    "common": {
+     "colder": {
+      "share of the predator-steps": 0.3095072029922621,
+      "members per camp": 6.24330434106339,
+      "members around a predator": 8.205316777184303,
+      "hunters on its ground": 10.041230117213944,
+      "share of guests": 0.1948016956437966,
+      "prey on the ground": 20.375215539246252,
+      "food caught": 0.12352448615525503,
+      "food from the hunt": 0.12353250004721071,
+      "warmth": 0.025729774768840127,
+      "fuel trait": 0.4980174922173926,
+      "fuel's cost": 0.006075129651305214,
+      "balance": -0.00681285483525437,
+      "births per 1000": 6.298689416626468,
+      "deaths per 1000": 7.916119746140327,
+      "net arrivals per camp per 1000 steps": -17.230475814891978
+     },
+     "warmer": {
+      "share of the predator-steps": 0.6904927970077379,
+      "members per camp": 13.314705325946743,
+      "members around a predator": 13.377159214129719,
+      "hunters on its ground": 10.888741177872646,
+      "share of guests": 0.2825274610534529,
+      "prey on the ground": 17.719207749500114,
+      "food caught": 0.11519315408268173,
+      "food from the hunt": 0.11519032426620278,
+      "warmth": 0.0441641852941824,
+      "fuel trait": 0.5642571702002411,
+      "fuel's cost": 0.006883162778846148,
+      "balance": 0.0024713467815390385,
+      "births per 1000": 6.960222430169024,
+      "deaths per 1000": 6.234869928773688,
+      "net arrivals per camp per 1000 steps": 16.471226221502636
+     }
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire": {
+    "rare": {
+     "colder": {
+      "share of the predator-steps": 0.6180016364546509,
+      "members per camp": 7.505308749765699,
+      "members around a predator": 8.946478205350683,
+      "hunters on its ground": 8.652193587698996,
+      "share of guests": 0.39646937473782734,
+      "prey on the ground": 24.206553998264095,
+      "food caught": 0.1468807214872312,
+      "food from the hunt": 0.1468677222455817,
+      "warmth": 0.0016114145458310288,
+      "fuel trait": 0.059512584964303374,
+      "fuel's cost": 0.0007259718286855663,
+      "balance": -0.002246835037272832,
+      "births per 1000": 8.292092424484741,
+      "deaths per 1000": 8.401366373511019,
+      "net arrivals per camp per 1000 steps": -35.45716436953932
+     },
+     "warmer": {
+      "share of the predator-steps": 0.38199836354534905,
+      "members per camp": 7.5237986211547705,
+      "members around a predator": 9.007765625227009,
+      "hunters on its ground": 8.667047920989475,
+      "share of guests": 0.39904104028740683,
+      "prey on the ground": 24.169984404614684,
+      "food caught": 0.14668363811306642,
+      "food from the hunt": 0.1466852086584145,
+      "warmth": 0.00617388786116918,
+      "fuel trait": 0.06315445688752658,
+      "fuel's cost": 0.0007703976660362179,
+      "balance": 0.0020886988535474683,
+      "births per 1000": 8.292589240021117,
+      "deaths per 1000": 8.11593924824148,
+      "net arrivals per camp per 1000 steps": 57.50435326831924
+     }
+    },
+    "between": {
+     "colder": {
+      "share of the predator-steps": 0.5493698251228027,
+      "members per camp": 7.998087980641366,
+      "members around a predator": 9.313823963350792,
+      "hunters on its ground": 9.054332569194347,
+      "share of guests": 0.4175799537717397,
+      "prey on the ground": 23.144359433043523,
+      "food caught": 0.14118348920922227,
+      "food from the hunt": 0.14122882828898956,
+      "warmth": 0.006969251456236527,
+      "fuel trait": 0.17938135409747227,
+      "fuel's cost": 0.0021882062381317602,
+      "balance": -0.003990126492905673,
+      "births per 1000": 7.971055437374024,
+      "deaths per 1000": 8.18448970050294,
+      "net arrivals per camp per 1000 steps": -44.45332610053706
+     },
+     "warmer": {
+      "share of the predator-steps": 0.45063017487719725,
+      "members per camp": 8.000418526719777,
+      "members around a predator": 9.366766386488793,
+      "hunters on its ground": 9.057313538716762,
+      "share of guests": 0.4175935198627772,
+      "prey on the ground": 23.138851711371434,
+      "food caught": 0.14122538082890482,
+      "food from the hunt": 0.14119448330201362,
+      "warmth": 0.014631712387156865,
+      "fuel trait": 0.17987086129258856,
+      "fuel's cost": 0.002194177553842655,
+      "balance": 0.003632018135327834,
+      "births per 1000": 7.994777314994386,
+      "deaths per 1000": 7.729619888738802,
+      "net arrivals per camp per 1000 steps": 54.209490229256225
+     }
+    },
+    "common": {
+     "colder": {
+      "share of the predator-steps": 0.3795373527604051,
+      "members per camp": 9.073871056890278,
+      "members around a predator": 10.17400721527787,
+      "hunters on its ground": 10.02299934322563,
+      "share of guests": 0.36357160694676,
+      "prey on the ground": 20.682813593861336,
+      "food caught": 0.12660313007648608,
+      "food from the hunt": 0.12689035913282903,
+      "warmth": 0.02266383719129409,
+      "fuel trait": 0.5128631552471569,
+      "fuel's cost": 0.00625622635789647,
+      "balance": -0.00670203003377334,
+      "births per 1000": 7.185541219641886,
+      "deaths per 1000": 7.573953718107352,
+      "net arrivals per camp per 1000 steps": -53.76582236441652
+     },
+     "warmer": {
+      "share of the predator-steps": 0.6204626472395949,
+      "members per camp": 9.531329371334602,
+      "members around a predator": 10.607491125382463,
+      "hunters on its ground": 10.449640510759323,
+      "share of guests": 0.27430026022825305,
+      "prey on the ground": 19.856105796095857,
+      "food caught": 0.1222124461361092,
+      "food from the hunt": 0.12211393423958525,
+      "warmth": 0.039500095427344686,
+      "fuel trait": 0.6950741140780224,
+      "fuel's cost": 0.008478949888866225,
+      "balance": 0.003135079778063715,
+      "births per 1000": 6.9826046389993,
+      "deaths per 1000": 6.716039274120358,
+      "net arrivals per camp per 1000 steps": 34.546658713003886
+     }
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth": {
+    "rare": {
+     "colder": {
+      "share of the predator-steps": 0.5576798528610063,
+      "members per camp": 6.511962354382948,
+      "members around a predator": 8.012594296058845,
+      "hunters on its ground": 8.707607351554696,
+      "share of guests": 0.30256259999588414,
+      "prey on the ground": 23.070722829467616,
+      "food caught": 0.14425151980159742,
+      "food from the hunt": 0.14424875948847887,
+      "warmth": 0.0034943211455115055,
+      "fuel trait": 0.06788076088437767,
+      "fuel's cost": 0.00082805208581274,
+      "balance": -0.003084971451822356,
+      "births per 1000": 7.7867094130137735,
+      "deaths per 1000": 8.220784687456144,
+      "net arrivals per camp per 1000 steps": -18.1358347903667
+     },
+     "warmer": {
+      "share of the predator-steps": 0.4423201471389937,
+      "members per camp": 11.73069371647339,
+      "members around a predator": 12.176126976865357,
+      "hunters on its ground": 8.837107411017081,
+      "share of guests": 0.44191317407500696,
+      "prey on the ground": 22.590055934348175,
+      "food caught": 0.14253261200102216,
+      "food from the hunt": 0.14253503987097013,
+      "warmth": 0.011883849514753709,
+      "fuel trait": 0.15334731315757802,
+      "fuel's cost": 0.0018706266821345466,
+      "balance": 0.002548262703589299,
+      "births per 1000": 8.368681884962358,
+      "deaths per 1000": 7.826669686316261,
+      "net arrivals per camp per 1000 steps": 41.1905507734078
+     }
+    },
+    "between": {
+     "colder": {
+      "share of the predator-steps": 0.5179073954788986,
+      "members per camp": 6.569594858373743,
+      "members around a predator": 8.059480863090444,
+      "hunters on its ground": 9.067285937296697,
+      "share of guests": 0.291726580977365,
+      "prey on the ground": 22.25935563398855,
+      "food caught": 0.1392388866032671,
+      "food from the hunt": 0.13923261147734334,
+      "warmth": 0.00783477947770256,
+      "fuel trait": 0.1531259706363369,
+      "fuel's cost": 0.0018679266072678998,
+      "balance": -0.004800535652221997,
+      "births per 1000": 7.404567854669194,
+      "deaths per 1000": 8.151591243587161,
+      "net arrivals per camp per 1000 steps": -17.82088147746394
+     },
+     "warmer": {
+      "share of the predator-steps": 0.48209260452110136,
+      "members per camp": 12.36006636209,
+      "members around a predator": 12.624915347364674,
+      "hunters on its ground": 9.219835662558648,
+      "share of guests": 0.4384681588978803,
+      "prey on the ground": 21.76525446858011,
+      "food caught": 0.13727876334327271,
+      "food from the hunt": 0.13728072107845363,
+      "warmth": 0.0197453451605969,
+      "fuel trait": 0.24464397049492667,
+      "fuel's cost": 0.0029843205557888272,
+      "balance": 0.004041745683261707,
+      "births per 1000": 8.19905872261895,
+      "deaths per 1000": 7.395060052151675,
+      "net arrivals per camp per 1000 steps": 36.019115162379556
+     }
+    },
+    "common": {
+     "colder": {
+      "share of the predator-steps": 0.4512486463881304,
+      "members per camp": 6.88719710814337,
+      "members around a predator": 8.29503991629531,
+      "hunters on its ground": 9.857606683992461,
+      "share of guests": 0.2635800922945655,
+      "prey on the ground": 20.45534883582824,
+      "food caught": 0.12807201626429465,
+      "food from the hunt": 0.1280699721765401,
+      "warmth": 0.017636018830669134,
+      "fuel trait": 0.3354584510009454,
+      "fuel's cost": 0.004092132534106174,
+      "balance": -0.008386141526896942,
+      "births per 1000": 6.635489005042331,
+      "deaths per 1000": 8.002072968843805,
+      "net arrivals per camp per 1000 steps": -17.915405083755918
+     },
+     "warmer": {
+      "share of the predator-steps": 0.5487513536118697,
+      "members per camp": 12.993229588039064,
+      "members around a predator": 13.11240397855949,
+      "hunters on its ground": 10.028983291539815,
+      "share of guests": 0.41442104747154584,
+      "prey on the ground": 20.13640616120535,
+      "food caught": 0.12612599420152337,
+      "food from the hunt": 0.1261224951422156,
+      "warmth": 0.03509410448445057,
+      "fuel trait": 0.4233062553684971,
+      "fuel's cost": 0.005163755136635987,
+      "balance": 0.006052844490030191,
+      "births per 1000": 7.733896661778829,
+      "deaths per 1000": 6.608095436264555,
+      "net arrivals per camp per 1000 steps": 27.793391182280597
+     }
+    }
+   }
+  },
+  "died out": {
+   "following held fixed at 1, newcomers hunt at home, from 0": 0,
+   "following held fixed at 1, newcomers hunt at home, from 1": 0,
+   "following held fixed at 1, newcomers hunt at home, random fire, from 0": 0,
+   "following held fixed at 1, newcomers hunt at home, random fire, from 1": 0,
+   "following held fixed at 1, newcomers hunt at home, random birth, from 0": 0,
+   "following held fixed at 1, newcomers hunt at home, random birth, from 1": 0
+  },
+  "measures": {
+   "following held fixed at 1, newcomers hunt at home": {
+    "both starts": {
+     "fuel": 0.546733453357201,
+     "fuel early": 0.5212735442341032,
+     "fuel last fifth": 0.5463605531352298,
+     "move": 1.0,
+     "never": 0.012598531346583893,
+     "camp_mates": 10.785532590277379,
+     "r": 0.09501803969928435,
+     "sorting": 1.6553421676880773,
+     "warmth": 0.8598003938348253,
+     "below_ceiling": 0.4780954613281011,
+     "predators": 1424.09975,
+     "births": 0.006743944966357612,
+     "moves": 0.0021498834801334777,
+     "turned_away": 0.0018174719451078375,
+     "warmer": 0.30591052648069006,
+     "open_warmer": 0.16594090631226338,
+     "closed": 0.29699305555555555,
+     "largest": 14.0,
+     "mover_fuel": 0.5172319866005604,
+     "gain": 0.2700969694388541,
+     "born_away": 0.003317533104075563
+    },
+    "from 0": {
+     "fuel": 0.5459999852250925,
+     "fuel early": 0.49307287830431096,
+     "fuel last fifth": 0.5462648399042229,
+     "move": 1.0,
+     "never": 0.013243436408103904,
+     "camp_mates": 10.783139509988128,
+     "r": 0.09492948796528888,
+     "sorting": 1.6376115728796978,
+     "warmth": 0.8587144362031494,
+     "below_ceiling": 0.48101299781438955,
+     "predators": 1423.732,
+     "births": 0.006746860905154634,
+     "moves": 0.0021562469625325173,
+     "turned_away": 0.0018236675172868678,
+     "warmer": 0.3071902309519058,
+     "open_warmer": 0.16640630166231263,
+     "closed": 0.29714583333333333,
+     "largest": 14.0,
+     "mover_fuel": 0.5158846667232628,
+     "gain": 0.27024808556597024,
+     "born_away": 0.0033180405874458836
+    },
+    "from 1": {
+     "fuel": 0.5474669214893095,
+     "fuel early": 0.5494742101638953,
+     "fuel last fifth": 0.5464562663662366,
+     "move": 1.0,
+     "never": 0.011953626285063888,
+     "camp_mates": 10.78792567056663,
+     "r": 0.09510659143327979,
+     "sorting": 1.6730727624964576,
+     "warmth": 0.8608863514665013,
+     "below_ceiling": 0.4751779248418127,
+     "predators": 1424.4675,
+     "births": 0.006741029027560591,
+     "moves": 0.0021435199977344376,
+     "turned_away": 0.0018112763729288077,
+     "warmer": 0.3046308220094744,
+     "open_warmer": 0.16547551096221413,
+     "closed": 0.29684027777777783,
+     "largest": 14.0,
+     "mover_fuel": 0.5185793064778578,
+     "gain": 0.26994585331173804,
+     "born_away": 0.003317025620705242
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random fire": {
+    "both starts": {
+     "fuel": 0.060886804968240435,
+     "fuel early": 0.061490933899897716,
+     "fuel last fifth": 0.06211196767598274,
+     "move": 1.0,
+     "never": 0.7190370630177522,
+     "camp_mates": 7.961271134376551,
+     "r": 0.1718458911232092,
+     "sorting": 1.1982423126478665,
+     "warmth": 0.07482647503633333,
+     "below_ceiling": 1.0,
+     "predators": 1081.154,
+     "births": 0.008292122109457688,
+     "moves": 0.005845558911027522,
+     "turned_away": 0.00022851658303883895,
+     "warmer": 0.46872175447369635,
+     "open_warmer": 0.4518186815232229,
+     "closed": 0.03592534722222222,
+     "largest": 14.0,
+     "mover_fuel": 0.06142057826498215,
+     "gain": 0.06546761698549461,
+     "born_away": 0.0012320980419243575
+    },
+    "from 0": {
+     "fuel": 0.06104124011407228,
+     "fuel early": 0.062069211287057766,
+     "fuel last fifth": 0.06278054490924628,
+     "move": 1.0,
+     "never": 0.720949561933631,
+     "camp_mates": 7.961729274807236,
+     "r": 0.17221090889557825,
+     "sorting": 1.190797477461132,
+     "warmth": 0.07491590508418194,
+     "below_ceiling": 1.0,
+     "predators": 1081.602,
+     "births": 0.008292438654929016,
+     "moves": 0.005842189953990999,
+     "turned_away": 0.00022846395780209684,
+     "warmer": 0.4682263564161862,
+     "open_warmer": 0.45133584802989796,
+     "closed": 0.03603819444444445,
+     "largest": 14.0,
+     "mover_fuel": 0.061499135982108766,
+     "gain": 0.06544164685169337,
+     "born_away": 0.001232290096305234
+    },
+    "from 1": {
+     "fuel": 0.060732369822408594,
+     "fuel early": 0.06091265651273765,
+     "fuel last fifth": 0.06144339044271918,
+     "move": 1.0,
+     "never": 0.7171245641018732,
+     "camp_mates": 7.960812993945869,
+     "r": 0.17148087335084017,
+     "sorting": 1.2056871478346003,
+     "warmth": 0.07473704498848469,
+     "below_ceiling": 1.0,
+     "predators": 1080.706,
+     "births": 0.008291805563986357,
+     "moves": 0.005848927868064044,
+     "turned_away": 0.00022856920827558105,
+     "warmer": 0.46921715253120644,
+     "open_warmer": 0.4523015150165479,
+     "closed": 0.035812500000000004,
+     "largest": 14.0,
+     "mover_fuel": 0.06134202054785552,
+     "gain": 0.06549358711929586,
+     "born_away": 0.001231905987543481
+    }
+   },
+   "following held fixed at 1, newcomers hunt at home, random birth": {
+    "both starts": {
+     "fuel": 0.2611777694256583,
+     "fuel early": 0.2664560657460872,
+     "fuel last fifth": 0.2628836725828658,
+     "move": 1.0,
+     "never": 0.26060556234351656,
+     "camp_mates": 9.473482363541738,
+     "r": -0.00014056522482901022,
+     "sorting": 0.38630648164302805,
+     "warmth": 0.40869503834710696,
+     "below_ceiling": 0.9679049483073886,
+     "predators": 1263.3325,
+     "births": 0.0075935674690255596,
+     "moves": 0.003978638771893724,
+     "turned_away": 0.0015823553373024012,
+     "warmer": 0.42906148061163113,
+     "open_warmer": 0.3067988374129519,
+     "closed": 0.14903819444444444,
+     "largest": 14.0,
+     "mover_fuel": 0.24809779388407263,
+     "gain": 0.17011420894731583,
+     "born_away": 0.0075472344674954546
+    },
+    "from 0": {
+     "fuel": 0.26706234212585445,
+     "fuel early": 0.263942739982445,
+     "fuel last fifth": 0.2538809800469186,
+     "move": 1.0,
+     "never": 0.25050241042645316,
+     "camp_mates": 9.497566771747556,
+     "r": -0.00012766955536871696,
+     "sorting": 0.38702051438623564,
+     "warmth": 0.41825012060951783,
+     "below_ceiling": 0.9658793823278806,
+     "predators": 1267.232,
+     "births": 0.007576777324358244,
+     "moves": 0.003963938530166454,
+     "turned_away": 0.0016046343703606859,
+     "warmer": 0.4299211326473135,
+     "open_warmer": 0.3058527990547514,
+     "closed": 0.15125347222222224,
+     "largest": 14.0,
+     "mover_fuel": 0.25394635426274165,
+     "gain": 0.17223874439265183,
+     "born_away": 0.007530640494427039
+    },
+    "from 1": {
+     "fuel": 0.25529319672546213,
+     "fuel early": 0.2689693915097294,
+     "fuel last fifth": 0.2718863651188131,
+     "move": 1.0,
+     "never": 0.27070871426057996,
+     "camp_mates": 9.44939795533592,
+     "r": -0.00015346089428930346,
+     "sorting": 0.3855924488998205,
+     "warmth": 0.39913995608469616,
+     "below_ceiling": 0.9699305142868964,
+     "predators": 1259.433,
+     "births": 0.007610357613692877,
+     "moves": 0.003993339013620994,
+     "turned_away": 0.001560076304244116,
+     "warmer": 0.4282018285759488,
+     "open_warmer": 0.3077448757711524,
+     "closed": 0.14682291666666664,
+     "largest": 14.0,
+     "mover_fuel": 0.24224923350540353,
+     "gain": 0.1679896735019799,
+     "born_away": 0.007563828440563867
+    }
+   }
+  },
+  "mean fuel": {
+   "early": {
+    "following held fixed at 1, newcomers hunt at home, from 0": 0.49307287830431096,
+    "following held fixed at 1, newcomers hunt at home, from 1": 0.5494742101638953,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 0": 0.062069211287057766,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 1": 0.06091265651273765,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 0": 0.263942739982445,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 1": 0.2689693915097294
+   },
+   "second half": {
+    "following held fixed at 1, newcomers hunt at home, from 0": 0.5459999852250925,
+    "following held fixed at 1, newcomers hunt at home, from 1": 0.5474669214893095,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 0": 0.06104124011407228,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 1": 0.060732369822408594,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 0": 0.26706234212585445,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 1": 0.25529319672546213
+   },
+   "last fifth": {
+    "following held fixed at 1, newcomers hunt at home, from 0": 0.5462648399042229,
+    "following held fixed at 1, newcomers hunt at home, from 1": 0.5464562663662366,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 0": 0.06278054490924628,
+    "following held fixed at 1, newcomers hunt at home, random fire, from 1": 0.06144339044271918,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 0": 0.2538809800469186,
+    "following held fixed at 1, newcomers hunt at home, random birth, from 1": 0.2718863651188131
+   }
+  }
+ },
+ "cpu hours": 4.218882588671111
+}

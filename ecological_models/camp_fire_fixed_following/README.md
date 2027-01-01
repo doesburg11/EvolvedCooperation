@@ -32,6 +32,12 @@ test gives no framework level.
   helping (20, 19 and 18 of 20 runs) and missed it from nobody helping (13, 14 and 15). None of the three
   registered readings of why (the level, the start, a trait that can change) is made.
 
+**Follow-up (2027-01-01):** the tested setting and its two control worlds were run five times as long in
+[`../camp_fire_random_birth_length`](../camp_fire_random_birth_length/README.md): with newborns in a random camp
+helping was lost in no run over steps 500,001 to 1,000,000 and its level had not fallen by the bars registered there
+(outcome HOLDS), so by those bars this test's miss was not a matter of runs five times too short. What holds helping
+there was not tested.
+
 Thirteen settings, 520 runs: no moves, moves, and moves with the hunt at home (following evolving from 0, as
 before); the hunt at home with following held fixed at 1 (the test), at 0.9, and evolving from a start at 1, each
 with the two control worlds; and following held fixed at 1 with the hunt going along.

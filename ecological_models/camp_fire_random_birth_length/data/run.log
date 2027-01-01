@@ -1,0 +1,134 @@
+2027-01-01 15:15:41 tests
+..................................................................       [100%]
+66 passed in 12.97s
+2027-01-01 15:15:54 start evolve
+2027-01-01 15:24:51 start judge
+HOLDS
+{
+ "reference": {
+  "with random birth helping is again not lost at the bar over rows 21 to 40": true,
+  "holds": true,
+  "lost runs with random birth over rows 21 to 40, from 0 and 1": [
+   1,
+   3
+  ]
+ },
+ "L: what becomes of helping at the longer length, over the second half of the runs": {
+  "in the tested setting helping is kept": true,
+  "with a random fire helping is lost": true,
+  "with random birth helping is lost": false,
+  "with random birth fuel is above the bar for lost in 18 of 20 runs from each start": true,
+  "with random birth fuel over the last fifth is less than 0.05 below that over rows 21 to 40": true,
+  "fuel higher with random birth than with a random fire": true,
+  "with random birth helping holds": true,
+  "kept runs in the tested setting, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with random birth, from 0 and 1": [
+   0,
+   0
+  ],
+  "runs above the bar for lost with random birth, from 0 and 1": [
+   20,
+   20
+  ],
+  "change of fuel with random birth, from 0 and 1": [
+   -0.010061759935526333,
+   0.002916973609083573
+  ]
+ }
+}
+{
+ "rows 21 to 40: in the tested setting helping arises and stays": {
+  "holds": true,
+  "kept runs from 0 and 1": [
+   19,
+   20
+  ]
+ },
+ "rows 21 to 40: with a random fire helping is lost": {
+  "holds": true,
+  "lost runs from 0 and 1": [
+   20,
+   20
+  ]
+ },
+ "with random birth a fall of fuel is shown": {
+  "holds": false,
+  "change from 0 and 1": [
+   -0.010061759935526333,
+   0.002916973609083573
+  ],
+  "p of a fall from 0 and 1": [
+   0.26895087366562953,
+   0.4480204200048514
+  ]
+ },
+ "with random birth a rise of fuel is shown": {
+  "holds": false,
+  "change from 0 and 1": [
+   -0.010061759935526333,
+   0.002916973609083573
+  ],
+  "p of a rise from 0 and 1": [
+   0.7432255532499327,
+   0.5667071856804744
+  ]
+ },
+ "with random birth helping is kept at the bar over the second half": {
+  "holds": false,
+  "kept runs from 0 and 1": [
+   13,
+   8
+  ]
+ },
+ "in the tested setting a fall of fuel is shown": {
+  "holds": false,
+  "change from 0 and 1": [
+   0.05319196159991191,
+   -0.0030179437976587896
+  ],
+  "p of a fall from 0 and 1": [
+   0.9901835836249139,
+   0.143668634176016
+  ]
+ },
+ "fuel lower with random birth than in the tested setting": {
+  "holds": true,
+  "from 0: gap": 0.2789376430992381,
+  "from 0: p": 3.397807564086679e-08,
+  "from 0: shown": true,
+  "from 1: gap": 0.2921737247638474,
+  "from 1: p": 3.397807564086679e-08,
+  "from 1: shown": true
+ },
+ "with random birth more own fuel goes with a lower balance of energy": {
+  "holds": true,
+  "net slope in fuel's costs": {
+   "rare": -0.14493096732222122,
+   "between": -0.11619540718619671,
+   "common": -0.06125684802015076
+  }
+ }
+}
+following held fixed at 1, newcomers hunt at home: second half: kept [20, 20] lost [0, 0] fuel 0.547 moves per 1000 2.150 predators 1424 r 0.0950
+   from 0: fuel per fifth [0.373, 0.548, 0.547, 0.546, 0.546] kept [17, 20, 20, 20, 20] lost [1, 0, 0, 0, 0] rows 21-40 0.493 last fifth 0.546 change 0.053
+      net slope in fuel's costs, rare / between / common: [-0.129, -0.017, 0.02]
+   from 1: fuel per fifth [0.533, 0.546, 0.549, 0.548, 0.546] kept [20, 20, 20, 20, 20] lost [0, 0, 0, 0, 0] rows 21-40 0.549 last fifth 0.546 change -0.003
+      net slope in fuel's costs, rare / between / common: [nan, -0.04, 0.012]
+following held fixed at 1, newcomers hunt at home, random fire: second half: kept [0, 0] lost [20, 20] fuel 0.061 moves per 1000 5.846 predators 1081 r 0.1718
+   from 0: fuel per fifth [0.06, 0.061, 0.063, 0.059, 0.063] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.062 last fifth 0.063 change 0.001
+      net slope in fuel's costs, rare / between / common: [-0.411, -0.457, nan]
+   from 1: fuel per fifth [0.079, 0.059, 0.06, 0.061, 0.061] kept [0, 0, 0, 0, 0] lost [20, 20, 20, 20, 20] rows 21-40 0.061 last fifth 0.061 change 0.001
+      net slope in fuel's costs, rare / between / common: [-0.411, -0.436, -0.523]
+following held fixed at 1, newcomers hunt at home, random birth: second half: kept [13, 8] lost [0, 0] fuel 0.261 moves per 1000 3.979 predators 1263 r -0.0001
+   from 0: fuel per fifth [0.231, 0.237, 0.298, 0.252, 0.254] kept [9, 8, 15, 10, 12] lost [3, 5, 2, 3, 0] rows 21-40 0.264 last fifth 0.254 change -0.010
+      net slope in fuel's costs, rare / between / common: [-0.145, -0.117, -0.055]
+   from 1: fuel per fifth [0.267, 0.275, 0.285, 0.229, 0.272] kept [12, 8, 11, 8, 12] lost [1, 2, 1, 4, 1] rows 21-40 0.269 last fifth 0.272 change 0.003
+      net slope in fuel's costs, rare / between / common: [-0.145, -0.115, -0.066]
+2027-01-01 15:24:51 finished
