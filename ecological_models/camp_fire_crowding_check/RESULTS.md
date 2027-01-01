@@ -36,7 +36,8 @@ once, so it left no verdict (`data/judge.started`, no `data/judge.json`). The am
 (above the 9 parts in 100 million that rounding can reach in a run of this length), with those five sums required to
 be the same to the last digit, and with its own marker and output. No registered file changed. The amended stage and
 the runs on file were fixed by hash and committed (`00aaa54`, `amended_hash.txt`: `063a5aaf1c824ae0`) before it ran,
-at 02:14:56. It ran once. Its output: `data/judge_amended.json`. A recount from `data/evolve.jsonl` by a separate
+at 02:14:56, and the amendment was reviewed by Codex before that ([PREREG.md](PREREG.md), "Review of the
+amendment"). It ran once. Its output: `data/judge_amended.json`. A recount from `data/evolve.jsonl` by a separate
 script that uses none of the module's code agrees with that file on the verdict, the counts of runs kept and lost,
 the counts per part of the pattern and the outcome of every test.
 
@@ -308,3 +309,6 @@ or the outcome of a test outside it. Its corrections, all taken over:
 Targeted re-review of the corrections: three small points left, fixed (the wording of the arrivals slope, as above;
 the note on rounding under the table of slopes; the ratios of the food slope to the members slope are losses and now
 say so).
+
+A wording review of the site text for this check (Codex, gpt-reserve) asked that this file name the review of the
+amendment, which PREREG.md records; it is now named under "The deviation".
