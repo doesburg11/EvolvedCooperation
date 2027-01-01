@@ -10,10 +10,16 @@ others, so that a helper loses in food what it saves in warmth. This check adds 
 were run before and counts, for every predator in every step, what goes together with its own fuel: the food its
 hunt brings, the warmth it gets, the members of its camp and who moved in and out.
 
-**Status (2027-01-01): registered, not run yet.** Registration, with the tests, the forecast and the Codex reviews:
+**Status (2027-01-01): the 280 registered runs are made; no verdict yet.** The registered verdict stage stopped at
+one of its own checks of the data, over a margin of rounding (two sums of the same numbers, added in another order,
+differ by 1.12 parts in a billion in one run; 1 was allowed), and gave no verdict. An amended stage
+([`judge_amended.py`](judge_amended.py)) with that margin wider and the counts checked to the last digit is fixed and
+reviewed, and has not run. Registration, with the tests, the forecast, the amendment and the Codex reviews:
 [PREREG.md](PREREG.md). This check gives no framework level, and it can support an explanation, not prove one.
 
 - [`world.py`](world.py): the world of [`../camp_fire_random_moves`](../camp_fire_random_moves/world.py) with more
   counting; its rows equal that world's for the same settings and seed.
 - [`run_crowding.py`](run_crowding.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.
-- [`tests/`](tests): 126 tests.
+- [`judge_amended.py`](judge_amended.py), [`amended_hash.txt`](amended_hash.txt): the amended verdict stage, and the
+  hash that fixes it and the runs on file.
+- [`tests/`](tests): 145 tests.

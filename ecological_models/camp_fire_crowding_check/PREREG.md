@@ -6,6 +6,12 @@ user on 2027-01-01 ("do the crowding check in the camp fire model"). Reopens the
 since the travel cost test of 2027-01-01) for this one check (PredPreyGrass CLAUDE.md section 3, point 8). One
 attempt, hard stop after it.
 
+**Amended 2027-01-01 after the registered runs and a limited look at the figures of one check, before any registered
+slope, count of runs or verdict was reckoned or seen** (section "Amendment after the runs" at the end). **The
+registered verdict stage gave no verdict:** it stopped at one of its own checks, over a margin of rounding. A verdict
+is given by an amended stage in which that margin is wider and the counts are checked to the last digit; it is
+reported as the verdict of the amended stage. The registered tests, bars, arms and runs are unchanged.
+
 **Duration and chance first.** About 1 CPU-hour, about 3 minutes on 30 workers. Chance that the check is **PASSED**
 (with hunting on the own ground and moves to warmer camps: in at least 18 of 20 runs from each start helping is lost
 and, among predators of the same step, those with more fuel sit in camps that more predators moved into, that hold
@@ -365,3 +371,129 @@ points of wording, all handled before registration:
 - **LOW:** the slope's weighting by the predators and the spread of fuel of a step is stated; "newcomers bring no
   fuel" is now "newcomers with little fuel"; no catch with less than one prey on the ground is stated; the two
   slopes of arrivals seen before registration are said to be of the registered kind.
+
+## Amendment after the runs (2027-01-01)
+
+Written after the registered runs and after a limited look at the figures of one check (listed below), before any
+registered slope, count of runs or verdict was reckoned or seen. It is a change made with some of the data in view,
+so the verdict it leads to is not that of a fully blind, unamended registration, and is reported that way.
+
+**What happened.** The 280 registered runs were made with the registered code (hash `7bc3e0d5bd594e44`, 01:58 to
+02:01, 1.60 CPU-hours; `data/evolve.jsonl`). The registered verdict stage then stopped at one of its own checks on the
+runs on file, with "a run's tallies do not agree", before it reckoned a single slope. It wrote no verdict, and its
+process ended (the unit was inactive at 02:01). By this registration a stage starts once, so **the registered verdict
+stage has given no verdict and cannot give one.**
+
+**Why it stopped.** The world keeps two tallies of the same predator-steps: one adds the numbers of a step up first
+and then adds the step to the total, the other adds every number straight to a total per state and class of camp.
+The check asks that the two agree to 1 part in a billion of the sum (`close` in `run_crowding.py`; for a sum below 1,
+to 1 part in a billion of 1). I chose that margin from the tests' short runs. A registered run adds about 250 million
+numbers (200 to 292 million predator-steps per run).
+
+- In one run of the 280 (49 grounds, from everybody helping, run 13; an arm outside the verdict) the two sums of the
+  fuel trait over the steps where helping was common differ by 0.15 on 134 million: 1.12 parts in a billion. That is
+  the only pair over the margin.
+- It is the end of a smooth spread, not a run apart: over the 840 pairs of fuel sums (280 runs, three states), 138
+  differ by more than 0.1 part in a billion and 38 by more than 0.5. Warmth goes up to 0.52 parts in a billion. The
+  food to expect from the hunt stays below 0.002 parts in a billion.
+- Every sum of whole numbers (predator-steps, members, births, deaths, food caught) is the same in both tallies in
+  all 280 runs, to the last digit, and so are the moves (those that left, those that came) and the camps counted.
+- On made-up numbers the two orders of adding alone can give such differences: 1,300 numbers per step for 200,000
+  steps differ by 4.0 parts in a billion when one value is repeated, by 2.0 with five values repeated, and by 0.001
+  when all values differ. Repeated values can make the rounding drift one way; they need not. In the runs many
+  predators carry the same fuel trait to the last digit (one lineage) or get the same warmth (the ceiling), which
+  fits the larger differences for fuel and warmth, but the made-up numbers do not show that this is what happened in
+  the registered run.
+- The bound. Adding n numbers of one sign one by one, in floating point with 53 binary digits, is off by at most
+  g = n u / (1 - n u) of their sum, with u = 2^-53. A run has at most n = 144 camps x 14 places x 200,000 steps =
+  403.2 million predator-steps, so g is at most 4.48 parts in 100 million for the tally that adds one by one (the
+  other tally adds at most 2,016 numbers per step and then 200,000 steps, far fewer in a row). Two tallies, set
+  against the larger of the two sums as found: at most 2 g / (1 - g) = 8.95 parts in 100 million.
+
+So the differences found are in line with rounding, and the registered margin lay below what rounding can do in a run
+of this length. No count differs. That does not rule out every fault in the tallies: a fault that moved a sum of
+fuel, food to expect or warmth by less than the new margin would pass. No run was made again.
+
+**The amendment.** [`judge_amended.py`](judge_amended.py) runs the registered verdict stage with four helpers
+replaced, and changes no registered file (the registered hash stays `7bc3e0d5bd594e44`):
+
+1. `close`: the margin is 1 part in 10 million of the sum (1e-7; for a sum below 1, of 1) instead of 1 part in a
+   billion (1e-9). It is taken from the bound above (8.95 parts in 100 million), not from the runs: I knew by then
+   that a margin of 2 parts in a billion would already have let the stage go on.
+2. `tallies_agree`: the registered check, and on top of it the five sums of whole numbers (predator-steps, food
+   caught, members, births, deaths) must be the same in both tallies to the last digit, because adding whole numbers
+   in another order changes nothing. They are named in the code, not told from their values.
+3. `start`: the registered checks on the code and on the runs; that the registered stage did start and left no
+   verdict; and that `judge_amended.py` and `data/evolve.jsonl` are the files fixed before this stage ran
+   (`amended_hash.txt`, below). The stage has its own marker and starts once, whatever happens to it afterwards.
+4. `finish`: the result goes to `data/judge_amended.json`, which names the amendment. Before it is written the hash
+   of the two files is reckoned again, after the runs were read; if a file changed meanwhile, no verdict is written.
+
+So the check is **wider** for three pairs of sums per state (fuel, the food to expect from the hunt, warmth: from
+1e-9 to 1e-7) and **narrower** for the five counts (from 1e-9 to none). It is a relaxation of a check of the data for
+those three sums. Every other check on the runs, every sum, the registered tests, the bars, the tests outside the
+verdict and the rule for the verdict are the registered code, called unchanged. The margin takes no part in any
+slope, count or test: it only decides whether the stage goes on.
+
+**Fixed before the amended stage runs.** `amended_hash.txt` holds one hash over `judge_amended.py` and over
+`data/evolve.jsonl` (first 16 hex digits of the SHA-256 of the two files one after the other); the stage refuses
+other files. The hash is `063a5aaf1c824ae0`; the commit that holds it is named in RESULTS.md. SHA-256 of the two
+files alone: `data/evolve.jsonl` `71be2f824a245df6e21b899fc310498090db0fc60d9c83e52966b9ace5ed4e2f`,
+`judge_amended.py` `95e88c9465859dc93dd2dbe66c80c672348a4ebb0bf21d87250cb9408f8ff342`.
+
+**If the amended stage stops.** Then the check ends without a verdict. No second amendment follows without the user.
+
+**How the verdict is reported**, wherever it is named: the registered verdict stage gave no verdict (it stopped at a
+check of the data); the amended stage gave its verdict on the registered runs, with the registered tests and bars,
+after a change to the margin of one check that was made with a limited view of the data.
+
+**What was seen before this amendment was written.** A look at figures of the check, not at the registered
+statistics, but it is a look at the data all the same:
+
+- the run log (tests, the two stage lines, warnings of the kind "mean of empty slice", the refusal);
+- from two scripts of mine that read the tallies of `data/evolve.jsonl`: how many runs fail which part of the check;
+  the differences between the two tallies per sum, and their spread over the runs; the run over the margin (its arm,
+  start, number, seed, the state "common", its 288 million predator-steps in that state and a difference of 0.15,
+  from which the sum of fuel follows; no run has more than 292 million predator-steps, so in this one run, outside
+  the verdict, most predator-steps fell where helping was common); and the smallest, median and largest number of
+  predator-steps per run;
+- the registered checks on the runs (`check_runs`, which returns nothing but a refusal), tried with margins of 1e-9,
+  2e-9 and 1e-7 and with the amended checks: they refuse at 1e-9 and pass with the others.
+
+No fuel level of any other run, no slope, no count of runs per test and no part of the verdict was reckoned or
+printed.
+
+**Tests.** `tests/test_amended.py` (19 tests): the two margins and the bound; the counts must be the same to the last
+digit; on made-up runs with a difference of 1.12 parts in a billion the registered stage stops, and the amended stage
+gives the verdict and the tests that the registered stage gives on the same runs without that difference, for one
+made-up case that passes and one that does not, with every part of the table the same but the warmer-against-colder
+figures of the one arm whose tally was moved; a difference of 2 parts in 10 million stops the amended stage too; a
+count that is off stops it; it starts only after the registered stage started and left no verdict, only once, only
+with the registered code and only with the files fixed beforehand; and runs that change while it runs give no
+verdict.
+
+Run (repo root):
+
+```bash
+./.conda/bin/python -m ecological_models.camp_fire_crowding_check.judge_amended
+```
+
+### Review of the amendment (Codex, gpt-6.3-astra, medium, 2027-01-01, before the amended stage ran)
+
+Full review of the first version: the change of the margin is defensible and nothing in the code changes the
+registered rule for the verdict. Six points, all taken over above: the amended stage had no hash of its own and no
+digest of the runs (now `amended_hash.txt`); the marker shows that the registered stage started, not that it stopped
+(now said so; the unit had ended); the bound is now given as g = n u / (1 - n u), and "the margin was the fault, not
+the counting" became "in line with rounding", with what that does not rule out; telling counts from their values
+could refuse a fair pair and let an unfair count pass (now the five counts are named and must be the same to the last
+digit); "before any result was seen" was too strong (now: after a limited look at the figures of one check, and said
+to be a change made with some of the data in view); the test did not cover the whole table (now it covers every part
+but the figures of the one arm whose tally was moved, for a made-up case that passes and one that does not). Also
+added on its advice: what the wider check lets through, that a margin of 2e-9 would already have passed, what
+happens if the amended stage stops, and how the verdict is named.
+
+Targeted re-review of the fixes: the earlier findings are resolved and the exact check of the counts is correct
+(whole numbers below 2^53 add up the same in any order). Three points left, fixed: the hash was checked at the start
+only, so a file that changed while the stage ran could have gone unnoticed (now reckoned again before the result is
+written); "common nearly throughout" said more than predator-steps show (reworded); one test name still said
+"stopped" (renamed).

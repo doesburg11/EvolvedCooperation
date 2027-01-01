@@ -1,0 +1,60 @@
+2027-01-01 01:57:43 tests
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed in 29.99s
+2027-01-01 01:58:13 start evolve
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+2027-01-01 02:01:36 start judge
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_crowding_check/run_crowding.py", line 539, in <module>
+    {"evolve": evolve, "judge": judge}[sys.argv[1]]()
+  File "/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_crowding_check/run_crowding.py", line 512, in judge
+    check_runs(ev)
+  File "/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_crowding_check/run_crowding.py", line 283, in check_runs
+    need(all(tallies_agree(r) for r in ev), "a run's tallies do not agree")
+  File "/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_crowding_check/run_crowding.py", line 72, in need
+    raise RuntimeError(message)
+RuntimeError: a run's tallies do not agree
