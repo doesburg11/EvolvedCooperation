@@ -44,3 +44,7 @@ realistic. Results: [RESULTS.md](RESULTS.md); registration, with the tests, the 
 - [`run_home.py`](run_home.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.
 - [`tests/`](tests): 138 tests.
 - [`data/`](data): every run (`evolve.jsonl`), the verdict and its tables (`judge.json`) and the log.
+
+**Follow-up (2027-01-01):** [`../camp_fire_warmth_at_home`](../camp_fire_warmth_at_home/README.md) changed what this
+test left as it was, the warmth a newcomer gets from the fire. Not passed: see its
+[RESULTS.md](../camp_fire_warmth_at_home/RESULTS.md).
