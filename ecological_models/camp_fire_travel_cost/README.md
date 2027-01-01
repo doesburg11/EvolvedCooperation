@@ -13,13 +13,22 @@ stays while predators still move as often as they did when moving was free. A se
 evolve a bar for the warmth a move must gain, is run next to the screen's follower. Everything is run at the fuel
 cost of 1.90 with hunting on the own ground, both controls included.
 
-**Status (2027-01-01): REGISTERED, not yet run.** Forecast: PASSED about 17% (the bar for "predators still move" is
-strict); some price brings helping back, whatever moving is left, about 78%. Registration, with the forecast and
-the Codex reviews: [PREREG.md](PREREG.md). This test gives no framework level.
+**Status (2027-01-01): NOT PASSED, closed.** With hunting on the own ground, no price on a move among the five
+tested brought helping back. Up to the upkeep of 8 steps helping was lost as with free moves (fuel at most 0.15 in at
+least 19 of 20 runs from each start; with no moves it stayed in 20 of 20 from each start, fuel 0.51). At the upkeep
+of 16 steps it never arose from nobody helping (0 of 20 runs); from everybody helping 9 of 20 runs met the bar over
+the second half and only 6 were above it at the last row, so lasting is not shown there. Up to 8 steps the price
+lowered the rate of moves little (to 91 to 99% of the free rate) and the evolved trait for following stayed at 0.56
+or above (0.65 with free moves); at 16 steps moves fell to 82% and 63% and the trait to 0.39. Followers that can
+evolve a bar for the warmth a move must gain also missed the bars (at 16 steps: 2 and 16 of 20 runs, 18 needed).
+One reading after the run, not tested: with free moves a predator moved about once in 17 lives, so the price was a
+small cost averaged over a life. Higher prices were not run; the price is flat and set by hand. No port and no
+further step is proposed; more needs the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast
+and the Codex reviews: [PREREG.md](PREREG.md). This test gives no framework level.
 
 - [`world.py`](world.py): the world of [`../camp_fire_join_limit`](../camp_fire_join_limit/world.py) with a price on
   a move and choosy followers as two settings and two more counting columns; with both off its rows equal that
   world's.
 - [`run_cost.py`](run_cost.py), [`run_all.sh`](run_all.sh): the registered runs and the verdict.
 - [`tests/`](tests): 103 tests.
-- [`data/`](data): every run, the verdict (`judge.json`) and the log, once the run is made.
+- [`data/`](data): every run, the verdict (`judge.json`) and the log.

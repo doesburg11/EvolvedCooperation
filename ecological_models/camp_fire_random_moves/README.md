@@ -25,6 +25,10 @@ The chance of a random move is set by hand and does not evolve. No port and no f
 the user. Results: [RESULTS.md](RESULTS.md); registration, with the forecast and the Codex reviews:
 [PREREG.md](PREREG.md). This test gives no framework level.
 
+**Follow-up (2027-01-01):** one more test, approved by the user, put a price in energy on a move to a warmer camp
+([`../camp_fire_travel_cost`](../camp_fire_travel_cost/README.md)): not passed. No price up to the upkeep of 16 steps
+brought helping back on the own ground, and up to 8 steps the price lowered the rate of moves little.
+
 - [`world.py`](world.py): the world of [`../camp_fire_join_limit`](../camp_fire_join_limit/world.py) with random
   moves and landing at random as two settings and three more counting columns; with both off its rows equal that
   world's.

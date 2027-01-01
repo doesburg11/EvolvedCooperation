@@ -1,0 +1,1902 @@
+{
+ "stage": "judge",
+ "hash": "987db9ea05695cf3",
+ "began": "2027-01-01 00:53:10",
+ "ended": "2027-01-01 00:53:10",
+ "verdict": "NOT PASSED",
+ "tests": {
+  "reference": {
+   "without moves helping arises and stays": true,
+   "with free moves helping is lost": true,
+   "fuel lower with free moves than with no moves": true,
+   "holds": true
+  },
+  "T: at some price helping arises and stays while predators still move": {
+   "holds": false,
+   "prices at which it holds": []
+  }
+ },
+ "tests outside the verdict": {
+  "1 a price brings helping back, whatever moving is left": {
+   "price": null,
+   "holds": false
+  },
+  "2 choosy followers": {
+   "with free moves helping is lost": true,
+   "helping is back at the price that brings it back with the screen's followers": null,
+   "lowest price that brings helping back": null,
+   "at some price helping arises and stays while predators still move": false
+  },
+  "3 following is kept at the price that brings helping back": {
+   "price": null,
+   "holds": null
+  }
+ },
+ "fuel cost": 1.897564207580674,
+ "prices": {
+  "1": 0.15,
+  "2": 0.3,
+  "4": 0.6,
+  "8": 1.2,
+  "16": 2.4
+ },
+ "hunting range": 0,
+ "looking range": 3,
+ "table": {
+  "checks": {
+   "no moves": {
+    "holds": true,
+    "checks": {
+     "1 arises": true,
+     "2 kept": true,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": true,
+    "kept runs from 0 and 1": [
+     20,
+     20
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "free moves": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "moves cost 1": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "moves cost 2": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "moves cost 4": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "moves cost 8": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   },
+   "moves cost 16": {
+    "holds": false,
+    "checks": {
+     "1 arises": false,
+     "2 kept": false,
+     "3 lost, random fire": true,
+     "4 lost, random birth": true
+    },
+    "own arm keeps helping": false,
+    "kept runs from 0 and 1": [
+     0,
+     9
+    ],
+    "lost runs from 0 and 1": {
+     "random fire": [
+      20,
+      20
+     ],
+     "random birth": [
+      20,
+      20
+     ]
+    }
+   }
+  },
+  "kept runs from 0 and 1": {
+   "own, no moves": [
+    20,
+    20
+   ],
+   "own, free moves": [
+    0,
+    0
+   ],
+   "own, moves cost 1": [
+    0,
+    0
+   ],
+   "own, moves cost 2": [
+    0,
+    0
+   ],
+   "own, moves cost 4": [
+    0,
+    0
+   ],
+   "own, moves cost 8": [
+    0,
+    0
+   ],
+   "own, moves cost 16": [
+    0,
+    9
+   ],
+   "own, choosy, free moves": [
+    0,
+    0
+   ],
+   "own, choosy, moves cost 1": [
+    0,
+    0
+   ],
+   "own, choosy, moves cost 2": [
+    0,
+    0
+   ],
+   "own, choosy, moves cost 4": [
+    0,
+    0
+   ],
+   "own, choosy, moves cost 8": [
+    0,
+    1
+   ],
+   "own, choosy, moves cost 16": [
+    2,
+    16
+   ]
+  },
+  "lost runs from 0 and 1": {
+   "own, no moves": [
+    0,
+    0
+   ],
+   "own, free moves": [
+    20,
+    20
+   ],
+   "own, moves cost 1": [
+    20,
+    20
+   ],
+   "own, moves cost 2": [
+    20,
+    20
+   ],
+   "own, moves cost 4": [
+    20,
+    20
+   ],
+   "own, moves cost 8": [
+    20,
+    19
+   ],
+   "own, moves cost 16": [
+    20,
+    11
+   ],
+   "own, choosy, free moves": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 1": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 2": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 4": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 8": [
+    20,
+    19
+   ],
+   "own, choosy, moves cost 16": [
+    18,
+    4
+   ]
+  },
+  "following kept, runs from 0 and 1": {
+   "own, no moves": [
+    0,
+    0
+   ],
+   "own, free moves": [
+    20,
+    20
+   ],
+   "own, moves cost 1": [
+    20,
+    20
+   ],
+   "own, moves cost 2": [
+    20,
+    20
+   ],
+   "own, moves cost 4": [
+    20,
+    20
+   ],
+   "own, moves cost 8": [
+    20,
+    20
+   ],
+   "own, moves cost 16": [
+    20,
+    11
+   ],
+   "own, choosy, free moves": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 1": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 2": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 4": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 8": [
+    20,
+    20
+   ],
+   "own, choosy, moves cost 16": [
+    19,
+    16
+   ]
+  },
+  "moving": {
+   "own, no moves": {
+    "second half, from 0 and 1": [
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "peak": 0.0,
+    "from 0 and 1": [
+     0.0,
+     0.0
+    ]
+   },
+   "own, free moves": {
+    "second half, from 0 and 1": [
+     0.000490742763164247,
+     0.0004775585925543433
+    ],
+    "mean": 0.00047519955043622144,
+    "peak": 0.0008722476763716834,
+    "from 0 and 1": [
+     0.00046631244010761857,
+     0.00048408666076482426
+    ]
+   },
+   "own, moves cost 1": {
+    "second half, from 0 and 1": [
+     0.0004828119947868742,
+     0.0004739250324679296
+    ],
+    "mean": 0.000466434720483257,
+    "peak": 0.0009257725072574312,
+    "from 0 and 1": [
+     0.00046098863844283816,
+     0.0004718808025236757
+    ]
+   },
+   "own, moves cost 2": {
+    "second half, from 0 and 1": [
+     0.0004719963036931972,
+     0.0004730774615967585
+    ],
+    "mean": 0.0004606969173479535,
+    "peak": 0.0007216777934391253,
+    "from 0 and 1": [
+     0.0004538647455946919,
+     0.00046752908910121507
+    ]
+   },
+   "own, moves cost 4": {
+    "second half, from 0 and 1": [
+     0.00046056887072336067,
+     0.00046264549192712254
+    ],
+    "mean": 0.00044729045571864195,
+    "peak": 0.0007135743614984636,
+    "from 0 and 1": [
+     0.0004386259476861583,
+     0.0004559549637511257
+    ]
+   },
+   "own, moves cost 8": {
+    "second half, from 0 and 1": [
+     0.0004502050912916467,
+     0.00043417571401733286
+    ],
+    "mean": 0.0004182815204793036,
+    "peak": 0.0005616939292020465,
+    "from 0 and 1": [
+     0.00042804057642278795,
+     0.0004085224645358193
+    ]
+   },
+   "own, moves cost 16": {
+    "second half, from 0 and 1": [
+     0.0004002853769603014,
+     0.00030072569134671106
+    ],
+    "mean": 0.0003214797798376045,
+    "peak": 0.0004336781315789935,
+    "from 0 and 1": [
+     0.00037696540177678274,
+     0.00026599415789842624
+    ]
+   },
+   "own, choosy, free moves": {
+    "second half, from 0 and 1": [
+     0.00035467969693948957,
+     0.00035290681032043884
+    ],
+    "mean": 0.0003490799194988824,
+    "peak": 0.0007034537572884913,
+    "from 0 and 1": [
+     0.0003395523563094581,
+     0.0003586074826883067
+    ]
+   },
+   "own, choosy, moves cost 1": {
+    "second half, from 0 and 1": [
+     0.0003372127029205216,
+     0.0003482945710775493
+    ],
+    "mean": 0.00034326716408320397,
+    "peak": 0.0007831514088163998,
+    "from 0 and 1": [
+     0.0003306459146769405,
+     0.00035588841348946744
+    ]
+   },
+   "own, choosy, moves cost 2": {
+    "second half, from 0 and 1": [
+     0.0003391280442644947,
+     0.000342689988670317
+    ],
+    "mean": 0.00033686167085322934,
+    "peak": 0.0006773481640877655,
+    "from 0 and 1": [
+     0.00032723419743832207,
+     0.00034648914426813656
+    ]
+   },
+   "own, choosy, moves cost 4": {
+    "second half, from 0 and 1": [
+     0.00032756637991378766,
+     0.0003317525427532349
+    ],
+    "mean": 0.00032201271804294557,
+    "peak": 0.0005336165124095529,
+    "from 0 and 1": [
+     0.00031471013702356556,
+     0.00032931529906232563
+    ]
+   },
+   "own, choosy, moves cost 8": {
+    "second half, from 0 and 1": [
+     0.00028833921393752506,
+     0.0002785378351459587
+    ],
+    "mean": 0.0002772099323566314,
+    "peak": 0.00040123740997216216,
+    "from 0 and 1": [
+     0.0002838673652490206,
+     0.0002705524994642423
+    ]
+   },
+   "own, choosy, moves cost 16": {
+    "second half, from 0 and 1": [
+     0.00018319678375611619,
+     8.27235539963693e-05
+    ],
+    "mean": 0.00013931011061578147,
+    "peak": 0.00024126959431171896,
+    "from 0 and 1": [
+     0.00019046576462085186,
+     8.81544566107111e-05
+    ]
+   }
+  },
+  "fuel lower with free moves than with no moves": {
+   "from 0": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.006754759070549619,
+    "mean high": 0.5096848783144134,
+    "gap": 0.5029301192438639,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "from 1": {
+    "runs": [
+     20,
+     20
+    ],
+    "mean low": 0.005957715093664202,
+    "mean high": 0.5151823865095916,
+    "gap": 0.5092246714159274,
+    "p": 3.397807564086679e-08,
+    "shown": true
+   },
+   "shown": true
+  },
+  "at each price": {
+   "1": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.0004828119947868742,
+     0.0004739250324679296
+    ],
+    "moves made as a share of the free rate": [
+     0.9838392555679554,
+     0.9923913837106799
+    ]
+   },
+   "2": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.0004719963036931972,
+     0.0004730774615967585
+    ],
+    "moves made as a share of the free rate": [
+     0.961799824922175,
+     0.9906165839596428
+    ]
+   },
+   "4": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.00046056887072336067,
+     0.00046264549192712254
+    ],
+    "moves made as a share of the free rate": [
+     0.9385138310622678,
+     0.9687722075160363
+    ]
+   },
+   "8": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.0004502050912916467,
+     0.00043417571401733286
+    ],
+    "moves made as a share of the free rate": [
+     0.9173952732156078,
+     0.909156951181705
+    ]
+   },
+   "16": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     9
+    ],
+    "moves made from 0 and 1": [
+     0.0004002853769603014,
+     0.00030072569134671106
+    ],
+    "moves made as a share of the free rate": [
+     0.8156725009642773,
+     0.6297147534048196
+    ]
+   }
+  },
+  "at each price, choosy followers": {
+   "1": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.0003372127029205216,
+     0.0003482945710775493
+    ],
+    "moves made as a share of the free rate": [
+     0.6871475816499399,
+     0.7293232212922972
+    ]
+   },
+   "2": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.0003391280442644947,
+     0.000342689988670317
+    ],
+    "moves made as a share of the free rate": [
+     0.69105052528506,
+     0.7175873160136281
+    ]
+   },
+   "4": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     0
+    ],
+    "moves made from 0 and 1": [
+     0.00032756637991378766,
+     0.0003317525427532349
+    ],
+    "moves made as a share of the free rate": [
+     0.6674910044555343,
+     0.694684480450393
+    ]
+   },
+   "8": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     0,
+     1
+    ],
+    "moves made from 0 and 1": [
+     0.00028833921393752506,
+     0.0002785378351459587
+    ],
+    "moves made as a share of the free rate": [
+     0.587556731511129,
+     0.5832537399361373
+    ]
+   },
+   "16": {
+    "helping arises and stays": false,
+    "fuel higher than with free moves": false,
+    "predators still move": false,
+    "helping is back": false,
+    "holds": false,
+    "kept runs from 0 and 1": [
+     2,
+     16
+    ],
+    "moves made from 0 and 1": [
+     0.00018319678375611619,
+     8.27235539963693e-05
+    ],
+    "moves made as a share of the free rate": [
+     0.3733051152397777,
+     0.17322178950629152
+    ]
+   }
+  },
+  "price that brings helping back": null,
+  "fuel lower than with no moves": {
+   "own, free moves": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006754759070549619,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5029301192438639,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.005957715093664202,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5092246714159274,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, moves cost 1": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006432839814060398,
+     "mean high": 0.5096848783144134,
+     "gap": 0.503252038500353,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006578019714341209,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5086043667952503,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, moves cost 2": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006507071908127031,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5031778064062864,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006608671543826489,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5085737149657651,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, moves cost 4": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.006867401392793683,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5028174769216197,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.007059023838329534,
+     "mean high": 0.5151823865095916,
+     "gap": 0.508123362671262,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, moves cost 8": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.007338700549072881,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5023461777653405,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.019215509557935558,
+     "mean high": 0.5151823865095916,
+     "gap": 0.49596687695165603,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, moves cost 16": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.00991858357671227,
+     "mean high": 0.5096848783144134,
+     "gap": 0.4997662947377012,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.20970421988939753,
+     "mean high": 0.5151823865095916,
+     "gap": 0.30547816662019406,
+     "p": 2.6134426613428786e-07,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, free moves": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.007773732226612399,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5019111460878011,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.007911692596886712,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5072706939127049,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, moves cost 1": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.008159378221989255,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5015255000924241,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.008420569995026068,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5067618165145655,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, moves cost 2": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.008111486040166272,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5015733922742471,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.008189848478296138,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5069925380312954,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, moves cost 4": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.00913565022661183,
+     "mean high": 0.5096848783144134,
+     "gap": 0.5005492280878017,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.00887007280918256,
+     "mean high": 0.5151823865095916,
+     "gap": 0.5063123137004091,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, moves cost 8": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.011781295212630494,
+     "mean high": 0.5096848783144134,
+     "gap": 0.49790358310178295,
+     "p": 3.397807564086679e-08,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.03872250361229959,
+     "mean high": 0.5151823865095916,
+     "gap": 0.476459882897292,
+     "p": 3.9490168333373314e-08,
+     "shown": true
+    },
+    "shown": true
+   },
+   "own, choosy, moves cost 16": {
+    "from 0": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.07890885681126628,
+     "mean high": 0.5096848783144134,
+     "gap": 0.4307760215031472,
+     "p": 5.236370832603736e-07,
+     "shown": true
+    },
+    "from 1": {
+     "runs": [
+      20,
+      20
+     ],
+     "mean low": 0.40979702983920907,
+     "mean high": 0.5151823865095916,
+     "gap": 0.10538535667038251,
+     "p": 0.0006742912181584323,
+     "shown": true
+    },
+    "shown": true
+   }
+  },
+  "died out": {
+   "own, no moves, from 0": 0,
+   "own, no moves, from 1": 0,
+   "random fire, no moves, from 0": 0,
+   "random fire, no moves, from 1": 0,
+   "random birth, no moves, from 0": 0,
+   "random birth, no moves, from 1": 0,
+   "own, free moves, from 0": 0,
+   "own, free moves, from 1": 0,
+   "random fire, free moves, from 0": 0,
+   "random fire, free moves, from 1": 0,
+   "random birth, free moves, from 0": 0,
+   "random birth, free moves, from 1": 0,
+   "own, moves cost 1, from 0": 0,
+   "own, moves cost 1, from 1": 0,
+   "random fire, moves cost 1, from 0": 0,
+   "random fire, moves cost 1, from 1": 0,
+   "random birth, moves cost 1, from 0": 0,
+   "random birth, moves cost 1, from 1": 0,
+   "own, moves cost 2, from 0": 0,
+   "own, moves cost 2, from 1": 0,
+   "random fire, moves cost 2, from 0": 0,
+   "random fire, moves cost 2, from 1": 0,
+   "random birth, moves cost 2, from 0": 0,
+   "random birth, moves cost 2, from 1": 0,
+   "own, moves cost 4, from 0": 0,
+   "own, moves cost 4, from 1": 0,
+   "random fire, moves cost 4, from 0": 0,
+   "random fire, moves cost 4, from 1": 0,
+   "random birth, moves cost 4, from 0": 0,
+   "random birth, moves cost 4, from 1": 0,
+   "own, moves cost 8, from 0": 0,
+   "own, moves cost 8, from 1": 0,
+   "random fire, moves cost 8, from 0": 0,
+   "random fire, moves cost 8, from 1": 0,
+   "random birth, moves cost 8, from 0": 0,
+   "random birth, moves cost 8, from 1": 0,
+   "own, moves cost 16, from 0": 0,
+   "own, moves cost 16, from 1": 0,
+   "random fire, moves cost 16, from 0": 0,
+   "random fire, moves cost 16, from 1": 0,
+   "random birth, moves cost 16, from 0": 0,
+   "random birth, moves cost 16, from 1": 0,
+   "own, choosy, free moves, from 0": 0,
+   "own, choosy, free moves, from 1": 0,
+   "own, choosy, moves cost 1, from 0": 0,
+   "own, choosy, moves cost 1, from 1": 0,
+   "own, choosy, moves cost 2, from 0": 0,
+   "own, choosy, moves cost 2, from 1": 0,
+   "own, choosy, moves cost 4, from 0": 0,
+   "own, choosy, moves cost 4, from 1": 0,
+   "own, choosy, moves cost 8, from 0": 0,
+   "own, choosy, moves cost 8, from 1": 0,
+   "own, choosy, moves cost 16, from 0": 0,
+   "own, choosy, moves cost 16, from 1": 0
+  },
+  "measures, both starts": {
+   "own, no moves": {
+    "fuel": 0.5124336324120026,
+    "move": 0.0,
+    "never": 0.010325711000678464,
+    "camp_mates": 9.432396727420965,
+    "r": 0.4249828681670074,
+    "r_c": 0.4249828681670074,
+    "sorting": 5.092895090049939,
+    "warmth": 0.7420042657676931,
+    "below_ceiling": 0.782671484779889,
+    "predators": 1314.1125,
+    "births": 0.0069553254919091975,
+    "moves": 0.0,
+    "turned_away": 0.0,
+    "warmer": 0.4414688169904853,
+    "open_warmer": 0.3684283674709386,
+    "closed": 0.09854166666666667,
+    "largest": 14.0,
+    "mover_fuel": null,
+    "gain": null,
+    "born_away": 0.0014110808566436045,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": null,
+    "could not pay": null,
+    "rows of the second half with fuel at most 0.15": 0.0,
+    "rows of the second half with fuel at least 0.25": 1.0
+   },
+   "random fire, no moves": {
+    "fuel": 0.10869906291185845,
+    "move": 0.0,
+    "never": 0.5535804406801691,
+    "camp_mates": 7.773529707498983,
+    "r": 0.6175305733922446,
+    "r_c": 0.6175305733922446,
+    "sorting": 4.793967902953703,
+    "warmth": 0.13200206481943705,
+    "below_ceiling": 1.0,
+    "predators": 1074.18,
+    "births": 0.008171494518478465,
+    "moves": 0.0,
+    "turned_away": 0.0,
+    "warmer": 0.4954438032345192,
+    "open_warmer": 0.486092716773136,
+    "closed": 0.018611111111111113,
+    "largest": 14.0,
+    "mover_fuel": null,
+    "gain": null,
+    "born_away": 0.0008948851765963819,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": null,
+    "could not pay": null
+   },
+   "random birth, no moves": {
+    "fuel": 0.040598651639342176,
+    "move": 0.0,
+    "never": 0.8025321888683254,
+    "camp_mates": 7.464818392165606,
+    "r": 7.4725947222587e-05,
+    "r_c": 7.4725947222587e-05,
+    "sorting": 0.005396423024429202,
+    "warmth": 0.05000573347303607,
+    "below_ceiling": 1.0,
+    "predators": 1121.2475,
+    "births": 0.008246345878338052,
+    "moves": 0.0,
+    "turned_away": 0.0,
+    "warmer": 0.45587566674993674,
+    "open_warmer": 0.45005340477442657,
+    "closed": 0.008125,
+    "largest": 14.0,
+    "mover_fuel": null,
+    "gain": null,
+    "born_away": 0.008189011739076633,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": null,
+    "could not pay": null
+   },
+   "own, free moves": {
+    "fuel": 0.0063562370821069105,
+    "move": 0.651884581284234,
+    "never": 0.9829967024102654,
+    "camp_mates": 7.501697803598168,
+    "r": 0.576624249515044,
+    "r_c": 0.576624249515044,
+    "sorting": 1.0217629281073137,
+    "warmth": 0.009776145709394352,
+    "below_ceiling": 0.9999312954610418,
+    "predators": 1001.0587499999999,
+    "births": 0.00840096476673501,
+    "moves": 0.0004841506778592953,
+    "turned_away": 6.957984406033284e-05,
+    "warmer": 0.06611815144941151,
+    "open_warmer": 0.05804694331174316,
+    "closed": 0.018524305555555554,
+    "largest": 14.0,
+    "mover_fuel": 0.0038774760565884444,
+    "gain": 0.0822814191322641,
+    "born_away": 0.0009318011846310656,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": 0.12522544325467017,
+    "could not pay": 0.0,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "random fire, free moves": {
+    "fuel": 0.055849934939675924,
+    "move": 0.9447972474018466,
+    "never": 0.7480594472909571,
+    "camp_mates": 7.766501914616964,
+    "r": 0.19036983849693118,
+    "r_c": 0.19036983849693118,
+    "sorting": 1.2799787711062525,
+    "warmth": 0.06901407479877139,
+    "below_ceiling": 1.0,
+    "predators": 1094.34,
+    "births": 0.008265474571286555,
+    "moves": 0.0055547308665829815,
+    "turned_away": 0.00013029360657672187,
+    "warmer": 0.46533596430880964,
+    "open_warmer": 0.4553126951226818,
+    "closed": 0.021840277777777778,
+    "largest": 14.0,
+    "mover_fuel": 0.056282053289475845,
+    "gain": 0.06318585450486627,
+    "born_away": 0.0009600349313252779,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": 0.022903578672384517,
+    "could not pay": 0.0
+   },
+   "random birth, free moves": {
+    "fuel": 0.021559451749793745,
+    "move": 0.10934953366524129,
+    "never": 0.9081812679239716,
+    "camp_mates": 7.425439416950755,
+    "r": 0.00016215942122725332,
+    "r_c": 0.00016215942122725332,
+    "sorting": 0.013751141912921141,
+    "warmth": 0.027514777263326545,
+    "below_ceiling": 1.0,
+    "predators": 1108.6525,
+    "births": 0.008287235629198902,
+    "moves": 0.0004228590105506795,
+    "turned_away": 8.038471787257234e-06,
+    "warmer": 0.33615759231045317,
+    "open_warmer": 0.33034848487810725,
+    "closed": 0.008871527777777779,
+    "largest": 14.0,
+    "mover_fuel": 0.024183240424461284,
+    "gain": 0.04900442223601069,
+    "born_away": 0.00822973958544561,
+    "poor": 0.0,
+    "pick": 0.0,
+    "turned away": 0.01852318318845349,
+    "could not pay": 0.0
+   },
+   "own, moves cost 1": {
+    "fuel": 0.006505429764200804,
+    "move": 0.6414565415537645,
+    "never": 0.9827582763273306,
+    "camp_mates": 7.505337032367983,
+    "r": 0.57873778551866,
+    "r_c": 0.57873778551866,
+    "sorting": 1.077023753406586,
+    "warmth": 0.00996837459479161,
+    "below_ceiling": 0.9999359365989134,
+    "predators": 1000.10875,
+    "births": 0.008403159840121827,
+    "moves": 0.0004783685136274019,
+    "turned_away": 6.67714650138444e-05,
+    "warmer": 0.06596479153543285,
+    "open_warmer": 0.0579754046061534,
+    "closed": 0.01870659722222222,
+    "largest": 14.0,
+    "mover_fuel": 0.003980898704651635,
+    "gain": 0.08339447580148629,
+    "born_away": 0.0009288578096494184,
+    "poor": 4.1587849034891224e-06,
+    "pick": 0.0,
+    "turned away": 0.12105699550917855,
+    "could not pay": 0.007572389370322172,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "random fire, moves cost 1": {
+    "fuel": 0.058518463712104785,
+    "move": 0.9411010687523813,
+    "never": 0.7261354791015131,
+    "camp_mates": 7.69903830184129,
+    "r": 0.19682939235096106,
+    "r_c": 0.19682939235096106,
+    "sorting": 1.3051525237993509,
+    "warmth": 0.07248130991706662,
+    "below_ceiling": 1.0,
+    "predators": 1082.55125,
+    "births": 0.00830337913834175,
+    "moves": 0.0054913977190554,
+    "turned_away": 0.00012360261905286846,
+    "warmer": 0.46557680839746995,
+    "open_warmer": 0.45579094714879587,
+    "closed": 0.021319444444444443,
+    "largest": 14.0,
+    "mover_fuel": 0.05955159850343773,
+    "gain": 0.06491400843811435,
+    "born_away": 0.0009529760220655725,
+    "poor": 4.818371986609896e-05,
+    "pick": 0.0,
+    "turned away": 0.021811881153263588,
+    "could not pay": 0.008508177956712503
+   },
+   "random birth, moves cost 1": {
+    "fuel": 0.02363150912555414,
+    "move": 0.08835659071106945,
+    "never": 0.8958562975795153,
+    "camp_mates": 7.404288181747364,
+    "r": 7.979194070332387e-05,
+    "r_c": 7.979194070332387e-05,
+    "sorting": 0.01619809851839113,
+    "warmth": 0.030555524963328244,
+    "below_ceiling": 1.0,
+    "predators": 1106.695,
+    "births": 0.00828502679539087,
+    "moves": 0.0003621265037397535,
+    "turned_away": 6.477837085924947e-06,
+    "warmer": 0.35333116092698325,
+    "open_warmer": 0.34787156644981276,
+    "closed": 0.008489583333333333,
+    "largest": 14.0,
+    "mover_fuel": 0.02641329146016656,
+    "gain": 0.04968633175283406,
+    "born_away": 0.008227546742891792,
+    "poor": 3.1447123374165627e-06,
+    "pick": 0.0,
+    "turned away": 0.017289578255935623,
+    "could not pay": 0.008468382587846662
+   },
+   "own, moves cost 2": {
+    "fuel": 0.00655787172597676,
+    "move": 0.6269366238488587,
+    "never": 0.9820016680193613,
+    "camp_mates": 7.49680664345603,
+    "r": 0.5804677902431821,
+    "r_c": 0.5804677902431821,
+    "sorting": 1.0044213545113245,
+    "warmth": 0.010045289794475864,
+    "below_ceiling": 0.9998694617105602,
+    "predators": 1000.1025,
+    "births": 0.008407133447772422,
+    "moves": 0.0004725368826449779,
+    "turned_away": 6.264196790767888e-05,
+    "warmer": 0.0694360102427284,
+    "open_warmer": 0.06145645791062926,
+    "closed": 0.018072916666666664,
+    "largest": 14.0,
+    "mover_fuel": 0.003983934819411066,
+    "gain": 0.08338395101116633,
+    "born_away": 0.0009262287614757562,
+    "poor": 8.427830188168054e-06,
+    "pick": 0.0,
+    "turned away": 0.11483484483529253,
+    "could not pay": 0.015518338018018496,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "random fire, moves cost 2": {
+    "fuel": 0.05678646394223341,
+    "move": 0.9276193685160831,
+    "never": 0.7414710920600823,
+    "camp_mates": 7.6169488721027605,
+    "r": 0.20825602584166952,
+    "r_c": 0.20825602584166952,
+    "sorting": 1.362535432539712,
+    "warmth": 0.06873301046868938,
+    "below_ceiling": 1.0,
+    "predators": 1069.04875,
+    "births": 0.008353364422629237,
+    "moves": 0.005322859362093509,
+    "turned_away": 0.00011305430860277675,
+    "warmer": 0.4597846696172662,
+    "open_warmer": 0.450992805704961,
+    "closed": 0.019218749999999996,
+    "largest": 14.0,
+    "mover_fuel": 0.05710095752174042,
+    "gain": 0.0640577512442127,
+    "born_away": 0.0009449745863895706,
+    "poor": 9.631871901515318e-05,
+    "pick": 0.0,
+    "turned away": 0.020422601830747605,
+    "could not pay": 0.01740889330179534
+   },
+   "random birth, moves cost 2": {
+    "fuel": 0.024875900893835342,
+    "move": 0.08244056406353757,
+    "never": 0.8891791990244313,
+    "camp_mates": 7.410888547939325,
+    "r": 6.103759781049598e-05,
+    "r_c": 6.103759781049598e-05,
+    "sorting": 0.013872103275144704,
+    "warmth": 0.031436420546041975,
+    "below_ceiling": 1.0,
+    "predators": 1107.70125,
+    "births": 0.008286278969040333,
+    "moves": 0.00034113096579041827,
+    "turned_away": 5.907278927582871e-06,
+    "warmer": 0.362939590521813,
+    "open_warmer": 0.35755447246007765,
+    "closed": 0.008072916666666667,
+    "largest": 14.0,
+    "mover_fuel": 0.026541148331976117,
+    "gain": 0.04909271291049762,
+    "born_away": 0.008228650229300107,
+    "poor": 6.046602313200894e-06,
+    "pick": 0.0,
+    "turned away": 0.01662022839994522,
+    "could not pay": 0.01713061860226199
+   },
+   "own, moves cost 4": {
+    "fuel": 0.006963212615561609,
+    "move": 0.6062453509209847,
+    "never": 0.9815509744792571,
+    "camp_mates": 7.481691170651379,
+    "r": 0.5846135378959714,
+    "r_c": 0.5846135378959714,
+    "sorting": 1.183056792387207,
+    "warmth": 0.010615585438430658,
+    "below_ceiling": 0.9999320997991618,
+    "predators": 998.2712500000001,
+    "births": 0.008411187761854183,
+    "moves": 0.0004616071813252416,
+    "turned_away": 5.7784478707074904e-05,
+    "warmer": 0.0681981718466389,
+    "open_warmer": 0.06089265392961711,
+    "closed": 0.01810763888888889,
+    "largest": 14.0,
+    "mover_fuel": 0.004158053991382076,
+    "gain": 0.08696531245958553,
+    "born_away": 0.000920711927191134,
+    "poor": 1.7257933585106833e-05,
+    "pick": 0.0,
+    "turned away": 0.10732728321284564,
+    "could not pay": 0.032163555972307134,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "random fire, moves cost 4": {
+    "fuel": 0.05833475027971101,
+    "move": 0.8970671643650739,
+    "never": 0.7255479595643973,
+    "camp_mates": 7.514825564373669,
+    "r": 0.22459472524843727,
+    "r_c": 0.22459472524843727,
+    "sorting": 1.481344495583874,
+    "warmth": 0.07085501628052278,
+    "below_ceiling": 1.0,
+    "predators": 1051.8049999999998,
+    "births": 0.008432869650214028,
+    "moves": 0.005079646635042169,
+    "turned_away": 9.875276583012084e-05,
+    "warmer": 0.46068128673526176,
+    "open_warmer": 0.4526437991471771,
+    "closed": 0.017109375,
+    "largest": 14.0,
+    "mover_fuel": 0.05972123006655,
+    "gain": 0.06429631387980701,
+    "born_away": 0.0009339640229072329,
+    "poor": 0.00019415819146283622,
+    "pick": 0.0,
+    "turned away": 0.018372975438364907,
+    "could not pay": 0.03614014414800865
+   },
+   "random birth, moves cost 4": {
+    "fuel": 0.02828213120501203,
+    "move": 0.060652912226934017,
+    "never": 0.8712362193504589,
+    "camp_mates": 7.420039094957355,
+    "r": 0.00012805019695029136,
+    "r_c": 0.00012805019695029136,
+    "sorting": 0.014006241217913589,
+    "warmth": 0.035043623954807465,
+    "below_ceiling": 1.0,
+    "predators": 1110.2625,
+    "births": 0.008281237331495642,
+    "moves": 0.00026744509137444463,
+    "turned_away": 4.322143440689098e-06,
+    "warmer": 0.38930628894299935,
+    "open_warmer": 0.38366919576411257,
+    "closed": 0.008333333333333335,
+    "largest": 14.0,
+    "mover_fuel": 0.029909853854136425,
+    "gain": 0.049186019069718666,
+    "born_away": 0.008223827767831229,
+    "poor": 1.0047848649852734e-05,
+    "pick": 0.0,
+    "turned away": 0.015297642377542497,
+    "could not pay": 0.03565224463451797
+   },
+   "own, moves cost 8": {
+    "fuel": 0.013277105053504221,
+    "move": 0.5619088194728021,
+    "never": 0.9675212937677781,
+    "camp_mates": 7.477039433966658,
+    "r": 0.5894082691874842,
+    "r_c": 0.5894082691874842,
+    "sorting": 1.3337039754680382,
+    "warmth": 0.020222973369112364,
+    "below_ceiling": 0.9979512565751405,
+    "predators": 999.5025000000002,
+    "births": 0.008406985640550674,
+    "moves": 0.00044219040265448974,
+    "turned_away": 4.8868882431878295e-05,
+    "warmer": 0.078435107290342,
+    "open_warmer": 0.0711638866109278,
+    "closed": 0.01697048611111111,
+    "largest": 14.0,
+    "mover_fuel": 0.008847982286495148,
+    "gain": 0.09307618882123128,
+    "born_away": 0.0009174118296562369,
+    "poor": 3.68212729556854e-05,
+    "pick": 0.0,
+    "turned away": 0.09225644001899092,
+    "could not pay": 0.0697667454353354,
+    "rows of the second half with fuel at most 0.15": 0.9875,
+    "rows of the second half with fuel at least 0.25": 0.0125
+   },
+   "random fire, moves cost 8": {
+    "fuel": 0.0663810414723187,
+    "move": 0.7716982386942741,
+    "never": 0.6899554290590146,
+    "camp_mates": 7.369048015739923,
+    "r": 0.2726118825459789,
+    "r_c": 0.2726118825459789,
+    "sorting": 1.761382602637564,
+    "warmth": 0.0761635282002201,
+    "below_ceiling": 1.0,
+    "predators": 1024.00125,
+    "births": 0.008547321694805704,
+    "moves": 0.004267332589511952,
+    "turned_away": 7.255719674147305e-05,
+    "warmer": 0.47118763791805784,
+    "open_warmer": 0.46393937733170854,
+    "closed": 0.015286458333333332,
+    "largest": 14.0,
+    "mover_fuel": 0.06559501357476791,
+    "gain": 0.06605782046566924,
+    "born_away": 0.000916793534209697,
+    "poor": 0.00036540776557178044,
+    "pick": 0.0,
+    "turned away": 0.015433836006241042,
+    "could not pay": 0.0776531239507648
+   },
+   "random birth, moves cost 8": {
+    "fuel": 0.03288275613929572,
+    "move": 0.04041444310384949,
+    "never": 0.8441973402801534,
+    "camp_mates": 7.434853377497565,
+    "r": 2.1910342688380834e-05,
+    "r_c": 2.1910342688380834e-05,
+    "sorting": 0.012798180250218682,
+    "warmth": 0.04013901229300212,
+    "below_ceiling": 1.0,
+    "predators": 1113.65625,
+    "births": 0.00827577099179102,
+    "moves": 0.00017988635277967654,
+    "turned_away": 2.8433368733481888e-06,
+    "warmer": 0.41325666914097264,
+    "open_warmer": 0.4074189454519928,
+    "closed": 0.008411458333333333,
+    "largest": 14.0,
+    "mover_fuel": 0.03347776087795358,
+    "gain": 0.050623496205327044,
+    "born_away": 0.008218499820813572,
+    "poor": 1.5047366279276729e-05,
+    "pick": 0.0,
+    "turned away": 0.014331276124592219,
+    "could not pay": 0.07607512304612578
+   },
+   "own, moves cost 16": {
+    "fuel": 0.10981140173305488,
+    "move": 0.3862929605290191,
+    "never": 0.7700085040402955,
+    "camp_mates": 7.814617803752138,
+    "r": 0.5651116044611468,
+    "r_c": 0.5651116044611468,
+    "sorting": 2.424749688625994,
+    "warmth": 0.16078709487760276,
+    "below_ceiling": 0.9618804748994834,
+    "predators": 1053.66875,
+    "births": 0.008149952464345137,
+    "moves": 0.00035050553415350624,
+    "turned_away": 3.4841852123425465e-05,
+    "warmer": 0.16233721786040373,
+    "open_warmer": 0.14254828738785527,
+    "closed": 0.03191840277777778,
+    "largest": 14.0,
+    "mover_fuel": 0.08977004660274397,
+    "gain": 0.13881083275806064,
+    "born_away": 0.0010050040184431067,
+    "poor": 7.473062460964338e-05,
+    "pick": 0.0,
+    "turned away": 0.08440878733352133,
+    "could not pay": 0.16132882335169416,
+    "rows of the second half with fuel at most 0.15": 0.785,
+    "rows of the second half with fuel at least 0.25": 0.20875
+   },
+   "random fire, moves cost 16": {
+    "fuel": 0.07237101238609325,
+    "move": 0.4435692269124079,
+    "never": 0.6644915417858646,
+    "camp_mates": 7.301843366515447,
+    "r": 0.41535546074689983,
+    "r_c": 0.41535546074689983,
+    "sorting": 2.6603296536215684,
+    "warmth": 0.08342312900148133,
+    "below_ceiling": 1.0,
+    "predators": 1006.0024999999999,
+    "births": 0.008567964461643379,
+    "moves": 0.0022044467650748053,
+    "turned_away": 3.706374158842263e-05,
+    "warmer": 0.47513301084814213,
+    "open_warmer": 0.46864088963459005,
+    "closed": 0.013567708333333334,
+    "largest": 14.0,
+    "mover_fuel": 0.072736046616896,
+    "gain": 0.06954859013847874,
+    "born_away": 0.0008956244393914525,
+    "poor": 0.0004795424521380022,
+    "pick": 0.0,
+    "turned away": 0.013657708621560377,
+    "could not pay": 0.17622107528775005
+   },
+   "random birth, moves cost 16": {
+    "fuel": 0.03694210144391092,
+    "move": 0.025481969351563383,
+    "never": 0.8185954032915719,
+    "camp_mates": 7.439367127930312,
+    "r": 0.00017570822675609156,
+    "r_c": 0.00017570822675609156,
+    "sorting": 0.00469439630637387,
+    "warmth": 0.045262471752955946,
+    "below_ceiling": 1.0,
+    "predators": 1115.78125,
+    "births": 0.00827132812650872,
+    "moves": 0.00010759988623631506,
+    "turned_away": 1.7590590447666098e-06,
+    "warmer": 0.4349372050542682,
+    "open_warmer": 0.42900528556383416,
+    "closed": 0.008394097222222221,
+    "largest": 14.0,
+    "mover_fuel": 0.037617374436983465,
+    "gain": 0.05120235913452588,
+    "born_away": 0.00821372723662695,
+    "poor": 2.3456257057170513e-05,
+    "pick": 0.0,
+    "turned away": 0.013233099665290432,
+    "could not pay": 0.1767042177608977
+   },
+   "own, choosy, free moves": {
+    "fuel": 0.007842712411749556,
+    "move": 0.6699421873684803,
+    "never": 0.9773056058605608,
+    "camp_mates": 7.4964933710433455,
+    "r": 0.5933523526433647,
+    "r_c": 0.5933523526433647,
+    "sorting": 1.3048590127414947,
+    "warmth": 0.011779190240293027,
+    "below_ceiling": 0.9998536243550646,
+    "predators": 1007.01875,
+    "births": 0.00839176810063356,
+    "moves": 0.0003537932536299642,
+    "turned_away": 3.6893481666287815e-05,
+    "warmer": 0.07804171139950553,
+    "open_warmer": 0.07198074531728035,
+    "closed": 0.015824652777777774,
+    "largest": 14.0,
+    "mover_fuel": 0.004549180780402981,
+    "gain": 0.10080149766022287,
+    "born_away": 0.0009102524863958033,
+    "poor": 0.0,
+    "pick": 0.1976270176983303,
+    "turned away": 0.09404971436609824,
+    "could not pay": 0.0,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "own, choosy, moves cost 1": {
+    "fuel": 0.008289974108507663,
+    "move": 0.6400174408313648,
+    "never": 0.975777172493032,
+    "camp_mates": 7.486700188195391,
+    "r": 0.5951389425509415,
+    "r_c": 0.5951389425509415,
+    "sorting": 1.3483777247589948,
+    "warmth": 0.012117702390715057,
+    "below_ceiling": 0.9999174180055335,
+    "predators": 1004.97,
+    "births": 0.008394411927920866,
+    "moves": 0.0003427536369990355,
+    "turned_away": 3.455425103964053e-05,
+    "warmer": 0.07994650755605129,
+    "open_warmer": 0.07369066883417055,
+    "closed": 0.016822916666666667,
+    "largest": 14.0,
+    "mover_fuel": 0.004488574377092013,
+    "gain": 0.10323852480516542,
+    "born_away": 0.0009086985721826896,
+    "poor": 2.935221912313067e-06,
+    "pick": 0.1930168218253328,
+    "turned away": 0.0904303512994993,
+    "could not pay": 0.0077325201369555525,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "own, choosy, moves cost 2": {
+    "fuel": 0.008150667259231205,
+    "move": 0.6459279266112683,
+    "never": 0.9759633036384961,
+    "camp_mates": 7.4771720053661195,
+    "r": 0.5963054706541351,
+    "r_c": 0.5963054706541351,
+    "sorting": 1.3581881308662913,
+    "warmth": 0.012290899925871183,
+    "below_ceiling": 0.9998870137854075,
+    "predators": 1004.4237499999999,
+    "births": 0.008394688926581175,
+    "moves": 0.0003409090164674058,
+    "turned_away": 3.3626455083576616e-05,
+    "warmer": 0.0807544010932224,
+    "open_warmer": 0.07479300522191161,
+    "closed": 0.016319444444444445,
+    "largest": 14.0,
+    "mover_fuel": 0.004711622399332485,
+    "gain": 0.1046963187948006,
+    "born_away": 0.0009055822661880756,
+    "poor": 6.039738970731529e-06,
+    "pick": 0.19616181962944754,
+    "turned away": 0.08800833263906768,
+    "could not pay": 0.015875836582731447,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "own, choosy, moves cost 4": {
+    "fuel": 0.009002861517897195,
+    "move": 0.6458803132219866,
+    "never": 0.9733817115024482,
+    "camp_mates": 7.473979896661395,
+    "r": 0.5957521477624546,
+    "r_c": 0.5957521477624546,
+    "sorting": 1.5866825460159721,
+    "warmth": 0.01288748790348888,
+    "below_ceiling": 0.9996925620612815,
+    "predators": 1003.06375,
+    "births": 0.008399597705282503,
+    "moves": 0.0003296594613335113,
+    "turned_away": 3.132436693196264e-05,
+    "warmer": 0.08413134559775674,
+    "open_warmer": 0.07835214494940125,
+    "closed": 0.016336805555555556,
+    "largest": 14.0,
+    "mover_fuel": 0.004759564106790218,
+    "gain": 0.10837927911679342,
+    "born_away": 0.0009034041498524978,
+    "poor": 1.2466977192962584e-05,
+    "pick": 0.2161366929056599,
+    "turned away": 0.08361265122923718,
+    "could not pay": 0.03338362227315822,
+    "rows of the second half with fuel at most 0.15": 1.0,
+    "rows of the second half with fuel at least 0.25": 0.0
+   },
+   "own, choosy, moves cost 8": {
+    "fuel": 0.025251899412465046,
+    "move": 0.5948263799825236,
+    "never": 0.9357087328089102,
+    "camp_mates": 7.54263059087868,
+    "r": 0.5998723735584286,
+    "r_c": 0.5998723735584286,
+    "sorting": 1.9576428713715597,
+    "warmth": 0.035743612995248544,
+    "below_ceiling": 0.9943906216430092,
+    "predators": 1014.8262500000001,
+    "births": 0.008362990481452351,
+    "moves": 0.00028343852454174186,
+    "turned_away": 2.5056353614674796e-05,
+    "warmer": 0.11281029273681611,
+    "open_warmer": 0.1049631665347611,
+    "closed": 0.019027777777777775,
+    "largest": 14.0,
+    "mover_fuel": 0.01538173369262293,
+    "gain": 0.1405174123366269,
+    "born_away": 0.0009115432967830237,
+    "poor": 2.3552931355894483e-05,
+    "pick": 0.27387618699910465,
+    "turned away": 0.07813478708664687,
+    "could not pay": 0.07076298403921193,
+    "rows of the second half with fuel at most 0.15": 0.97,
+    "rows of the second half with fuel at least 0.25": 0.025
+   },
+   "own, choosy, moves cost 16": {
+    "fuel": 0.24435294332523766,
+    "move": 0.41453746982538997,
+    "never": 0.48828000315373776,
+    "camp_mates": 8.381397413574991,
+    "r": 0.525441557772168,
+    "r_c": 0.525441557772168,
+    "sorting": 3.9569577320489744,
+    "warmth": 0.35255958239031016,
+    "below_ceiling": 0.9057893006039255,
+    "predators": 1146.41875,
+    "births": 0.007741326376608173,
+    "moves": 0.00013296016887624272,
+    "turned_away": 2.0083166598982867e-05,
+    "warmer": 0.30791509308559417,
+    "open_warmer": 0.2710366745661684,
+    "closed": 0.05306423611111111,
+    "largest": 14.0,
+    "mover_fuel": 0.18635516018353498,
+    "gain": 0.3716025735524126,
+    "born_away": 0.0011355538497607957,
+    "poor": 2.8278027962168628e-05,
+    "pick": 0.5393484702969562,
+    "turned away": 0.14955028615076912,
+    "could not pay": 0.14997038408579239,
+    "rows of the second half with fuel at most 0.15": 0.54125,
+    "rows of the second half with fuel at least 0.25": 0.45
+   }
+  },
+  "mean fuel": {
+   "own, no moves, from 0": 0.5096848783144134,
+   "own, no moves, from 1": 0.5151823865095916,
+   "random fire, no moves, from 0": 0.1105302075704705,
+   "random fire, no moves, from 1": 0.10686791825324642,
+   "random birth, no moves, from 0": 0.041015897258705476,
+   "random birth, no moves, from 1": 0.04018140601997889,
+   "own, free moves, from 0": 0.006754759070549619,
+   "own, free moves, from 1": 0.005957715093664202,
+   "random fire, free moves, from 0": 0.05561879624286957,
+   "random fire, free moves, from 1": 0.05608107363648226,
+   "random birth, free moves, from 0": 0.021317055840378622,
+   "random birth, free moves, from 1": 0.02180184765920886,
+   "own, moves cost 1, from 0": 0.006432839814060398,
+   "own, moves cost 1, from 1": 0.006578019714341209,
+   "random fire, moves cost 1, from 0": 0.060482719413393934,
+   "random fire, moves cost 1, from 1": 0.05655420801081562,
+   "random birth, moves cost 1, from 0": 0.023564924638971994,
+   "random birth, moves cost 1, from 1": 0.023698093612136283,
+   "own, moves cost 2, from 0": 0.006507071908127031,
+   "own, moves cost 2, from 1": 0.006608671543826489,
+   "random fire, moves cost 2, from 0": 0.05629374629873777,
+   "random fire, moves cost 2, from 1": 0.05727918158572905,
+   "random birth, moves cost 2, from 0": 0.025098047811405077,
+   "random birth, moves cost 2, from 1": 0.024653753976265614,
+   "own, moves cost 4, from 0": 0.006867401392793683,
+   "own, moves cost 4, from 1": 0.007059023838329534,
+   "random fire, moves cost 4, from 0": 0.058913883255905276,
+   "random fire, moves cost 4, from 1": 0.057755617303516735,
+   "random birth, moves cost 4, from 0": 0.02821454514886277,
+   "random birth, moves cost 4, from 1": 0.028349717261161284,
+   "own, moves cost 8, from 0": 0.007338700549072881,
+   "own, moves cost 8, from 1": 0.019215509557935558,
+   "random fire, moves cost 8, from 0": 0.0660007148605882,
+   "random fire, moves cost 8, from 1": 0.0667613680840492,
+   "random birth, moves cost 8, from 0": 0.03390587197191272,
+   "random birth, moves cost 8, from 1": 0.03185964030667871,
+   "own, moves cost 16, from 0": 0.00991858357671227,
+   "own, moves cost 16, from 1": 0.20970421988939753,
+   "random fire, moves cost 16, from 0": 0.07073860366618735,
+   "random fire, moves cost 16, from 1": 0.07400342110599915,
+   "random birth, moves cost 16, from 0": 0.037805923699040574,
+   "random birth, moves cost 16, from 1": 0.03607827918878127,
+   "own, choosy, free moves, from 0": 0.007773732226612399,
+   "own, choosy, free moves, from 1": 0.007911692596886712,
+   "own, choosy, moves cost 1, from 0": 0.008159378221989255,
+   "own, choosy, moves cost 1, from 1": 0.008420569995026068,
+   "own, choosy, moves cost 2, from 0": 0.008111486040166272,
+   "own, choosy, moves cost 2, from 1": 0.008189848478296138,
+   "own, choosy, moves cost 4, from 0": 0.00913565022661183,
+   "own, choosy, moves cost 4, from 1": 0.00887007280918256,
+   "own, choosy, moves cost 8, from 0": 0.011781295212630494,
+   "own, choosy, moves cost 8, from 1": 0.03872250361229959,
+   "own, choosy, moves cost 16, from 0": 0.07890885681126628,
+   "own, choosy, moves cost 16, from 1": 0.40979702983920907
+  }
+ },
+ "cpu hours": 4.4686243358549955
+}
