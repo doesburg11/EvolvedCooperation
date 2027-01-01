@@ -1,0 +1,39 @@
+{
+ "regimes": {
+  "sets": 100000,
+  "regimes": {
+   "C": 56567,
+   "D": 32841,
+   "P": 9456,
+   "U": 1136
+  },
+  "regime_wrong": 0,
+  "equilibrium_wrong": 0,
+  "printed_wrong_in_left_out_case": 1230,
+  "printed_wrong_elsewhere": 0
+ },
+ "named": {
+  "fig3d_orange": [
+   "P",
+   0.4924242424242424
+  ],
+  "fig3d_blue": [
+   "U",
+   0.49230769230769217
+  ]
+ },
+ "a1_error": {
+  "1+b-c": 5.707768495778152e-07,
+  "1+b+c": 0.2259647913544223
+ },
+ "modifier": {
+  "sets": 5000,
+  "wrong": 0,
+  "followed": 200,
+  "modifier_rose": 200,
+  "cooperation_fell": 200,
+  "cooperation_gone": 137,
+  "mean_start": 0.42586179679986896,
+  "mean_end": 0.07178404126947421
+ }
+}
