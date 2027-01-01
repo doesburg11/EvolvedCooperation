@@ -26,4 +26,4 @@ Details: [`RESULTS.md`](RESULTS.md). Registration: [`PREREG.md`](PREREG.md).
 .conda/bin/python -m ecological_models.copying_your_partner.run verdict
 ```
 
-**Follow-up:** [`evolving_willingness_to_copy`](../evolving_willingness_to_copy/PREREG.md), where the willingness to copy is inherited and can evolve.
+**Follow-up:** [`evolving_willingness_to_copy`](../evolving_willingness_to_copy/README.md), where the willingness to copy is inherited and can evolve (level 1, in one setting).
