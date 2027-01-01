@@ -25,6 +25,11 @@ framework level.
 - So taking the fire's warmth from newcomers, in this one way, did not bring helping back at the registered bars.
   Which of the things the rule changes lowered the fuel from nobody helping is not shown.
 
+**Follow-up (2027-01-01):** the setting with following held fixed and the hunt at home alone was run again on new
+seeds with its two control worlds ([`../camp_fire_fixed_following`](../camp_fire_fixed_following/README.md)): not
+passed. Helping arose and stayed again (20 of 20 runs from each start) and was lost with a random fire, but with
+newborns in a random camp it was lost in 3 and 2 of 20 runs only (18 needed).
+
 - [`world.py`](world.py): the world of [`../camp_fire_food_at_home`](../camp_fire_food_at_home/world.py) with a
   hearth per predator (the one camp whose fire warms it); with the fire warming whoever is there its runs equal that
   world's for the same settings and seed.

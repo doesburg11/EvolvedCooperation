@@ -1,0 +1,292 @@
+2027-01-01 13:59:37 tests
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 26.06s
+2027-01-01 14:00:03 start evolve
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+/home/doesburg/Projects/EvolvedCooperation/ecological_models/camp_fire_screen/world.py:202: RuntimeWarning: Mean of empty slice
+  m = dict(zip(FIELDS, np.nanmean(rows, axis=0)))
+2027-01-01 14:07:11 start judge
+NOT PASSED
+{
+ "reference": {
+  "without moves helping arises and stays": true,
+  "with moves to warmer camps helping is lost": true,
+  "fuel lower with moves to warmer camps than with no moves": true,
+  "holds": true
+ },
+ "F: with following held fixed at 1 and newcomers that hunt at home, helping arises and stays, is lost in both control worlds, and predators still move": {
+  "helping arises and stays": true,
+  "helping is lost with a random fire": true,
+  "helping is lost with random birth": false,
+  "predators still move where helping is kept": true,
+  "holds": false,
+  "kept runs from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with random birth, from 0 and 1": [
+   3,
+   2
+  ],
+  "runs with helping kept and moves at the bar, from 0 and 1": [
+   20,
+   20
+  ],
+  "rate of moves in the runs with helping kept, from 0 and 1": [
+   0.002268817893798901,
+   0.002150085571823358
+  ],
+  "rate of moves over all runs, from 0 and 1": [
+   0.002268817893798901,
+   0.002150085571823358
+  ],
+  "rate of moves in the arm with moves, from 0 and 1": [
+   0.0004812620787814791,
+   0.00048211124075261074
+  ]
+ }
+}
+{
+ "following evolves from 0: helping does not arise and stay": {
+  "holds": true,
+  "kept runs from 0 and 1": [
+   15,
+   18
+  ]
+ },
+ "following held fixed at 0.9: test F": {
+  "helping arises and stays": false,
+  "helping is lost with a random fire": true,
+  "helping is lost with random birth": false,
+  "predators still move where helping is kept": false,
+  "holds": false,
+  "kept runs from 0 and 1": [
+   13,
+   20
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with random birth, from 0 and 1": [
+   9,
+   7
+  ],
+  "runs with helping kept and moves at the bar, from 0 and 1": [
+   13,
+   20
+  ],
+  "rate of moves in the runs with helping kept, from 0 and 1": [
+   0.002237837227989744,
+   0.0020522997247126697
+  ],
+  "rate of moves over all runs, from 0 and 1": [
+   0.002242678459150183,
+   0.0020522997247126697
+  ],
+  "rate of moves in the arm with moves, from 0 and 1": [
+   0.0004812620787814791,
+   0.00048211124075261074
+  ]
+ },
+ "following evolves from 1: test F": {
+  "helping arises and stays": false,
+  "helping is lost with a random fire": true,
+  "helping is lost with random birth": false,
+  "predators still move where helping is kept": false,
+  "holds": false,
+  "kept runs from 0 and 1": [
+   14,
+   19
+  ],
+  "lost runs with a random fire, from 0 and 1": [
+   20,
+   20
+  ],
+  "lost runs with random birth, from 0 and 1": [
+   13,
+   12
+  ],
+  "runs with helping kept and moves at the bar, from 0 and 1": [
+   14,
+   19
+  ],
+  "rate of moves in the runs with helping kept, from 0 and 1": [
+   0.0022684663760366916,
+   0.00207688040706222
+  ],
+  "rate of moves over all runs, from 0 and 1": [
+   0.0022524263835086746,
+   0.002073136735011303
+  ],
+  "rate of moves in the arm with moves, from 0 and 1": [
+   0.0004812620787814791,
+   0.00048211124075261074
+  ]
+ },
+ "following held fixed at 1, the hunt goes along: helping arises and stays": {
+  "holds": false,
+  "kept runs from 0 and 1": [
+   0,
+   0
+  ]
+ },
+ "following held fixed at 1, the hunt goes along: helping is lost": {
+  "holds": true,
+  "lost runs from 0 and 1": [
+   20,
+   20
+  ]
+ },
+ "fuel higher with following held fixed at 1 than where it evolves from 0": {
+  "holds": false,
+  "from 0: gap": 0.13558906756341843,
+  "from 0: p": 0.0011706363037467687,
+  "from 0: shown": true,
+  "from 1: gap": 0.09231975773187179,
+  "from 1: p": 2.3402016193169243e-05,
+  "from 1: shown": false
+ },
+ "fuel higher with following held fixed at 0.9 than where it evolves from 0": {
+  "holds": false,
+  "from 0: gap": -0.05438734239773807,
+  "from 0: p": 0.8246488881665226,
+  "from 0: shown": false,
+  "from 1: gap": 0.08496806442649468,
+  "from 1: p": 0.003020164753997962,
+  "from 1: shown": false
+ },
+ "fuel higher with following held fixed at 1 than where it evolves from 1": {
+  "holds": false,
+  "from 0: gap": 0.13591421877960952,
+  "from 0: p": 0.003556747017886287,
+  "from 0: shown": true,
+  "from 1: gap": 0.03019089793961982,
+  "from 1: p": 0.015758551037280785,
+  "from 1: shown": false
+ },
+ "fuel higher where following evolves from 1 than where it evolves from 0": {
+  "holds": false,
+  "from 0: gap": -0.00032515121619108855,
+  "from 0: p": 0.35748994073279916,
+  "from 0: shown": false,
+  "from 1: gap": 0.06212885979225197,
+  "from 1: p": 0.007181923800568205,
+  "from 1: shown": false
+ },
+ "fuel higher with following held fixed at 1, where newcomers hunt at home than where the hunt goes along": {
+  "holds": true,
+  "from 0: gap": 0.5049916084017827,
+  "from 0: p": 3.397807564086679e-08,
+  "from 0: shown": true,
+  "from 1: gap": 0.5420272038673167,
+  "from 1: p": 3.397807564086679e-08,
+  "from 1: shown": true
+ },
+ "moves, newcomers hunt at home: those with more fuel follow less": {
+  "holds": true,
+  "slope of following on own fuel": {
+   "rare": -0.02568158659771435,
+   "between": -0.02449689712309678,
+   "common": -0.08580289261129165
+  }
+ },
+ "following evolves from 1, newcomers hunt at home: those with more fuel follow less": {
+  "holds": true,
+  "slope of following on own fuel": {
+   "rare": -0.03481207527673689,
+   "between": -0.025753057413828835,
+   "common": -0.06457547769303766
+  }
+ }
+}
+no moves: kept [20, 20] lost [0, 0] fuel 0.513 move 0.000 moves per 1000 0.000 in the runs with helping kept [0.0, 0.0] kept and moves at the bar [0, 0] predators 1320
+   rare, from 0: steps 1.49e+08 food -2.09 warmth 3.17 net 0.08 (in fuel's costs) members 2.14 guests 0.000 following on own fuel 0.000
+   rare, from 1: steps 0 food nan warmth nan net nan (in fuel's costs) members nan guests nan following on own fuel nan
+moves: kept [0, 0] lost [20, 20] fuel 0.006 move 0.648 moves per 1000 0.482 in the runs with helping kept [nan, nan] kept and moves at the bar [0, 0] predators 1000
+   rare, from 0: steps 4e+09 food -2.65 warmth 1.41 net -2.23 (in fuel's costs) members 3.66 guests 0.000 following on own fuel -0.007
+   rare, from 1: steps 3.76e+09 food -2.73 warmth 1.36 net -2.38 (in fuel's costs) members 3.77 guests 0.000 following on own fuel -0.013
+moves, newcomers hunt at home: kept [15, 18] lost [5, 2] fuel 0.415 move 0.908 moves per 1000 2.208 in the runs with helping kept [2.26, 2.186] kept and moves at the bar [15, 18] predators 1324
+   rare, from 0: steps 2.11e+09 food -0.62 warmth 1.42 net -0.20 (in fuel's costs) members 3.47 guests 0.191 following on own fuel -0.016
+   rare, from 1: steps 8.04e+08 food -0.61 warmth 1.39 net -0.22 (in fuel's costs) members 3.48 guests 0.207 following on own fuel -0.052
+following held fixed at 1, newcomers hunt at home: kept [20, 20] lost [0, 0] fuel 0.529 move 1.000 moves per 1000 2.209 in the runs with helping kept [2.269, 2.15] kept and moves at the bar [20, 20] predators 1411
+   rare, from 0: steps 1.21e+09 food -0.45 warmth 1.31 net -0.13 (in fuel's costs) members 3.38 guests 0.235 following on own fuel 0.000
+   rare, from 1: steps 7.48e+06 food -0.34 warmth 1.31 net -0.02 (in fuel's costs) members 2.90 guests 0.301 following on own fuel -0.000
+following held fixed at 1, newcomers hunt at home, random fire: kept [0, 0] lost [20, 20] fuel 0.061 move 1.000 moves per 1000 5.865 in the runs with helping kept [nan, nan] kept and moves at the bar [0, 0] predators 1083
+   rare, from 0: steps 4.31e+09 food 0.06 warmth 0.53 net -0.41 (in fuel's costs) members -0.02 guests 0.393 following on own fuel -0.000
+   rare, from 1: steps 4.05e+09 food 0.07 warmth 0.53 net -0.41 (in fuel's costs) members -0.03 guests 0.402 following on own fuel 0.000
+following held fixed at 1, newcomers hunt at home, random birth: kept [8, 11] lost [3, 2] fuel 0.265 move 1.000 moves per 1000 3.970 in the runs with helping kept [3.64, 3.738] kept and moves at the bar [8, 11] predators 1266
+   rare, from 0: steps 1.94e+09 food 0.18 warmth 0.66 net -0.16 (in fuel's costs) members 2.34 guests 0.358 following on own fuel 0.000
+   rare, from 1: steps 8.07e+08 food 0.19 warmth 0.67 net -0.14 (in fuel's costs) members 2.28 guests 0.366 following on own fuel -0.000
+following held fixed at 0.9, newcomers hunt at home: kept [13, 20] lost [6, 0] fuel 0.430 move 0.900 moves per 1000 2.147 in the runs with helping kept [2.238, 2.052] kept and moves at the bar [13, 20] predators 1338
+   rare, from 0: steps 2.39e+09 food -0.53 warmth 1.35 net -0.19 (in fuel's costs) members 3.44 guests 0.216 following on own fuel 0.000
+   rare, from 1: steps 0 food nan warmth nan net nan (in fuel's costs) members nan guests nan following on own fuel nan
+following held fixed at 0.9, newcomers hunt at home, random fire: kept [0, 0] lost [20, 20] fuel 0.060 move 0.900 moves per 1000 5.272 in the runs with helping kept [nan, nan] kept and moves at the bar [0, 0] predators 1081
+   rare, from 0: steps 4.31e+09 food 0.06 warmth 0.53 net -0.41 (in fuel's costs) members -0.02 guests 0.369 following on own fuel 0.000
+   rare, from 1: steps 4.02e+09 food 0.07 warmth 0.53 net -0.40 (in fuel's costs) members -0.04 guests 0.379 following on own fuel 0.000
+following held fixed at 0.9, newcomers hunt at home, random birth: kept [2, 4] lost [9, 7] fuel 0.180 move 0.900 moves per 1000 3.912 in the runs with helping kept [3.703, 3.51] kept and moves at the bar [2, 4] predators 1214
+   rare, from 0: steps 2.93e+09 food 0.16 warmth 0.65 net -0.18 (in fuel's costs) members 2.31 guests 0.341 following on own fuel 0.000
+   rare, from 1: steps 1.96e+09 food 0.16 warmth 0.66 net -0.18 (in fuel's costs) members 2.28 guests 0.347 following on own fuel 0.000
+following evolves from 1, newcomers hunt at home: kept [14, 19] lost [6, 1] fuel 0.446 move 0.909 moves per 1000 2.163 in the runs with helping kept [2.268, 2.077] kept and moves at the bar [14, 19] predators 1349
+   rare, from 0: steps 1.88e+09 food -0.53 warmth 1.35 net -0.18 (in fuel's costs) members 3.47 guests 0.216 following on own fuel -0.038
+   rare, from 1: steps 1.42e+08 food -0.53 warmth 1.35 net -0.18 (in fuel's costs) members 3.52 guests 0.218 following on own fuel 0.010
+following evolves from 1, newcomers hunt at home, random fire: kept [0, 0] lost [20, 20] fuel 0.065 move 0.924 moves per 1000 5.431 in the runs with helping kept [nan, nan] kept and moves at the bar [0, 0] predators 1080
+   rare, from 0: steps 4.3e+09 food 0.07 warmth 0.53 net -0.40 (in fuel's costs) members -0.03 guests 0.373 following on own fuel -0.002
+   rare, from 1: steps 4.01e+09 food 0.06 warmth 0.53 net -0.41 (in fuel's costs) members -0.03 guests 0.381 following on own fuel -0.003
+following evolves from 1, newcomers hunt at home, random birth: kept [1, 2] lost [13, 12] fuel 0.142 move 0.766 moves per 1000 3.492 in the runs with helping kept [3.356, 3.545] kept and moves at the bar [1, 2] predators 1191
+   rare, from 0: steps 3.57e+09 food 0.13 warmth 0.64 net -0.23 (in fuel's costs) members 2.28 guests 0.303 following on own fuel -0.045
+   rare, from 1: steps 2.15e+09 food 0.13 warmth 0.65 net -0.22 (in fuel's costs) members 2.23 guests 0.314 following on own fuel -0.026
+following held fixed at 1: kept [0, 0] lost [20, 20] fuel 0.005 move 1.000 moves per 1000 0.642 in the runs with helping kept [nan, nan] kept and moves at the bar [0, 0] predators 994
+   rare, from 0: steps 3.98e+09 food -3.07 warmth 1.08 net -3.00 (in fuel's costs) members 4.75 guests 0.000 following on own fuel 0.000
+   rare, from 1: steps 3.87e+09 food -3.10 warmth 1.09 net -3.01 (in fuel's costs) members 4.77 guests 0.000 following on own fuel 0.000
+2027-01-01 14:07:11 finished
