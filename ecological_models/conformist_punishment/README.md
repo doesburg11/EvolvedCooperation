@@ -8,6 +8,8 @@ cooperation lines, for this one test.
 - **It looks like habit.** Cooperation also held in 60 of 60 runs without punishment, and when cheating brought no gain. From all defectors the bar was met in 0 of
   60 runs. Majority copying kept in place what was common at the start.
 
+Follow-up in which cooperation has to arise first: [`conformity_after_cooperation`](../conformity_after_cooperation/README.md) (level 1).
+
 Details: [`RESULTS.md`](RESULTS.md).
 
 **Question.** In a grass commons, punishment alone narrowly failed to keep cheaters out. Does it succeed when some individuals always copy what most

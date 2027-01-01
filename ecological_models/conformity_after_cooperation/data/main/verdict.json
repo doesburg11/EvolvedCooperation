@@ -1,0 +1,35 @@
+{
+ "label": "level 1, dilemma",
+ "parts": {
+  "arises": "PASSED",
+  "lasts": "PASSED",
+  "long_run": "PASSED",
+  "punisher_fixes_more_than_cheaters": "PASSED"
+ },
+ "arises": {
+  "A1_A2": "PASSED",
+  "A3": "PASSED"
+ },
+ "lasts": {
+  "M_D": "PASSED",
+  "M_H": "PASSED",
+  "RX_D": "PASSED",
+  "RX_H": "PASSED"
+ },
+ "majority_copying_needed_for_the_long_run": true,
+ "punishment_not_needed_in_the_long_run": false,
+ "habit_favoured": true,
+ "came_first_in_M": {
+  "cooperation": 60,
+  "copiers": 0,
+  "same": 0,
+  "neither": 0
+ },
+ "D_kept_out_as_cheater_not_only_as_newcomer": {
+  "ci95": [
+   0.3776392041059603,
+   1.111380226357458
+  ],
+  "yes": false
+ }
+}

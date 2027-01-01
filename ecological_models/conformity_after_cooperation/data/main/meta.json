@@ -1,0 +1,114 @@
+{
+ "commit": "db3af9e8dee38a6fbe3a0ab6e6325e22f0c68160",
+ "pilot": false,
+ "python": "3.11.13",
+ "numpy": "2.3.3",
+ "numba": "0.68.1",
+ "started": "2027-01-01 22:41:42 CET",
+ "cpu_h_long": 1.842318230575558,
+ "residents": [
+  {
+   "cheaters": 0.0079,
+   "punishers_after_cleaning": 0.996826171875,
+   "copiers": 0.910400390625
+  },
+  {
+   "cheaters": 0.0069,
+   "punishers_after_cleaning": 0.99560546875,
+   "copiers": 0.984130859375
+  },
+  {
+   "cheaters": 0.018,
+   "punishers_after_cleaning": 0.76220703125,
+   "copiers": 0.74853515625
+  },
+  {
+   "cheaters": 0.0088,
+   "punishers_after_cleaning": 0.992431640625,
+   "copiers": 0.850830078125
+  },
+  {
+   "cheaters": 0.0075,
+   "punishers_after_cleaning": 0.995361328125,
+   "copiers": 0.938232421875
+  },
+  {
+   "cheaters": 0.0088,
+   "punishers_after_cleaning": 0.99560546875,
+   "copiers": 0.879150390625
+  },
+  {
+   "cheaters": 0.038,
+   "punishers_after_cleaning": 0.39892578125,
+   "copiers": 0.900146484375
+  },
+  {
+   "cheaters": 0.0393,
+   "punishers_after_cleaning": 0.542724609375,
+   "copiers": 0.830810546875
+  },
+  {
+   "cheaters": 0.0192,
+   "punishers_after_cleaning": 0.90380859375,
+   "copiers": 0.551513671875
+  },
+  {
+   "cheaters": 0.0078,
+   "punishers_after_cleaning": 0.59375,
+   "copiers": 0.956787109375
+  },
+  {
+   "cheaters": 0.0813,
+   "punishers_after_cleaning": 0.323486328125,
+   "copiers": 0.564453125
+  },
+  {
+   "cheaters": 0.0159,
+   "punishers_after_cleaning": 0.2578125,
+   "copiers": 0.814697265625
+  },
+  {
+   "cheaters": 0.0336,
+   "punishers_after_cleaning": 0.01708984375,
+   "copiers": 0.7890625
+  },
+  {
+   "cheaters": 0.0432,
+   "punishers_after_cleaning": 0.09521484375,
+   "copiers": 0.683349609375
+  },
+  {
+   "cheaters": 0.0098,
+   "punishers_after_cleaning": 0.99560546875,
+   "copiers": 0.80908203125
+  },
+  {
+   "cheaters": 0.0074,
+   "punishers_after_cleaning": 0.857421875,
+   "copiers": 0.944580078125
+  },
+  {
+   "cheaters": 0.0136,
+   "punishers_after_cleaning": 0.978515625,
+   "copiers": 0.77587890625
+  },
+  {
+   "cheaters": 0.0093,
+   "punishers_after_cleaning": 0.9853515625,
+   "copiers": 0.82568359375
+  },
+  {
+   "cheaters": 0.0082,
+   "punishers_after_cleaning": 0.920654296875,
+   "copiers": 0.904052734375
+  },
+  {
+   "cheaters": 0.0074,
+   "punishers_after_cleaning": 0.98828125,
+   "copiers": 0.96826171875
+  }
+ ],
+ "cpu_h_trials": 11.71639891501424,
+ "wall_s": 1759.2814092636108,
+ "budget_stop": false
+}
