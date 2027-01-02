@@ -1,7 +1,7 @@
 # Copying your partner, when you may refuse to copy
 
 **Status (2027-01-02): PASSED, level 1, with a dilemma** (helping that starts rare spreads, and lasts while cheaters keep arising), in one setting. An exception to the stop on new cooperation lines, for
-this one test. Hard stop after it.
+this one test. **Line closed by the user the same day.**
 
 - From cheaters who never copy, helping rose and held in 60 of 60 long runs (45 needed), and in none when individuals copied a random other.
 - A lone helper took over in 3,249 of 20,000 trials; a label without effect in 18 of 50,000.

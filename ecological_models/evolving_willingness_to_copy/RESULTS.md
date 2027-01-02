@@ -81,3 +81,6 @@ The registration names the pilot seeds as 20-21 million; they ran up to 31 milli
 
 **What it means for the goal.** A fifth model outside PredPreyGrass reaches level 1. It says that the link between copying and helping can stand up to cheaters who refuse to copy, if births are local and help is cheap. PredPreyGrass has no
 copying of this kind, and there help has cost far more of what it gives. **Hard stop, as registered:** anything further needs the user.
+
+**Line closed by the user, 2027-01-02.** The registered hard stop was reached and the question was answered: level 1 in one setting, with very cheap help. No port to PredPreyGrass follows: predators there do not copy each other, and food gifts
+were worth only about 1 to 3 times their cost (here 43 times). Reopening needs the user.
